@@ -1,0 +1,11 @@
+{
+  "id": "7_12",
+  "category": "7-Boundary",
+  "description": "Corrupt gzip .json.gz file.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

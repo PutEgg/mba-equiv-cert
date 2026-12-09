@@ -1,0 +1,13 @@
+{
+  "id": "r2_2E_32",
+  "category": "R2-2E-BATCH",
+  "description": "batch CRLF & no trailing LF",
+  "reconstructed": false,
+  "is_batch": true,
+  "pair_equal": "yes",
+  "pre_fix_py": "BATCH[ACCEPT,ACCEPT]",
+  "pre_fix_js": "BATCH[ACCEPT,ACCEPT]",
+  "expected_post_fix": "BATCH[ACCEPT,ACCEPT]",
+  "width": 4,
+  "batch_file": "batch.jsonl"
+}

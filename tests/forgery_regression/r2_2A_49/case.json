@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_49",
+  "category": "R2-2A-SHL",
+  "description": "Rule1_atom_simp valid SHL=1",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "x * ((y << 1) & z) - x * ((2 * y) & z)",
+  "out": "0"
+}

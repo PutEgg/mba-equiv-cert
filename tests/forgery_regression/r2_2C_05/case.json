@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_05",
+  "category": "R2-2C-JSNUM",
+  "description": "CARRY_DET carry=-1 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 30,
+  "obf": "(x + y) & z",
+  "out": "(y + x) & z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "mk_M14",
+  "category": "MK-C2-LoweringCarryDet",
+  "target_mutation": "M14",
+  "description": "Non-equal pair (x + 1) & y vs y at w=2 with mismatched CARRY_DET lowering atom_id.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(x + 1) & y",
+  "out": "y"
+}

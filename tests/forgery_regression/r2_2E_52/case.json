@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_52",
+  "category": "R2-2F-CRASH",
+  "description": "5000 nested JSON objects",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

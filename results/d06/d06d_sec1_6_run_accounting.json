@@ -1,0 +1,32 @@
+{
+  "provenance": {
+    "git_head": "c5552de10cfbb6dccb9726ffa733886a818f2071",
+    "git_dirty": false,
+    "elapsed_s": 0.28,
+    "generated_at_utc": "2026-12-07T18:56:28+00:00",
+    "script_sha256": "d541fa849254671c518cbcdd8cbeb0da79bee70586043003ad526cc12f677af5"
+  },
+  "combined_runs": {
+    "total_simplifier_runs": 38668,
+    "ok_runs_total": 27795,
+    "non_ok_excluded_runs_total": 10873
+  },
+  "matrix_suite_a_accounting": {
+    "matrix_total_runs": 20000,
+    "matrix_ok_runs": 15784,
+    "matrix_non_ok_runs": 4216,
+    "filtered_unchanged_out_eq_obf": 24,
+    "original_dev_split_ok": 3168,
+    "reassigned_test_to_dev_global_ok": 100,
+    "excluded_from_suite_a_ok_total": 3292,
+    "suite_a_raw_ok_rows": 12492,
+    "suite_a_unsupported_unchanged_rows": 14,
+    "suite_a_total_jsonl_rows": 12506,
+    "suite_a_deduplicated_ok_rows": 11926
+  },
+  "hardsets_suite_b_accounting": {
+    "hardsets_total_runs": 18668,
+    "hardsets_ok_parseable_suite_b1_rows": 12011,
+    "hardsets_non_ok_or_unparseable_runs": 6657
+  }
+}

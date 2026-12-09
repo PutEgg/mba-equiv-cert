@@ -1,0 +1,11 @@
+{
+  "id": "3_12",
+  "category": "3-JSON",
+  "description": "Non-standard JSON token NaN.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

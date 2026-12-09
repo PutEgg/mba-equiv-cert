@@ -1,0 +1,13 @@
+{
+  "id": "r2_2E_22b",
+  "category": "R2-2E-JSON",
+  "description": "UTF-8 BOM at start of batch.jsonl",
+  "reconstructed": false,
+  "is_batch": true,
+  "pair_equal": "yes",
+  "pre_fix_py": "BATCH[REJECT]",
+  "pre_fix_js": "BATCH[REJECT]",
+  "expected_post_fix": "BATCH[REJECT]",
+  "width": 4,
+  "batch_file": "batch.jsonl"
+}

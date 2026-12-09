@@ -1,0 +1,11 @@
+{
+  "id": "7_03",
+  "category": "7-Boundary",
+  "description": "width = 1 valid A6 (x+y == x^y).",
+  "is_batch": false,
+  "width": 1,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x + y",
+  "out": "x ^ y"
+}

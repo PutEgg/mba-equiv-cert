@@ -1,0 +1,11 @@
+{
+  "id": "8_06",
+  "category": "8-Diff",
+  "description": "Rule2 (w=64): mutate 2^63 -> 2^62 (v2_sum=63 < 64).",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "4611686018427387904 * (x * x - x)",
+  "out": "0"
+}

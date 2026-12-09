@@ -1,0 +1,217 @@
+{
+  "file": "results/hardsets_v1/real_cobra_obfuscatorx.jsonl",
+  "sha256": "ebc159f732dacabc3badc01ebde6762a8847463ca9f0a604cfd8283f1e19e01e",
+  "n_rows": 28,
+  "git_head": "fc229dcec9a7bab7c81a71e62e45314d130acf51",
+  "git_head_short": "fc229dc",
+  "git_dirty": false,
+  "started_at_utc": "2026-12-02T13:28:45Z",
+  "finished_at_utc": "2026-12-02T13:34:04Z",
+  "frozen_shas": {
+    "src/symbolic_v3_engine.py": "c6ba88f4bfde16b6d62da71d75b9f4aed85e88decac83cf49240003405cb033e",
+    "src/proof_cert.py": "febdc2387b6ee730531a62c289d016cd6e80db6b9b898d56faac1262be6df43f",
+    "src/proof_chain.py": "94948d35cd93be39bd9efb21a83d898223be1a6032408fef60953dbac9a8e839",
+    "src/expr_tags.py": "ad87ea1b26ecd62f5fbb89cc696395f80c1d02c8302435e630168536ee1161d2",
+    "src/verifiers_v1.py": "c70111fa9694a1a8001505b19640c768219970f9501f001817610656327c3163",
+    "tools/cobra_batch.cpp": "50d9dfabeb479cb02baccab7a19ba24e63ca753e1f25bf28b9cd2b027294f06c"
+  },
+  "dataset": "real_cobra_obfuscatorx",
+  "source_url": "https://github.com/trailofbits/CoBRA.git (test/datasets/obfuscatorx.txt)",
+  "commit_or_version": "af44b8ad7c8ec548d431463475e93b0118e77a29",
+  "license": "Unknown (commercial binary, per CoBRA THIRD_PARTY_LICENSES)",
+  "input_jsonl_sha256": "117ec4d60fe2c9ddcfa11026e19d0142f31504afa6356c14d1155b692e8391fd",
+  "n_input_expressions": 7,
+  "verifiers": [
+    "z3",
+    "z3_intblast",
+    "bitwuzla",
+    "cvc5",
+    "cvc5_iand",
+    "proofcert_nosmt",
+    "proofcert_full"
+  ],
+  "timeout_ms": 10000,
+  "host_load_start": {
+    "utc": "2026-12-02T13:32:10Z",
+    "phase": "real_cobra_obfuscatorx_start",
+    "loadavg_1m": 8.19,
+    "loadavg_5m": 7.31,
+    "loadavg_15m": 8.53,
+    "nproc": 28
+  },
+  "host_load_end": {
+    "utc": "2026-12-02T13:34:04Z",
+    "phase": "real_cobra_obfuscatorx_end",
+    "loadavg_1m": 6.35,
+    "loadavg_5m": 7.25,
+    "loadavg_15m": 8.39,
+    "nproc": 28
+  },
+  "verify_stats": {
+    "n_pairs": 15,
+    "verifiers": [
+      "z3",
+      "z3_intblast",
+      "bitwuzla",
+      "cvc5",
+      "cvc5_iand",
+      "proofcert_nosmt",
+      "proofcert_full"
+    ],
+    "timeout_ms": 10000,
+    "workers": 10,
+    "parent_hard_kill_enforced": true,
+    "per_pair_streaming_flush": true,
+    "parent_hard_kill_counts": {
+      "z3": 8,
+      "z3_intblast": 2,
+      "bitwuzla": 5,
+      "cvc5": 15,
+      "cvc5_iand": 14,
+      "proofcert_nosmt": 0,
+      "proofcert_full": 0
+    },
+    "wall_seconds": 110.84,
+    "host_load_samples": [
+      {
+        "utc": "2026-12-02T13:32:13Z",
+        "phase": "start",
+        "loadavg_1m": 8.17,
+        "loadavg_5m": 7.32,
+        "loadavg_15m": 8.53,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:32:58Z",
+        "phase": "mid_1",
+        "loadavg_1m": 9.06,
+        "loadavg_5m": 7.68,
+        "loadavg_15m": 8.59,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:32:58Z",
+        "phase": "mid_2",
+        "loadavg_1m": 9.06,
+        "loadavg_5m": 7.68,
+        "loadavg_15m": 8.59,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:32:59Z",
+        "phase": "mid_3",
+        "loadavg_1m": 9.06,
+        "loadavg_5m": 7.68,
+        "loadavg_15m": 8.59,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:32:59Z",
+        "phase": "mid_4",
+        "loadavg_1m": 9.06,
+        "loadavg_5m": 7.68,
+        "loadavg_15m": 8.59,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:05Z",
+        "phase": "mid_5",
+        "loadavg_1m": 9.14,
+        "loadavg_5m": 7.72,
+        "loadavg_15m": 8.6,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:07Z",
+        "phase": "mid_6",
+        "loadavg_1m": 9.21,
+        "loadavg_5m": 7.76,
+        "loadavg_15m": 8.61,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:07Z",
+        "phase": "mid_7",
+        "loadavg_1m": 9.21,
+        "loadavg_5m": 7.76,
+        "loadavg_15m": 8.61,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:15Z",
+        "phase": "mid_8",
+        "loadavg_1m": 9.19,
+        "loadavg_5m": 7.78,
+        "loadavg_15m": 8.61,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:15Z",
+        "phase": "mid_9",
+        "loadavg_1m": 9.19,
+        "loadavg_5m": 7.78,
+        "loadavg_15m": 8.61,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:15Z",
+        "phase": "mid_10",
+        "loadavg_1m": 9.19,
+        "loadavg_5m": 7.78,
+        "loadavg_15m": 8.61,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:48Z",
+        "phase": "mid_11",
+        "loadavg_1m": 7.33,
+        "loadavg_5m": 7.47,
+        "loadavg_15m": 8.48,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:57Z",
+        "phase": "mid_12",
+        "loadavg_1m": 6.82,
+        "loadavg_5m": 7.35,
+        "loadavg_15m": 8.43,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:57Z",
+        "phase": "mid_13",
+        "loadavg_1m": 6.82,
+        "loadavg_5m": 7.35,
+        "loadavg_15m": 8.43,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:33:58Z",
+        "phase": "mid_14",
+        "loadavg_1m": 6.82,
+        "loadavg_5m": 7.35,
+        "loadavg_15m": 8.43,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:34:04Z",
+        "phase": "mid_15",
+        "loadavg_1m": 6.35,
+        "loadavg_5m": 7.25,
+        "loadavg_15m": 8.39,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:34:04Z",
+        "phase": "end",
+        "loadavg_1m": 6.35,
+        "loadavg_5m": 7.25,
+        "loadavg_15m": 8.39,
+        "nproc": 28
+      }
+    ],
+    "n_total_parseable_tool_outputs": 15,
+    "n_unique_parsed_dag_pairs_verified": 15,
+    "dedup_exact_parsed_dag_pairs": true
+  }
+}

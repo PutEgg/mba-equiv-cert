@@ -1,0 +1,11 @@
+{
+  "id": "6_15",
+  "category": "6-Rule2",
+  "description": "w=1 valid Rule2: x*x == x (mod 2).",
+  "is_batch": false,
+  "width": 1,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x * x",
+  "out": "x"
+}

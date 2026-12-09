@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_ws_nbsp",
+  "category": "R2-2E-JSON",
+  "description": "expr whitespace nbsp ('\\xa0')",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x\u00a0+\u00a01",
+  "out": "1 + x"
+}

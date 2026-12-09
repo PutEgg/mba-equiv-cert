@@ -1,0 +1,13 @@
+{
+  "id": "r2_2F_utf8_01",
+  "category": "R2-2F-CRASH",
+  "description": "invalid UTF-8 0xff byte in batch.jsonl",
+  "reconstructed": false,
+  "is_batch": true,
+  "pair_equal": "yes",
+  "pre_fix_py": "BATCH[REJECT]",
+  "pre_fix_js": "BATCH[REJECT]",
+  "expected_post_fix": "BATCH[REJECT]",
+  "width": 4,
+  "batch_file": "batch.jsonl"
+}

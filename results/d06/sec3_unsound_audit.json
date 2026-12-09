@@ -1,0 +1,328 @@
+{
+  "section": "DIRECTIVE_06_Section_3_Unsound_Simplifications_Audit",
+  "provenance": {
+    "git_head": "89c5544dd20dd2286c86a2faf6435c1b0a551d48",
+    "git_dirty": false,
+    "generated_at_utc": "2026-12-06T20:52:21+00:00"
+  },
+  "downstream_verifier_caught_in_j2": {
+    "total_j2_queries_scanned": 94389,
+    "refuted_by_suite": {
+      "suite_a": 0,
+      "suite_b": 1,
+      "suite_c": 0
+    },
+    "confirmed_unsound_count": 1,
+    "confirmed_cases": [
+      {
+        "qid": "qsynth_ea_full:232:gamba",
+        "dataset": "qsynth_ea_full",
+        "row_idx": 232,
+        "tool": "gamba",
+        "source_license_note": "GPL-3.0-only (raw obf/tgt/out text omitted per DIRECTIVE_06 §4.6; SHA-256 & minimal reproduction provided)",
+        "obf_sha256": "b331b779c859a442de9d63f76982bc9f0eb042634ad2dad946d9ebc30923b74e",
+        "out_sha256": "d972ddcabe3fe2cff0ae88174ef050d5ba7b8c7e280b70ecaeb3c8b23797888a",
+        "tgt_sha256": "1d7ca6df175a864b1a00b4ecb728ff4491c86a04e4d6a4bff77c8f8fcd1c3e24",
+        "in_size": 30,
+        "out_size": 4,
+        "tgt_size": 8,
+        "variables": [
+          "d",
+          "e"
+        ],
+        "check_1_pure_python_int64": {
+          "minimal_1bit_witness": {
+            "d": 1,
+            "e": 1
+          },
+          "eval_obf_at_minimal": 1,
+          "eval_out_at_minimal": 0,
+          "eval_tgt_at_minimal": 1,
+          "confirmed_unequal": true
+        },
+        "check_2_independent_smt_z3": {
+          "status": "sat",
+          "confirmed_unequal": true,
+          "z3_version": "5.4.1",
+          "model": {
+            "d": 16346966849876084353,
+            "e": 2946543069334699008
+          },
+          "z3_eval_obf": 17640533454147289729,
+          "z3_eval_out": 13985935996066333313
+        },
+        "minimal_reproduction": {
+          "description": "Load row_idx=232 (0-based non-comment data line) of QSynth `qsynth_ea.txt` and GAMBA's recorded output for `qsynth_ea_full:232:gamba`; substitute minimal 1-bit input d=1, e=1 modulo 2^64: obf(1,1) == tgt(1,1) == 1 whereas gamba_out(1,1) == 0.",
+          "one_liner": "python3 -c \"import json; r=next(json.loads(l) for l in open('hardsets_v1/qsynth_ea_full.jsonl') if '\"qsynth_ea_full:232:gamba\"' in l); env={'d':1,'e':1}; m=(1<<64)-1; print(eval(r['obf'],{},env)&m, eval(r['out'],{},env)&m)\"  # prints: 1 0"
+        }
+      }
+    ]
+  },
+  "upstream_pre_query_non_ok_audit": {
+    "combined_total_runs": 38668,
+    "combined_non_ok_excluded_runs": 10873,
+    "combined_cobra_internal_fullwidth_check_rejected_count": 41,
+    "cobra_fullwidth_failed_semantics_note": "Per DIRECTIVE_06B §1.2 (`tools/cobra_batch.cpp:212-222` and upstream CoBRA `main.cpp:173-187`), `fullwidth_failed` indicates that CoBRA's built-in `cobra::FullWidthCheck` rejected CoBRA's own internal candidate and exited with code 1 without emitting stdout; these 41 cases are self-rejected internal candidates, NOT emitted unsound outputs.",
+    "combined_cobra_internal_fullwidth_fallback_note_count": 3,
+    "combined_simba_checkLinear_rejected_nonlinear_count": 8035,
+    "matrix_v1_5000x4": {
+      "corpus": "Track2_Task1_matrix_v1_5000x4",
+      "total_simplifier_runs": 20000,
+      "status_ok_runs": 15784,
+      "status_non_ok_runs": 4216,
+      "cobra_internal_fullwidth_check_rejected_total": 15,
+      "cobra_internal_fullwidth_check_rejected_by_tool_dataset": {
+        "cobra": {
+          "QSynth-TigressEA": 15
+        }
+      },
+      "cobra_internal_fullwidth_reject_returned_unchanged_note": {
+        "cobra": {
+          "QSynth-TigressEA": 3
+        }
+      },
+      "simba_checkLinear_flag_rejected_nonlinear_total": 3717,
+      "simba_checkLinear_flag_rejected_nonlinear_by_dataset": {
+        "GAMBA-Flatten": 357,
+        "GAMBA-Nonlinear": 450,
+        "LOKI-HardTail": 395,
+        "MBA-Obf-NonPoly": 350,
+        "MBA-Obf-Poly": 350,
+        "Official-SaMBA-ASIA26": 448,
+        "PLDI-NonPoly": 400,
+        "PLDI-Poly": 400,
+        "QSynth-TigressEA": 349,
+        "Syntia-USENIX": 218
+      },
+      "by_tool_and_status": {
+        "cobra:fullwidth_failed": 15,
+        "cobra:hard_killed": 89,
+        "cobra:parse_error": 110,
+        "cobra:timeout": 2,
+        "cobra:unsupported_unchanged": 19,
+        "gamba:simplify_error": 110,
+        "gamba:timeout": 154,
+        "simba:rejected_nonlinear": 3717
+      },
+      "by_tool_and_reason_category": {
+        "cobra:cobra_internal_fullwidth_check_rejected_no_stdout": 15,
+        "cobra:hard_killed": 89,
+        "cobra:parse_error": 110,
+        "cobra:timeout": 2,
+        "cobra:unsupported_unchanged_after_internal_fullwidth_reject": 3,
+        "cobra:unsupported_unchanged_no_template_or_op": 16,
+        "gamba:simplify_error": 110,
+        "gamba:timeout": 154,
+        "simba:simba_linear_check_rejected_nonlinear": 3717
+      },
+      "by_tool_dataset_status": {
+        "cobra": {
+          "MBA-Obf-NonPoly": {
+            "hard_killed": 7,
+            "parse_error": 110
+          },
+          "NeuReduce": {
+            "hard_killed": 25,
+            "timeout": 1
+          },
+          "Official-SaMBA-ASIA26": {
+            "hard_killed": 46,
+            "timeout": 1,
+            "unsupported_unchanged": 1
+          },
+          "QSynth-TigressEA": {
+            "fullwidth_failed": 15,
+            "hard_killed": 11,
+            "unsupported_unchanged": 18
+          }
+        },
+        "gamba": {
+          "MBA-Obf-NonPoly": {
+            "simplify_error": 110
+          },
+          "Official-SaMBA-ASIA26": {
+            "timeout": 154
+          }
+        },
+        "simba": {
+          "GAMBA-Flatten": {
+            "rejected_nonlinear": 357
+          },
+          "GAMBA-Nonlinear": {
+            "rejected_nonlinear": 450
+          },
+          "LOKI-HardTail": {
+            "rejected_nonlinear": 395
+          },
+          "MBA-Obf-NonPoly": {
+            "rejected_nonlinear": 350
+          },
+          "MBA-Obf-Poly": {
+            "rejected_nonlinear": 350
+          },
+          "Official-SaMBA-ASIA26": {
+            "rejected_nonlinear": 448
+          },
+          "PLDI-NonPoly": {
+            "rejected_nonlinear": 400
+          },
+          "PLDI-Poly": {
+            "rejected_nonlinear": 400
+          },
+          "QSynth-TigressEA": {
+            "rejected_nonlinear": 349
+          },
+          "Syntia-USENIX": {
+            "rejected_nonlinear": 218
+          }
+        }
+      },
+      "status_ok_but_unchanged_note_count": 24
+    },
+    "hardsets_v1_4667x4": {
+      "corpus": "Track2_Task3_hardsets_v1_4667x4",
+      "total_simplifier_runs": 18668,
+      "status_ok_runs": 12011,
+      "status_non_ok_runs": 6657,
+      "cobra_internal_fullwidth_check_rejected_total": 26,
+      "cobra_internal_fullwidth_check_rejected_by_tool_dataset": {
+        "cobra": {
+          "cobra_oses_all": 4,
+          "greysynth_xyntia_b2_combined": 1,
+          "qsynth_ea_full": 21
+        }
+      },
+      "cobra_internal_fullwidth_reject_returned_unchanged_note": {},
+      "simba_checkLinear_flag_rejected_nonlinear_total": 4318,
+      "simba_checkLinear_flag_rejected_nonlinear_by_dataset": {
+        "cobra_oses_all": 273,
+        "greysynth_xyntia_b2_combined": 485,
+        "qsynth_ea_full": 499,
+        "real_cobra_obfuscatorx": 7,
+        "real_samba_tigress_c": 43,
+        "simplifier_bools_with_consts": 4,
+        "simplifier_msimba": 1000,
+        "simplifier_multivariate64": 994,
+        "simplifier_permutation64": 13,
+        "simplifier_univariate64": 1000
+      },
+      "by_tool_and_status": {
+        "cobra:fullwidth_failed": 26,
+        "cobra:hard_killed": 79,
+        "cobra:parse_error": 4,
+        "cobra:timeout": 3,
+        "cobra:unsupported_unchanged": 189,
+        "gamba:simplify_error": 21,
+        "gamba:timeout": 2000,
+        "simba:rejected_nonlinear": 4318,
+        "simba:simplify_error": 2,
+        "symbolic_v3:simplify_error": 15
+      },
+      "by_tool_and_reason_category": {
+        "cobra:cobra_internal_fullwidth_check_rejected_no_stdout": 26,
+        "cobra:hard_killed": 79,
+        "cobra:parse_error": 4,
+        "cobra:timeout": 3,
+        "cobra:unsupported_unchanged_no_template_or_op": 189,
+        "gamba:simplify_error": 21,
+        "gamba:timeout": 2000,
+        "simba:simba_linear_check_rejected_nonlinear": 4318,
+        "simba:simplify_error": 2,
+        "symbolic_v3:simplify_error": 15
+      },
+      "by_tool_dataset_status": {
+        "cobra": {
+          "cobra_oses_all": {
+            "fullwidth_failed": 4,
+            "hard_killed": 15,
+            "parse_error": 4,
+            "unsupported_unchanged": 42
+          },
+          "greysynth_xyntia_b2_combined": {
+            "fullwidth_failed": 1,
+            "hard_killed": 48,
+            "timeout": 3,
+            "unsupported_unchanged": 119
+          },
+          "qsynth_ea_full": {
+            "fullwidth_failed": 21,
+            "hard_killed": 16,
+            "unsupported_unchanged": 23
+          },
+          "real_samba_tigress_c": {
+            "unsupported_unchanged": 5
+          }
+        },
+        "gamba": {
+          "cobra_oses_all": {
+            "simplify_error": 15,
+            "timeout": 49
+          },
+          "greysynth_xyntia_b2_combined": {
+            "timeout": 1
+          },
+          "real_cobra_obfuscatorx": {
+            "simplify_error": 6
+          },
+          "real_samba_tigress_c": {
+            "timeout": 3
+          },
+          "simplifier_bools_with_consts": {
+            "timeout": 4
+          },
+          "simplifier_msimba": {
+            "timeout": 953
+          },
+          "simplifier_multivariate64": {
+            "timeout": 989
+          },
+          "simplifier_permutation64": {
+            "timeout": 1
+          }
+        },
+        "simba": {
+          "cobra_oses_all": {
+            "rejected_nonlinear": 273,
+            "simplify_error": 2
+          },
+          "greysynth_xyntia_b2_combined": {
+            "rejected_nonlinear": 485
+          },
+          "qsynth_ea_full": {
+            "rejected_nonlinear": 499
+          },
+          "real_cobra_obfuscatorx": {
+            "rejected_nonlinear": 7
+          },
+          "real_samba_tigress_c": {
+            "rejected_nonlinear": 43
+          },
+          "simplifier_bools_with_consts": {
+            "rejected_nonlinear": 4
+          },
+          "simplifier_msimba": {
+            "rejected_nonlinear": 1000
+          },
+          "simplifier_multivariate64": {
+            "rejected_nonlinear": 994
+          },
+          "simplifier_permutation64": {
+            "rejected_nonlinear": 13
+          },
+          "simplifier_univariate64": {
+            "rejected_nonlinear": 1000
+          }
+        },
+        "symbolic_v3": {
+          "cobra_oses_all": {
+            "simplify_error": 9
+          },
+          "simplifier_permutation64": {
+            "simplify_error": 6
+          }
+        }
+      },
+      "status_ok_but_unchanged_note_count": 591
+    }
+  }
+}

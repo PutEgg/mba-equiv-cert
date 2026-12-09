@@ -1,0 +1,12 @@
+{
+  "id": "1_11",
+  "category": "1-Binding",
+  "description": "DAG node id = 10^20 (> 2^53-1 safe int).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x",
+  "rule_note": "Spec Section 2.3 and Section 4.2 [NODE_ID_RANGE]: certificate DAG node IDs exceeding MAX_DAG_NODE_ID (1,000,000) are rejected."
+}

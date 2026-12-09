@@ -1,0 +1,12 @@
+{
+  "id": "2_21",
+  "category": "2-Parsing",
+  "description": "Single-certificate CLI flag --obf with leading-minus expression '-x'.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "-x",
+  "out": "0 - x",
+  "rule_note": "Spec Section 8 CLI option parsing: option values starting with '-' are consumed identically without requiring '='."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "0_02",
+  "category": "0-Baseline",
+  "description": "Valid syntactic minterm-polynomial baseline certificate at w=64.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x * (y ^ z) + 2 * x * (y & z)",
+  "out": "x * (y + z)"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "8_05",
+  "category": "8-Diff",
+  "description": "Rule1_atom_simp (w=8): mutate inner (1+y) -> (2+y).",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x * ((y + 1) & z) - x * ((2 + y) & z)",
+  "out": "0"
+}

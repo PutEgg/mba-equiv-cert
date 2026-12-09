@@ -1,0 +1,168 @@
+{
+  "provenance": {
+    "git_head": "647a14e907f46ee407333758517e09134eec70d8",
+    "git_dirty": false,
+    "seed": 20261208,
+    "elapsed_s": 10.16,
+    "generated_at_utc": "2026-12-08T19:18:56+00:00",
+    "ref_parser_sha256": "9caaac1e76c483502f4d99a63b1f52689846a575f6b2d77fcaab45fe305a81d5",
+    "py_tcb_sha256": "389b563e6ec19e9342a8ee33cb283082f1f8bf6d1178822d76c889d3df5bc1b8",
+    "mjs_tcb_sha256": "589bb9c09a3a9467d5a41d02d98fae86a4494d63f27ce7b570c246c1e33a408f",
+    "script_sha256": "397d9e04b2a81d1709f4ce050456081d87c101f9c9656b174642b0a517e45683"
+  },
+  "total_strings_tested": 1000000,
+  "categories": {
+    "all_three_accept_same_ast": 588607,
+    "all_three_reject": 198867,
+    "ref_accept_standalone_reject": {
+      "total": 212526,
+      "by_reason": {
+        "shift": 124449,
+        "whitespace": 54405,
+        "limit": 33672,
+        "other": 0
+      }
+    },
+    "standalone_py_vs_mjs_disagreement": 0,
+    "standalone_accept_ref_reject": 0,
+    "ast_mismatch": 0
+  },
+  "by_generator_family": {
+    "deep_parentheses": 60014,
+    "exponent_boundary": 99489,
+    "illegal_and_mutated": 80157,
+    "literal_and_const_limits": 60135,
+    "shift_boundary": 140004,
+    "valid_grammar": 460199,
+    "whitespace_and_bom": 100002
+  },
+  "by_bitwidth": {
+    "1": 90682,
+    "2": 91229,
+    "3": 90948,
+    "4": 91395,
+    "8": 90626,
+    "16": 90763,
+    "32": 90383,
+    "64": 91022,
+    "128": 91203,
+    "512": 90777,
+    "4096": 90972
+  },
+  "reason_samples": {
+    "shift": [
+      {
+        "width": 4,
+        "family": "shift_boundary",
+        "expr_preview": "((((w0)**(-(-25)))-(w0//w0))) << (-50)",
+        "py_err": "[SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "mjs_err": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]"
+      },
+      {
+        "width": 4096,
+        "family": "shift_boundary",
+        "expr_preview": "(((0x3c1637ded2b5ec6a) ** (-(-3)))) << (-0X24)",
+        "py_err": "[SHIFT_RANGE] SHL shift count out of [0, 2^4096 - 1]",
+        "mjs_err": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4096 - 1]"
+      },
+      {
+        "width": 8,
+        "family": "shift_boundary",
+        "expr_preview": "(((~z)) ** (02 + 0x6)+_v1) << (-28)",
+        "py_err": "[SHIFT_RANGE] SHL shift count out of [0, 2^8 - 1]",
+        "mjs_err": "[SHIFT_RANGE] SHL shift count out of range [0, 2^8 - 1]"
+      },
+      {
+        "width": 8,
+        "family": "shift_boundary",
+        "expr_preview": "(((00206 * 184) ^ 46)) << w0",
+        "py_err": "[SHIFT_RANGE] Non-constant SHL shift amount",
+        "mjs_err": "[SHIFT_RANGE] Non-constant SHL shift amount"
+      },
+      {
+        "width": 3,
+        "family": "shift_boundary",
+        "expr_preview": "((4\n|\n((+~ 0X5866FCE251B1A652C89C) ** (-(-1))))) << (-08)",
+        "py_err": "[SHIFT_RANGE] SHL shift count out of [0, 2^3 - 1]",
+        "mjs_err": "[SHIFT_RANGE] SHL shift count out of range [0, 2^3 - 1]"
+      }
+    ],
+    "whitespace": [
+      {
+        "width": 3,
+        "family": "whitespace_and_bom",
+        "expr_preview": "\u001d(w0 + x)",
+        "py_err": "[PARSE_ERROR] Unexpected char '\\x1d'",
+        "mjs_err": "[PARSE_ERROR] Unexpected character in expression at position 0"
+      },
+      {
+        "width": 32,
+        "family": "whitespace_and_bom",
+        "expr_preview": "(((w0\n*\n- (~0X000)))**(00006 + 00012)) + 1",
+        "py_err": "[PARSE_ERROR] Unexpected char '\\u2029'",
+        "mjs_err": "[PARSE_ERROR] Unexpected character in expression at position 38"
+      },
+      {
+        "width": 64,
+        "family": "whitespace_and_bom",
+        "expr_preview": "z  %  (+\r\nx << (40 - 0x3)) ",
+        "py_err": "[PARSE_ERROR] Unexpected char '\\u2029'",
+        "mjs_err": "[PARSE_ERROR] Unexpected character in expression at position 26"
+      },
+      {
+        "width": 3,
+        "family": "whitespace_and_bom",
+        "expr_preview": " ((y // a_2) ** 15)",
+        "py_err": "[PARSE_ERROR] Unexpected char '\\u2029'",
+        "mjs_err": "[PARSE_ERROR] Unexpected character in expression at position 0"
+      },
+      {
+        "width": 8,
+        "family": "whitespace_and_bom",
+        "expr_preview": "(+\n0>>x) ",
+        "py_err": "[PARSE_ERROR] Unexpected char '\\u2029'",
+        "mjs_err": "[PARSE_ERROR] Unexpected character in expression at position 8"
+      }
+    ],
+    "limit": [
+      {
+        "width": 4096,
+        "family": "literal_and_const_limits",
+        "expr_preview": "x + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "py_err": "[INT_DIGITS] Decimal literal digit length 4250 exceeds 4096",
+        "mjs_err": "[INT_DIGITS] Decimal literal length 4250 exceeds 4096"
+      },
+      {
+        "width": 8,
+        "family": "literal_and_const_limits",
+        "expr_preview": "x + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "py_err": "[INT_DIGITS] Decimal literal digit length 4100 exceeds 4096",
+        "mjs_err": "[INT_DIGITS] Decimal literal length 4100 exceeds 4096"
+      },
+      {
+        "width": 16,
+        "family": "literal_and_const_limits",
+        "expr_preview": "x << ((0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "py_err": "[CONST_OVERFLOW] Constant integer exceeds 16384 bits",
+        "mjs_err": "[CONST_OVERFLOW] Constant integer exceeds 16384 bits"
+      },
+      {
+        "width": 1,
+        "family": "literal_and_const_limits",
+        "expr_preview": "x ^ 0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "py_err": "[INT_DIGITS] Hex literal digit length 4600 exceeds 4096",
+        "mjs_err": "[INT_DIGITS] Hex literal length 4600 exceeds 4096"
+      },
+      {
+        "width": 64,
+        "family": "literal_and_const_limits",
+        "expr_preview": "x ^ 0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "py_err": "[INT_DIGITS] Hex literal digit length 4097 exceeds 4096",
+        "mjs_err": "[INT_DIGITS] Hex literal length 4097 exceeds 4096"
+      }
+    ]
+  },
+  "anomaly_samples": [],
+  "all_zero_invariants_passed": true,
+  "all_checks_passed": true
+}

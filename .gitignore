@@ -1,0 +1,18 @@
+# Bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS editor artifacts
+.DS_Store
+*.swp
+
+# Optional upstream clones fetched locally by scripts/fetch_third_party_datasets.py
+/data/third_party/_clones/

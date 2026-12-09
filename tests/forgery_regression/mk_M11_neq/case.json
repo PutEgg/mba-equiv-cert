@@ -1,0 +1,12 @@
+{
+  "id": "mk_M11_neq",
+  "category": "MK-C4-ShlConstTransition",
+  "target_mutation": "M11",
+  "description": "Non-equal pair (x << 1) & 2 vs 0 at w=2 with forged SHL_CONST transition mapping.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(x << 1) & 2",
+  "out": "0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "4_01",
+  "category": "4-A6",
+  "description": "Unclosed potential state set (drop state at layer 2).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

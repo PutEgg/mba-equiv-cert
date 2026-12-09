@@ -1,0 +1,14 @@
+{
+  "id": "r2_2D_01",
+  "category": "R2-2D-CAP",
+  "description": "MAX_WIDTH exact 4096 valid",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4096,
+  "obf": "x",
+  "out": "x"
+}

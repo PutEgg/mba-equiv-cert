@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_33",
+  "category": "R2-2A-SHL",
+  "description": "w=4 const >= 2^w in weight/mask: (x & 16) == 0",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "x & 16",
+  "out": "0"
+}

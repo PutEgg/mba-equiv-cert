@@ -1,0 +1,24 @@
+{
+  "id": "r2_2E_40",
+  "category": "R2-2E-CLI",
+  "description": "CLI --width 04 (leading zero)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "x",
+  "out": "x",
+  "cli_args": [
+    "--obf",
+    "x",
+    "--out",
+    "x",
+    "--width",
+    "04",
+    "--cert",
+    "<CERT>"
+  ]
+}

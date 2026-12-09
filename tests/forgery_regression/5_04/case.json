@@ -1,0 +1,11 @@
+{
+  "id": "5_04",
+  "category": "5-Rule1",
+  "description": "False Boolean idempotence (x&y)*(x&y) vs (x&y) (w=4).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(x & y) * (x & y)",
+  "out": "x & y"
+}

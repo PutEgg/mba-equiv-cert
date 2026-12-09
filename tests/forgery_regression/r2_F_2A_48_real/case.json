@@ -1,0 +1,14 @@
+{
+  "id": "r2_F_2A_48_real",
+  "category": "R2-2-Followup",
+  "description": "Rule1_atom_simp simplified_subtrees[0] orphan SHL=256",
+  "reconstructed": false,
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x * ((y + 1) & z) - x * ((1 + y) & z)",
+  "out": "0"
+}

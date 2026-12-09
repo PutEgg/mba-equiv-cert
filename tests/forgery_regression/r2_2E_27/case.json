@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_27",
+  "category": "R2-2E-GZIP",
+  "description": "CATCH#3e single .json.gz concatenated 2 members (valid + garbage member)!",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

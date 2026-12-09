@@ -1,0 +1,11 @@
+{
+  "id": "2_06",
+  "category": "2-Parsing",
+  "description": "Negative shift: x << -1 vs 0 (w=4, Rule2).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "undef",
+  "expected_post_fix": "REJECT",
+  "obf": "x << -1",
+  "out": "0"
+}

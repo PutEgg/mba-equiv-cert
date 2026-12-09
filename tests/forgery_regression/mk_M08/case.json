@@ -1,0 +1,12 @@
+{
+  "id": "mk_M08",
+  "category": "MK-C4-BitwiseMask",
+  "target_mutation": "M08",
+  "description": "Non-equal pair x & y vs x | y at w=2 with forged AND output bitmask.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x & y",
+  "out": "x | y"
+}

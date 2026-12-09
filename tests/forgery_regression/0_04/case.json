@@ -1,0 +1,11 @@
+{
+  "id": "0_04",
+  "category": "0-Baseline",
+  "description": "Valid falling-factorial baseline certificate at w=64.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "9223372036854775808 * (x * x - x)",
+  "out": "0"
+}

@@ -1,0 +1,702 @@
+{
+  "provenance": {
+    "git_head": "c5552de10cfbb6dccb9726ffa733886a818f2071",
+    "git_dirty": false,
+    "elapsed_s": 0.076,
+    "generated_at_utc": "2026-12-07T18:56:29+00:00",
+    "script_sha256": "533c8a23f0f8b6ac10061251ac63f38320bbd6a6f0a46d0424cd85b81c3a7221"
+  },
+  "example": {
+    "obf": "((x + y) & z) + ((x + y) & ~z)",
+    "out": "x + y",
+    "width": 4,
+    "var_names": [
+      "x",
+      "y",
+      "z"
+    ],
+    "cert_rel_path": "docs/examples/a6_w4_carry_split.cert.json",
+    "cert_sha256": "7931805ad228a064fa03a8a15d8212bca9694be77c0e55f69ca57485c410aa1e",
+    "cert_bytes": 12779,
+    "python_checker_ok": true,
+    "nodejs_checker_ok": true,
+    "atoms_count": 7,
+    "derivations_count": 7,
+    "dag1_nodes_count": 8,
+    "dag2_nodes_count": 3,
+    "root_weighted_obf": {
+      "K": 0,
+      "terms": [
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "root_weighted_out": {
+      "K": 0,
+      "terms": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "diff_weighted": {
+      "K": 0,
+      "terms": [
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "potential_K": 0,
+    "potential_terms": [
+      [
+        0,
+        15
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "potential_streams": [
+      "x",
+      "y",
+      "z"
+    ],
+    "potential_stateful_atom_ids": [
+      4,
+      6
+    ],
+    "potential_states_per_layer": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "potential_total_layer_states": 7,
+    "u0_initial": 0,
+    "atoms": [
+      {
+        "id": 0,
+        "width": 4,
+        "streams": [
+          "x"
+        ],
+        "state_counts_per_layer": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "max_states": 1
+      },
+      {
+        "id": 1,
+        "width": 4,
+        "streams": [
+          "y"
+        ],
+        "state_counts_per_layer": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "max_states": 1
+      },
+      {
+        "id": 2,
+        "width": 4,
+        "streams": [
+          "z"
+        ],
+        "state_counts_per_layer": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "max_states": 1
+      },
+      {
+        "id": 3,
+        "width": 4,
+        "streams": [
+          "x",
+          "y"
+        ],
+        "state_counts_per_layer": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "max_states": 2
+      },
+      {
+        "id": 4,
+        "width": 4,
+        "streams": [
+          "x",
+          "y",
+          "z"
+        ],
+        "state_counts_per_layer": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "max_states": 2
+      },
+      {
+        "id": 5,
+        "width": 4,
+        "streams": [
+          "z"
+        ],
+        "state_counts_per_layer": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "max_states": 1
+      },
+      {
+        "id": 6,
+        "width": 4,
+        "streams": [
+          "x",
+          "y",
+          "z"
+        ],
+        "state_counts_per_layer": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "max_states": 2
+      }
+    ],
+    "derivations": [
+      {
+        "deriv_id": 0,
+        "atom_id": 0,
+        "kind": "VAR",
+        "var": "x"
+      },
+      {
+        "deriv_id": 1,
+        "atom_id": 1,
+        "kind": "VAR",
+        "var": "y"
+      },
+      {
+        "deriv_id": 2,
+        "atom_id": 2,
+        "kind": "VAR",
+        "var": "z"
+      },
+      {
+        "deriv_id": 3,
+        "atom_id": 3,
+        "kind": "CARRY_DET",
+        "K": 0,
+        "terms": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "deriv_id": 4,
+        "atom_id": 4,
+        "kind": "BITWISE",
+        "op": "AND",
+        "lhs": 3,
+        "rhs": 2
+      },
+      {
+        "deriv_id": 5,
+        "atom_id": 5,
+        "kind": "NOT",
+        "src": 2
+      },
+      {
+        "deriv_id": 6,
+        "atom_id": 6,
+        "kind": "BITWISE",
+        "op": "AND",
+        "lhs": 3,
+        "rhs": 5
+      }
+    ],
+    "potential_table_rows": [
+      {
+        "layer": 0,
+        "modulus": 16,
+        "state_index": 0,
+        "state_tuple": [
+          0,
+          0
+        ],
+        "U_val": 0,
+        "g_by_sig": [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          14
+        ],
+        "distinct_g_values": [
+          0,
+          14
+        ],
+        "next_state_by_sig": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "u_next_by_sig": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "layer": 1,
+        "modulus": 8,
+        "state_index": 0,
+        "state_tuple": [
+          0,
+          0
+        ],
+        "U_val": 0,
+        "g_by_sig": [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          6
+        ],
+        "distinct_g_values": [
+          0,
+          6
+        ],
+        "next_state_by_sig": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "u_next_by_sig": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "layer": 1,
+        "modulus": 8,
+        "state_index": 1,
+        "state_tuple": [
+          1,
+          1
+        ],
+        "U_val": 1,
+        "g_by_sig": [
+          1,
+          7,
+          7,
+          7,
+          1,
+          7,
+          7,
+          7
+        ],
+        "distinct_g_values": [
+          1,
+          7
+        ],
+        "next_state_by_sig": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "u_next_by_sig": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "layer": 2,
+        "modulus": 4,
+        "state_index": 0,
+        "state_tuple": [
+          0,
+          0
+        ],
+        "U_val": 0,
+        "g_by_sig": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        "distinct_g_values": [
+          0,
+          2
+        ],
+        "next_state_by_sig": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "u_next_by_sig": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "layer": 2,
+        "modulus": 4,
+        "state_index": 1,
+        "state_tuple": [
+          1,
+          1
+        ],
+        "U_val": 1,
+        "g_by_sig": [
+          1,
+          3,
+          3,
+          3,
+          1,
+          3,
+          3,
+          3
+        ],
+        "distinct_g_values": [
+          1,
+          3
+        ],
+        "next_state_by_sig": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "u_next_by_sig": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "layer": 3,
+        "modulus": 2,
+        "state_index": 0,
+        "state_tuple": [
+          0,
+          0
+        ],
+        "U_val": 0,
+        "g_by_sig": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinct_g_values": [
+          0
+        ],
+        "next_state_by_sig": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "u_next_by_sig": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "layer": 3,
+        "modulus": 2,
+        "state_index": 1,
+        "state_tuple": [
+          1,
+          1
+        ],
+        "U_val": 1,
+        "g_by_sig": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinct_g_values": [
+          1
+        ],
+        "next_state_by_sig": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "u_next_by_sig": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

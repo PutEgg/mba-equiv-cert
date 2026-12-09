@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_35",
+  "category": "R2-2A-SHL",
+  "description": "w=4 negative const in mask: (x & -1) == x",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "x & (-1)",
+  "out": "x"
+}

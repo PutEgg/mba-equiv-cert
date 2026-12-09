@@ -1,0 +1,16 @@
+{
+  "id": "r2_F_2E_dup_100k_digits",
+  "category": "R2-2E-JSON",
+  "description": "Shadowed duplicate key with 100,000-digit integer (> float64 MAX_VALUE) then 1",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x",
+  "tightening_class": "R2-D2"
+}

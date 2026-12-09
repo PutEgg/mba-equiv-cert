@@ -1,0 +1,11 @@
+{
+  "id": "4_17",
+  "category": "4-A6",
+  "description": "Abstract two distinct subterms x*y and x*z to same var.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x * y",
+  "out": "x * z"
+}

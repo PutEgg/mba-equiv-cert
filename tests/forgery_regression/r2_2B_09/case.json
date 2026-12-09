@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_09",
+  "category": "R2-2B-EXP",
+  "description": "Rule1_syn exact exp=2049 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "(x ** 1024) * (x ** 1024) * x",
+  "out": "(x ** 1024) * (x ** 1024) * x"
+}

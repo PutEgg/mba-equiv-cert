@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_2E_dup_neg_4097",
+  "category": "R2-2-Followup",
+  "description": "shadowed dup key with -<4097 digits> inside nested object",
+  "reconstructed": false,
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x",
+  "tightening_class": "R2-D2"
+}

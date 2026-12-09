@@ -1,0 +1,96 @@
+# Exact Evaluation Environment Snapshot
+# Verbatim outputs of Python, Node.js, solver bindings, OS/CPU, and `uv pip freeze`
+
+## 1. OS, Kernel, and CPU
+$ uname -srpio
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 x86_64 GNU/Linux
+
+$ lscpu | grep -E 'Architecture|Model name|CPU\(s\):'
+Architecture:                            x86_64
+CPU(s):                                  28
+Model name:                              Intel(R) Core(TM) i7-14700KF
+NUMA node0 CPU(s):                       0-27
+
+## 2. Language Runtimes & Package Manager
+$ .venv/bin/python --version
+Python 3.11.18
+
+$ node --version
+v22.22.2
+
+$ uv --version
+uv 0.13.7 (x86_64-unknown-linux-gnu)
+
+## 3. Verbatim Solver & Decision-Diagram Self-Reported Versions
+$ .venv/bin/z3 --version
+Z3 version 5.4.1 - 64 bit
+
+$ .venv/bin/python -c 'import z3, bitwuzla, cvc5, importlib.metadata as im, dd.cudd; ...'
+z3.get_full_version(): 5.4.1.0
+bitwuzla.version(): 0.11.0
+cvc5.__version__: 1.4.2
+importlib.metadata['z3-solver']: 5.4.1.0
+importlib.metadata['bitwuzla']: 0.11.0
+importlib.metadata['cvc5']: 1.4.2
+importlib.metadata['egglog']: 13.2.0
+importlib.metadata['dd']: 0.6.0 (dd.cudd CUDD C-extension enabled: True)
+importlib.metadata['oxidd']: 0.13.0
+importlib.metadata['numpy']: 2.4.6
+importlib.metadata['pytest']: 9.2.0
+
+## 4. Verbatim `uv pip freeze --python .venv/bin/python` Output
+anywidget==0.11.0
+asttokens==3.0.2
+astutils==0.0.6
+bitwuzla==0.11.0
+black==26.10.1
+click==8.5.1
+cloudpickle==3.1.3
+comm==0.2.3
+cvc5==1.4.2
+dd==0.6.0
+egglog==13.2.0
+executing==2.3.0
+flatbuffers==25.12.19
+graphviz==0.21
+iniconfig==2.3.1
+ipython==9.19.1
+ipython-pygments-lexers==1.1.1
+ipywidgets==8.1.9
+jedi==0.20.1
+jupyterlab-widgets==3.0.17
+matplotlib-inline==0.2.2
+mypy-extensions==1.2.0
+networkx==3.6.1
+numpy==2.4.6
+onnxruntime==1.32.0
+opentelemetry-api==1.45.2
+oxidd==0.13.0
+packaging==26.4
+parso==0.8.7
+pathspec==1.1.1
+pexpect==4.9.0
+platformdirs==4.14.9
+pluggy==1.7.0
+ply==3.10
+prompt-toolkit==3.0.53
+protobuf==7.36.2
+psutil==7.2.2
+psygnal==0.17.0
+ptyprocess==0.7.0
+pure-eval==0.2.4
+pygments==2.21.0
+pymupdf==2.2
+pymupdf-layout==2.2
+pymupdf4llm==2.2
+pytest==9.2.0
+pytokens==0.4.1
+pyyaml==6.0.4
+setuptools==84.2.1
+stack-data==0.6.3
+tabulate==0.10.0
+traitlets==5.16.1
+typing-extensions==4.16.0
+wcwidth==0.9.5
+widgetsnbextension==4.0.16
+z3-solver==5.4.1.0

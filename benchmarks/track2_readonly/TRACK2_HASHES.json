@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "description": "Read-only SHA-256 registry and license-compliant redacted indices for Track-2 benchmarks (DIRECTIVE_06 \u00a74.6).",
+  "deploy_queries_v1_split_global": {
+    "original_sha256": "1317b18a553b8edaa83d7a7e235d0d2c183aca8e89e9d719c243a56609802e45",
+    "dedup_original_sha256": "73c09ae12e83d65d1f0fb4c95adfa635c283a25852fd442b3f5981a590a6e5c5",
+    "total_rows": 15779,
+    "permissive_raw_rows_kept": 700,
+    "non_permissive_rows_redacted": 15079,
+    "redacted_index_file": "benchmarks/track2_readonly/deploy_queries_v1_split_global_redacted.jsonl.gz",
+    "redacted_index_sha256": "5ddea4b2078d55471bca5576797992dbf01497be26c86d2258d263fdfa0dba9a"
+  },
+  "hardsets_v1": {
+    "cobra_oses_all": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/cobra_oses_all.manifest.json",
+      "manifest_sha256": "3f6cfe839738b6734ed679e30fc9ae4280ba4085220536a39b99610308ca2145",
+      "jsonl_sha256": "0f740188fb92c2499814ce32eac35a208d64980205b28fec677bae9f9bb32e60",
+      "n_rows": 1864,
+      "n_input_expressions": 466,
+      "license": "Not specified (per CoBRA THIRD_PARTY_LICENSES)",
+      "redistributable_raw": false
+    },
+    "greysynth_xyntia_b2_combined": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/greysynth_xyntia_b2_combined.manifest.json",
+      "manifest_sha256": "f939a9434f05e96a455c2b352c6a24b0025c664adee0486d5b9a8d25e0e74a43",
+      "jsonl_sha256": "ec0558f87b0ccc55c93ec4cfec3ec5412c63cf7fc15dd25fb77d2b0e5c62b70e",
+      "n_rows": 2536,
+      "n_input_expressions": 634,
+      "license": "LGPL-2.1",
+      "redistributable_raw": false
+    },
+    "qsynth_ea_full": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/qsynth_ea_full.manifest.json",
+      "manifest_sha256": "689b6e42440326c80a9a37e35b7a01d03c5a5910622b745975ad45e49df85c86",
+      "jsonl_sha256": "bcb565df44936a03ea7e6f7e06dbc7544c2e8a8814d6c1fd3fad89e7755c4583",
+      "n_rows": 2000,
+      "n_input_expressions": 500,
+      "license": "GPL-3.0-only (effective via GAMBA)",
+      "redistributable_raw": false
+    },
+    "real_cobra_obfuscatorx": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/real_cobra_obfuscatorx.manifest.json",
+      "manifest_sha256": "bc11e7c6f4e38746aa9176d028f2c6ea9bb7edb551f9d1638258bef920aca758",
+      "jsonl_sha256": "ebc159f732dacabc3badc01ebde6762a8847463ca9f0a604cfd8283f1e19e01e",
+      "n_rows": 28,
+      "n_input_expressions": 7,
+      "license": "Unknown (commercial binary, per CoBRA THIRD_PARTY_LICENSES)",
+      "redistributable_raw": false
+    },
+    "real_samba_tigress_c": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/real_samba_tigress_c.manifest.json",
+      "manifest_sha256": "bda3436702748b889953dea15e24d14472de026a28921d2cc58988c92f8b13a1",
+      "jsonl_sha256": "edcb1d4cdd958cdb5495617501e01f56eee19775ffe70a9cc06cba6e47d04d36",
+      "n_rows": 172,
+      "n_input_expressions": 43,
+      "license": "SaMBA artifact repository license",
+      "redistributable_raw": false
+    },
+    "simplifier_bools_with_consts": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/simplifier_bools_with_consts.manifest.json",
+      "manifest_sha256": "2a541de9c3b153b1e866e21e934d69d9e2db2b737996f878081c227eac9a8866",
+      "jsonl_sha256": "09b672fb8fec195abb908bd90e4148aa4a2854bd3a9b58ae9ff790192dcad664",
+      "n_rows": 16,
+      "n_input_expressions": 4,
+      "license": "GPL-3.0-only",
+      "redistributable_raw": false
+    },
+    "simplifier_msimba": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/simplifier_msimba.manifest.json",
+      "manifest_sha256": "d8e0db6cd8b42a857f28a96779afaad3bce3d9284185fbb84705b98e079f63db",
+      "jsonl_sha256": "4fa60f56caf00a42568f9c3c731f7e3b4bfce762d72b53f4c63141e93114944c",
+      "n_rows": 4000,
+      "n_input_expressions": 1000,
+      "license": "GPL-3.0-only",
+      "redistributable_raw": false
+    },
+    "simplifier_multivariate64": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/simplifier_multivariate64.manifest.json",
+      "manifest_sha256": "6bdd36520aa94c452bca2e240bbe350b51018a89cdec8543adfef047d2e4cc29",
+      "jsonl_sha256": "492f5ebfbece55d9e6d827a751b2af913e20e9cd1b3d3d1742847e69f6012c7b",
+      "n_rows": 4000,
+      "n_input_expressions": 1000,
+      "license": "GPL-3.0-only",
+      "redistributable_raw": false
+    },
+    "simplifier_permutation64": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/simplifier_permutation64.manifest.json",
+      "manifest_sha256": "2a3fa016d38043eff4280f4061878e78f97c1cb1d0e0104bd0996708bf2bef13",
+      "jsonl_sha256": "62b2bd3d1ae0a6ef574cd09cd41fe43d94561042c2b871f3d6519da59575a97e",
+      "n_rows": 52,
+      "n_input_expressions": 13,
+      "license": "GPL-3.0-only",
+      "redistributable_raw": false
+    },
+    "simplifier_univariate64": {
+      "manifest_file": "benchmarks/track2_readonly/hardsets_v1_manifests/simplifier_univariate64.manifest.json",
+      "manifest_sha256": "a4a99b030c1c2c3599be666ee31d5c684bfd573cd4573c88dd78f515463fad37",
+      "jsonl_sha256": "6f1a264dc5fc3f2adbc62bcaa7c4d28836d8d61d3609ddd0c6cbdcc4ddd6cde3",
+      "n_rows": 4000,
+      "n_input_expressions": 1000,
+      "license": "GPL-3.0-only",
+      "redistributable_raw": false
+    }
+  },
+  "hardsets_v1_redacted_index": {
+    "file": "benchmarks/track2_readonly/hardsets_v1_redacted.jsonl.gz",
+    "sha256": "ff1304a8fb7eedb1eafd97aee07971b54633ac0dbcd2313c700a4d585949266b",
+    "total_rows": 18668
+  },
+  "matrix_v1": {
+    "extra_cols_cache_5000_10000ms": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/extra_cols_cache_5000_10000ms.manifest.json",
+      "manifest_sha256": "9b4ee5bbc7fa2e0a858d7f0a66162017112154b9f72abf3be011a77655aa18d7",
+      "jsonl_sha256": "a177859810fb6fedf33d333ff3cc376f5fd959896a7ecb06f4098006da74b5c3",
+      "n_rows": 11136,
+      "redistributable_raw": false
+    },
+    "extra_cols_cobra_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/extra_cols_cobra_5000.manifest.json",
+      "manifest_sha256": "7a4e047acc51c7b7f40fb78d5dcb9ca378bb6cddb15ffe6ba5e31414495c47d7",
+      "jsonl_sha256": "580641ffdd486b9f381703d3681490c2da4c6a350858b4768c4cefd699d328b9",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "extra_cols_gamba_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/extra_cols_gamba_5000.manifest.json",
+      "manifest_sha256": "3ba0e532dbe1ed340b9b671c3db6e7bdfe567eda6bc55b083ca8ddff88a647df",
+      "jsonl_sha256": "a249bd046d2dc8ded519a94f415386afdcf8afcbdc68403a520f194810f528a0",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "extra_cols_simba_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/extra_cols_simba_5000.manifest.json",
+      "manifest_sha256": "4d31e59de9446d601607d66eb5bd7c162c4f34fde1e42ffc70568eefde4315bb",
+      "jsonl_sha256": "4d418908a23b182615141129b76943e1620268e6f1f0d11b8d92ee5d98bda1c7",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "extra_cols_symbolic_v3_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/extra_cols_symbolic_v3_5000.manifest.json",
+      "manifest_sha256": "4bc77d5f7b64efd11e1f8ba6da9b9b3e763bf491ca0a76c56f4ba216fabb47ee",
+      "jsonl_sha256": "0b4b1ad100a50a2cafc631a39ca517022d9f72440e72aaaae5ab8267e78598ca",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "idle_audit_500": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/idle_audit_500.manifest.json",
+      "manifest_sha256": "836600438fa48571913f7e95ebaace2a00b93ee73bdf720c1ff467084f8216a5",
+      "jsonl_sha256": "f84a80514cf0d1486d98727ddc32cae29b54bd03dbb3a118ead688014743f6f2",
+      "n_rows": 500,
+      "redistributable_raw": false
+    },
+    "simp_cobra_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/simp_cobra_5000.manifest.json",
+      "manifest_sha256": "9f1c5204c5363bff5c5c70c39a1ad40babf3b5189582a1906fc015656964a845",
+      "jsonl_sha256": "8e1176ce904bbcabe7b2aea9645afe80961ec43b3b2c7e0550a7d9e916d1c86f",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "simp_gamba_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/simp_gamba_5000.manifest.json",
+      "manifest_sha256": "dae6e262d6da8247e09575674b5a1a6bb9f617a55b6d3044a03342fc2a05bac0",
+      "jsonl_sha256": "811c4dae91e1834f5b04282fee5f59af66a991d69377f14f164020ef07387522",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "simp_simba_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/simp_simba_5000.manifest.json",
+      "manifest_sha256": "189507d6a94590ad0921235231c0e402273f704cf57db5d73728d62d766ad9ca",
+      "jsonl_sha256": "a9c894967264f42e9fafb18d515510af8111b74421502b7afbf9d903c2617f26",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "simp_symbolic_v3_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/simp_symbolic_v3_5000.manifest.json",
+      "manifest_sha256": "0ff1f64036e74820c6427d2284470196fd0b472dc7486b81f61e5fe4626cac69",
+      "jsonl_sha256": "c2fc0eabe11a1a0844e53b61a55a9be3f50ae8a851d76d8db9ea687694828dc6",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "verified_cobra_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/verified_cobra_5000.manifest.json",
+      "manifest_sha256": "cc69b165ba12bba5f1ca4cb7a645bf94e076d0e5928259e7b53c85dfdf94f189",
+      "jsonl_sha256": "16f88eaab5ff2922f1f6ccc7cf200dfcf2f66115693b0529a6d8b4a74450c883",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "verified_gamba_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/verified_gamba_5000.manifest.json",
+      "manifest_sha256": "42c3aab9fc6d892f48b6a385e0465c08454f010db36aeec3fed365ff1c619f06",
+      "jsonl_sha256": "bb26781474f2d5c98fd2b543b4b17bb2b81eb7c10f87ce13a838d10a6f8bdbd9",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "verified_simba_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/verified_simba_5000.manifest.json",
+      "manifest_sha256": "971f27cbff8ebdd090ba6c875ee17b403acc28c794957386c60e1abbf8519cec",
+      "jsonl_sha256": "6c204a9aa4ef90ca08b8a93977c03daa85c8cc416e8165ab85104d7e074cadc9",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "verified_symbolic_v3_5000": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/verified_symbolic_v3_5000.manifest.json",
+      "manifest_sha256": "c9d5120de5c2b8ef4b1aaf36ed368740d0db55a9f266770480288ffa2cf5838c",
+      "jsonl_sha256": "dab6bca00da005cd396c4941d5ed849802ecb331b33bf903e497f85442366056",
+      "n_rows": 5000,
+      "redistributable_raw": false
+    },
+    "verify_pairs_cache_5000_10000ms": {
+      "manifest_file": "benchmarks/track2_readonly/matrix_v1_manifests/verify_pairs_cache_5000_10000ms.manifest.json",
+      "manifest_sha256": "f5f8a9d7988e6c122bcc86987a83c4b90f005dc433f1309bb13d0b1b97e1eb2b",
+      "jsonl_sha256": "e73910c07a9327dc52631cf760e3e8a969c158fd91d7cb653c055b449c63d0fe",
+      "n_rows": 11136,
+      "redistributable_raw": false
+    }
+  }
+}

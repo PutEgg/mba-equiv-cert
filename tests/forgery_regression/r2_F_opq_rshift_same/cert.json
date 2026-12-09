@@ -1,0 +1,1 @@
+{"cert_type": "RULE1_SYNTACTIC_MINTERM_POLY", "version": 1, "width": 4, "var_names": ["x"], "minterm_basis": [], "opaque_atoms": [{"sym_id": 2, "expr": "(x >> 16) & 1"}], "atom_expansions": [], "expanded_poly": []}

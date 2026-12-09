@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_37",
+  "category": "R2-2A-SHL",
+  "description": "w=4 ** with bitwise in exp: x ** (1 | 2)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x ** (1 | 2)",
+  "out": "x * x * x"
+}

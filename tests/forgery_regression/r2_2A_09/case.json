@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_09",
+  "category": "R2-2A-SHL",
+  "description": "w=4 0 << (15+1) dead lhs still REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "0 << (15 + 1)",
+  "out": "0"
+}

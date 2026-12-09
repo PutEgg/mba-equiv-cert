@@ -1,0 +1,12 @@
+{
+  "id": "mk_M27_len",
+  "category": "MK-C4-Rule2MonomialPolyLen",
+  "target_mutation": "M27",
+  "description": "Equal pair 8 * (x * x - x) vs 0 at w=4 with empty monomial_poly list and valid ff_terms.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "8 * (x * x - x)",
+  "out": "0"
+}

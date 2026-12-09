@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{certbg}{gray}{0.93}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[pdfusetitle=false]{hyperref}
+\urlstyle{tt}
+
+\newcommand{\papertitle}{Certified Modular Equivalence Checking for Mixed Boolean-Arithmetic Simplifiers via Layered Carry Automata and Canonical Polynomials}
+\newcommand{\paperauthor}{He-Yu Zhang}
+\newcommand{\paperaffil}{Independent Researcher}
+
+\hypersetup{
+  pdftitle={\papertitle},
+  pdfauthor={\paperauthor},
+  pdfcreator={LaTeX}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newcommand{\llbracket}{[\mkern-2.5mu[}
+\newcommand{\rrbracket}{]\mkern-2.5mu]}
+\emergencystretch=1.2em
+
+\title{\papertitle}
+
+\author{
+  {\paperauthor} \\
+  {\paperaffil}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Simplifiers for mixed Boolean-arithmetic (MBA) expressions return a short candidate within milliseconds, but proving that the candidate equals the original expression modulo $2^{64}$ often exceeds the time limit of bit-blasting SMT solvers. We present an equivalence checker for fixed-width expressions over $+$, $-$, $*$, bitwise operators and constant left shifts. It needs no SMT solver, and every result we count as certified comes with a certificate checked by two small standalone programs in Python and Node.js. The checker combines three procedures: a layered carry automaton whose backward recurrence absorbs arbitrary 64-bit coefficients of the top-level linear combination without enlarging the state space, a minterm-polynomial normal form for bitwise atoms, and a falling-factorial normal form for polynomials over the integers modulo $2^w$. On 11,926 deduplicated outputs of four MBA simplifiers and on 12,011 outputs for third-party hard instances, it certifies 87.85\% and 87.74\% of the pairs within 10 seconds, against 32.36\% and 57.68\% for the best single SMT solver on each suite, and it reports none of 49,677 non-equivalent mutants as equivalent. % [claim: j2_suite_a_n] [claim: j2_suite_b1_n] [claim: j2_suite_a_cert_pct] [claim: j2_suite_b1_cert_pct] [claim: j2_suite_a_bitwuzla_pct] [claim: j2_suite_b1_z3_pct] [claim: j1_plus_j2_total_mutations_49677]
+The two certificate checkers agree on all 92,864 genuine and tampered certificates. % [claim: s44_total_checks]
+We also report the limits of the approach. On the two suites, 70\% and 92\% of the certified pairs are also proved by procedures that do not use the carry automaton. % [claim: s22_a_classical_share_int] [claim: s22_b_classical_share_int]
+Right shifts and products of variables inside bitwise operators are not covered, and on 50 slices from real programs the checker certifies 22\% of the pairs whereas Z3 proves 96\%. % [claim: real50_n] [claim: real50_cert_pct_int] [claim: real50_z3_pct_int]
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Mixed Boolean-arithmetic (MBA) obfuscation conceals simple operations by mixing ring arithmetic modulo $2^w$ ($+$, $-$, $*$) with bitwise logic ($\sim$, $\&$, $|$, $\wedge$) and bitmasks~\cite{zhou2007mba,eyrolles2017mba,schloegel2022loki,koenig2026samba}. Algebraic and synthesis-based simplifiers---including MBA-Blast~\cite{liu2021mbablast}, MBA-Solver~\cite{xu2021mbasolver}, SiMBA~\cite{reichenwallner2022simba}, GAMBA~\cite{reichenwallner2023gamba}, MSiMBA and Simplifier~\cite{skees2024msimba,mazeworks2025simplifier}, CoBRA~\cite{cobra2026}, and GreySynth~\cite{attias2026greysynth}---recover short candidate expressions on many benchmark families within milliseconds.
+
+In reverse engineering, deobfuscation pipelines, and compiler validation, returning a short candidate $e_{\mathrm{out}} = S(e_{\mathrm{obf}})$ is only half of the task: a simplifier can return an inequivalent rewrite because of bitwidth overflow, subterm-lifting assumptions, or implementation bugs. Published evaluations check simplifier outputs in different ways: CoBRA's README states that outputs are checked on random inputs by default or proved equivalent with an optional \texttt{--verify} Z3 flag~\cite{cobra2026} (without stating a sample count or bitwidth in the README); Simplifier's README documents an optional \texttt{-z} flag for Z3 equivalence proofs~\cite{mazeworks2025simplifier}; MBA-Solver's simplification scripts check intermediate candidates with 2-bit Z3 queries alongside separate 64-bit verification scripts~\cite{xu2021mbasolver};\footnote{See \texttt{verify\_mba\_unsat(..., 2)} in \texttt{tools/mba\_string\_operation.py} (line~141) and \texttt{mba-simplifier/pldi\_dataset\_simplify\_*.py} in the MBA-Solver repository.} MBA-Blast runs 64-bit Z3 with a 5-hour timeout per query and tabulates timeouts explicitly (\S7.2--7.3, Tables~3 and~5)~\cite{liu2021mbablast}; and GAMBA marks unproved items $\times$ in Tables~2--7 while noting in \S6 (p.\,15) that for runtime reasons its final check is often run at 4-bit or 8-bit width, ``allowing some incorrect results go undetected''~\cite{reichenwallner2023gamba}. When general-purpose $\mathsf{QF\_BV}$ SMT solvers (Bitwuzla, Z3, cvc5) are asked to prove $e_{\mathrm{obf}} \equiv e_{\mathrm{out}} \pmod{2^{64}}$ within a 10\,s interactive budget, bit-blasting often times out on 64-bit multipliers, high-degree polynomials, and carry-propagating sums nested inside bitwise operators.
+
+This paper separates candidate generation from equivalence verification: existing simplifiers propose short expressions, and our prover tests whether each candidate equals its input modulo $2^{64}$. Across 23,937 outputs from four simplifiers in our main evaluation (Suites~A and~B1), the prover proves 22,564 equal to their inputs, 21,016 with a machine-checked certificate, and refutes 1 with a concrete counterexample. % [claim: s11_ab1_total_23937] [claim: s11_ab1_total_proved_22564] [claim: s11_ab1_cert_proved_21016] [claim: s11_ab1_refuted_1]
+Of the 1,372 pairs it leaves undecided, seven baseline configurations prove 1,147 within 10\,s and 225 remain undecided by every method we ran. % [claim: s11_ab1_undecided_1372] [claim: s11_ab1_7cfg_proved_1147] [claim: s11_ab1_7cfg_none_225]
+
+\paragraph{Contributions.}
+We make three contributions, keeping machine-certified proofs separate from uncertified preprocessing throughout:
+\begin{enumerate}
+  \item \textbf{Staged modular equivalence prover (\S\ref{sec:method}):} We combine a layered deterministic carry automaton and an $O(w|Q||\Sigma|)$ backward potential recurrence modulo $2^{w-i}$ with a Boolean minterm-polynomial normal form (both syntactic and with carry-automaton atom simplification) and a falling-factorial normal form for polynomials over $\mathbb{Z}/2^w\mathbb{Z}$.
+  \item \textbf{Self-contained certificates and two standalone certificate checkers (\S\ref{sec:certs}):} We define four JSON certificate schemas (\texttt{docs/CERTIFICATE\_FORMAT.md}) and require every certified result to pass two zero-dependency checkers---one in Python and one initially written in Node.js from the specification and 20 sample certificates before joint post-review hardening---which agree on all 92,864 genuine and tampered checks (Table~\ref{tab:sec4-tcb}). % [claim: s44_total_checks]
+  \item \textbf{Single-run main evaluation and post-hoc analyses (\S\ref{sec:eval}--\S\ref{sec:posthoc}):} We freeze the prover before evaluating Suites~A--D once (Table~\ref{tab:j2-main}) and then examine four follow-up questions: 300\,s SMT and ROBDD scaling (Table~\ref{tab:sec2-1-smt300s}), per-stage ablations separating carry automata from non-carry procedures (Table~\ref{tab:sec2-2-ablation}), an operator census across 12 public corpora (Appendix Table~\ref{tab:sec2-3-census}), and checking inputs directly against benchmark reference expressions on 3,664 hard-instance pairs alongside our 55-dataset corpus split into 17,653 calibration rows and 69,872 held-out test rows (Table~\ref{tab:sec2-4-gt}). % [claim: s24_hs_tgt_n] [claim: s24_dev_rows] [claim: s24_test_rows]
+\end{enumerate}
+
+\paragraph{Why focus on checking rather than another simplifier.}
+Two negative results from our own candidate-simplification experiments motivated this focus. First, under a 1.0\,s single-threaded budget on 200 expressions of 3 to 8 variables, ranking candidate subterms with a trained neural network before \texttt{egglog} equality saturation recovered compact forms on 60.5\% of instances, trailing uniform random candidate subsets at 62.5\% and a deterministic 64-probe algebraic hash-join at 89.5\%. % [claim: track2_neural_n200] [claim: track2_neural_pct] [claim: track2_random_pct] [claim: track2_hashjoin_pct]
+Second, across 4,667 problems from 10 third-party hard-instance sets, our algebraic simplifier (\texttt{symbolic\_v3}) added 11 exclusively certified solves beyond CoBRA, GAMBA, and SiMBA combined. % [claim: hardsets_total_problems_4667] [claim: symbolic_v3_exclusive_cert_11]
+These two negative results led us to focus on equivalence checking rather than building another simplifier. Source code, proof certificates, and standalone checkers for \texttt{mba-equiv-cert} are available at \url{https://github.com/PutEgg/mba-equiv-cert}.
+
+\section{Problem Statement and Operator Fragment}
+\label{sec:problem}
+
+Let $w \in \{1,\dots,64\}$ be a fixed bitwidth and $\mathcal{R}_w = \mathbb{Z}/2^w\mathbb{Z}$ be the ring of $w$-bit two's-complement (equivalently unsigned) machine integers. Given two expressions $e_1, e_2$ over variables $\mathbf{x} = (x_1,\dots,x_t) \in \mathcal{R}_w^t$ built from integer constants, ring operations ($+$, $-$, unary $-$, $*$), bitwise Boolean operations ($\sim$, $\&$, $|$, $\wedge$), constant left shifts ($e \ll r$, where $r$ is a variable-free constant subexpression whose exact integer value $v \in \mathbb{Z}$ satisfies $0 \le v \le 2^w - 1$, so $v$ equals the $w$-bit modular value of $r$ and yields $(e \cdot 2^v) \bmod 2^w$ for $v < w$ and $0$ for $v \ge w$), and syntactic integer powers ($e \mathbin{\texttt{**}} r$ for constant integer exponent $0 \le k \le 1024$), we wish to decide whether $\forall \mathbf{x} \in \mathcal{R}_w^t,\; \llbracket e_1 \rrbracket_w(\mathbf{x}) = \llbracket e_2 \rrbracket_w(\mathbf{x})$, returning:
+\begin{itemize}
+  \item \texttt{PROVED\_EQUAL}, accompanied by an independently checkable certificate in certified mode;
+  \item \texttt{REFUTED}, accompanied by an assignment $\mathbf{x}^* \in \mathcal{R}_w^t$ verified by direct modular evaluation $\llbracket e_1 \rrbracket_w(\mathbf{x}^*) \neq \llbracket e_2 \rrbracket_w(\mathbf{x}^*)$; or
+  \item \texttt{UNKNOWN}, accompanied by an explicit resource or fragment reason.
+\end{itemize}
+
+Input pairs fall into four structural classes: (i) \emph{in-fragment} pairs, which allow arbitrary nesting of $+$, $-$, multiplication by constants $c \cdot e$, constant left shifts, constant bitmasks, and bitwise operators, with no variable-by-variable products $e_a * e_b$; (ii) \emph{outer-polynomial} pairs, where variable products occur only in the outer ring polynomial above all bitwise operators; (iii) \emph{inner-product} pairs, where a variable product appears beneath $\sim$, $\&$, $|$, or $\wedge$; and (iv) pairs containing unsupported operators such as right shifts (\texttt{>>}), rotations, or unsigned division/remainder.
+
+\section{Decision Procedures and Stage Routing}
+\label{sec:method}
+
+\input{tables/tab_stages}
+
+\begin{figure}[t]
+\centering
+\footnotesize
+\begin{tikzpicture}[
+  x=1in, y=1in,
+  >=Latex,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3.5pt, font=\scriptsize},
+  cbox/.style={box, fill=certbg},
+  ubox/.style={box},
+  tbox/.style={box, thick}
+]
+  \node[tbox, text width=1.95in] (inp) at (-0.85, 0) {Parse input pair\\ $(e_{\mathrm{obf}}, e_{\mathrm{out}})$ \& classify};
+  \node[ubox, text width=1.30in] (neg) at (1.90, 0) {Negative shift\\ $\to$ \texttt{UNKNOWN}};
+
+  \node[cbox, text width=1.22in] (infrag) at (-2.48, -1.05) {\textbf{In-fragment}\\ Carry automaton \&\\ backward potential};
+  \node[cbox, text width=1.68in] (outpoly) at (-0.78, -1.05) {\textbf{Outer-polynomial}\\ Syntactic minterm $\to$ atom-simp.\\ minterm $\to$ falling-factorial\\ {\tiny (probes in falling-factorial)}};
+  \node[ubox, text width=1.32in] (inprod) at (0.97, -1.05) {\textbf{Inner-product}\\ Local minterm DAG\\ simplifier \& re-dispatch};
+  \node[ubox, text width=1.06in] (other) at (2.41, -1.05) {\textbf{Unsupported ops}\\ Right shift, rotate,\\ div/rem, var-shift};
+
+  \node[ubox, text width=1.42in] (howell) at (-0.52, -2.28) {Layered Howell\\ linear-rep.\ fallback\\ {\tiny (with value probes)}};
+  \node[ubox, text width=2.18in] (proto) at (1.69, -2.28) {Prototype non-SMT fallback\\ {\tiny (value probes, two-sided rewrites, bounded saturation)}\\ {\tiny + final value-probe check at non-word widths}};
+
+  \node[tbox, fill=certbg, text width=2.30in] (cert) at (-1.94, -3.32) {JSON certificate $\to$ Python \& Node.js\\ standalone certificate checkers\\ (both accept $\to$ Certified \texttt{PROVED\_EQUAL})};
+  \node[tbox, text width=2.25in] (uncert) at (1.69, -3.32) {Uncertified \texttt{PROVED\_EQUAL},\\ confirmed \texttt{REFUTED} on input pair,\\ or \texttt{UNKNOWN}};
+
+  \draw[->] (inp.east) -- node[above, font=\tiny]{neg.\ shift} (neg.west);
+  \draw[->] (inp.south) -- (-0.85, -0.45) -| (infrag.north);
+  \draw[->] (inp.south) -- (-0.85, -0.45) -| (outpoly.north);
+  \draw[->] (inp.south) -- (-0.85, -0.45) -| (inprod.north);
+  \draw[->] (inp.south) -- (-0.85, -0.45) -| (other.north);
+
+  \draw[->] ([xshift=-0.12in]infrag.south) -- node[left, font=\tiny]{proved} (-2.60, -1.05 |- cert.north);
+  \draw[->] (-1.48, -1.05 |- outpoly.south) -- node[left, font=\tiny]{proved} (-1.48, -1.05 |- cert.north);
+  \draw[->] (-0.52, -1.05 |- outpoly.south) -- (howell.north);
+  \draw[->] (howell.east) -- (proto.west);
+  \draw[->, dashed] ([xshift=0.28in]infrag.south) -- (-2.20, -1.68) -- (0.68, -1.68) -- (0.68, -1.68 |- proto.north);
+  \draw[->] (inprod.south) -- (inprod.south |- proto.north);
+  \draw[->] (other.south) -- (other.south |- proto.north);
+  \draw[->] (howell.south) |- ([yshift=0.06in]uncert.west);
+  \draw[->] (proto.south) -- (proto.south |- uncert.north);
+\end{tikzpicture}
+\caption{Dispatcher routing, value-probing locations, and dual-checker certification boundary. In-fragment pairs enter the carry automaton directly without preliminary random probing; value probes run only inside the stages marked above, and every \texttt{REFUTED} witness is confirmed on $(e_{\mathrm{obf}}, e_{\mathrm{out}})$ before return.}
+\label{fig:dispatch}
+\end{figure}
+
+As shown in Figure~\ref{fig:dispatch} and summarized in Table~\ref{tab:stages}, the prover routes each parsed pair by structural class across four certified stages and, when uncertified fallback is enabled, three uncertified stages. In-fragment pairs enter Stage~1 directly without preliminary random probing (Stage~1 extracts counterexamples deterministically from potential conflicts), whereas value probing on deterministic corner vectors and random inputs runs inside Stages~4, 6, and~7 (and as a final non-64-bit fallback on unresolved inner-product pairs); every \texttt{REFUTED} verdict is confirmed by direct evaluation on the original pair.
+
+\subsection{Carry Automaton and Backward Potential Recurrence}
+
+Linear MBA decision procedures~\cite{zhou2007mba,reichenwallner2022simba} require bitwise operands to be 1-bit Boolean functions of the variables (our stateless 1-bit linear baseline), and semi-linear extensions~\cite{skees2024msimba} add constant bitmasks (our stateless semi-linear baseline) while still failing whenever carries propagate inside a bitwise operator, as in $((x + y) \& z)$ or $\sim(3x + 5)$. Conversely, in classical automaton constructions for linear equations over integers~\cite{wolper2000automata} (\S3.1) and in ROBDD constructions for bounded linear constraints~\cite{bartzis2003bdd} (Theorems~1--2), state count and diagram size are bounded by expressions proportional to $\sum_i |a_i|$ (specifically $O(v \cdot b \cdot \sum_{i=1}^v |a_i|)$ nodes in~\cite{bartzis2003bdd}); in our 64-bit experiments (\S\ref{sec:smt300s}), top-level 64-bit coefficients $|c_r| > 2^{16}$ saturate a 200,000-node ROBDD cap.
+
+Stage~1 separates inner carry-generating atoms from top-level ring weights. Each bitwise atom $A_r(\mathbf{x})$ in $e_1 - e_2$ is compiled bottom-up from least-significant bit ($i=0$) to most-significant bit ($i=w-1$) into a layered deterministic synchronous Mealy machine over $\Sigma = \{0,1\}^t$, minimized backwards per layer under caps $|Q_i| \le 4096$ and $t \le 12$. Forming the reachable product of the atom machines expresses $e_1(\mathbf{x}) - e_2(\mathbf{x}) \pmod{2^w}$ as
+\[
+  F(\mathbf{x}) \equiv K + \sum_{i=0}^{w-1} 2^i\, g_i(q_i, \sigma_i) \pmod{2^w}, \quad q_{i+1} = \delta_i(q_i, \sigma_i),
+\]
+where $\sigma_i \in \{0,1\}^t$ is bit slice $i$ of $\mathbf{x}$, $q_0$ is the initial state, and $g_i(q, \sigma) \in \mathbb{Z}/2^{w-i}\mathbb{Z}$ folds all top-level 64-bit coefficients $c_r$ into scalar transition weights without adding states.
+
+\begin{proposition}[Backward Potential Recurrence]
+\label{prop:dp}
+Let $P$ be a layered deterministic synchronous product machine over $\Sigma = \{0,1\}^t$ with initial state $q_0 \in R_0 = \{q_0\}$, terminal layer $R_w = \{\bot\}$, and forward-reachable layer-$i$ state sets $R_{i+1} = \{\delta_i(q, \sigma) : q \in R_i,\, \sigma \in \Sigma\}$ ($0 \le i < w$). Set $U_w(\bot) = 0$. If for each layer $i = w-1, \dots, 0$ and each reachable $q \in R_i$ there exists $U_i(q) \in \mathbb{Z}/2^{w-i}\mathbb{Z}$ such that for all $\sigma \in \Sigma$,
+\begin{equation}
+\label{eq:potential}
+  g_i(q, \sigma) + 2\, U_{i+1}(\delta_i(q, \sigma)) \equiv U_i(q) \pmod{2^{w-i}},
+\end{equation}
+and $K + U_0(q_0) \equiv 0 \pmod{2^w}$, then $F(\mathbf{x}) \equiv 0 \pmod{2^w}$ for all $\mathbf{x} \in \mathcal{R}_w^t$. Conversely, when $(e_1, e_2)$ triggers no out-of-fragment subterm abstraction, $F(\mathbf{x}) \equiv 0 \pmod{2^w}$ for all $\mathbf{x} \in \mathcal{R}_w^t$ implies the existence and uniqueness of such $U_i$ on $R_i$; if $U$ exists on all $R_i$ with $K + U_0(q_0) \not\equiv 0 \pmod{2^w}$ then $\mathbf{x}^* = \mathbf{0}$ satisfies $F(\mathbf{x}^*) \not\equiv 0 \pmod{2^w}$, and if $i$ is the highest layer at which~\eqref{eq:potential} fails for some $q \in R_i$ on $\sigma_a \neq \sigma_b$, extending a shortest prefix reaching $(i, q)$ with $\sigma_a$ versus $\sigma_b$ (and zeros above $i$) yields in $O(w)$ steps two inputs of which at least one satisfies $F(\mathbf{x}^*) \not\equiv 0 \pmod{2^w}$.
+\end{proposition}
+
+Proof in Appendix~\ref{sec:app-prop1} (translated from \path{docs/THEORY.md}). Because $2^i A \equiv 2^i B \pmod{2^w} \iff A \equiv B \pmod{2^{w-i}}$,~\eqref{eq:potential} decides zero-equivalence over $\mathbb{Z}/2^w\mathbb{Z}$ in one $O(w |Q| |\Sigma|)$ backward pass with no matrix elimination.
+
+\input{tables/tab_sec3_worked_example}
+
+\paragraph{Worked example.}
+Table~\ref{tab:worked-example} traces the 4-bit certificate (\path{docs/examples/a6_w4_carry_split.cert.json}, SHA-256 prefix \texttt{7931805ad228}) for $((x + y) \mathbin{\&} z) + ((x + y) \mathbin{\&} {\sim}z)$ versus $x + y$ ($w = 4$, variables $x, y, z$). % [claim: ex_w4_cert_sha12] [claim: ex_w4_width]
+The certificate defines 7 atoms via 7 derivations: stateless 1-state atoms $A_0 = x$, $A_1 = y$, $A_2 = z$, and $A_5 = {\sim}z$; a carry-determinized sum atom $A_3 = x + y \bmod 16$ with 1 state at layer~0 and 2 carry states $c \in \{0,1\}$ at layers~1--3; and two bitwise-AND product atoms $A_4 = (x + y) \mathbin{\&} z$ and $A_6 = (x + y) \mathbin{\&} {\sim}z$. % [claim: ex_w4_atoms_7] [claim: ex_w4_derivs_7]
+The root weighted forms are $A_4 + A_6$ and $A_0 + A_1$, giving root difference $K = 0$ with $15\,A_0 + 15\,A_1 + A_4 + A_6 \pmod{16}$ ($15 \equiv -1 \pmod{16}$). Only $(A_4, A_6)$ are stateful, and forward reachability visits 7 \texttt{(layer, state)} pairs: $(0,0)$ at layer~0 and $\{(0,0), (1,1)\}$ at layers~1--3. % [claim: ex_w4_layer_states_7]
+Scanning backwards from layer~3 ($\bmod\,2$, where $U_3(0,0)=0$ and $U_3(1,1)=1$) down to layer~0 ($\bmod\,16$), whenever $(x_i, y_i) = (1,1)$ from carry-0 state $(0,0)$, $-A_0 - A_1$ contributes $-2 \equiv 2^{4-i} - 2 \pmod{2^{4-i}}$ while $A_4 + A_6$ emits sum bit~$0$ (independent of $z_i$) and advances to carry-1 state $(1,1)$, where $2\,U_{i+1}(1,1) = 2$ cancels $-2$ to keep $U_i(0,0) = 0$. Both standalone checkers independently verify AST matching on both inputs, all 7 derivations, per-node weighted proofs, transition closure across all 8 bit-slices $\sigma \in \{0,1\}^3$, recurrence~\eqref{eq:potential} on all 7 rows, and $(K + U_0(0,0)) \bmod 16 = 0$. % [claim: ex_w4_derivs_7] [claim: ex_w4_layer_states_7]
+
+\subsection{Minterm Polynomials and Falling-Factorial Normal Form}
+
+When variable products appear outside bitwise operators, Stages~2--4 produce polynomial certificates:
+\begin{itemize}
+  \item \textbf{Minterm polynomial (Stage~2):} Expands $e_1$ and $e_2$ in the formal commutative polynomial ring $(\mathbb{Z}/2^w\mathbb{Z})[s_0,\dots,s_{2^t-2}, o_0,\dots]$, where $s_{\sigma-1}$ denotes the $w$-bit minterm mask $M_\sigma(\mathbf{x})$ ($\sigma = 1,\dots,2^t-1$) and $o_j$ denotes a syntactically deduplicated opaque bitwise subtree. Because the masks $M_0(\mathbf{x}),\dots,M_{2^t-1}(\mathbf{x})$ partition the 1-bits at every bit position and sum to $2^w - 1 \equiv -1 \pmod{2^w}$, each pure-Boolean subtree with 1-bit truth table $(b_0,\dots,b_{2^t-1})$ expands as $(-b_0) + \sum_{\sigma=1}^{2^t-1} (b_\sigma - b_0)\, s_{\sigma-1} \pmod{2^w}$~\cite{zhou2007mba}. Polynomial multiplication preserves symbol multiplicities without Boolean idempotence ($M_\sigma^2 \not\equiv M_\sigma \pmod{2^w}$ for $w \ge 2$), and the certificate checker verifies that the expanded difference $p_1 - p_2$ is the zero polynomial.
+  \item \textbf{Atom-simplified minterm polynomial (Stage~3):} Extends Stage~2 to outer-polynomial pairs whose inner bitwise subtrees contain carries or constant masks (such as ${\sim}(x + (-1 - y))$). Rather than a potential table, the certificate embeds carry-automaton atoms, constructive derivations, and sub-DAG node proofs establishing each non-Boolean bitwise subtree's equivalence to a verified width-$w$ atom: constant and layer-invariant 1-state atoms expand directly into minterm polynomials, remaining multi-state or layer-varying atoms become shared symbolic indeterminates, and the checker verifies that $p_1 - p_2$ is the zero polynomial.
+  \item \textbf{Falling-factorial normal form (Stage~4):} Polynomials over $\mathcal{R}_w$ can vanish identically without having zero standard-basis coefficients (for instance, $\prod_{k=0}^{65} (x - k) \equiv 0 \pmod{2^{64}}$ since $\nu_2(66!) = 64$). Converting $e_1 - e_2$ into the multivariate falling-factorial basis $\mathbf{x}^{\underline{\mathbf{d}}} = \prod_{j=1}^t x_j^{\underline{d_j}}$ yields $f \equiv 0 \pmod{2^w}$ on $\mathcal{R}_w^t$ if and only if $2^{w - \min(w, \sum_j \nu_2(d_j!))} \mid c_{\mathbf{d}}$ for every $\mathbf{d}$, by Singmaster's univariate criterion~\cite{singmaster1974poly} and Hungerb\"uhler and Specker's multivariate criterion~\cite{hungerbuhler2006poly}. Stage~4 records the falling-factorial coefficients so the certificate checker can verify both polynomial identity in $\mathcal{R}_w[\mathbf{x}]$ and 2-adic divisibility.
+\end{itemize}
+
+\subsection{Uncertified Fallback Stages and Dispatch Order}
+
+Three optional uncertified stages handle pairs left unresolved by Stages~1--4; their proofs are reported only under Total non-SMT and never under Certified.\footnote{Implemented in \texttt{src/joint/n1d\_local.py}, \texttt{src/joint/n1\_fallback.py}, \texttt{src/a4x\_wrapper.py}, and \texttt{src/joint/dispatcher.py}; the prototype routines wrapped by Stage~7 reside in \texttt{third\_party/mba\_neurosym\_snapshot/}.}
+Stage~5 is a non-destructive, bottom-up DAG-memoized local minterm-polynomial simplifier that rewrites sub-DAGs before re-classification.
+Stage~6 propagates 2-regular layered linear representations modulo $2^w$ via Howell normal form~\cite{mullero2005modular}.
+Stage~7 wraps the non-SMT checks of our earlier prototype symmetrically on both expressions ($w=64$ only): structural identity, 64-probe refutation, 2-layer linear MBA verification ($t \le 10$), shared nonlinear subterm congruence abstraction, ring and disjoint-bitmask reassembly, and---when both DAGs have at most 400 nodes---one 80\,ms \texttt{egglog} equality-saturation pass per side.
+Note that Stage~7 differs from the \emph{Prior proto.} baseline in Table~\ref{tab:j2-main}: both call the same prototype library with SMT disabled, whereas \emph{Prior proto.} rewrites only the left-hand side against an unchanged right-hand side, applies no 400-node gate, runs local linear normalization, and executes up to three 80\,ms \texttt{egglog} passes interleaved with mask reassembly.
+
+For a single query under a shared 10.0\,s wall-clock deadline, the dispatcher rejects negative shift counts as \texttt{UNKNOWN} and routes remaining pairs as follows: pairs with right shifts, rotations, or division/remainder go only to Stage~7; in-fragment pairs run Stage~1 and fall back to Stage~7; outer-polynomial pairs run Stages~2, 3, 4, 6, and~7 in sequence; non-constant left shifts go to Stage~7; and inner-product pairs run Stage~5 simplification, re-dispatch the simplified pair through the in-fragment or outer-polynomial path (counted as uncertified if proved), and otherwise pass the original pair to Stage~7. Every \texttt{REFUTED} result is confirmed on the original input pair before return. Expressions whose constant left-shift count is at least $2^w$ lie outside the input grammar of \S\ref{sec:problem}, and the internal dispatcher (\path{src/joint/dispatcher.py}) does not reject them; the command-line wrapper (\path{scripts/mba_equiv_cli.py}) reports \texttt{PROVED\_EQUAL} only when both expressions pass \texttt{parse\_standalone(expr, w)}---a check applied only to \texttt{PROVED\_EQUAL}, which \texttt{REFUTED} and \texttt{UNKNOWN} do not pass through---and therefore never reports \texttt{PROVED\_EQUAL} on out-of-range or non-constant left shifts, whereas direct Python library calls and the batch evaluation scripts in this paper invoke the dispatcher directly without passing through that gate. In the scan of \S\ref{sec:certs}, the evaluation benchmark expressions and archived certificates contain 0 out-of-range constant left shifts and 0 non-constant left shifts in the benchmark expressions; that scan covers the benchmark expressions and archived certificates rather than the 49,677 procedurally generated non-equivalent development and test mutants, whose expression strings were not saved to disk. % [claim: a8_shl_outside_0] [claim: a8_bench_shl_nonconst_0] [claim: j1_plus_j2_total_mutations_49677]
+
+\section{Standalone Certificate Checkers}
+\label{sec:certs}
+
+\input{tables/tab_sec4_tcb}
+
+For certified verdicts, the trusted computing base---the artifacts whose correctness must be assumed to trust equivalence---consists of the written certificate specification (\path{docs/CERTIFICATE_FORMAT.md}) and our two standalone certificate checkers, excluding the multi-stage prover in \path{src/}; throughout this paper, a pair counts as certified only when both standalone checkers accept its certificate. The specification defines the infix grammar, structural DAG matching without implicit commutativity or associativity, lossless arbitrary-precision integer JSON parsing (needed because Stirling numbers in 64-bit falling-factorial conversion exceed $2^{128}$, where IEEE-754 \texttt{float64} loses low bits), resource bounds, and all four certificate checks. Appendix~\ref{sec:app-soundness} summarizes the specification-level soundness theorem for each certificate schema, and \path{docs/SOUNDNESS.md} gives the full lemma-by-lemma argument mapped to specification sections and checker functions, separating mathematically proved steps from the tested-only parser-alignment boundary.
+
+Table~\ref{tab:sec4-tcb} summarizes our two standalone checkers. The first is a single-file Python program (\path{tools/verify_cert_standalone.py}, SHA-256 prefix \texttt{389b563e6ec1}) using only the Python standard library. % [claim: s44_py_sha256]
+The second is a single-file Node.js program (\path{tools/verify_cert_standalone.mjs}, SHA-256 prefix \texttt{589bb9c09a3a}) with zero npm dependencies: its initial version was written separately from \path{docs/CERTIFICATE_FORMAT.md} and 20 synthetic sample certificates (16 valid, 4 tampered) without access to the prover or Python checker source code, while the post-review repairs below were applied to both checkers from the revised specification without copying code between them. % [claim: s44_mjs_sha256]
+We ran both checkers on 90,336 genuine certificates from the main evaluation, 183 genuine development certificates, 1,830 randomly field-tampered certificates, 512 semantic tampers (including cross-expression DAG rebinding and paired $(K, U_0)$ offset shifts), and 3 JSON float/boolean spoofing inputs. % [claim: j2_total_honest_certs]
+Across all 92,864 checks, the two checkers produced 0 disagreements. % [claim: s44_total_checks] [claim: s44_disagreements]
+
+\paragraph{Adversarial review.}
+Before public release, both standalone checkers underwent an adversarial review targeting acceptance of non-equivalent pairs across 117 constructed inputs, comprising 113 adversarial inputs across 8 attack categories plus 4 valid baseline certificates (\path{tests/forgery_regression/}). % [claim: adv_total_cases_117] [claim: adv_adversarial_113] [claim: adv_attack_cats_8] [claim: adv_baseline_seeds_4]
+The review found two soundness defects that let non-equivalent pairs pass. First, the Node.js falling-factorial checker added monomial exponents in IEEE-754 double precision, so nested exponentiation above $2^{53}$ collapsed distinct monomials ($2^{53} + 1 = 2^{53}$ in \texttt{float64}); 3 non-equivalent inputs were accepted by the Node.js checker alone. % [claim: adv_pre_js_only_3]
+Second, the initial specification evaluated constant left-shift counts over unbounded integers whereas our reference evaluator and $\mathsf{QF\_BV}$ baselines interpret shift counts modulo $2^w$, causing 5 non-equivalent inputs with shift counts $\ge 2^w$ to be accepted by both checkers. % [claim: adv_pre_both_5]
+Across the 117 inputs, the review also exposed 19 verdict divergences between the two checkers and 9 inputs on which the Python checker terminated with an uncaught exception or timeout. % [claim: adv_pre_divergences_19] [claim: adv_pre_py_crashes_9]
+We revised the specification and both checkers to enforce exact bounded exponents ($\le 2048$), reject any \texttt{SHL} node whose constant shift value lies outside $[0, 2^w - 1]$, convert recursive routines to iteration, and enforce uniform UTF-8, strict integer-JSON, and resource limits. After repair, both checkers produce identical JSON verdicts on all 117 regression inputs with 0 accepted non-equivalent pairs, 0 divergences, and 0 crashes. % [claim: adv_total_cases_117] [claim: adv_post_nonequal_0] [claim: adv_post_divergences_0] [claim: adv_post_py_crashes_0]
+Scanning all evaluation benchmarks and archived certificates confirmed 0 \texttt{SHL} nodes with shift count outside $[0, 2^w - 1]$ (maximum \texttt{**} exponent 8, maximum falling-factorial exponent 15), and re-running all 92,864 cross-verification checks yielded 0 verdict changes. % [claim: a8_shl_outside_0] [claim: a8_pow_max_exp_8] [claim: a8_ff_max_exp_15] [claim: s44_total_checks] [claim: a8_verdict_changes_0]
+As a specification-independent check, we also tested 105,000 randomized small-width inputs ($w \in \{1,2,3,4\}$, $t \le 3$; the same seed uncovered 3,752 shift-semantics discrepancies on the pre-fix checkers): on the repaired checkers, all 32,634 accepted pairs were verified equal across all $2^{w\cdot t}$ assignments by the reference evaluator, with 0 accepted non-equivalent pairs and 0 checker divergences. % [claim: sw_total_cases_105000] [claim: sw_pre_forgeries_3752] [claim: sw_accepted_32634] [claim: sw_post_forgeries_0] [claim: sw_post_divergences_0]
+
+A second review added 229 constructed inputs to the two standalone checkers (certificates, batch files, and checker command-line arguments) and found 0 accepted non-equivalent pairs on either checker. % [claim: adv_r2_imported_229] [claim: adv_r3_nonequal_0]
+It found two specification-compliance gaps in the Node.js checker, both reproduced only on equivalent pairs: before repair, polynomial multiplication skipped product terms whose coefficient modulo $2^w$ was zero before checking the monomial exponent cap (every retained nonzero product term was still checked against the cap), and \texttt{JSON.parse} discarded values overwritten by duplicate object keys before the reviver ran so no subsequent verification step could read them; both were repaired alongside checking the 200,000-term polynomial cap after addition cancellation.
+Separately, probing \path{scripts/mba_equiv_cli.py} found that under two non-default flags (\texttt{--no-verify-cert} and \texttt{--allow-uncertified}), the command-line wrapper could report \texttt{PROVED\_EQUAL} on non-equivalent pairs containing constant left shifts with shift count at least $2^w$; the wrapper now requires both expressions to pass \texttt{parse\_standalone} before reporting \texttt{PROVED\_EQUAL} and includes an explicit \texttt{certified} boolean field on \texttt{PROVED\_EQUAL} outputs.
+Finally, single-check deletion testing across 28 checks in each checker showed that on the Python checker before adding targeted tests, the 117-input suite detected 5 deletions and the 105,000 small-width inputs detected 8, or 11 combined. % [claim: mut_total_28] [claim: adv_total_cases_117] [claim: mut_pre_reg_5] [claim: sw_total_cases_105000] [claim: mut_pre_sw_8] [claim: mut_pre_union_11]
+Adding 18 targeted check-deletion inputs (364 regression inputs in total, with 0 accepted non-equivalent pairs and 0 checker divergences) detects 25 of 28 deletions in both the Python and Node.js checkers: 13 via non-equivalent pairs where removing the check lets a false equivalence pass, and 12 only via malformed certificates on equivalent pairs (subtree \texttt{result\_atom\_id} matching falls in the first group in Python and the second in Node.js, while falling-factorial multiplication exponent capping is reversed because JavaScript adds exponents in IEEE-754 double precision). % [claim: adv_mk_added_18] [claim: adv_r3_total_364] [claim: adv_r3_nonequal_0] [claim: adv_r3_divergences_0] [claim: mut_post_killed_py_25] [claim: mut_post_killed_mjs_25] [claim: mut_total_28] [claim: mut_post_neq_py_13] [claim: mut_post_neq_mjs_13] [claim: mut_post_eq_py_12] [claim: mut_post_eq_mjs_12]
+This 13-versus-12 split reflects the test inputs currently in the regression suite rather than which checks matter for soundness: for instance, the state-transition simulation checks in \texttt{CARRY\_DET} and \texttt{SHL\_CONST} were initially triggered only by equivalent pairs until a follow-up review constructed a 2-bit non-equivalent pair for each, now included among the 364 inputs. % [claim: mut_post_neq_py_13] [claim: mut_post_eq_py_12] [claim: adv_r3_total_364]
+Among the 12 equal-only checks in each checker, 3 have a written argument in \path{docs/SOUNDNESS.md} (\S8.2) showing that deleting the check cannot admit a non-equivalent pair, whereas for the remaining 9 neither a non-equivalent witness nor an argument is available and we make no claim. % [claim: mut_post_eq_py_12] [claim: mut_post_eq_mjs_12] [claim: mut_post_eq_proved_py_3] [claim: mut_post_eq_proved_mjs_3] [claim: mut_post_eq_unclaimed_py_9] [claim: mut_post_eq_unclaimed_mjs_9]
+For the remaining 3 undetected deletions, deleting any one of them leaves the verdict at the public entry points unchanged on every input (\path{docs/SOUNDNESS.md}, \S8.1): two are rejected by an immediately adjacent check, and the third (\texttt{TRUNC} width upper bound) triggers an out-of-bounds index exception that the top-level entry point catches and returns as rejection.
+Re-running all 92,864 cross-verification checks and 105,000 small-width inputs (32,634 accepted) after these updates yielded 0 verdict changes, 0 accepted non-equivalent pairs, and 0 divergences. % [claim: s44_total_checks] [claim: sw_total_cases_105000] [claim: sw_accepted_32634] [claim: a8_verdict_changes_0] [claim: sw_post_forgeries_0] [claim: s44_disagreements] [claim: sw_post_divergences_0]
+
+\section{Primary Evaluation}
+\label{sec:eval}
+
+\input{tables/tab_j2_main}
+
+\paragraph{Experimental setup and frozen protocol.}
+Suites~A and~B collect candidate rewrites $(e_{\mathrm{obf}}, S(e_{\mathrm{obf}}))$ produced by four simplifiers---GAMBA, SiMBA, CoBRA, and \texttt{symbolic\_v3}---at the commits, entry points, flags, and 10.0\,s per-expression timeouts listed in Appendix Table~\ref{tab:sec1-7-simplifiers}. GAMBA and SiMBA were invoked with built-in Z3 and random-probe verification off (matching GAMBA's CLI defaults), and CoBRA ran through a persistent C++ batch binary that preserves \texttt{cobra-cli}'s default \texttt{FullWidthCheck}; results below apply to these exact invocation settings.
+Of 38,668 total simplifier runs (20,000 in the 4-tool benchmark matrix and 18,668 across the 10 hard-instance sets), 10,873 non-\texttt{ok} runs were excluded before query construction: the 18,668 hard-instance runs yielded the 12,011 \texttt{ok} pairs of Suite~B1, while the 15,784 \texttt{ok} matrix runs minus 3,292 excluded runs (24 unchanged outputs filtered at export, 3,168 original development-split runs, and 100 runs moved to development during global expression-hash alignment) yielded 12,492 \texttt{ok} test rows (12,506 file rows including 14 \texttt{unsupported\_unchanged} records, and 11,926 unique pairs in Suite~A after deduplication). % [claim: s3_upstream_total_runs] [claim: s16_matrix_runs_20000] [claim: s16_hardsets_runs_18668] [claim: s3_upstream_non_ok] [claim: j2_suite_b1_n] [claim: s16_matrix_ok_15784] [claim: s16_excluded_sum_3292] [claim: s16_unchanged_24] [claim: s16_orig_dev_3168] [claim: s16_moved_dev_100] [claim: s16_suite_a_ok_12492] [claim: s16_suite_a_raw_12506] [claim: s16_suite_a_unsupp_14] [claim: j2_suite_a_n]
+We compare against seven 10.0\,s baseline configurations: five SMT solver configurations (Z3 default, Z3 integer-blasting, Bitwuzla, cvc5 default, and cvc5 \texttt{iand} integer-blasting; Table~\ref{tab:j2-main}'s \emph{5-SMT union} counts a pair solved if any of the five proves equivalence within 10\,s) plus two configurations of our earlier uncertified prototype checker: its non-SMT mode, shown as \emph{Prior proto.} in Table~\ref{tab:j2-main} (which simplifies $e_{\mathrm{obf}}$ one-sidedly against $e_{\mathrm{out}}$ without Stage~7's 400-node gate, running up to three 80\,ms \texttt{egglog} passes), and a full mode allowing up to two Bitwuzla fallback calls within 10\,s. No ROBDD solver is among the seven baseline configurations.
+
+Before touching any test suite, the prover was frozen at commit \texttt{6dd181245993} after passing two development soundness checks: 0 false \texttt{PROVED\_EQUAL} results across 30,087 non-equivalent development mutants, and 0 disagreements against exhaustive truth tables on 2,000 6-bit and 8-bit pairs. % [claim: j1_total_mutations_30087] [claim: j1_small_width_disagreements] [claim: j1_small_width_exhaustive_2000]
+Every query in the main evaluation ran under a 10.0\,s single-threaded wall-clock limit (including parsing) across 8 isolated worker process groups (\texttt{RLIMIT\_AS = 4\,GiB}, worker recycling every 500 tasks).
+Two interrupted runs of an initial evaluation script (one host virtual-machine restart and one worker out-of-memory crash on \texttt{QSynth-TigressEA:213} before process-group kill and \texttt{RLIMIT\_AS} limits were added) passed the first 11,552 rows of Suite~A to the frozen prover before partial files were deleted; no row outputs were kept or inspected, the prover code did not change, and the final harness cleanly killed 10 timed-out worker slots across the full run. % [claim: j2_hard_killed_total_10]
+Because uncertified Stage~7 gives \texttt{egglog} an 80\,ms wall-clock budget per side, Total non-SMT counts can shift by a few borderline out-of-fragment pairs across runs depending on host load, whereas Certified counts are invariant (\S\ref{sec:disclosure}).
+
+\paragraph{Main results (Table~\ref{tab:j2-main}).}
+Suite~A contains 11,926 deduplicated simplifier outputs across 12 benchmark datasets. % [claim: j2_suite_a_n] [claim: s22_suite_a_distinct_datasets_12]
+Our prover certifies 10,477 pairs (87.85\%) and proves 11,453 (96.03\%) in Total non-SMT. % [claim: j2_suite_a_cert_proved] [claim: j2_suite_a_cert_pct] [claim: j2_suite_a_total_proved] [claim: j2_suite_a_total_pct]
+Bitwuzla is the strongest single SMT solver on Suite~A at 32.36\% (+55.49\,pp certified margin), the 5-SMT union reaches 32.80\%, and \emph{Prior proto.} reaches 64.06\%. % [claim: j2_suite_a_bitwuzla_pct] [claim: j2_suite_a_delta_vs_bw_pp] [claim: j2_suite_a_vbs5smt_pct] [claim: j2_suite_a_pc_nosmt_pct]
+
+Suite~B1 contains all 12,011 outputs marked \texttt{ok} by the upstream simplifiers across 10 third-party hard-instance sets, including 4 outputs containing \texttt{rotl64(...)} calls that our parser rejects and records as \texttt{UNKNOWN}. % [claim: j2_suite_b1_n] [claim: j2_suite_b1_parse_error_4]
+Certified proofs cover 10,539 pairs (87.74\%) and Total non-SMT covers 11,111 (92.51\%), compared with 57.68\% for Z3 (+30.06\,pp certified margin), 62.21\% for the 5-SMT union, and 22.25\% for \emph{Prior proto.} % [claim: j2_suite_b1_cert_proved] [claim: j2_suite_b1_cert_pct] [claim: j2_suite_b1_total_proved] [claim: j2_suite_b1_total_pct] [claim: j2_suite_b1_z3_pct] [claim: j2_suite_b1_delta_vs_z3_pp] [claim: j2_suite_b1_vbs5smt_pct] [claim: j2_suite_b1_pc_nosmt_pct]
+On the 11,420 pairs where $e_{\mathrm{out}}$ syntactically differs from $e_{\mathrm{obf}}$ (Suite~B2), Certified solves 10,075 (88.22\%; Total non-SMT 10,520, 92.12\%) against 55.49\% for Z3, 60.25\% for the 5-SMT union, and 18.22\% for \emph{Prior proto.} % [claim: j2_suite_b2_n] [claim: j2_suite_b2_cert_proved] [claim: j2_suite_b2_cert_pct] [claim: j2_suite_b2_total_proved] [claim: j2_suite_b2_total_pct] [claim: j2_suite_b2_z3_pct] [claim: j2_suite_b2_vbs5smt_pct] [claim: j2_suite_b2_pc_nosmt_pct]
+
+Suite~C is the held-out test split of our 55-dataset repository corpus. Certified proofs solve all 63,757 in-fragment pairs (100.00\%) and 5,011 of 6,115 out-of-fragment pairs (81.95\%; Total non-SMT 5,864, 95.90\%, vs.\ 31.04\% for Stage~7 alone). % [claim: j2_suite_cin_cert_proved] [claim: j2_suite_cin_n] [claim: j2_suite_cin_cert_pct] [claim: j2_suite_cout_cert_proved] [claim: j2_suite_cout_n] [claim: j2_suite_cout_cert_pct] [claim: j2_suite_cout_total_proved] [claim: j2_suite_cout_total_pct] [claim: j2_suite_cout_s2_a4x_pct]
+In Suite~D, across 19,590 confirmed non-equivalent test mutants, the prover returned 0 false \texttt{PROVED\_EQUAL} verdicts, refuted 19,528 with verified counterexamples, and emitted 90,336 genuine certificates across Suites~A--C, all accepted by both standalone certificate checkers (0 verification failures). % [claim: j2_suite_d_confirmed_mutations] [claim: j2_suite_d_false_proved_equal] [claim: j2_suite_d_refuted_total] [claim: j2_total_honest_certs] [claim: j2_honest_cert_failures]
+
+\input{tables/tab_sec1_8_subset}
+
+\paragraph{Redistributable origin-licensed subsets (Table~\ref{tab:subset-baselines}).}
+Full Suites~A and~B1 draw in part from upstream repositories without a license file (6 of 12 datasets in Suite~A, 4 of 10 in Suite~B1, including a commercial binary sample). % [claim: s18_a_exc_sets_6] [claim: s22_suite_a_distinct_datasets_12] [claim: s18_b1_exc_sets_4]
+Table~\ref{tab:subset-baselines} compares our prover and the SMT baselines on the 6 Suite~A sets ($5,228$ pairs) and 6 Suite~B1 sets ($8,983$ pairs; $8,523$ in Suite~B2, where Certified solves $8,155$, 95.68\%) that carry an unbroken open-source license from their original authors (\S\ref{sec:disclosure}). % [claim: s18_a_inc_sets_6] [claim: s21_sub_a_n] [claim: s18_b1_inc_sets_6] [claim: s21_sub_b1_n] [claim: s21_sub_b2_n] [claim: s21_sub_b2_cert] [claim: s21_sub_b2_cert_pct]
+Because the excluded sets include those where our prover certifies the lowest share (such as SaMBA and QSynth), our certified rate is higher on the subsets (99.33\% on Suite~A, 94.52\% on Suite~B1), whereas solver rates move in both directions: Bitwuzla solves 26.09\% on the Suite~A subset versus 32.36\% on full Suite~A, and Z3 solves 64.50\% on the Suite~B1 subset versus 57.68\% on full Suite~B1. % [claim: s21_sub_a_cert_pct] [claim: s21_sub_b1_cert_pct] [claim: s18_sub_a_bw_pct] [claim: j2_suite_a_bitwuzla_pct] [claim: s18_sub_b1_z3_pct] [claim: j2_suite_b1_z3_pct]
+These subsets let readers run the prover directly on public data and should not be read as representative of the full suites.
+
+\paragraph{Audit of simplifier outputs.}
+Suites~A and~B1 together contain 23,937 simplifier outputs. % [claim: s11_ab1_total_23937]
+The prover proves 22,564 of them equal to their inputs, 21,016 with a certificate, and refutes 1, discussed below. % [claim: s11_ab1_total_proved_22564] [claim: s11_ab1_cert_proved_21016] [claim: s11_ab1_refuted_1]
+It leaves 1,372 undecided. % [claim: s11_ab1_undecided_1372]
+At least one of the seven baseline configurations proves 1,147 of these 1,372 undecided pairs within 10\,s, and none of the seven configurations refutes any of them; the remaining 225 pairs are decided by no method we ran, and we make no claim about them. % [claim: s11_ab1_7cfg_proved_1147] [claim: s11_ab1_undecided_1372] [claim: s11_ab1_7cfg_none_225]
+The single output refuted by our prover---also refuted by 5 of the seven baseline configurations---is \texttt{qsynth\_ea\_full:232:gamba} in Suite~B1: at $(d=1, e=1)$, the input expression evaluates modulo $2^{64}$ to $1$ while GAMBA's output evaluates to $0$ (also confirmed satisfiable by Z3). % [claim: s11_refuting_baselines_5]
+This output was produced with GAMBA's optional verification flags left at their default (off); passing \texttt{-v 4} or \texttt{-z True} causes GAMBA to reject the candidate, reflecting the trade-off between runtime and output checking described by GAMBA's authors in~\cite{reichenwallner2023gamba} (\S6, p.\,15).\footnote{Re-running GAMBA commit \texttt{96691c0f1c7f} via \texttt{python3 src/simplify\_general.py} on row~232 of \texttt{qsynth\_ea.txt} reproduces the same expression as our batch Python import.}
+Separately, inspecting the 10,873 non-\texttt{ok} runs excluded before query construction out of 38,668 total simplifier runs showed that CoBRA's built-in \texttt{FullWidthCheck} rejected 41 internal candidate rewrites without printing an output.\footnote{See \texttt{cobra::FullWidthCheck} in \texttt{main.cpp} (lines~173--187) of CoBRA commit \texttt{af44b8ad7c8e}.} % [claim: s3_upstream_non_ok] [claim: s3_upstream_total_runs] [claim: s3_cobra_internal_fullwidth_rejected_41]
+
+\section{Post-Hoc Analyses}
+\label{sec:posthoc}
+
+All analyses in this section were designed and run after the main evaluation in \S\ref{sec:eval} was complete.
+
+\subsection{Does a \texorpdfstring{10\,s}{10 s} Timeout Understate SMT Solvers?}
+\label{sec:smt300s}
+
+\input{tables/tab_sec2_1_smt300s}
+
+To test whether longer timeouts close the gap, we drew a stratified random sample of 400 pairs (200 from Suite~A, 200 from Suite~B1, seed \texttt{20261204}) and ran Bitwuzla, Z3, and a shared CUDD ROBDD baseline (MSB-descending variable order, 200,000-node cap) for 300.0\,s per query across 8 isolated workers under the 4\,GiB \texttt{RLIMIT\_AS} cap. % [claim: s21_n]
+During the 300\,s run, 28 Bitwuzla tasks exited without returning a result under the 4\,GiB address-space cap (the evaluation script did not distinguish allocation failures from other abnormal worker exits), 17 tasks were hard-killed at timeout by the parent harness (11 in Z3 and 6 in Bitwuzla), and 0 cross-solver contradictions occurred; slicing the run at 10\,s matched earlier 10\,s measurements within 0.25\,pp. % [claim: s21_child_oom_28] [claim: s21_parent_hard_killed_17] [claim: s21_parent_hk_z3_11] [claim: s21_parent_hk_bw_6] [claim: s21_solver_contradictions_0] [claim: s21_gate_m_bw_delta_pp]
+
+As shown in Table~\ref{tab:sec2-1-smt300s}, raising the limit from 10\,s to 60\,s and 300\,s lifts Bitwuzla from 34.25\% to 40.75\% and 43.75\% (175/400). % [claim: s21_bw_10s_pct] [claim: s21_bw_60s_pct] [claim: s21_bw_300s_pct] [claim: s21_bw_300s_cnt]
+Z3 rises from 40.50\% to 41.00\% and 44.25\% (177/400), and their 2-solver union reaches 51.25\% at 60\,s and 54.25\% (217/400) at 300\,s. % [claim: s21_z3_10s_pct] [claim: s21_z3_60s_pct] [claim: s21_z3_300s_pct] [claim: s21_z3_300s_cnt] [claim: s21_vbs_60s_pct] [claim: s21_vbs_300s_pct] [claim: s21_vbs_300s_cnt]
+CUDD ROBDD rises from 40.50\% at 10\,s to 42.75\% (171/400) at 60\,s and adds no further proofs up to 300\,s as outer 64-bit coefficients hit the 200,000-node cap. % [claim: s21_bdd_10s_pct] [claim: s21_bdd_60s_pct] [claim: s21_bdd_300s_cnt]
+While Bartzis and Bultan~\cite{bartzis2003bdd} (Theorems~1--2) give an $O(v \cdot b \cdot \sum_i |a_i|)$ upper bound on BDD size for linear equations and inequations, our earlier stratified comparison on 2,098 pairs confirms the practical effect at 64 bits: Stage~1 led CUDD ROBDD by 19.32 macro / 14.08 micro pp on hard in-fragment instances and proved all 312 sampled in-fragment pairs with outer $|c| > 2^{16}$, whereas all six ROBDD configurations proved 0 of 312. % [claim: s2_sampled_total_2098] [claim: s2_a6_minus_a7b_macro_pp] [claim: s2_a6_minus_a7b_micro_pp] [claim: s2_outer_large_in_a6_312] [claim: s2_outer_large_in_n_312]
+On the same 400 pairs, our prover certifies 343 (85.75\%; Total non-SMT 381, 95.25\%) with median latency 7.71\,ms, 95th percentile 187.12\,ms, and maximum 597.45\,ms. % [claim: s21_j1_cert_cnt] [claim: s21_j1_cert_pct] [claim: s21_j1_tot_cnt] [claim: s21_j1_tot_pct] [claim: s21_j1_median_ms] [claim: s21_j1_p95_ms] [claim: s21_j1_max_ms]
+
+\subsection{How Much Comes from the Carry Automaton Alone?}
+\label{sec:ablation}
+
+\input{tables/tab_sec2_2_ablation}
+
+Table~\ref{tab:sec2-2-ablation} evaluates each stage on its own 10\,s budget and separates certified pairs that also follow from non-carry procedures (stateless semi-linear check, syntactic minterm polynomial, or falling-factorial normal form) from those requiring carry determinization (Stages~1 and~3).
+
+Most certified pairs on existing benchmarks do not require carry determinization. Non-carry procedures already prove 70.29\% of certified pairs on Suite~A (61.97\% of all Suite~A rows) and 92.48\% of certified pairs on Suite~B1 (82.51\% of Suite~B1; 92.04\% on Suite~B2 and 97.42\% on Suite~C out-of-fragment). % [claim: s22_a_classical_share_pct] [claim: s22_a_cert_and_cls_pct] [claim: s22_b_classical_share_pct] [claim: s22_b_cert_and_cls_pct] [claim: s22_b2_classical_share_pct] [claim: s22_cout_classical_share_pct]
+Among the 3,486 Suite~B1 pairs left undecided by all seven baseline configurations within 10\,s, non-carry rules---chiefly falling-factorial reduction in Stage~4---account for 98.20\% of certified proofs, while 59 pairs (1.69\%) require carry automata. % [claim: s22_b_unk7_n] [claim: s22_b_unk7_classical_share_pct] [claim: s22_b_unk7_carry_strict_rows] [claim: s22_b_unk7_carry_strict_pct]
+
+Carry determinization nevertheless contributes a clear certified increment wherever carries propagate inside bitwise atoms. On Suite~A, standalone Stage~1 proves 66.64\% against 42.03\% for the stateless semi-linear check and 37.79\% for the stateless 1-bit linear check, adding +26.19\,pp beyond the union of all non-carry procedures. % [claim: s22_a_a6_pct] [claim: s22_a_a4_pct] [claim: s22_a_a3_pct] [claim: s22_a_carry_gain_pp]
+Carry stages add +6.71\,pp on Suite~B1, +2.13\,pp on Suite~C out-of-fragment (via Stage~3 sub-DAG proofs), and +14.97\,pp over the stateless semi-linear check (85.03\%) on Suite~C in-fragment. % [claim: s22_b_carry_gain_pp] [claim: s22_cout_carry_gain_pp] [claim: s22_cin_carry_gain_pp] [claim: s22_cin_a4_pct]
+Conversely, Table~\ref{tab:sec2-2-ablation}'s second-to-last row counts pairs proved by the uncertified stateless semi-linear check but by none of Stages~1--4: 84 in Suite~A, 278 in Suite~B1 (8 in its 7-baseline-undecided subset), and 16 in Suite~C out-of-fragment. % [claim: s22_a_cls_uncert_rows] [claim: s22_b_cls_uncert_rows] [claim: s22_b_unk7_cls_uncert_rows] [claim: s22_cout_cls_uncert_rows]
+None of these pairs approached the 10\,s limit: Stage~1 finished in at most 24\,ms on Suite~A and 33\,ms on Suite~B1. % [claim: s12_a_max_ms] [claim: s12_b1_max_ms]
+All 84 pairs in Suite~A and all 16 in Suite~C out-of-fragment contain variable products inside bitwise operators, which the uncertified check abstracts as shared opaque variables whereas Stages~1--4 reject them as outside the certified fragment. % [claim: s22_a_cls_uncert_rows] [claim: s22_cout_cls_uncert_rows]
+In Suite~B1, 273 of the 278 pairs likewise fall outside Stage~1's fragment: 258 contain inner variable products, 7 use right shifts or rotations, and 8 have outer products exceeding Stage~2--3 caps. % [claim: s12_b1_out_of_class_273] [claim: s22_b_cls_uncert_rows] [claim: s12_b1_mul_in_bw_258] [claim: s12_b1_rshift_rot_7] [claim: s12_b1_outer_mul_8]
+The remaining 5 Suite~B1 pairs are in-fragment expressions in \texttt{cobra\_oses\_all} whose large inner 64-bit constants reach Stage~1's 4,096-state cap. % [claim: s12_b1_state_cap_5]
+Disabling uncertified Stage~5 preprocessing reduces Total non-SMT by 604 pairs on Suite~A, 50 on Suite~B1, and 475 on Suite~C out-of-fragment, with zero effect on Certified counts. % [claim: s22_a_n1d_delta] [claim: s22_b_n1d_delta] [claim: s22_cout_n1d_delta]
+
+\subsection{Where Does This Operator Fragment Arise?}
+\label{sec:census}
+
+To characterize where our input grammar applies, we ran a read-only operator census across 12 public corpora (Appendix Table~\ref{tab:sec2-3-census}) covering MBA benchmarks, compiler peephole suites, SMT-LIB $\mathsf{QF\_BV}$ families, opaque predicates, and binary symbolic traces.
+
+Word-level MBA benchmarks match the grammar directly. In MBA-Solver's \texttt{full-dataset/}~\cite{xu2021mbasolver} (3,019 pairs), all pairs parse as C-infix and 98.64\% fall inside our certified fragment; in the separate 62-pair 64-bit pre-simplification Z3 log bundled in that repository's \texttt{dataset/} folder, 59 of 62 queries (95.16\%) time out at 5\,s. % [claim: s23_mba_solver_pldi21_obf_n] [claim: s23_mba_solver_pldi21_obf_cert_frag_pct]
+
+Compiler verification suites require both a syntax frontend and filtering out poison/memory semantics. Across 1,191 function pairs in Alive2's \texttt{alive-tv} suite~\cite{lopes2021alive2}, pointers, \texttt{icmp}/\texttt{select}, mixed bitwidths, and \texttt{nsw}/\texttt{nuw} attributes leave 25 poison-free single-width pairs (2.10\%) in our certified fragment. % [claim: s23_alive2_alivetv_all_n] [claim: s23_alive2_alivetv_pure_bv_n] [claim: s23_alive2_alivetv_all_cert_frag_pct]
+Across 4,520 InstCombine theorems in lean-mlir~\cite{bhat2024itp,boving2025bvdecide}, 567 are poison-free single-width bitvector identities and 11.22\% of the full suite lies in our certified fragment, compared with 64.52\% of its 93 Alive peephole theorems and 100.00\% of its 31 Hacker's Delight Ch.\,2 theorems. % [claim: s23_lean_mlir_instcombine_all_n] [claim: s23_lean_mlir_instcombine_pure_bv_n] [claim: s23_lean_mlir_instcombine_all_cert_frag_pct] [claim: s23_lean_mlir_alive_theorems_cert_frag_pct] [claim: s23_lean_mlir_alive_theorems_n] [claim: s23_lean_mlir_hackers_delight_cert_frag_pct] [claim: s23_lean_mlir_hackers_delight_n]
+
+General $\mathsf{QF\_BV}$ benchmarks, opaque predicates, and raw binary traces fall largely outside the fragment. All 22 rewrite queries in SMT-LIB \texttt{20220315-ecrw}~\cite{zohar2022intblast} use 512-bit unsigned division/remainder (0.00\% compatible), and 10.64\% of the 47 \texttt{Circt}+\texttt{cryptol} queries fit. % [claim: s23_smtlib_qfbv_ecrw_peephole_n] [claim: s23_smtlib_qfbv_ecrw_peephole_cert_frag_pct] [claim: s23_smtlib_qfbv_circt_cryptol_equiv_cert_frag_pct] [claim: s23_smtlib_qfbv_circt_cryptol_equiv_n]
+On quadratic O-LLVM opaque predicates (24 ZFP programs, 0.00\% directly compatible), David, Bardin, and Marion~\cite{bardin2017bbdse} (Tables~V and~VI, $k=16$) report that BB-DSE with Z3 detects all 5,556 opaque predicates with 0 false negatives, 0 timeouts, and 372 false positives across 5,183 genuine branches at 0.018\,s mean query time. % [claim: s23_opaque_predicates_zfp_and_ollvm_n] [claim: s23_opaque_predicates_zfp_and_ollvm_cert_frag_pct]
+In a 200-formula sample from XSmir's \texttt{tigress-mba} archive~\cite{attias2025xsmir}, every BINSEC trace uses 64-bit byte-addressed memory arrays and mixed 8/32/64-bit extracts (0.00\% compatible before stack-slot slicing); even after lifting to 50 word-level C/binary slices, right shifts and inner products leave 48.00\% in our certified fragment. % [claim: s23_xsmir_tigress_mba_sample200_n] [claim: s23_xsmir_tigress_mba_sample200_cert_frag_pct] [claim: s23_real_50_track2_slices_n] [claim: s23_real_50_track2_slices_cert_frag_pct]
+
+\subsection{Direct Verification Against Benchmark Reference Expressions}
+\label{sec:gt}
+
+\input{tables/tab_sec2_4_gt}
+
+Table~\ref{tab:sec2-4-gt} evaluates direct equivalence $e_{\mathrm{obf}} \equiv e_{\mathrm{gt}} \pmod{2^{64}}$ against benchmark reference expressions without running a simplifier. The new held-out evidence in Table~\ref{tab:sec2-4-gt} comes from the 8 third-party hard-instance sets carrying reference answers ($3,664$ pairs), on which our prover certifies 3,330 pairs (90.88\%; Total non-SMT 3,421, 93.37\%). % [claim: s24_hs_tgt_n] [claim: s24_hs_cert_proved] [claim: s24_hs_cert_pct] [claim: s24_hs_total_proved] [claim: s24_hs_total_pct]
+On the same 3,664 pairs under a 10\,s limit, Bitwuzla proves 9.80\%, Z3 proves 33.22\%, and their 2-solver union proves 36.52\%. % [claim: s24_hs_bw_pct] [claim: s24_hs_z3_pct] [claim: s24_hs_vbs_pct]
+Table~\ref{tab:sec2-4-gt} also lists our 55-dataset repository corpus ($87,525$ pairs total), separated into its 17,653-pair calibration development split (98.18\% certified, 99.61\% Total non-SMT) and its 69,872-pair held-out test split, which is identical to Suite~C (98.42\% certified, 99.64\% Total non-SMT). % [claim: s46_total_datasets] [claim: s24_55ds_total_rows] [claim: s24_dev_rows] [claim: s24_dev_cert_pct] [claim: s24_dev_total_pct] [claim: s24_test_rows] [claim: s24_test_cert_pct] [claim: s24_test_total_pct]
+
+In \texttt{cobra\_oses\_all}, 50 pairs are refuted at 64-bit width. % [claim: s24_hs_j1_refuted]
+In the original upstream repository (\nolinkurl{fvrmatteo/oracle-synthesis-meets-equality-saturation}), \texttt{synth.py} supports \texttt{--bits} in $\{8, 16, 32, 64\}$ with default $64$, and its commented test expressions append handwritten reference answers that mix 8-bit constants (such as \texttt{0xfa} and \texttt{0xf9} for $-6$ and $-7 \bmod 256$) with 64-bit constants without per-line bitwidth labels; the copy distributed with CoBRA likewise carries no per-row width labels.\footnote{See \texttt{synth.py} line~38107 (\texttt{--bits}) and lines~38268--38790 in \nolinkurl{fvrmatteo/oracle-synthesis-meets-equality-saturation} (commit \texttt{f82c9d6706cb}), and \texttt{test/datasets/oses/oses\_all.txt} in CoBRA.}
+Testing all 50 pairs across $w \in \{4, 8, 16, 32, 64\}$ shows that 44 hold at 8-bit width (and 4-bit) while failing at 16, 32, and 64 bits, whereas 6 fail at every width in $\{4, 8, 16, 32, 64\}$ under identical CoBRA and Python operator precedence; the remaining 90 reference pairs and all Suite~B pairs from \texttt{cobra\_oses\_all} were evaluated uniformly at 64 bits. % [claim: s14_oses_smaller_w_44] [claim: s14_oses_unequal_all_6]
+
+\section{Limitations}
+\label{sec:limitations}
+
+We note eight limitations of our method and evaluation:
+\begin{enumerate}
+  \item \textbf{Real-program slices where Z3 is stronger:} On 50 slices from real programs (43 Tigress-obfuscated C slices and 7 ObfuscatorX binary slices, paired with \texttt{symbolic\_v3} outputs), our prover certifies 11 of 50 pairs (22.0\%; Total non-SMT 42 of 50, 84.0\%), whereas Z3 proves 48 of 50 (96.0\%) within 10\,s. % [claim: real50_n] [claim: real50_cert_count] [claim: real50_cert_pct] [claim: real50_total_nosmt_count] [claim: real50_total_nosmt_pct] [claim: real50_z3_count] [claim: real50_z3_pct]
+  \item \textbf{Share of certified proofs covered without carry automata (\S\ref{sec:ablation}):} Non-carry procedures already prove 70.29\% of certified pairs on Suite~A, 92.48\% on Suite~B1 (92.04\% on Suite~B2), and 98.20\% on the 3,486 Suite~B1 pairs left undecided by all seven baselines, where 59 pairs (1.69\%) require carry automata. % [claim: s22_a_classical_share_pct] [claim: s22_b_classical_share_pct] [claim: s22_b2_classical_share_pct] [claim: s22_b_unk7_n] [claim: s22_b_unk7_classical_share_pct] [claim: s22_b_unk7_carry_strict_rows] [claim: s22_b_unk7_carry_strict_pct]
+  \item \textbf{SMT timeout and memory-cap sensitivity (\S\ref{sec:smt300s}):} Raising the per-query timeout from 10\,s to 300\,s increases the Bitwuzla$\,\cup\,$Z3 union from 47.00\% to 54.25\% on the 400-pair sample; in addition, under the 4\,GiB per-worker \texttt{RLIMIT\_AS} cap, 28 Bitwuzla tasks exited without returning a result (the evaluation script did not distinguish allocation failures from other abnormal worker exits) and 17 tasks were hard-killed at timeout (11 Z3, 6 Bitwuzla), and higher memory limits were not tested. % [claim: s21_vbs_10s_pct] [claim: s21_vbs_300s_pct] [claim: s21_child_oom_28] [claim: s21_parent_hard_killed_17] [claim: s21_parent_hk_z3_11] [claim: s21_parent_hk_bw_6]
+  \item \textbf{Unmechanized certificate checkers:} Neither the Python nor the Node.js certificate checker has been verified inside a proof-assistant kernel such as Lean, Coq, or Isabelle. While \path{docs/SOUNDNESS.md} (summarized in Appendix~\ref{sec:app-soundness}) provides a written specification-level soundness argument under explicit host-arithmetic and JSON/grammar assumptions, alignment between the standalone expression parser and our reference evaluator is only tested (including a 1,000,000-string three-way parser differential with 588,607 shared accepts and 0 syntax-tree or cross-checker discrepancies), not proved. Moreover, two rounds of pre-release adversarial review (\S\ref{sec:certs}) examined the checkers: the first found and repaired two soundness defects that allowed non-equivalent pairs to pass, and the second found no further defects accepting non-equivalent pairs on the checkers while uncovering two Node.js specification-compliance gaps, a non-default CLI input-grammar bypass, and check-deletion test blind spots, and we still cannot rule out remaining bugs. Unverified proof checkers can be wrong: Cai et al.~\cite{cai2026keel} report bugs in an in-kernel proof checker that let forged certificates through. % [claim: pdiff_total_1000000] [claim: pdiff_accept_same_588607] [claim: pdiff_disagree_0] [claim: pdiff_ast_mismatch_0]
+  \item \textbf{Inner variable products and inner state cap:} Certified stages prove 0 of 1,287 Suite~A pairs containing variable products inside bitwise operators (0\% across Suites~A--C), and 5 in-fragment pairs in Suite~B1 with large inner 64-bit constants hit Stage~1's 4,096-state cap; moreover, uncertified Stage~7 uses an 80\,ms wall-clock \texttt{egglog} budget, causing minor run-to-run variation in Total non-SMT counts on borderline pairs. % [claim: suite_a_mul_inside_bw_cert_proved] [claim: suite_a_mul_inside_bw_n] [claim: s12_b1_state_cap_5]
+  \item \textbf{Unsupported bitvector operators:} Right shifts (\texttt{>>}), rotations, variable shift counts, division/remainder, comparisons, \texttt{select}, mixed bitwidths, and memory arrays violate LSB-to-MSB 1-Lipschitz causality~\cite{klimov2002tfunc,anashin2012automata} or lie outside our input grammar.
+  \item \textbf{Interrupted initial harness runs on Suite~A:} As noted in \S\ref{sec:eval}, two aborted runs of the initial evaluation harness fed the first 11,552 rows of Suite~A to the frozen prover before partial files were deleted (no outputs were kept or viewed, and the prover code was unchanged).
+  \item \textbf{Post-hoc status of \S\ref{sec:posthoc}:} While the prover was frozen before running Table~\ref{tab:j2-main} once, all analyses in \S\ref{sec:posthoc} and the non-\texttt{ok} run audit in \S\ref{sec:eval} were conducted after viewing the main evaluation results.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Automata, decision diagrams, and modular recurrences.}
+Automata for Presburger arithmetic include the work of Boudet and Comon~\cite{boudet1996diophantine} and Wolper and Boigelot~\cite{wolper2000automata}, and were combined with algebraic pruning for unbounded linear integer arithmetic in Amaya~\cite{habermehl2024amaya}; in unweighted equation automata, however, the reachable state bound grows with $\|a\|_1$ and $|c|$~\cite{wolper2000automata} (\S3.1), without bitwise operators or modulo-$2^{w-i}$ potential reduction. Over 2-adic integers $\mathbb{Z}_2$, Klimov and Shamir~\cite{klimov2002tfunc} and Anashin~\cite{anashin2012automata} showed that compositions of $+$, $-$, $*$, $\sim$, $\&$, $|$, $\wedge$, and constant left shifts are 1-Lipschitz T-functions computable by synchronous Mealy transducers. Structurally, our weighted product machine parallels the deterministic future-discount cost register automata of Alur et al.~\cite{alur2013cra}; ours works over the zero-divisor ring $\mathbb{Z}/2^w\mathbb{Z}$ with discount $d=2$; unlike field-based WFA minimization~\cite{kiefer2020wfa}, semiring WFA learning~\cite{kostolanyi2026reversible,bertram2026semiring}, or Howell-form modular affine analysis~\cite{mullero2005modular}, fixed bitwidth $w$ permits scalar backward reduction modulo $2^{w-i}$. Binary Moment Diagrams (\texttt{*BMD}~\cite{bryant2001bmd}) represent integer polynomials compactly, whereas shared ROBDDs~\cite{bartzis2003bdd,husung2024oxidd} have size bounded by $O(v \cdot b \cdot \sum_i |a_i|)$ on linear constraints~\cite{bartzis2003bdd} (Theorems~1--2) and, in our measurements (\S\ref{sec:smt300s}), hit our 200,000-node cap on 64-bit top-level coefficients (0/312 vs.\ 312/312 for Stage~1 on $|c| > 2^{16}$).
+
+\paragraph{Verified bitvector reasoning in proof assistants.}
+In Lean~4, lean-mlir~\cite{bhat2024itp} and \texttt{bv\_decide}~\cite{boving2025bvdecide} prove fixed-width bitvector theorems via verified bit-blasting and LRAT checking, inheriting SAT bit-blasting limits on 64-bit multipliers and high-degree MBA polynomials. Blase~\cite{bhat2025blase,bhat2026multiwidth} decides width-independent bitvector predicates via unweighted bit-stream automata (\texttt{bv\_automata\_gen}) and mechanizes the linear MBA-Blast 1-bit reflection procedure in \texttt{bv\_mba} over pure Boolean factors (\texttt{var}, \texttt{and}, \texttt{or}, \texttt{xor}, \texttt{not}, without constant masks or inner arithmetic carries), solving 100\% of its linear deobfuscation benchmark in~\cite{bhat2025blase}.\footnote{See \texttt{Blase/Blase/Fast/MBA.lean} (lines~20--26 and~940--962) in \nolinkurl{opencompl/lean-mlir}.} ParaBit~\cite{rinaldi2026parabit} proves multi-width parametric bit-vector rewrites by equality saturation and reconstructs the proofs in Isabelle. Zhang et al.~\cite{zhang2025w2dnf} (\S3.2) normalize 32-bit, two-variable linear MBA expressions into Weighted 2-Disjunctive Normal Form (W2DNF) to synthesize parallel Lean~4 and informal proof benchmarks for theorem-proving models. Pertseva et al.~\cite{pertseva2026bitmodeq} (BitModEq) relate bitvector and prime-field equivalences for zero-knowledge circuits in Lean, and Onderka, Biere, and Fleury~\cite{onderka2026roolean} (Roole/Roolean) check $\mathsf{QF\_BV}$ proofs in Lean without bit-blasting via three-valued abstraction refinement (in their artifact~\cite{onderka2026roolean}, \texttt{main-artefact/plots/tool\_stats.txt}, Roole solves 26,379 of 46,191 non-incremental SMT-LIB 2024 $\mathsf{QF\_BV}$ benchmarks under 20 minutes of CPU time and 8\,GB of memory). Philipp~\cite{zerotrustfm2026} studies automated construction of verified checkers for untrusted solvers. A concurrent preprint, CRISOL-MBA-x64~\cite{arancibia2026crisol}, checks candidate simplifications of x86-64 machine-code slices with SMT solvers and certifies them through bit-blasted LRAT proofs and Lean's \texttt{bv\_decide}; our certificates are produced without a solver. Our standalone Python and Node.js checkers trade proof-assistant kernel mechanization for 64-bit MBA coverage and millisecond checking.
+
+\paragraph{MBA obfuscation and simplification.}
+Linear and semi-linear truth-table methods~\cite{zhou2007mba,liu2021mbablast,xu2021mbasolver,reichenwallner2022simba,skees2024msimba} correspond to the stateless 1-state baselines in Table~\ref{tab:stages}. RUMBA~\cite{royer2026rumba} reduces polynomial MBA simplification to the linear case through a transformation whose soundness is proved on paper. Subterm-lifting simplifiers (GAMBA~\cite{reichenwallner2023gamba}, Simplifier~\cite{mazeworks2025simplifier}, CoBRA~\cite{cobra2026}), neural sequence models (NeuReduce~\cite{feng2020neureduce}, gMBA~\cite{gmba2025}), GPU bottom-up synthesis (SIMBA~\cite{bathie2026simba}), and grey-box/black-box synthesizers (XSmir~\cite{attias2025xsmir}, GreySynth~\cite{attias2026greysynth}, TraceLift~\cite{fu2026tracelift}) focus on producing compact candidates rather than 64-bit equivalence certificates, while equality-saturation obfuscators (SaMBA~\cite{koenig2026samba}, Scrambler~\cite{lee2026scrambler}) and recent evaluations of LLM reverse engineering on Tigress-obfuscated binaries~\cite{schmidt2026llmobf} highlight the need for fast, independent equivalence checking.
+
+\section{Artifact Availability and Provenance}
+\label{sec:disclosure}
+
+We audited all 55 benchmark datasets listed in \texttt{data/third\_party/MANIFEST.json}: 2 datasets (the MBA-Obfuscator polynomial and non-polynomial sets, MIT) permit raw redistribution in our code package, while the remaining 53 carry copyleft, commercial, or unspecified terms and are fetched from their pinned upstream repositories by \texttt{scripts/fetch\_third\_party\_datasets.py}. % [claim: s46_total_datasets] [claim: s46_permissive_datasets] [claim: s46_non_permissive_datasets]
+The origin-licensed subsets of Suites~A and~B evaluated in Table~\ref{tab:subset-baselines} are distributed in a separate data-only repository (\url{https://github.com/PutEgg/mba-equiv-cert-benchmarks}), partitioned by upstream license (\texttt{mit/}, \texttt{lgpl-2.1/}, \texttt{gpl-3.0/}, \texttt{agpl-3.0/}). Re-running the subsets ($5,228$ Suite~A and $8,983$ Suite~B1 pairs) and all 69,872 rebuilt Suite~C pairs inside a clean exported copy after cloning all eight upstream repositories from scratch produced 0 certified flips across all slices and 8 uncertified Stage~7 cutoff flips on Suite~C out-of-fragment (5,862 Total non-SMT; \path{docs/REPRODUCIBILITY.md}). Mechanical 8-line similarity scanning against eight upstream MBA repositories and its cross-language boundaries are documented in \path{docs/CODE_PROVENANCE.md}. % [claim: s21_sub_a_n] [claim: s21_sub_b1_n] [claim: s24_test_rows] [claim: s112_sc_cert_flips] [claim: s112_sc_out_verdict_flips] [claim: s112_sc_out_total_proved]
+
+\paragraph{Use of AI tools.}
+The author conceived and directed this project, made the decisions on its scope, evaluation and release, and takes full responsibility for the content. AI coding and writing assistants were used to implement and test the software, run the experiments and draft the text. All numbers in this paper are generated from logged results by scripts in the accompanying repository.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Proof of Proposition~\ref{prop:dp} and Counterexample Construction}
+\label{sec:app-prop1}
+
+This appendix translates the Backward Potential Equivalence Theorem, deterministic counterexample construction, and abstraction-soundness note from \path{docs/THEORY.md} (\S4--\S5).
+
+For each layer $i \in \{0,\dots,w\}$, reachable state $q \in R_i$, and suffix $s = (\sigma_i,\dots,\sigma_{w-1}) \in \Sigma^{w-i}$, define the suffix weighted sum
+\begin{equation}
+\label{eq:app-suffix}
+  W_i(q, s) := \sum_{r=i}^{w-1} 2^{r-i}\, g_r(q_r, \sigma_r) \pmod{2^{w-i}},
+\end{equation}
+where $q_i = q$, $q_{r+1} = \delta_r(q_r, \sigma_r)$, and $W_w(\bot, \varepsilon) = 0 \in \mathbb{Z}/1\mathbb{Z}$. For any full input word $\sigma = (\sigma_0,\dots,\sigma_{w-1}) \in \Sigma^w$ corresponding to $\mathbf{x} \in \mathcal{R}_w^t$, $F(\mathbf{x}) \equiv K + W_0(q_0, \sigma) \pmod{2^w}$, and for every $0 \le i < w$, $\sigma \in \Sigma$, and $s' \in \Sigma^{w-i-1}$,
+\begin{equation}
+\label{eq:app-step}
+  W_i(q, \sigma s') \equiv g_i(q, \sigma) + 2\, W_{i+1}(\delta_i(q, \sigma), s') \pmod{2^{w-i}}.
+\end{equation}
+
+\begin{lemma}[Power-of-two ideal cancellation]
+\label{lem:app-cancel}
+For all integers $A, B \in \mathbb{Z}$ and every integer $n \ge 1$, $2A \equiv 2B \pmod{2^n}$ if and only if $A \equiv B \pmod{2^{n-1}}$.
+\end{lemma}
+\begin{proof}
+$2^n \mid 2(A - B)$ if and only if $2^{n-1} \mid (A - B)$.
+\end{proof}
+
+\noindent\textbf{Proposition~\ref{prop:dp} (Backward Potential Recurrence, restated).}
+\emph{Let $P$ be a layered deterministic synchronous product machine over $\Sigma = \{0,1\}^t$ with initial state $q_0 \in R_0 = \{q_0\}$, terminal layer $R_w = \{\bot\}$, and forward-reachable layer-$i$ state sets $R_{i+1} = \{\delta_i(q, \sigma) : q \in R_i,\, \sigma \in \Sigma\}$ ($0 \le i < w$). Set $U_w(\bot) = 0$. If for each layer $i = w-1, \dots, 0$ and each reachable $q \in R_i$ there exists $U_i(q) \in \mathbb{Z}/2^{w-i}\mathbb{Z}$ such that for all $\sigma \in \Sigma$,
+\[
+  g_i(q, \sigma) + 2\, U_{i+1}(\delta_i(q, \sigma)) \equiv U_i(q) \pmod{2^{w-i}},
+\]
+and $K + U_0(q_0) \equiv 0 \pmod{2^w}$, then $F(\mathbf{x}) \equiv 0 \pmod{2^w}$ for all $\mathbf{x} \in \mathcal{R}_w^t$. Conversely, when $(e_1, e_2)$ triggers no out-of-fragment subterm abstraction, $F(\mathbf{x}) \equiv 0 \pmod{2^w}$ for all $\mathbf{x} \in \mathcal{R}_w^t$ implies the existence and uniqueness of such $U_i$ on $R_i$; if $U$ exists on all $R_i$ with $K + U_0(q_0) \not\equiv 0 \pmod{2^w}$ then $\mathbf{x}^* = \mathbf{0}$ satisfies $F(\mathbf{x}^*) \not\equiv 0 \pmod{2^w}$, and if $i$ is the highest layer at which~\eqref{eq:potential} fails for some $q \in R_i$ on $\sigma_a \neq \sigma_b$, extending a shortest prefix reaching $(i, q)$ with $\sigma_a$ versus $\sigma_b$ (and zeros above $i$) yields in $O(w)$ steps two inputs of which at least one satisfies $F(\mathbf{x}^*) \not\equiv 0 \pmod{2^w}$.}
+
+\begin{proof}
+We first prove by backward induction on $i = w, w-1, \dots, 0$ the local property $\mathcal{P}(i)$: for every $q \in R_i$, the map $s \mapsto W_i(q, s)$ is constant over $s \in \Sigma^{w-i}$ if and only if there exists $U$ satisfying~\eqref{eq:potential} on $q$ and its reachable successor subgraph; moreover, whenever $U$ exists, $W_i(q, s) \equiv U_i(q) \pmod{2^{w-i}}$ for all $s \in \Sigma^{w-i}$.
+
+\emph{Base case ($i = w$):} $\Sigma^0 = \{\varepsilon\}$ and $W_w(\bot, \varepsilon) = 0 \equiv U_w(\bot) \pmod{1}$.
+
+\emph{Inductive step ($i+1 \implies i$):}
+For sufficiency ($\Leftarrow$), suppose $U$ satisfies~\eqref{eq:potential} on $q$ and its reachable successor subgraph. For any $\sigma \in \Sigma$ and $s' \in \Sigma^{w-i-1}$, the induction hypothesis at $\delta_i(q, \sigma) \in R_{i+1}$ gives $W_{i+1}(\delta_i(q, \sigma), s') \equiv U_{i+1}(\delta_i(q, \sigma)) \pmod{2^{w-i-1}}$. Multiplying by $2$ yields $2 W_{i+1}(\delta_i(q, \sigma), s') \equiv 2 U_{i+1}(\delta_i(q, \sigma)) \pmod{2^{w-i}}$; substituting into~\eqref{eq:app-step} and applying~\eqref{eq:potential} gives $W_i(q, \sigma s') \equiv U_i(q) \pmod{2^{w-i}}$, independent of $\sigma$ and $s'$.
+
+For necessity ($\Rightarrow$), when no subterm abstraction is present so that $\Sigma^w$ is in bijection with $\mathcal{R}_w^t$, suppose $W_i(q, s) \equiv C \pmod{2^{w-i}}$ for some constant $C \in \mathbb{Z}/2^{w-i}\mathbb{Z}$ across all $s \in \Sigma^{w-i}$. For any $\sigma \in \Sigma$ and any two suffixes $s_1', s_2' \in \Sigma^{w-i-1}$,~\eqref{eq:app-step} gives
+\[
+  g_i(q, \sigma) + 2\, W_{i+1}(\delta_i(q, \sigma), s_1') \equiv C \equiv g_i(q, \sigma) + 2\, W_{i+1}(\delta_i(q, \sigma), s_2') \pmod{2^{w-i}}.
+\]
+Subtracting $g_i(q, \sigma)$ and applying Lemma~\ref{lem:app-cancel} gives $W_{i+1}(\delta_i(q, \sigma), s_1') \equiv W_{i+1}(\delta_i(q, \sigma), s_2')$ modulo $2^{w-i-1}$. Thus $W_{i+1}(\delta_i(q, \sigma), \cdot)$ is constant for each $\sigma \in \Sigma$; by the induction hypothesis $U_{i+1}(\delta_i(q, \sigma))$ exists and equals that constant, whence $g_i(q, \sigma) + 2\, U_{i+1}(\delta_i(q, \sigma)) \equiv C \pmod{2^{w-i}}$ for all $\sigma \in \Sigma$, and setting $U_i(q) := C$ establishes existence and uniqueness.
+
+Applying $\mathcal{P}(0)$ at $q_0 \in R_0$ (whose reachable successor subgraph is $\bigcup_{i=0}^{w} R_i$) yields $F(\mathbf{x}) \equiv K + W_0(q_0, \sigma) \equiv 0 \pmod{2^w}$ for all $\mathbf{x}$ iff $U$ exists on all $R_i$ with $K + U_0(q_0) \equiv 0 \pmod{2^w}$. If $U$ exists on all $R_i$ with $K + U_0(q_0) \not\equiv 0 \pmod{2^w}$, then $F(\mathbf{0}) \equiv K + U_0(q_0) \not\equiv 0 \pmod{2^w}$. Otherwise, let $i \in \{0,\dots,w-1\}$ be the highest layer where~\eqref{eq:potential} fails at some $q \in R_i$, so $U_{i+1}$ exists on $R_{i+1}$ and $v_a := g_i(q, \sigma_a) + 2 U_{i+1}(\delta_i(q, \sigma_a)) \not\equiv g_i(q, \sigma_b) + 2 U_{i+1}(\delta_i(q, \sigma_b)) =: v_b \pmod{2^{w-i}}$. Choosing a shortest prefix $p \in \Sigma^i$ reaching $(i, q)$ from $q_0$ (via stored parent pointers in $O(w)$ steps) and the zero suffix $s' = \mathbf{0} \in \Sigma^{w-i-1}$, $\mathbf{x}^{(a)} = p \cdot \sigma_a \cdot s'$ and $\mathbf{x}^{(b)} = p \cdot \sigma_b \cdot s'$ share layers $0,\dots,i-1$ and evaluate above layer $i$ to $U_{i+1}$, so $F(\mathbf{x}^{(a)}) - F(\mathbf{x}^{(b)}) \equiv 2^i(v_a - v_b) \not\equiv 0 \pmod{2^w}$; hence at least one of $\mathbf{x}^{(a)}, \mathbf{x}^{(b)}$ satisfies $F(\mathbf{x}^*) \not\equiv 0 \pmod{2^w}$.
+\end{proof}
+
+\paragraph{One-sided soundness under subterm abstraction.}
+When an uncertified procedure replaces identical out-of-fragment subterms $h_1(\mathbf{x}),\dots,h_r(\mathbf{x})$ on both sides by fresh unconstrained input streams $\mathbf{z} = (z_1,\dots,z_r)$, only the sufficiency direction of Proposition~\ref{prop:dp} transfers to $(e_1, e_2)$: universal equivalence over $(\mathbf{x}, \mathbf{z}) \in \mathcal{R}_w^{t+r}$ implies equivalence for $\mathbf{z} = \mathbf{h}(\mathbf{x})$ by instantiation, whereas a potential conflict in $(\mathbf{x}, \mathbf{z})$ may lie outside the image of $\mathbf{h}$ and does not imply $e_1 \not\equiv e_2$. Every candidate counterexample must therefore be projected to $\mathbf{x}$ and confirmed by direct modular evaluation on $(e_1, e_2)$ before returning \texttt{REFUTED}. (Certified Stage~1 disables subterm abstraction.)
+
+\section{Certificate-Checker Soundness Summary}
+\label{sec:app-soundness}
+
+Full statements, function-level check tables, and proofs appear in \path{docs/SOUNDNESS.md}. All four theorems assume: (A1) \texttt{parse\_standalone} implements the ASCII-4 lexer, precedence grammar, shift-range guard, and \texttt{**} binary-exponentiation expansion of \path{docs/CERTIFICATE_FORMAT.md} \S3; (A2) host arbitrary-precision integers (Python \texttt{int} / JavaScript \texttt{BigInt}) and bitwise operators are exact; and (A3) the UTF-8 / JSON loader rejects a leading UTF-8 BOM, invalid UTF-8 byte sequences, floating-point tokens (\texttt{[JSON\_FLOAT]}), and integers exceeding $4096$ digits (via a pre-\texttt{JSON.parse} raw-text number scan plus reviver check in Node.js) while decoding integers losslessly; \texttt{\textbackslash uD800}--\texttt{\textbackslash uDFFF} escape sequences inside JSON strings are lexically permitted and cannot affect verdicts because every certificate string field interpreted during verification is matched against or parsed as strict ASCII (\path{docs/CERTIFICATE_FORMAT.md}, Section~2). Equivalence between \texttt{parse\_standalone} and \texttt{src/parser.py} $+$ \texttt{src/eval\_ref.py} is not proved mathematically; it is tested across a 1,000,000-string three-way parser differential, the 364-case regression suite, and 105,000 small-width inputs (\S\ref{sec:certs}). % [claim: pdiff_total_1000000] [claim: adv_r3_total_364] [claim: sw_total_cases_105000]
+
+\paragraph{Constant bridging and AST matching (shared across schemas).}
+By structural induction on variable-free subtrees (\path{docs/SOUNDNESS.md} Lemmas~L1--L2), every operator in \texttt{eval\_const\_graph\_z} preserves congruence modulo $2^w$; because \texttt{validate\_shl\_shift\_z} requires every \texttt{SHL} shift count $v \in \mathbb{Z}$ (checked eagerly at AST construction, even inside $e \mathbin{\texttt{**}} 0$ or opaque subtrees) to satisfy $0 \le v \le 2^w - 1$, $v \equiv \llbracket r \rrbracket_w \pmod{2^w}$ forces exact equality $v = \llbracket r \rrbracket_w$. In \texttt{parse\_cert\_dag\_and\_match}, 3-color DFS checks acyclicity and full reachability, and injective \texttt{CanonicalAstInterner} keys without commutativity or associativity ensure the certificate DAG computes $\llbracket e \rrbracket_w$.
+
+\begin{theorem}[Carry-automaton potential certificates, \texttt{A6\_CARRY\_AUTOMATON\_POTENTIAL}]
+Under Assumptions A1--A3, if \texttt{verify\_a6\_certificate} accepts $(e_{\mathrm{obf}}, e_{\mathrm{out}}, w, c)$, then $\llbracket e_{\mathrm{obf}} \rrbracket_w(\mathbf{x}) \equiv \llbracket e_{\mathrm{out}} \rrbracket_w(\mathbf{x}) \pmod{2^w}$ for all $\mathbf{x} \in \mathcal{R}_w^t$.
+\end{theorem}
+\emph{Proof sketch (\path{docs/SOUNDNESS.md} Lemmas~L3--L8).} Step~A ensures each atom $a$ has initial state $0$ and total transitions, defining a unique function $\llbracket \mathcal{A}_a \rrbracket$ unaffected by unreachable table rows or multiple derivations targeting the same \texttt{atom\_id}. In Step~B, functional \texttt{state\_map} tables establish simulation from initial states: in \texttt{SHL\_CONST} ($e = dw - s$), reachable buffers satisfy $\mathrm{buf}_i = \sum_{m=\max(0,i-s)}^{\min(i,e)-1} b_m 2^{m-\max(0,i-s)} < 2^{\min(s,e)}$ (so unbounded \texttt{buf} values in unreachable rows are never visited); in \texttt{CARRY\_DET}, reachable carries satisfy $\mathrm{carry}_i = \lfloor S_{\le i-1}/2^i \rfloor \bmod 2^{dw-i}$, preserving bit~$i$ and $\mathrm{carry}_{i+1}$ modulo $2^{dw-i-1}$. Topological induction in \texttt{verify\_dag\_node\_proofs} ensures every atom in $w_{\mathrm{map}}[u]$ and $\mathrm{diff\_w} = w_1 - w_2$ has width~$w$ (base \texttt{VAR} and \texttt{\_verify\_lowering\_proof} enforce width~$w$, and ring/shift operations take subsets of child atoms). Finally, \texttt{potential.layers} contains $(0,\dots,0)$ and is closed under all transitions, hence covers all reachable product states $R_i$, so sufficiency in Proposition~\ref{prop:dp} and $(K + U_0(0)) \bmod 2^w = 0$ yield $e_{\mathrm{obf}} \equiv e_{\mathrm{out}} \pmod{2^w}$.
+
+\begin{theorem}[Syntactic minterm-polynomial certificates, \texttt{RULE1\_SYNTACTIC\_MINTERM\_POLY}]
+Under Assumptions A1--A3, if \texttt{\_verify\_rule1\_syntactic} accepts $(e_{\mathrm{obf}}, e_{\mathrm{out}}, w, c)$, then $\llbracket e_{\mathrm{obf}} \rrbracket_w \equiv \llbracket e_{\mathrm{out}} \rrbracket_w \pmod{2^w}$.
+\end{theorem}
+\emph{Proof sketch (\path{docs/SOUNDNESS.md} Lemmas~L9--L10).} At each bit position $i$, exactly one minterm mask $M_\sigma(\mathbf{x})$ has bit~$i$ equal to $1$, so $\sum_{\sigma=0}^{2^t-1} M_\sigma(\mathbf{x}) = 2^w - 1 \equiv -1 \pmod{2^w}$ and every pure-Boolean subtree expands as $(-b_0) + \sum_{\sigma=1}^{2^t-1}(b_\sigma - b_0) M_\sigma(\mathbf{x}) \pmod{2^w}$. Because \texttt{Poly} keeps multiset monomials without Boolean idempotence, evaluation $\Phi : (\mathbb{Z}/2^w\mathbb{Z})[Y_0,\dots,Y_{2^t-2}, Z_0,\dots] \to \mathrm{Func}(\mathcal{R}_w^t, \mathcal{R}_w)$ mapping $Y_{\sigma-1} \mapsto \llbracket M_\sigma \rrbracket_w$ and $Z_j \mapsto \llbracket \text{opaque}_j \rrbracket_w$ is a unital ring homomorphism; hence $p_1 - p_2 = 0$ implies $\Phi(p_1 - p_2) = 0$.
+
+\begin{theorem}[Atom-simplified minterm certificates, \texttt{RULE1\_ATOM\_SIMP\_MINTERM\_POLY}]
+Under Assumptions A1--A3, if \texttt{\_verify\_rule1\_atom\_simp} accepts $(e_{\mathrm{obf}}, e_{\mathrm{out}}, w, c)$, then $\llbracket e_{\mathrm{obf}} \rrbracket_w \equiv \llbracket e_{\mathrm{out}} \rrbracket_w \pmod{2^w}$.
+\end{theorem}
+\emph{Proof sketch (\path{docs/SOUNDNESS.md} Lemma~L11).} Embedded atoms and derivations are verified as in Theorem~1, and for each entry in \texttt{simplified\_subtrees}, \texttt{parse\_cert\_dag\_and\_match} and \texttt{verify\_dag\_node\_proofs} prove that the subtree equals width-$w$ atom $\mathcal{A}_{\mathrm{root\_ba}}$. Constant and layer-invariant 1-state atoms expand soundly via Lemma~L9, while remaining atoms map to indeterminates $Z_j \mapsto \llbracket \mathcal{A}_{\mathrm{aid}_j} \rrbracket$ under the ring homomorphism $\Phi_{\mathrm{simp}}$; $p_1 - p_2 = 0$ again implies $\Phi_{\mathrm{simp}}(p_1 - p_2) = 0$.
+
+\begin{theorem}[Falling-factorial certificates, \texttt{RULE2\_FALLING\_FACTORIAL}]
+Under Assumptions A1--A3, if \texttt{verify\_rule2\_certificate} accepts $(e_{\mathrm{obf}}, e_{\mathrm{out}}, w, c)$, then $\llbracket e_{\mathrm{obf}} \rrbracket_w \equiv \llbracket e_{\mathrm{out}} \rrbracket_w \pmod{2^w}$.
+\end{theorem}
+\emph{Proof sketch (\path{docs/SOUNDNESS.md} Lemmas~L12--L13).} Exact arbitrary-precision coefficients, exact bounded integer exponent vectors ($0 \le e_j \le 2048$, so $e_{1,j} + e_{2,j} \le 4096 \ll 2^{53} - 1$), and iterative exact-integer Stirling numbers $S(e, k)$ guarantee $\llbracket e_{\mathrm{obf}} \rrbracket_w(\mathbf{x}) - \llbracket e_{\mathrm{out}} \rrbracket_w(\mathbf{x}) \equiv \sum_{\mathbf{d}} c_{\mathbf{d}} \prod_{j=0}^{t-1} x_j^{\underline{d_j}} \pmod{2^w}$ over $\mathcal{R}_w[\mathbf{x}]$. Since $x^{\underline{d}} = d!\binom{x}{d}$ is divisible by $d!$ in $\mathbb{Z}$ for all $x \in \mathbb{Z}$, $\nu_2(c_{\mathbf{d}}) + \sum_j \nu_2(d_j!) \ge w$ on every nonzero term of \texttt{true\_ff} implies every term is divisible by $2^w$.
+
+\section{Simplifier Settings and Operator-Fragment Census}
+\label{sec:appendix}
+
+Tables~\ref{tab:sec1-7-simplifiers} and~\ref{tab:sec2-3-census} record the invocation settings of the four simplifiers used in \S\ref{sec:eval} and the operator-fragment census analyzed in \S\ref{sec:census}.
+
+\input{tables/tab_sec1_7_simplifiers}
+\input{tables/tab_sec2_3_census}
+
+\end{document}

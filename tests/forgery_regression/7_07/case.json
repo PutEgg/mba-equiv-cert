@@ -1,0 +1,11 @@
+{
+  "id": "7_07",
+  "category": "7-Boundary",
+  "description": "Empty expression string ''.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "invalid",
+  "expected_post_fix": "REJECT",
+  "obf": "",
+  "out": "0"
+}

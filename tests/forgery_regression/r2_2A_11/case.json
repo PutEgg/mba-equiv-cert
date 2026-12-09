@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_11",
+  "category": "R2-2A-SHL",
+  "description": "w=4 negative bitwise AND in shift: (-1) & 16 = 16 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "no",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x << ((-1) & 16)",
+  "out": "0"
+}

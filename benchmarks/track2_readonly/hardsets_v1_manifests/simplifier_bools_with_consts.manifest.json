@@ -1,0 +1,161 @@
+{
+  "file": "results/hardsets_v1/simplifier_bools_with_consts.jsonl",
+  "sha256": "09b672fb8fec195abb908bd90e4148aa4a2854bd3a9b58ae9ff790192dcad664",
+  "n_rows": 16,
+  "git_head": "fc229dcec9a7bab7c81a71e62e45314d130acf51",
+  "git_head_short": "fc229dc",
+  "git_dirty": false,
+  "started_at_utc": "2026-12-02T13:28:45Z",
+  "finished_at_utc": "2026-12-02T13:35:18Z",
+  "frozen_shas": {
+    "src/symbolic_v3_engine.py": "c6ba88f4bfde16b6d62da71d75b9f4aed85e88decac83cf49240003405cb033e",
+    "src/proof_cert.py": "febdc2387b6ee730531a62c289d016cd6e80db6b9b898d56faac1262be6df43f",
+    "src/proof_chain.py": "94948d35cd93be39bd9efb21a83d898223be1a6032408fef60953dbac9a8e839",
+    "src/expr_tags.py": "ad87ea1b26ecd62f5fbb89cc696395f80c1d02c8302435e630168536ee1161d2",
+    "src/verifiers_v1.py": "c70111fa9694a1a8001505b19640c768219970f9501f001817610656327c3163",
+    "tools/cobra_batch.cpp": "50d9dfabeb479cb02baccab7a19ba24e63ca753e1f25bf28b9cd2b027294f06c"
+  },
+  "dataset": "simplifier_bools_with_consts",
+  "source_url": "https://github.com/mazeworks-security/Simplifier.git (Simplifier/Datasets/bools-with-consts.txt)",
+  "commit_or_version": "813cdc7cdb34ef64ea42223e3261325dc73494c6",
+  "license": "GPL-3.0-only",
+  "input_jsonl_sha256": "46d5e335b78afb84a36e6b088230f03082048ca5f36a53d2d81f97b3f49c73d8",
+  "n_input_expressions": 4,
+  "verifiers": [
+    "z3",
+    "z3_intblast",
+    "bitwuzla",
+    "cvc5",
+    "cvc5_iand",
+    "proofcert_nosmt",
+    "proofcert_full"
+  ],
+  "timeout_ms": 10000,
+  "host_load_start": {
+    "utc": "2026-12-02T13:34:04Z",
+    "phase": "simplifier_bools_with_consts_start",
+    "loadavg_1m": 6.35,
+    "loadavg_5m": 7.25,
+    "loadavg_15m": 8.39,
+    "nproc": 28
+  },
+  "host_load_end": {
+    "utc": "2026-12-02T13:35:18Z",
+    "phase": "simplifier_bools_with_consts_end",
+    "loadavg_1m": 5.36,
+    "loadavg_5m": 6.79,
+    "loadavg_15m": 8.14,
+    "nproc": 28
+  },
+  "verify_stats": {
+    "n_pairs": 8,
+    "verifiers": [
+      "z3",
+      "z3_intblast",
+      "bitwuzla",
+      "cvc5",
+      "cvc5_iand",
+      "proofcert_nosmt",
+      "proofcert_full"
+    ],
+    "timeout_ms": 10000,
+    "workers": 10,
+    "parent_hard_kill_enforced": true,
+    "per_pair_streaming_flush": true,
+    "parent_hard_kill_counts": {
+      "z3": 1,
+      "z3_intblast": 1,
+      "bitwuzla": 0,
+      "cvc5": 4,
+      "cvc5_iand": 3,
+      "proofcert_nosmt": 0,
+      "proofcert_full": 0
+    },
+    "wall_seconds": 62.0,
+    "host_load_samples": [
+      {
+        "utc": "2026-12-02T13:34:16Z",
+        "phase": "start",
+        "loadavg_1m": 5.99,
+        "loadavg_5m": 7.14,
+        "loadavg_15m": 8.34,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:34:19Z",
+        "phase": "mid_1",
+        "loadavg_1m": 6.15,
+        "loadavg_5m": 7.16,
+        "loadavg_15m": 8.34,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:34:29Z",
+        "phase": "mid_2",
+        "loadavg_1m": 6.44,
+        "loadavg_5m": 7.18,
+        "loadavg_15m": 8.33,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:34:39Z",
+        "phase": "mid_3",
+        "loadavg_1m": 6.46,
+        "loadavg_5m": 7.16,
+        "loadavg_15m": 8.31,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:34:40Z",
+        "phase": "mid_4",
+        "loadavg_1m": 6.46,
+        "loadavg_5m": 7.16,
+        "loadavg_15m": 8.31,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:35:17Z",
+        "phase": "mid_5",
+        "loadavg_1m": 5.36,
+        "loadavg_5m": 6.79,
+        "loadavg_15m": 8.14,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:35:17Z",
+        "phase": "mid_6",
+        "loadavg_1m": 5.36,
+        "loadavg_5m": 6.79,
+        "loadavg_15m": 8.14,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:35:17Z",
+        "phase": "mid_7",
+        "loadavg_1m": 5.36,
+        "loadavg_5m": 6.79,
+        "loadavg_15m": 8.14,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:35:18Z",
+        "phase": "mid_8",
+        "loadavg_1m": 5.36,
+        "loadavg_5m": 6.79,
+        "loadavg_15m": 8.14,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:35:18Z",
+        "phase": "end",
+        "loadavg_1m": 5.36,
+        "loadavg_5m": 6.79,
+        "loadavg_15m": 8.14,
+        "nproc": 28
+      }
+    ],
+    "n_total_parseable_tool_outputs": 8,
+    "n_unique_parsed_dag_pairs_verified": 8,
+    "dedup_exact_parsed_dag_pairs": true
+  }
+}

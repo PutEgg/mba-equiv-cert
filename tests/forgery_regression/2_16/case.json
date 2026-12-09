@@ -1,0 +1,12 @@
+{
+  "id": "2_16",
+  "category": "2-Parsing",
+  "description": "Whitespace divergence: UTF-8 BOM \\ufeff leading expr.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "﻿x + y",
+  "out": "x + y",
+  "rule_note": "Spec Section 2.1 and Section 3.1 [UTF8_INVALID]: leading UTF-8 byte-order mark (U+FEFF) in an expression is rejected."
+}

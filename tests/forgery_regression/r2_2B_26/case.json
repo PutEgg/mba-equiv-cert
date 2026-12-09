@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_26",
+  "category": "R2-2B-EXP",
+  "description": "Rule1_syn 3-var zero-divisor total deg 2049",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "(4 * (x ** 1024) * (y ** 1024)) * (4 * z)",
+  "out": "0"
+}

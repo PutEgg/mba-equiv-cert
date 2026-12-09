@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_2A_48_subdag",
+  "category": "R2-2A-SHL",
+  "description": "Rule1_atom_simp simplified_subtrees[0].subdag orphan SHL=256",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "obf": "x * ((y + 1) & z) - x * ((1 + y) & z)",
+  "out": "0"
+}

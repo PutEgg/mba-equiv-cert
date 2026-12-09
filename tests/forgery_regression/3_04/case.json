@@ -1,0 +1,11 @@
+{
+  "id": "3_04",
+  "category": "3-JSON",
+  "description": "Exponent 8e0 in Rule2 coeff.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "8 * x * (x - 1) + 2 * y * (y - 1) * (y - 2) * (y - 3)",
+  "out": "0"
+}

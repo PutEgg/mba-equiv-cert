@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_13",
+  "category": "R2-2C-JSNUM",
+  "description": "CARRY_DET qt element >= radix REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "((x + y) + z) & x",
+  "out": "(x + (y + z)) & x"
+}

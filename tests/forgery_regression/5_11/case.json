@@ -1,0 +1,12 @@
+{
+  "id": "5_11",
+  "category": "5-Rule1",
+  "description": "Float 0.0 in Rule1_atom_simp embedded atom.nexts.",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x * ((y + 1) & z) - x * ((1 + y) & z)",
+  "out": "0",
+  "rule_note": "Spec Section 2.2 [JSON_FLOAT]: floating-point token 0.0 in embedded Rule 1 atom.nexts is rejected at JSON parse time."
+}

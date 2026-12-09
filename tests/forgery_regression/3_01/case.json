@@ -1,0 +1,12 @@
+{
+  "id": "3_01",
+  "category": "3-JSON",
+  "description": "Floating-point token 0.0 inside stateless atom.nexts table.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x",
+  "rule_note": "Spec Section 2.2 [JSON_FLOAT]: floating-point token 0.0 in stateless atom.nexts is rejected at JSON parse time."
+}

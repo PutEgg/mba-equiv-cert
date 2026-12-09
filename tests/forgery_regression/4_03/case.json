@@ -1,0 +1,11 @@
+{
+  "id": "4_03",
+  "category": "4-A6",
+  "description": "Omitted stream in potential.streams.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

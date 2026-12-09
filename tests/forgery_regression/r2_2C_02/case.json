@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_02",
+  "category": "R2-2C-JSNUM",
+  "description": "SHL_CONST buf=-1 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "(x << 1) & y",
+  "out": "(2 * x) & y"
+}

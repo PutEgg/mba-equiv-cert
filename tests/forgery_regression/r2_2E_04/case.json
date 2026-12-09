@@ -1,0 +1,15 @@
+{
+  "id": "r2_2E_04",
+  "category": "R2-2E-JSON",
+  "description": "dup key float+int (shadowed float)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "REJECT",
+  "tightening_class": "R2-D2",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

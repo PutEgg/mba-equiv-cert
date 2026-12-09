@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_20",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 mono exp > 2^53",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

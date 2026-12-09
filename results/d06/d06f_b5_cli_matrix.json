@@ -1,0 +1,770 @@
+{
+  "git_head": "9de7d74290f11501be6d362731be59b3bb974e1a",
+  "git_dirty": false,
+  "elapsed_s": 8.83,
+  "rows_count": 10,
+  "modes_count": 3,
+  "total_matrix_cells": 30,
+  "all_assertions_passed": true,
+  "cells": [
+    {
+      "row_id": "row01_shl_w4",
+      "mode": "default",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.29
+      },
+      "batch_output": {
+        "qid": "row01_shl_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.373,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row02_shl_w64",
+      "mode": "default",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.307
+      },
+      "batch_output": {
+        "qid": "row02_shl_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.302,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row03_n1d_onept_w64",
+      "mode": "default",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "N1D_A6",
+        "cert_verified": null,
+        "ms": 6.037
+      },
+      "batch_output": {
+        "qid": "row03_n1d_onept_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "N1D_A6",
+        "cert_verified": null,
+        "ms": 5.068,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row04_rshift_bad_shl_self_w64",
+      "mode": "default",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A4X",
+        "cert_verified": null,
+        "ms": 0.172
+      },
+      "batch_output": {
+        "qid": "row04_rshift_bad_shl_self_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A4X",
+        "cert_verified": null,
+        "ms": 0.146,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row05_rshift_bad_shl_vs_zero_w64",
+      "mode": "default",
+      "width": 64,
+      "prove_exit_code": 10,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "REFUTED",
+        "width": 64,
+        "stage": "A4X",
+        "counterexample": {
+          "x": 2
+        },
+        "ms": 6.225
+      },
+      "batch_output": {
+        "qid": "row05_rshift_bad_shl_vs_zero_w64",
+        "verdict": "REFUTED",
+        "width": 64,
+        "stage": "A4X",
+        "counterexample": {
+          "x": 2
+        },
+        "ms": 3.829,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row06_nonconst_shl_self_w4",
+      "mode": "default",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "shl_nonconst",
+        "stage": "NONE",
+        "ms": 0.073
+      },
+      "batch_output": {
+        "qid": "row06_nonconst_shl_self_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "shl_nonconst",
+        "stage": "NONE",
+        "ms": 0.05,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row07_n1d_crash_w4",
+      "mode": "default",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "prover_internal_error:RuntimeError",
+        "stage": "INTERNAL_ERROR",
+        "ms": 4.621
+      },
+      "batch_output": {
+        "qid": "row07_n1d_crash_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "prover_internal_error:RuntimeError",
+        "stage": "INTERNAL_ERROR",
+        "ms": 0.552,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row08_non_ascii4_ws_plus_bad_shl_w4",
+      "mode": "default",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[PARSE_ERROR] Unexpected char '\\x0c'",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.217
+      },
+      "batch_output": {
+        "qid": "row08_non_ascii4_ws_plus_bad_shl_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[PARSE_ERROR] Unexpected char '\\x0c'",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.141,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row09_valid_certified_equal_w64",
+      "mode": "default",
+      "width": 64,
+      "prove_exit_code": 0,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A6",
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "cert_sha256": "1876de9625c42ff1f6bf8ef189846121d1522bc66b5248cf9b9a31b8ed40dbbc",
+        "cert_verified": true,
+        "certified": true,
+        "ms": 1.176,
+        "cert_path": null
+      },
+      "batch_output": {
+        "qid": "row09_valid_certified_equal_w64",
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A6",
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "cert_sha256": "1876de9625c42ff1f6bf8ef189846121d1522bc66b5248cf9b9a31b8ed40dbbc",
+        "cert_verified": true,
+        "certified": true,
+        "ms": 1.286,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row10_valid_uncertified_equal_w64",
+      "mode": "default",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "uncertified_stage:A4X",
+        "stage": "A4X",
+        "ms": 4.815
+      },
+      "batch_output": {
+        "qid": "row10_valid_uncertified_equal_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "uncertified_stage:A4X",
+        "stage": "A4X",
+        "ms": 0.549,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row01_shl_w4",
+      "mode": "no_verify",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.202
+      },
+      "batch_output": {
+        "qid": "row01_shl_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.362,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row02_shl_w64",
+      "mode": "no_verify",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.524
+      },
+      "batch_output": {
+        "qid": "row02_shl_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.701,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row03_n1d_onept_w64",
+      "mode": "no_verify",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "N1D_A6",
+        "cert_verified": null,
+        "ms": 5.709
+      },
+      "batch_output": {
+        "qid": "row03_n1d_onept_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "N1D_A6",
+        "cert_verified": null,
+        "ms": 5.683,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row04_rshift_bad_shl_self_w64",
+      "mode": "no_verify",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A4X",
+        "cert_verified": null,
+        "ms": 0.193
+      },
+      "batch_output": {
+        "qid": "row04_rshift_bad_shl_self_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A4X",
+        "cert_verified": null,
+        "ms": 0.254,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row05_rshift_bad_shl_vs_zero_w64",
+      "mode": "no_verify",
+      "width": 64,
+      "prove_exit_code": 10,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "REFUTED",
+        "width": 64,
+        "stage": "A4X",
+        "counterexample": {
+          "x": 2
+        },
+        "ms": 4.57
+      },
+      "batch_output": {
+        "qid": "row05_rshift_bad_shl_vs_zero_w64",
+        "verdict": "REFUTED",
+        "width": 64,
+        "stage": "A4X",
+        "counterexample": {
+          "x": 2
+        },
+        "ms": 4.851,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row06_nonconst_shl_self_w4",
+      "mode": "no_verify",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "shl_nonconst",
+        "stage": "NONE",
+        "ms": 0.131
+      },
+      "batch_output": {
+        "qid": "row06_nonconst_shl_self_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "shl_nonconst",
+        "stage": "NONE",
+        "ms": 0.095,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row07_n1d_crash_w4",
+      "mode": "no_verify",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "prover_internal_error:RuntimeError",
+        "stage": "INTERNAL_ERROR",
+        "ms": 3.764
+      },
+      "batch_output": {
+        "qid": "row07_n1d_crash_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "prover_internal_error:RuntimeError",
+        "stage": "INTERNAL_ERROR",
+        "ms": 0.456,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row08_non_ascii4_ws_plus_bad_shl_w4",
+      "mode": "no_verify",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[PARSE_ERROR] Unexpected char '\\x0c'",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.204
+      },
+      "batch_output": {
+        "qid": "row08_non_ascii4_ws_plus_bad_shl_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[PARSE_ERROR] Unexpected char '\\x0c'",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.15,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row09_valid_certified_equal_w64",
+      "mode": "no_verify",
+      "width": 64,
+      "prove_exit_code": 0,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A6",
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "cert_sha256": "1876de9625c42ff1f6bf8ef189846121d1522bc66b5248cf9b9a31b8ed40dbbc",
+        "cert_verified": null,
+        "certified": false,
+        "ms": 0.612,
+        "cert_path": null
+      },
+      "batch_output": {
+        "qid": "row09_valid_certified_equal_w64",
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A6",
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "cert_sha256": "1876de9625c42ff1f6bf8ef189846121d1522bc66b5248cf9b9a31b8ed40dbbc",
+        "cert_verified": null,
+        "certified": false,
+        "ms": 2.128,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row10_valid_uncertified_equal_w64",
+      "mode": "no_verify",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "uncertified_stage:A4X",
+        "stage": "A4X",
+        "ms": 3.968
+      },
+      "batch_output": {
+        "qid": "row10_valid_uncertified_equal_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "uncertified_stage:A4X",
+        "stage": "A4X",
+        "ms": 0.332,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row01_shl_w4",
+      "mode": "allow_uncertified",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.255
+      },
+      "batch_output": {
+        "qid": "row01_shl_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.361,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row02_shl_w64",
+      "mode": "allow_uncertified",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.302
+      },
+      "batch_output": {
+        "qid": "row02_shl_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.536,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row03_n1d_onept_w64",
+      "mode": "allow_uncertified",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "N1D_A6",
+        "cert_verified": null,
+        "ms": 6.502
+      },
+      "batch_output": {
+        "qid": "row03_n1d_onept_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "N1D_A6",
+        "cert_verified": null,
+        "ms": 6.198,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row04_rshift_bad_shl_self_w64",
+      "mode": "allow_uncertified",
+      "width": 64,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A4X",
+        "cert_verified": null,
+        "ms": 0.182
+      },
+      "batch_output": {
+        "qid": "row04_rshift_bad_shl_self_w64",
+        "verdict": "UNKNOWN",
+        "width": 64,
+        "reason": "outside_certificate_language:[SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+        "stage": "A4X",
+        "cert_verified": null,
+        "ms": 0.283,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row05_rshift_bad_shl_vs_zero_w64",
+      "mode": "allow_uncertified",
+      "width": 64,
+      "prove_exit_code": 10,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "REFUTED",
+        "width": 64,
+        "stage": "A4X",
+        "counterexample": {
+          "x": 2
+        },
+        "ms": 4.064
+      },
+      "batch_output": {
+        "qid": "row05_rshift_bad_shl_vs_zero_w64",
+        "verdict": "REFUTED",
+        "width": 64,
+        "stage": "A4X",
+        "counterexample": {
+          "x": 2
+        },
+        "ms": 6.365,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row06_nonconst_shl_self_w4",
+      "mode": "allow_uncertified",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "shl_nonconst",
+        "stage": "NONE",
+        "ms": 0.126
+      },
+      "batch_output": {
+        "qid": "row06_nonconst_shl_self_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "shl_nonconst",
+        "stage": "NONE",
+        "ms": 0.089,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row07_n1d_crash_w4",
+      "mode": "allow_uncertified",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "prover_internal_error:RuntimeError",
+        "stage": "INTERNAL_ERROR",
+        "ms": 3.76
+      },
+      "batch_output": {
+        "qid": "row07_n1d_crash_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "prover_internal_error:RuntimeError",
+        "stage": "INTERNAL_ERROR",
+        "ms": 0.389,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row08_non_ascii4_ws_plus_bad_shl_w4",
+      "mode": "allow_uncertified",
+      "width": 4,
+      "prove_exit_code": 20,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[PARSE_ERROR] Unexpected char '\\x0c'",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.193
+      },
+      "batch_output": {
+        "qid": "row08_non_ascii4_ws_plus_bad_shl_w4",
+        "verdict": "UNKNOWN",
+        "width": 4,
+        "reason": "outside_certificate_language:[PARSE_ERROR] Unexpected char '\\x0c'",
+        "stage": "A6",
+        "cert_verified": null,
+        "ms": 0.146,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row09_valid_certified_equal_w64",
+      "mode": "allow_uncertified",
+      "width": 64,
+      "prove_exit_code": 0,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A6",
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "cert_sha256": "1876de9625c42ff1f6bf8ef189846121d1522bc66b5248cf9b9a31b8ed40dbbc",
+        "cert_verified": true,
+        "certified": true,
+        "ms": 0.67,
+        "cert_path": null
+      },
+      "batch_output": {
+        "qid": "row09_valid_certified_equal_w64",
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A6",
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "cert_sha256": "1876de9625c42ff1f6bf8ef189846121d1522bc66b5248cf9b9a31b8ed40dbbc",
+        "cert_verified": true,
+        "certified": true,
+        "ms": 0.522,
+        "cert_path": null
+      }
+    },
+    {
+      "row_id": "row10_valid_uncertified_equal_w64",
+      "mode": "allow_uncertified",
+      "width": 64,
+      "prove_exit_code": 0,
+      "batch_exit_code": 0,
+      "prove_output": {
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A4X",
+        "cert_type": "A4X_CONGRUENCE_ABSTRACTION+LINEAR_THM",
+        "cert_sha256": null,
+        "cert_verified": false,
+        "certified": false,
+        "ms": 3.802
+      },
+      "batch_output": {
+        "qid": "row10_valid_uncertified_equal_w64",
+        "verdict": "PROVED_EQUAL",
+        "width": 64,
+        "stage": "A4X",
+        "cert_type": "A4X_CONGRUENCE_ABSTRACTION+LINEAR_THM",
+        "cert_sha256": null,
+        "cert_verified": false,
+        "certified": false,
+        "ms": 0.285,
+        "cert_path": null
+      }
+    }
+  ]
+}

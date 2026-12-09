@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_opq_rshift_same",
+  "category": "R2-2A-SHL",
+  "description": "Rule1_syn opaque ((x >> 16) & 1) vs ((x >> 16) & 1) at w=4",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "obf": "((x >> 16) & 1)",
+  "out": "((x >> 16) & 1)"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "r2_2D_04",
+  "category": "R2-2D-CAP",
+  "description": "CATCH#4b CLI --width 10^19 (>2^53) exit 1 vs exit 2!",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "CLI_ERR(2)",
+  "expected_post_fix": "REJECT",
+  "width": "10000000000000000000",
+  "obf": "x",
+  "out": "x"
+}

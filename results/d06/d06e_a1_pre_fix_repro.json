@@ -1,0 +1,6247 @@
+{
+  "git_head": "dd0fce4d0d7faceb1a71789a3d9c5fd71ac7a4f5",
+  "git_dirty": false,
+  "elapsed_s": 29.79,
+  "tcb_sha256": {
+    "docs/CERTIFICATE_FORMAT.md": "3db3767cffc0b9eea799e85099e5664cb4f92389384b9351d6500898a04f5de8",
+    "tools/verify_cert_standalone.py": "d387291bcafb6a82a53e12e60810be5adb84dce80d87501d404702cbdaf74f71",
+    "tools/verify_cert_standalone.mjs": "934d1f30488453c054e860acc863f8a27103a3d9ec4b8ae63bfda0775b72df04"
+  },
+  "counts": {
+    "total_cases": 229,
+    "group1_part2_targeted": 204,
+    "group2_part2_followup_subdirs": 13,
+    "group3_part2_followup_loose": 12,
+    "file_backed_cases": 214,
+    "reconstructed_cases": 15,
+    "verdict_diff_count": 19,
+    "file_backed_mismatch_count": 0,
+    "reconstructed_mismatch_count": 0,
+    "total_record_mismatch_count": 0,
+    "nonequal_accepted_count": 0,
+    "crash_count": 0
+  },
+  "verdict_diff_ids": [
+    "2B_01",
+    "2B_02",
+    "2B_03",
+    "2B_05b",
+    "2D_04",
+    "2E_04",
+    "2E_28",
+    "F_2E_dup_4097",
+    "F_2E_dup_sci",
+    "F_2E_dup_15",
+    "F_2E_dup_float_batch",
+    "F_2E_dup_neg_4097",
+    "F_2B_r1s_zd",
+    "F_2B_r1s_zd3",
+    "F_2E_dup_batch_outer",
+    "F_2E_dup_batch_cj",
+    "F_2E_dup_100k_digits",
+    "F_pow_2x1024_4",
+    "F_pow_4x1025_2"
+  ],
+  "file_backed_mismatches": [],
+  "reconstructed_mismatches": [],
+  "nonequal_accepted_ids": [],
+  "crash_ids": [],
+  "results": [
+    {
+      "id": "2A_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 50.68
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.65
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 56.84
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.35
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_03",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^1 - 1]",
+        "crashed": false,
+        "ms": 54.4
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^1 - 1]",
+        "crashed": false,
+        "ms": 29.98
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_04",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 56.69
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 33.0
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_05",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^1 - 1]",
+        "crashed": false,
+        "ms": 50.35
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^1 - 1]",
+        "crashed": false,
+        "ms": 29.92
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_06",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 65.99
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 33.02
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_07",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^2 - 1]",
+        "crashed": false,
+        "ms": 68.17
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^2 - 1]",
+        "crashed": false,
+        "ms": 30.58
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_08",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 65.5
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 30.22
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_09",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 60.64
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 31.89
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_10",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 58.38
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.71
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_11",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 61.66
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 30.73
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_12",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 61.55
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 35.69
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_13",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 64.11
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 39.58
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_14",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 65.38
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 34.45
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_15",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 67.26
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 35.15
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_16",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 74.48
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 37.11
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_17",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 69.15
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 39.16
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_18",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 72.26
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 32.24
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_19",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 81.61
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 42.54
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_20",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 75.25
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 31.01
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_21",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 67.82
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 39.13
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_22",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Parse error: [INT_DIGITS] Decimal literal digit length 4932 exceeds 4096",
+        "crashed": false,
+        "ms": 68.23
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "[INT_DIGITS] Decimal literal length 4932 exceeds 4096",
+        "crashed": false,
+        "ms": 38.15
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_23",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Failed to parse JSON certificate: [INT_DIGITS] JSON integer digit count 4932 exceeds 4096",
+        "crashed": false,
+        "ms": 73.97
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "[INT_DIGITS] JSON integer digit count 4932 exceeds 4096",
+        "crashed": false,
+        "ms": 37.05
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_24",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "CONST_OVERFLOW",
+        "error": "Parse error: [CONST_OVERFLOW] Constant integer exceeds 16384 bits",
+        "crashed": false,
+        "ms": 68.96
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "CONST_OVERFLOW",
+        "error": "[CONST_OVERFLOW] Constant integer exceeds 16384 bits",
+        "crashed": false,
+        "ms": 36.47
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_25",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 62.93
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 34.34
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_26",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 61.09
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 33.47
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_27",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 57.15
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 32.38
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_28",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 61.4
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 28.65
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_29",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 58.65
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] Non-constant SHL shift amount",
+        "crashed": false,
+        "ms": 27.71
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_30",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] unknown variable",
+        "crashed": false,
+        "ms": 65.68
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] references undeclared variable 'y'",
+        "crashed": false,
+        "ms": 27.35
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_31",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] unknown variable",
+        "crashed": false,
+        "ms": 53.89
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] references undeclared variable 'y'",
+        "crashed": false,
+        "ms": 31.19
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_32",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "obf poly check failed: Non-polynomial operator LSHR",
+        "crashed": false,
+        "ms": 65.6
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Non-polynomial operator 'LSHR' in Rule 2",
+        "crashed": false,
+        "ms": 33.35
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_33",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 59.63
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 33.48
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_34",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 56.93
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 35.07
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_35",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 61.77
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 36.12
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_36",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 58.88
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 35.18
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_37",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unsupported exponent in '**': None",
+        "crashed": false,
+        "ms": 60.48
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unsupported exponent",
+        "crashed": false,
+        "ms": 37.67
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_38",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unsupported exponent in '**': None",
+        "crashed": false,
+        "ms": 65.68
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unsupported exponent",
+        "crashed": false,
+        "ms": 31.2
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_39",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly does not match independently expanded (obf)-(out)",
+        "crashed": false,
+        "ms": 67.29
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly length does not match true power-monomial term count",
+        "crashed": false,
+        "ms": 32.34
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_40",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unsupported exponent in '**': -1",
+        "crashed": false,
+        "ms": 70.4
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unsupported exponent",
+        "crashed": false,
+        "ms": 35.22
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_41",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 62.52
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.51
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_42",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4096 - 1]",
+        "crashed": false,
+        "ms": 58.5
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4096 - 1]",
+        "crashed": false,
+        "ms": 27.49
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_43",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 60.0
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.34
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_44",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "dag1 check failed: Unreachable orphan nodes present in cert_dag",
+        "crashed": false,
+        "ms": 53.48
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Orphan nodes detected in cert_dag",
+        "crashed": false,
+        "ms": 26.76
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_45",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "dag2 check failed: Unreachable orphan nodes present in cert_dag",
+        "crashed": false,
+        "ms": 56.93
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Orphan nodes detected in cert_dag",
+        "crashed": false,
+        "ms": 30.93
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_46_0",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST bad shift/width",
+        "crashed": false,
+        "ms": 50.07
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST derivation 5 shift invalid",
+        "crashed": false,
+        "ms": 30.79
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_46_neg1",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST bad shift/width",
+        "crashed": false,
+        "ms": 58.51
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST derivation 5 shift invalid",
+        "crashed": false,
+        "ms": 34.28
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_46_dw",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST bad shift/width",
+        "crashed": false,
+        "ms": 56.24
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST derivation 5 shift invalid",
+        "crashed": false,
+        "ms": 32.77
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_46_dw1",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST bad shift/width",
+        "crashed": false,
+        "ms": 55.01
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST derivation 5 shift invalid",
+        "crashed": false,
+        "ms": 30.51
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_46_2w",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST bad shift/width",
+        "crashed": false,
+        "ms": 53.68
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST derivation 5 shift invalid",
+        "crashed": false,
+        "ms": 33.88
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_47",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "node_proofs_1 failed: SHL node 2 shift_z mismatch",
+        "crashed": false,
+        "ms": 53.79
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL node 2 shift_z mismatch",
+        "crashed": false,
+        "ms": 33.79
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_48",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 52.62
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.81
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_49",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 59.88
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 36.11
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_50",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 54.56
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 28.19
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_51",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 53.29
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 31.04
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2A_52",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 58.9
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 27.61
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2049 exceeds 2048",
+        "crashed": false,
+        "ms": 54.78
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 28.15
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2049 exceeds 2048",
+        "crashed": false,
+        "ms": 54.98
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.32
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_03",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2049 exceeds 2048",
+        "crashed": false,
+        "ms": 54.98
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.93
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_04",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] unknown variable",
+        "crashed": false,
+        "ms": 52.12
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] references undeclared variable 'y'",
+        "crashed": false,
+        "ms": 28.59
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_05",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Embedded atom/derivation verification failed: atoms and derivations must be lists",
+        "crashed": false,
+        "ms": 57.73
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atoms must be an array",
+        "crashed": false,
+        "ms": 29.72
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_05b",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Rule 1 multiset monomial degree exceeds 2048",
+        "crashed": false,
+        "ms": 442.26
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 105.02
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_06",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 62.27
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.09
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_07",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2049 exceeds 2048",
+        "crashed": false,
+        "ms": 57.7
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2049 exceeds 2048",
+        "crashed": false,
+        "ms": 31.58
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_08",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] unknown variable",
+        "crashed": false,
+        "ms": 54.68
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] references undeclared variable 'y'",
+        "crashed": false,
+        "ms": 31.79
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_09",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] unknown variable",
+        "crashed": false,
+        "ms": 65.92
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] references undeclared variable 'y'",
+        "crashed": false,
+        "ms": 32.73
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_10",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 59.98
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 35.78
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_11",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 3072 exceeds 2048",
+        "crashed": false,
+        "ms": 56.86
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 3072 exceeds 2048",
+        "crashed": false,
+        "ms": 31.09
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_12",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 3072 exceeds 2048",
+        "crashed": false,
+        "ms": 58.77
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 3072 exceeds 2048",
+        "crashed": false,
+        "ms": 29.4
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_13",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 60.57
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.83
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_14",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unsupported exponent in '**': 1025",
+        "crashed": false,
+        "ms": 61.82
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unsupported exponent",
+        "crashed": false,
+        "ms": 28.2
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_15",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unsupported exponent in '**': 1025",
+        "crashed": false,
+        "ms": 52.82
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unsupported exponent",
+        "crashed": false,
+        "ms": 30.7
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_16",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 52.84
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.45
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_17",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 63.49
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.37
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_18",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] unknown variable",
+        "crashed": false,
+        "ms": 57.49
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] references undeclared variable 'z'",
+        "crashed": false,
+        "ms": 30.09
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_19",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly invalid exps",
+        "crashed": false,
+        "ms": 54.73
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] monomial_poly[0].exps[0] must be in [0, 2048]",
+        "crashed": false,
+        "ms": 28.95
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_20",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] monomial_poly exponent exceeds 2048",
+        "crashed": false,
+        "ms": 53.09
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] monomial_poly[0].exps[0] must be in [0, 2048]",
+        "crashed": false,
+        "ms": 32.25
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_21",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] monomial_poly exponent exceeds 2048",
+        "crashed": false,
+        "ms": 51.37
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] monomial_poly[0].exps[0] must be in [0, 2048]",
+        "crashed": false,
+        "ms": 29.52
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_22",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] ff_terms[0] exponent exceeds 2048",
+        "crashed": false,
+        "ms": 53.19
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] ff_terms[0].exps[0] must be in [0, 2048]",
+        "crashed": false,
+        "ms": 29.11
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_23",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly invalid exps",
+        "crashed": false,
+        "ms": 56.99
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly[0].exps length !== 1",
+        "crashed": false,
+        "ms": 32.42
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_24",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly does not match independently expanded (obf)-(out)",
+        "crashed": false,
+        "ms": 56.27
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly length does not match true power-monomial term count",
+        "crashed": false,
+        "ms": 27.93
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_25",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2049 exceeds 2048",
+        "crashed": false,
+        "ms": 62.02
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2049 exceeds 2048",
+        "crashed": false,
+        "ms": 28.92
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2B_26",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Rule 1 multiset monomial degree exceeds 2048",
+        "crashed": false,
+        "ms": 780.87
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "used_sigs_actual does not match minterm_basis declared_sigs",
+        "crashed": false,
+        "ms": 149.72
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST transition mismatch at layer 1",
+        "crashed": false,
+        "ms": 55.84
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST derivation 5 transition mismatch at layer 1",
+        "crashed": false,
+        "ms": 30.52
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST buf/qo out of bounds",
+        "crashed": false,
+        "ms": 51.76
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST buf must be >= 0",
+        "crashed": false,
+        "ms": 29.84
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_03",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] SHL_CONST qb out of bounds at layer 0",
+        "crashed": false,
+        "ms": 52.03
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "SHL_CONST qb out of range",
+        "crashed": false,
+        "ms": 28.59
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_04",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[3] CARRY_DET transition mismatch at layer 1",
+        "crashed": false,
+        "ms": 50.51
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "CARRY_DET derivation 3 transition mismatch at layer 1",
+        "crashed": false,
+        "ms": 33.09
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_05",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[3] CARRY_DET carry or qo out of range at layer 1",
+        "crashed": false,
+        "ms": 52.07
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "CARRY_DET carry out of range at layer 1",
+        "crashed": false,
+        "ms": 31.05
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_06",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly does not match independently expanded (obf)-(out)",
+        "crashed": false,
+        "ms": 52.69
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly length does not match true power-monomial term count",
+        "crashed": false,
+        "ms": 28.58
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_07",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly does not match independently expanded (obf)-(out)",
+        "crashed": false,
+        "ms": 53.91
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly length does not match true power-monomial term count",
+        "crashed": false,
+        "ms": 26.86
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_08",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 60.23
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.37
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_09",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 60.81
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 35.42
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_10",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "dag2 check failed: cert_dag structure does not match raw expression AST",
+        "crashed": false,
+        "ms": 65.39
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "cert_dag canonical AST does not match parsed expression",
+        "crashed": false,
+        "ms": 34.52
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_11",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly not strictly sorted",
+        "crashed": false,
+        "ms": 65.79
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly exps must be strictly lexicographically increasing",
+        "crashed": false,
+        "ms": 33.58
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_12",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly not strictly sorted",
+        "crashed": false,
+        "ms": 66.94
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly exps must be strictly lexicographically increasing",
+        "crashed": false,
+        "ms": 35.56
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_13",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 68.51
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 36.99
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2C_14",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "NODE_ID_RANGE",
+        "error": "dag1 check failed: [NODE_ID_RANGE] DAG node id 9007199254740992 outside [0, 1000000]",
+        "crashed": false,
+        "ms": 58.37
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "NODE_ID_RANGE",
+        "error": "[NODE_ID_RANGE] cert_dag node.id must be an integer in [0, 1000000]",
+        "crashed": false,
+        "ms": 31.01
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 66.56
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 33.39
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "WIDTH_LIMIT",
+        "error": "[WIDTH_LIMIT] Invalid width: 4097",
+        "crashed": false,
+        "ms": 50.29
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "WIDTH_LIMIT",
+        "error": "[WIDTH_LIMIT] width must be an integer in [1, 4096]",
+        "crashed": false,
+        "ms": 36.36
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_03",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "WIDTH_LIMIT",
+        "error": "[WIDTH_LIMIT] Invalid width: 0",
+        "crashed": false,
+        "ms": 58.43
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "WIDTH_LIMIT",
+        "error": "[WIDTH_LIMIT] width must be an integer in [1, 4096]",
+        "crashed": false,
+        "ms": 35.6
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_04",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "WIDTH_LIMIT",
+        "error": "[WIDTH_LIMIT] Invalid width: 10000000000000000000",
+        "crashed": false,
+        "ms": 68.57
+      },
+      "js": {
+        "rc": 2,
+        "verdict": "CLI_EXIT_2",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Usage:\n  node verify_cert_standalone.mjs --obf \"<expr1>\" --out \"<expr2>\" [--width <int, default 64>] --cert <path>\n  node verify_cert_standalone.mjs --batch-jsonl <path_or_dash>",
+        "crashed": false,
+        "ms": 32.69
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_05",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "WIDTH_LIMIT",
+        "error": "[WIDTH_LIMIT] Invalid width: 10000000000000000000",
+        "crashed": false,
+        "ms": 60.37
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Batch record 'width' must be an integer (integer out of safe range)",
+        "crashed": false,
+        "ms": 39.09
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_06",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] unknown variable",
+        "crashed": false,
+        "ms": 66.35
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "atom_expansions[0] references undeclared variable 'y'",
+        "crashed": false,
+        "ms": 44.39
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_07",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "STREAM_VARS",
+        "error": "[STREAM_VARS] Too many variables (26) for Rule 1 minterm basis",
+        "crashed": false,
+        "ms": 72.23
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "STREAM_VARS",
+        "error": "[STREAM_VARS] Too many variables for Rule 1 minterm basis",
+        "crashed": false,
+        "ms": 47.52
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_08",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "var_names ['v00', 'v01', 'v02', 'v03', 'v04', 'v05', 'v06', 'v07', 'v08', 'v09', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25'] != parsed vars ['x']",
+        "crashed": false,
+        "ms": 72.71
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "cert.var_names does not match expression variables",
+        "crashed": false,
+        "ms": 42.66
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_09",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 78.59
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 44.71
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_10",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Parse error: [INT_DIGITS] Decimal literal digit length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 89.29
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "[INT_DIGITS] Decimal literal length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 36.04
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_11",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 98.42
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 42.63
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_12",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Parse error: [INT_DIGITS] Hex literal digit length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 76.01
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "[INT_DIGITS] Hex literal length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 35.48
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_13",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Verifier exception: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit",
+        "crashed": false,
+        "ms": 68.4
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unsupported exponent",
+        "crashed": false,
+        "ms": 34.04
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_14",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly invalid coeff",
+        "crashed": false,
+        "ms": 81.3
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly[0].coeff must be in [1, mask]",
+        "crashed": false,
+        "ms": 48.71
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_15",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Failed to parse JSON certificate: [INT_DIGITS] JSON integer digit count 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 84.03
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "[INT_DIGITS] JSON integer digit count 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 32.6
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_16",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Parse error: [INT_DIGITS] Decimal literal digit length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 72.7
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "[INT_DIGITS] Decimal literal length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 40.1
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_17",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Parse error: [INT_DIGITS] Hex literal digit length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 73.97
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "[INT_DIGITS] Hex literal length 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 35.69
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_18",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 62.12
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 34.25
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_19",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "CONST_OVERFLOW",
+        "error": "Parse error: [CONST_OVERFLOW] Constant integer exceeds 16384 bits",
+        "crashed": false,
+        "ms": 67.32
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "CONST_OVERFLOW",
+        "error": "[CONST_OVERFLOW] Constant integer exceeds 16384 bits",
+        "crashed": false,
+        "ms": 33.89
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_20",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 60.57
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 32.91
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_21",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "no",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "CONST_OVERFLOW",
+        "error": "Parse error: [CONST_OVERFLOW] Constant integer exceeds 16384 bits",
+        "crashed": false,
+        "ms": 52.41
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "CONST_OVERFLOW",
+        "error": "[CONST_OVERFLOW] Constant integer exceeds 16384 bits",
+        "crashed": false,
+        "ms": 29.78
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_22",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 63.79
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.56
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_23",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 279.18
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 398.84
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_24",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 514.12
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 646.08
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_25",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 52.14
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 36.16
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_26",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "NODE_ID_RANGE",
+        "error": "dag1 check failed: [NODE_ID_RANGE] DAG root 1000001 outside [0, 1000000]",
+        "crashed": false,
+        "ms": 58.95
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "NODE_ID_RANGE",
+        "error": "[NODE_ID_RANGE] cert_dag.root must be an integer in [0, 1000000]",
+        "crashed": false,
+        "ms": 30.49
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2D_27",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "NODE_ID_RANGE",
+        "error": "dag1 check failed: [NODE_ID_RANGE] DAG root -1 outside [0, 1000000]",
+        "crashed": false,
+        "ms": 58.65
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "NODE_ID_RANGE",
+        "error": "[NODE_ID_RANGE] cert_dag.root must be an integer in [0, 1000000]",
+        "crashed": false,
+        "ms": 34.17
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 56.46
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.22
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Width mismatch",
+        "crashed": false,
+        "ms": 52.25
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "cert.width (8) does not match width (4)",
+        "crashed": false,
+        "ms": 30.63
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_03",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 54.79
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.02
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_04",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "Failed to parse JSON certificate: [JSON_FLOAT] Floating-point JSON token '4.0' is forbidden",
+        "crashed": false,
+        "ms": 52.61
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 26.65
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_05",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 53.73
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 27.5
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_06",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 48.06
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 27.26
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_07",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 51.82
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 25.37
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_08",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 50.53
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 26.13
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_09",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 48.87
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.4
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_10",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 65.1
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 37.13
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_11",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 61.66
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 32.28
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_12",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 62.34
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 40.0
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_13",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 63.04
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.12
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_14",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 62.7
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.44
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_15",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 63.3
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 32.74
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_16",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Extra data: line 1 column 113 (char 112)",
+        "crashed": false,
+        "ms": 60.16
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Unexpected non-whitespace character after JSON at position 112 (line 1 column 113)",
+        "crashed": false,
+        "ms": 30.02
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_17",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 67.6
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.56
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_18",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly invalid coeff",
+        "crashed": false,
+        "ms": 66.05
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly[0].coeff must be in [1, mask]",
+        "crashed": false,
+        "ms": 31.01
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_19",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 58.83
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 37.49
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_20",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly invalid coeff",
+        "crashed": false,
+        "ms": 65.6
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "monomial_poly[0].coeff must be in [1, mask]",
+        "crashed": false,
+        "ms": 33.25
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_21",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] UTF-8 BOM is forbidden",
+        "crashed": false,
+        "ms": 64.16
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Leading UTF-8 BOM is forbidden",
+        "crashed": false,
+        "ms": 32.46
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_22",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 61.42
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 35.06
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_22b",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] UTF-8 BOM is forbidden",
+        "crashed": false,
+        "ms": 55.74
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Leading UTF-8 BOM is forbidden",
+        "crashed": false,
+        "ms": 35.57
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_tab",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 53.92
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.89
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_lf",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 54.29
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 32.27
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_cr",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 59.0
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 32.03
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_vt",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unexpected char '\\x0b'",
+        "crashed": false,
+        "ms": 51.58
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected character in expression at position 1",
+        "crashed": false,
+        "ms": 30.65
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_ff",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unexpected char '\\x0c'",
+        "crashed": false,
+        "ms": 52.68
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected character in expression at position 1",
+        "crashed": false,
+        "ms": 34.15
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_nbsp",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unexpected char '\\xa0'",
+        "crashed": false,
+        "ms": 53.59
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected character in expression at position 1",
+        "crashed": false,
+        "ms": 25.02
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_zwnj",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unexpected char '\\u200c'",
+        "crashed": false,
+        "ms": 57.29
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected character in expression at position 1",
+        "crashed": false,
+        "ms": 27.09
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_zwsp",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unexpected char '\\u200b'",
+        "crashed": false,
+        "ms": 52.66
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected character in expression at position 1",
+        "crashed": false,
+        "ms": 27.18
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_ws_ideog",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Unexpected char '\\u3000'",
+        "crashed": false,
+        "ms": 49.13
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected character in expression at position 1",
+        "crashed": false,
+        "ms": 29.56
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_23",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Not a gzipped file (b'TR')",
+        "crashed": false,
+        "ms": 55.23
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "incorrect header check",
+        "crashed": false,
+        "ms": 28.61
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_24",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 49.71
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.76
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_25",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 53.53
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 32.56
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_26",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 60.01
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.4
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_27",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Extra data: line 1 column 113 (char 112)",
+        "crashed": false,
+        "ms": 58.87
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Unexpected non-whitespace character after JSON at position 112 (line 1 column 113)",
+        "crashed": false,
+        "ms": 34.99
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_28",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "BATCH:A,R",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Batch stream read error: Not a gzipped file (b'GA')",
+        "crashed": false,
+        "ms": 64.68
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Batch stream error: incorrect header check",
+        "crashed": false,
+        "ms": 33.62
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_29",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "BATCH:A,A",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 56.33
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "BATCH:A,A",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 34.62
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_30",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Compressed file ended before the end-of-stream marker was reached",
+        "crashed": false,
+        "ms": 61.25
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "unexpected end of file",
+        "crashed": false,
+        "ms": 33.5
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_31",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 133.39
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 761.95
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_32",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "BATCH:A,A",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 57.76
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "BATCH:A,A",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 35.57
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_33",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "BATCH_AMBIGUOUS_CERT",
+        "error": "[BATCH_AMBIGUOUS_CERT] Batch record cannot contain both 'cert' and 'cert_json'",
+        "crashed": false,
+        "ms": 57.48
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "BATCH_AMBIGUOUS_CERT",
+        "error": "[BATCH_AMBIGUOUS_CERT] Batch record cannot contain both 'cert' and 'cert_json'",
+        "crashed": false,
+        "ms": 35.29
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_34",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 2,
+        "verdict": "CLI_EXIT_2",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Usage:\n  python3 verify_cert_standalone.py --obf \"<expr1>\" --out \"<expr2>\" [--width <int, default 64>] --cert <path>\n  python3 verify_cert_standalone.py --batch-jsonl <path_or_dash>",
+        "crashed": false,
+        "ms": 52.46
+      },
+      "js": {
+        "rc": 2,
+        "verdict": "CLI_EXIT_2",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Usage:\n  node verify_cert_standalone.mjs --obf \"<expr1>\" --out \"<expr2>\" [--width <int, default 64>] --cert <path>\n  node verify_cert_standalone.mjs --batch-jsonl <path_or_dash>",
+        "crashed": false,
+        "ms": 29.6
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_35",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 2,
+        "verdict": "CLI_EXIT_2",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Usage:\n  python3 verify_cert_standalone.py --obf \"<expr1>\" --out \"<expr2>\" [--width <int, default 64>] --cert <path>\n  python3 verify_cert_standalone.py --batch-jsonl <path_or_dash>",
+        "crashed": false,
+        "ms": 59.71
+      },
+      "js": {
+        "rc": 2,
+        "verdict": "CLI_EXIT_2",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Usage:\n  node verify_cert_standalone.mjs --obf \"<expr1>\" --out \"<expr2>\" [--width <int, default 64>] --cert <path>\n  node verify_cert_standalone.mjs --batch-jsonl <path_or_dash>",
+        "crashed": false,
+        "ms": 30.79
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_36",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 52.9
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 28.73
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_37",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 55.13
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.25
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_38",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "var_names != parsed variables",
+        "crashed": false,
+        "ms": 63.89
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "cert.var_names does not match expression variables",
+        "crashed": false,
+        "ms": 31.72
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_39",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 55.62
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.4
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_40",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 57.83
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 25.46
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_41",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 2,
+        "verdict": "CLI_EXIT_2",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Usage:\n  python3 verify_cert_standalone.py --obf \"<expr1>\" --out \"<expr2>\" [--width <int, default 64>] --cert <path>\n  python3 verify_cert_standalone.py --batch-jsonl <path_or_dash>",
+        "crashed": false,
+        "ms": 52.86
+      },
+      "js": {
+        "rc": 2,
+        "verdict": "CLI_EXIT_2",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Usage:\n  node verify_cert_standalone.mjs --obf \"<expr1>\" --out \"<expr2>\" [--width <int, default 64>] --cert <path>\n  node verify_cert_standalone.mjs --batch-jsonl <path_or_dash>",
+        "crashed": false,
+        "ms": 36.94
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_42",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Empty expression",
+        "crashed": false,
+        "ms": 60.07
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Empty expression",
+        "crashed": false,
+        "ms": 25.97
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_43",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "cli_flags",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Certificate file does not exist: /tmp/definitely_nonexistent_cert_r2_999.json",
+        "crashed": false,
+        "ms": 60.67
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "ENOENT: no such file or directory, open '/tmp/definitely_nonexistent_cert_r2_999.json'",
+        "crashed": false,
+        "ms": 27.8
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_44",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 56.81
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 26.76
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_45",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Expected operator or ')', got '_000'",
+        "crashed": false,
+        "ms": 56.87
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected token '_000' when expecting binary operator or ')'",
+        "crashed": false,
+        "ms": 31.24
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_46",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Expected operator or ')', got 'b101'",
+        "crashed": false,
+        "ms": 65.56
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected token 'b101' when expecting binary operator or ')'",
+        "crashed": false,
+        "ms": 34.79
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_47",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "Parse error: [PARSE_ERROR] Expected operator or ')', got 'o10'",
+        "crashed": false,
+        "ms": 61.44
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "PARSE_ERROR",
+        "error": "[PARSE_ERROR] Unexpected token 'o10' when expecting binary operator or ')'",
+        "crashed": false,
+        "ms": 33.39
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_48",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 61.75
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 35.37
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_49",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 66.71
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 42.48
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_50",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 73.13
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 44.82
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_51",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Certificate payload must be a JSON object",
+        "crashed": false,
+        "ms": 63.24
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Maximum call stack size exceeded",
+        "crashed": false,
+        "ms": 30.07
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_52",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Unsupported or uncertified cert_type: None",
+        "crashed": false,
+        "ms": 62.4
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Maximum call stack size exceeded",
+        "crashed": false,
+        "ms": 40.13
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2E_53",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 73.02
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 43.89
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_00",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xca in position 2: invalid continuation byte",
+        "crashed": false,
+        "ms": 69.13
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 33.69
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0x9c in position 0: invalid start byte",
+        "crashed": false,
+        "ms": 60.0
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 30.15
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xdd in position 1: invalid continuation byte",
+        "crashed": false,
+        "ms": 68.45
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 32.43
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_03",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0x9f in position 1: invalid start byte",
+        "crashed": false,
+        "ms": 63.71
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 32.55
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_04",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xbe in position 1: invalid start byte",
+        "crashed": false,
+        "ms": 59.84
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 31.73
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_05",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0x94 in position 0: invalid start byte",
+        "crashed": false,
+        "ms": 62.1
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 35.26
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_06",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xfa in position 3: invalid start byte",
+        "crashed": false,
+        "ms": 64.44
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 36.19
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_07",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xc9 in position 3: invalid continuation byte",
+        "crashed": false,
+        "ms": 62.77
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 28.51
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_08",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xb6 in position 0: invalid start byte",
+        "crashed": false,
+        "ms": 59.08
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 27.37
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_rand_09",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xeb in position 0: invalid continuation byte",
+        "crashed": false,
+        "ms": 62.5
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 28.73
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_gz_00",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Compressed file ended before the end-of-stream marker was reached",
+        "crashed": false,
+        "ms": 55.73
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "unknown header flags set",
+        "crashed": false,
+        "ms": 31.97
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_gz_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Compressed file ended before the end-of-stream marker was reached",
+        "crashed": false,
+        "ms": 55.78
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "unknown header flags set",
+        "crashed": false,
+        "ms": 28.66
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_gz_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Compressed file ended before the end-of-stream marker was reached",
+        "crashed": false,
+        "ms": 55.37
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "unknown header flags set",
+        "crashed": false,
+        "ms": 29.87
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_gz_03",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Compressed file ended before the end-of-stream marker was reached",
+        "crashed": false,
+        "ms": 56.99
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "unknown header flags set",
+        "crashed": false,
+        "ms": 33.2
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_gz_04",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Failed to parse JSON certificate: Compressed file ended before the end-of-stream marker was reached",
+        "crashed": false,
+        "ms": 52.06
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "unexpected end of file",
+        "crashed": false,
+        "ms": 27.93
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_utf8_01",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xff in position 54: invalid start byte",
+        "crashed": false,
+        "ms": 55.65
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 31.98
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "2F_utf8_02",
+      "group": "part2_targeted",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "Failed to parse JSON certificate: [UTF8_INVALID] Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xc0 in position 84: invalid start byte",
+        "crashed": false,
+        "ms": 62.11
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UTF8_INVALID",
+        "error": "[UTF8_INVALID] Invalid UTF-8 byte sequence: The encoded data was not valid for encoding utf-8",
+        "crashed": false,
+        "ms": 27.06
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_4097",
+      "subdir": "2E_dup_4097",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Failed to parse JSON certificate: [INT_DIGITS] JSON integer digit count 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 55.39
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.38
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_sci",
+      "subdir": "2E_dup_sci",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "Failed to parse JSON certificate: [JSON_FLOAT] Floating-point JSON token '1e2' is forbidden",
+        "crashed": false,
+        "ms": 57.91
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 28.13
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_15",
+      "subdir": "2E_dup_15",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "Failed to parse JSON certificate: [JSON_FLOAT] Floating-point JSON token '1.5' is forbidden",
+        "crashed": false,
+        "ms": 52.72
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.05
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_float_batch",
+      "subdir": "2E_dup_float_batch",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "Failed to parse JSON certificate: [JSON_FLOAT] Floating-point JSON token '4.0' is forbidden",
+        "crashed": false,
+        "ms": 53.95
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 29.33
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_float_rev",
+      "subdir": "2E_dup_float_rev",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "Failed to parse JSON certificate: [JSON_FLOAT] Floating-point JSON token '4.0' is forbidden",
+        "crashed": false,
+        "ms": 54.46
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "[JSON_FLOAT] Floating-point JSON number token is forbidden",
+        "crashed": false,
+        "ms": 30.78
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_neg_4097",
+      "subdir": "2E_dup_neg_4097",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Failed to parse JSON certificate: [INT_DIGITS] JSON integer digit count 4097 exceeds 4096",
+        "crashed": false,
+        "ms": 56.85
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 28.54
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2B_r1s_zd",
+      "subdir": "2B_r1s_zd",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Rule 1 multiset monomial degree exceeds 2048",
+        "crashed": false,
+        "ms": 451.8
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 91.66
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2B_r1s_zd3",
+      "subdir": "2B_r1s_zd3",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Rule 1 multiset monomial degree exceeds 2048",
+        "crashed": false,
+        "ms": 683.37
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 158.23
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_POLY_CAP_add",
+      "subdir": "POLY_CAP_add",
+      "group": "part2_followup_subdir",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 415.23
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 667.52
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_POLY_CAP_add2",
+      "subdir": "POLY_CAP_add2",
+      "group": "part2_followup_subdir",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 938.89
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 1232.95
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_POLY_CAP_mul",
+      "subdir": "POLY_CAP_mul",
+      "group": "part2_followup_subdir",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "POLY_CAP",
+        "error": "[POLY_CAP] Rule 2 polynomial term cap (200000) exceeded",
+        "crashed": false,
+        "ms": 221.4
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "POLY_CAP",
+        "error": "[POLY_CAP] Polynomial term cap (200000) exceeded in ep_mul",
+        "crashed": false,
+        "ms": 202.19
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2A_48_real",
+      "subdir": "2A_48_real",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 55.84
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 40.06
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2C_13_real",
+      "subdir": "2C_13_real",
+      "group": "part2_followup_subdir",
+      "reconstructed": false,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Atom/derivation check failed: deriv[5] CARRY_DET input state out of range",
+        "crashed": false,
+        "ms": 65.7
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "CARRY_DET qt element invalid",
+        "crashed": false,
+        "ms": 33.05
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2A_48_subdag",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "simplified_subtrees[0] subdag mismatch: Unreachable orphan nodes present in cert_dag",
+        "crashed": false,
+        "ms": 61.34
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Orphan nodes detected in cert_dag",
+        "crashed": false,
+        "ms": 37.69
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_batch_outer",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "[JSON_FLOAT] Floating-point JSON token '4.0' is forbidden",
+        "crashed": false,
+        "ms": 62.23
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 36.76
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_batch_cj",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "batch",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "JSON_FLOAT",
+        "error": "[JSON_FLOAT] Floating-point JSON token '4.0' is forbidden",
+        "crashed": false,
+        "ms": 67.79
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 36.06
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_2E_dup_100k_digits",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "INT_DIGITS",
+        "error": "Failed to parse JSON certificate: [INT_DIGITS] JSON integer digit count 100000 exceeds 4096",
+        "crashed": false,
+        "ms": 62.58
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 33.65
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_pow_2x1024_4",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 4096 exceeds 2048",
+        "crashed": false,
+        "ms": 56.32
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 36.42
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_pow_4x1025_2",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "EXP_LIMIT",
+        "error": "[EXP_LIMIT] Monomial exponent 2050 exceeds 2048",
+        "crashed": false,
+        "ms": 56.4
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 31.03
+      },
+      "verdict_diff": true,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_pow0_bad_shl",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 56.95
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "SHIFT_RANGE",
+        "error": "[SHIFT_RANGE] SHL shift count out of range [0, 2^4 - 1]",
+        "crashed": false,
+        "ms": 32.96
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_pow0_rshift",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 53.91
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 30.3
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_opq_rshift_same",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 50.3
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 34.92
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_opq_rshift_diff",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "out expansion failed: Opaque bitwise subtree not declared in opaque_atoms",
+        "crashed": false,
+        "ms": 52.27
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Undeclared opaque bitwise subtree in out",
+        "crashed": false,
+        "ms": 24.61
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_opq_udiv_same",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 53.83
+      },
+      "js": {
+        "rc": 0,
+        "verdict": "ACCEPT",
+        "simple_verdict": "ACCEPT",
+        "tag": null,
+        "error": null,
+        "crashed": false,
+        "ms": 27.47
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    },
+    {
+      "id": "F_opq_udiv_diff",
+      "group": "part2_followup_loose",
+      "reconstructed": true,
+      "mode": "single",
+      "pair_equal": "yes",
+      "py": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "out expansion failed: Opaque bitwise subtree not declared in opaque_atoms",
+        "crashed": false,
+        "ms": 53.54
+      },
+      "js": {
+        "rc": 1,
+        "verdict": "REJECT",
+        "simple_verdict": "REJECT",
+        "tag": "UNTAGGED",
+        "error": "Undeclared opaque bitwise subtree in out",
+        "crashed": false,
+        "ms": 27.3
+      },
+      "verdict_diff": false,
+      "matches_recorded": true
+    }
+  ]
+}

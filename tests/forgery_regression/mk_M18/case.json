@@ -1,0 +1,12 @@
+{
+  "id": "mk_M18",
+  "category": "MK-C4-PotentialRecurrence",
+  "target_mutation": "M18",
+  "description": "Non-equal pair x vs 0 at w=2 violating potential layer recurrence.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "0"
+}

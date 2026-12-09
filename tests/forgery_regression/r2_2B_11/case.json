@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_11",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 fast pow (x**3)**1024 = 3072 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "(x ** 3) ** 1024",
+  "out": "(x ** 3) ** 1024"
+}

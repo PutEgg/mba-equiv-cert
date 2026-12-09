@@ -1,0 +1,19 @@
+{
+  "section": "Manifest_Dataset_License_Summary",
+  "provenance": {
+    "git_head": "1cd72dc8c6df497412fa72dc572b0d3381ae5909",
+    "git_dirty": false,
+    "generated_at_utc": "2026-12-07T02:08:31+00:00"
+  },
+  "manifest_path": "data/third_party/MANIFEST.json",
+  "total_datasets": 55,
+  "permissive_redistributable_datasets": 2,
+  "non_permissive_datasets": 53,
+  "datasets_by_effective_license": {
+    "AGPL-3.0-only": 1,
+    "COMMERCIAL_UNKNOWN": 1,
+    "GPL-3.0-only": 49,
+    "MIT": 2,
+    "UNSPECIFIED": 2
+  }
+}

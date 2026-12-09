@@ -1,0 +1,1 @@
+{"cert_type": "RULE1_ATOM_SIMP_MINTERM_POLY", "version": 1, "width": 4, "var_names": ["x"], "symbolic_atoms": [], "opaque_atoms": [], "minterm_basis": [], "expanded_poly": [], "sub_dag": {"nodes": [], "root": 0}}

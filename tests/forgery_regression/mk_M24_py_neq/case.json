@@ -1,0 +1,12 @@
+{
+  "id": "mk_M24_py_neq",
+  "category": "MK-C2-Rule1SubtreeResultIdNeq",
+  "target_mutation": "M24",
+  "description": "Non-equal pair (((x ^ y) + 2 * (x & y) - x - y) | x) * z vs y * z at w=4 pointing result_atom_id to VAR(y).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(((x ^ y) + 2 * (x & y) - x - y) | x) * z",
+  "out": "y * z"
+}

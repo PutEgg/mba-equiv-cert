@@ -1,0 +1,11 @@
+{
+  "id": "5_10",
+  "category": "5-Rule1",
+  "description": "Unused entry in Rule1_atom_simp symbolic_atoms.",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x * ((y + 1) & z) - x * ((1 + y) & z)",
+  "out": "0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_26",
+  "category": "R2-2E-GZIP",
+  "description": "CATCH#3d single .json.gz concatenated 2 members (valid + trailing space)!",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

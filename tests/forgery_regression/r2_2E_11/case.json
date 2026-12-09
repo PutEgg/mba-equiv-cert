@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_11",
+  "category": "R2-2E-JSON",
+  "description": "__proto__ as var name in Rule1_syn",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "__proto__ * (constructor ^ toString) + 2 * __proto__ * (constructor & toString)",
+  "out": "__proto__ * (constructor + toString)"
+}

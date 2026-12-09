@@ -1,0 +1,305 @@
+{
+  "provenance": {
+    "git_head": "11f18d76ff328ebeb4534a23baf2618cb59bcf15",
+    "git_dirty": false,
+    "seed": 20261207,
+    "generation_elapsed_s": 10.48,
+    "total_elapsed_s": 66.88,
+    "generated_at_utc": "2026-12-07T18:12:14+00:00",
+    "spec_sha256": "3db3767cffc0b9eea799e85099e5664cb4f92389384b9351d6500898a04f5de8",
+    "py_tcb_sha256": "d387291bcafb6a82a53e12e60810be5adb84dce80d87501d404702cbdaf74f71",
+    "mjs_tcb_sha256": "934d1f30488453c054e860acc863f8a27103a3d9ec4b8ae63bfda0775b72df04",
+    "script_sha256": "ab1379f4f90f85ee8feea7dacfed178e8e26e9e7529dd9c5f00efd0abbee74e7"
+  },
+  "post_fix_evaluation": {
+    "elapsed_s": 27.95,
+    "total_cases": 105000,
+    "by_source_total": {
+      "mutated_certificate_field": 35000,
+      "mutated_expression": 35000,
+      "prover_certified": 35000
+    },
+    "by_source_python_accepted": {
+      "mutated_certificate_field": 33,
+      "prover_certified": 32601
+    },
+    "by_source_nodejs_accepted": {
+      "mutated_certificate_field": 33,
+      "prover_certified": 32601
+    },
+    "by_source_either_accepted": {
+      "mutated_certificate_field": 33,
+      "prover_certified": 32601
+    },
+    "accepted_by_cert_type": {
+      "A6_CARRY_AUTOMATON_POTENTIAL": 13774,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 5364,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 9649,
+      "RULE2_FALLING_FACTORIAL": 3847
+    },
+    "by_width_total": {
+      "1": 25983,
+      "2": 26436,
+      "3": 26304,
+      "4": 26277
+    },
+    "python_accepted_total": 32634,
+    "nodejs_accepted_total": 32634,
+    "either_accepted_total": 32634,
+    "exhaustive_oracle_pairs_checked": 32634,
+    "exhaustive_truth_table_points_evaluated": 1626821,
+    "python_crash_count": 0,
+    "nodejs_crash_count": 0,
+    "divergence_count": 0,
+    "divergence_samples": [],
+    "accepted_nonequal_forgery_count": 0,
+    "forgery_samples": []
+  },
+  "all_checks_passed": true,
+  "pre_fix_same_seed_discovery": {
+    "elapsed_s": 28.43,
+    "total_cases": 105000,
+    "by_source_total": {
+      "mutated_certificate_field": 35000,
+      "mutated_expression": 35000,
+      "prover_certified": 35000
+    },
+    "by_source_python_accepted": {
+      "mutated_certificate_field": 38,
+      "mutated_expression": 2145,
+      "prover_certified": 35000
+    },
+    "by_source_nodejs_accepted": {
+      "mutated_certificate_field": 38,
+      "mutated_expression": 2145,
+      "prover_certified": 35000
+    },
+    "by_source_either_accepted": {
+      "mutated_certificate_field": 38,
+      "mutated_expression": 2145,
+      "prover_certified": 35000
+    },
+    "accepted_by_cert_type": {
+      "A6_CARRY_AUTOMATON_POTENTIAL": 16024,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 6025,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 10875,
+      "RULE2_FALLING_FACTORIAL": 4259
+    },
+    "by_width_total": {
+      "1": 25983,
+      "2": 26436,
+      "3": 26304,
+      "4": 26277
+    },
+    "python_accepted_total": 37183,
+    "nodejs_accepted_total": 37183,
+    "either_accepted_total": 37183,
+    "exhaustive_oracle_pairs_checked": 37183,
+    "exhaustive_truth_table_points_evaluated": 1649032,
+    "python_crash_count": 0,
+    "nodejs_crash_count": 0,
+    "divergence_count": 0,
+    "divergence_samples": [],
+    "accepted_nonequal_forgery_count": 3752,
+    "forgery_samples": [
+      {
+        "id": "c0_s1_3",
+        "source": "prover_certified",
+        "width": 2,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(x << (0xa - 2))",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 1
+        }
+      },
+      {
+        "id": "c0_s1_5",
+        "source": "prover_certified",
+        "width": 2,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(((~y) ** (0 + 0)) << (1 << 0x2))",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "y": 0
+        }
+      },
+      {
+        "id": "c0_s1_17",
+        "source": "prover_certified",
+        "width": 4,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(3 << 35)",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {}
+      },
+      {
+        "id": "c0_s1_33",
+        "source": "prover_certified",
+        "width": 2,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(((~y) & (-x)) << ((1 << 1) + (8 - 1)))",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "id": "c0_s1_80",
+        "source": "prover_certified",
+        "width": 1,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "((x ** ((1 + 1) - 1)) + (((x + 4) ^ 0x0) << (1 << 1)))",
+        "out": "(x ** ((1 + 1) - 1))",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 1
+        }
+      },
+      {
+        "id": "c0_s1_105",
+        "source": "prover_certified",
+        "width": 1,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "((~z) + (y << (0 + 0x2)))",
+        "out": "(~z)",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "y": 1,
+          "z": 0
+        }
+      },
+      {
+        "id": "c0_s1_112",
+        "source": "prover_certified",
+        "width": 3,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(x << ((1 << 3) + (11 - 1)))",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 1
+        }
+      },
+      {
+        "id": "c0_s1_115",
+        "source": "prover_certified",
+        "width": 1,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(((~y) ** ((1 + 1) - 1)) << 0x4)",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "y": 0
+        }
+      },
+      {
+        "id": "c0_s1_194",
+        "source": "prover_certified",
+        "width": 4,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "((x - (-y)) << (14 + 5))",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      {
+        "id": "c0_s1_201",
+        "source": "prover_certified",
+        "width": 3,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(z + ((y - 0) << (2 + 6)))",
+        "out": "z",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "y": 1,
+          "z": 0
+        }
+      },
+      {
+        "id": "c0_s1_204",
+        "source": "prover_certified",
+        "width": 2,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "((-0x5) << ((4 + 2) - 1))",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {}
+      },
+      {
+        "id": "c0_s1_284",
+        "source": "prover_certified",
+        "width": 2,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "((x | y) << 0x5)",
+        "out": "0",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      {
+        "id": "c0_s1_344",
+        "source": "prover_certified",
+        "width": 1,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "((-1) + (1 << 2))",
+        "out": "((((-0x1) ** ((1 + 2) - 1)) ** ((1 + 2) - 1)) ** (2 + 0))",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {}
+      },
+      {
+        "id": "c0_s1_354",
+        "source": "prover_certified",
+        "width": 3,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "((~x) + ((9 + y) << 0x9))",
+        "out": "(~x)",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "c0_s1_365",
+        "source": "prover_certified",
+        "width": 1,
+        "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+        "obf": "(((-x) ** (0 + 0)) + (3 << ((1 + 4) - 1)))",
+        "out": "((-x) ** (0 + 0))",
+        "py": "ACCEPT",
+        "mjs": "ACCEPT",
+        "counterexample": {
+          "x": 0
+        }
+      }
+    ],
+    "pre_fix_commit": "1e240cd44033f73a7286d3819bf68604e2e20b53",
+    "pre_fix_py_sha256": "ac8f6050637d016ea776bba60800a804aacc712bd7623ad418af8d4ecd1e9a1b",
+    "pre_fix_mjs_sha256": "609302dcf5395f754207018385114e9c1cebcfbaef83c623d14464e4e4469125"
+  }
+}

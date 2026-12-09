@@ -1,0 +1,11 @@
+{
+  "id": "2_20",
+  "category": "2-Parsing",
+  "description": "x**0 drops VAR node but retains 'x' in var_names.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x**0",
+  "out": "1"
+}

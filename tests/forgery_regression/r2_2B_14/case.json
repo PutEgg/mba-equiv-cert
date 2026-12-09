@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_14",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 single ** exp=1025 REJECT (MAX_POW_EXP=1024)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x ** 1025",
+  "out": "x ** 1025"
+}

@@ -1,0 +1,185 @@
+{
+  "file": "results/hardsets_v1/real_samba_tigress_c.jsonl",
+  "sha256": "edcb1d4cdd958cdb5495617501e01f56eee19775ffe70a9cc06cba6e47d04d36",
+  "n_rows": 172,
+  "git_head": "fc229dcec9a7bab7c81a71e62e45314d130acf51",
+  "git_head_short": "fc229dc",
+  "git_dirty": false,
+  "started_at_utc": "2026-12-02T13:28:45Z",
+  "finished_at_utc": "2026-12-02T13:32:10Z",
+  "frozen_shas": {
+    "src/symbolic_v3_engine.py": "c6ba88f4bfde16b6d62da71d75b9f4aed85e88decac83cf49240003405cb033e",
+    "src/proof_cert.py": "febdc2387b6ee730531a62c289d016cd6e80db6b9b898d56faac1262be6df43f",
+    "src/proof_chain.py": "94948d35cd93be39bd9efb21a83d898223be1a6032408fef60953dbac9a8e839",
+    "src/expr_tags.py": "ad87ea1b26ecd62f5fbb89cc696395f80c1d02c8302435e630168536ee1161d2",
+    "src/verifiers_v1.py": "c70111fa9694a1a8001505b19640c768219970f9501f001817610656327c3163",
+    "tools/cobra_batch.cpp": "50d9dfabeb479cb02baccab7a19ba24e63ca753e1f25bf28b9cd2b027294f06c"
+  },
+  "dataset": "real_samba_tigress_c",
+  "source_url": "local:benchmarks/third_party/SaMBA/benchmark/mba_obf (ASIA CCS 2026 SaMBA artifact)",
+  "commit_or_version": "Tigress 4.0.11 / GCC 15.1.0 (mba_small vs ident_001)",
+  "license": "SaMBA artifact repository license",
+  "input_jsonl_sha256": "efa173f89ba396f76786458805782ea9e41c311a0731d11d1dd798049e7f5a5a",
+  "n_input_expressions": 43,
+  "verifiers": [
+    "z3",
+    "z3_intblast",
+    "bitwuzla",
+    "cvc5",
+    "cvc5_iand",
+    "proofcert_nosmt",
+    "proofcert_full"
+  ],
+  "timeout_ms": 10000,
+  "host_load_start": {
+    "utc": "2026-12-02T13:28:45Z",
+    "phase": "real_samba_tigress_c_start",
+    "loadavg_1m": 0.56,
+    "loadavg_5m": 5.43,
+    "loadavg_15m": 8.34,
+    "nproc": 28
+  },
+  "host_load_end": {
+    "utc": "2026-12-02T13:32:10Z",
+    "phase": "real_samba_tigress_c_end",
+    "loadavg_1m": 8.19,
+    "loadavg_5m": 7.31,
+    "loadavg_15m": 8.53,
+    "nproc": 28
+  },
+  "verify_stats": {
+    "n_pairs": 85,
+    "verifiers": [
+      "z3",
+      "z3_intblast",
+      "bitwuzla",
+      "cvc5",
+      "cvc5_iand",
+      "proofcert_nosmt",
+      "proofcert_full"
+    ],
+    "timeout_ms": 10000,
+    "workers": 10,
+    "parent_hard_kill_enforced": true,
+    "per_pair_streaming_flush": true,
+    "parent_hard_kill_counts": {
+      "z3": 0,
+      "z3_intblast": 36,
+      "bitwuzla": 0,
+      "cvc5": 0,
+      "cvc5_iand": 42,
+      "proofcert_nosmt": 0,
+      "proofcert_full": 0
+    },
+    "wall_seconds": 181.67,
+    "host_load_samples": [
+      {
+        "utc": "2026-12-02T13:29:09Z",
+        "phase": "start",
+        "loadavg_1m": 3.05,
+        "loadavg_5m": 5.65,
+        "loadavg_15m": 8.33,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:29:35Z",
+        "phase": "mid_8",
+        "loadavg_1m": 5.49,
+        "loadavg_5m": 6.02,
+        "loadavg_15m": 8.38,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:29:53Z",
+        "phase": "mid_16",
+        "loadavg_1m": 6.77,
+        "loadavg_5m": 6.28,
+        "loadavg_15m": 8.42,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:30:09Z",
+        "phase": "mid_24",
+        "loadavg_1m": 7.49,
+        "loadavg_5m": 6.46,
+        "loadavg_15m": 8.44,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:30:17Z",
+        "phase": "mid_32",
+        "loadavg_1m": 7.87,
+        "loadavg_5m": 6.58,
+        "loadavg_15m": 8.46,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:30:38Z",
+        "phase": "mid_40",
+        "loadavg_1m": 8.48,
+        "loadavg_5m": 6.8,
+        "loadavg_15m": 8.49,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:30:56Z",
+        "phase": "mid_48",
+        "loadavg_1m": 8.91,
+        "loadavg_5m": 7.01,
+        "loadavg_15m": 8.53,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:31:13Z",
+        "phase": "mid_56",
+        "loadavg_1m": 9.15,
+        "loadavg_5m": 7.15,
+        "loadavg_15m": 8.55,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:31:25Z",
+        "phase": "mid_64",
+        "loadavg_1m": 9.28,
+        "loadavg_5m": 7.25,
+        "loadavg_15m": 8.57,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:31:44Z",
+        "phase": "mid_72",
+        "loadavg_1m": 9.49,
+        "loadavg_5m": 7.43,
+        "loadavg_15m": 8.6,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:31:55Z",
+        "phase": "mid_80",
+        "loadavg_1m": 9.41,
+        "loadavg_5m": 7.48,
+        "loadavg_15m": 8.6,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:32:10Z",
+        "phase": "mid_85",
+        "loadavg_1m": 8.19,
+        "loadavg_5m": 7.31,
+        "loadavg_15m": 8.53,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:32:10Z",
+        "phase": "end",
+        "loadavg_1m": 8.19,
+        "loadavg_5m": 7.31,
+        "loadavg_15m": 8.53,
+        "nproc": 28
+      }
+    ],
+    "n_total_parseable_tool_outputs": 126,
+    "n_unique_parsed_dag_pairs_verified": 85,
+    "dedup_exact_parsed_dag_pairs": true
+  }
+}

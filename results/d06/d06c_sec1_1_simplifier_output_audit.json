@@ -1,0 +1,313 @@
+{
+  "section": "Simplifier_Output_Audit_Suites_A_and_B",
+  "provenance": {
+    "git_head": "f0f2491fd3fe77667c3452e09869e81b267d33c4",
+    "git_dirty": false,
+    "generated_at_utc": "2026-12-07T02:01:06+00:00"
+  },
+  "baseline_config_definitions": {
+    "seven_baseline_configs": {
+      "names": [
+        "z3",
+        "z3_intblast",
+        "bitwuzla",
+        "cvc5",
+        "cvc5_iand",
+        "proofcert_nosmt",
+        "proofcert_full"
+      ],
+      "description": "Five 10-second SMT solver configurations (z3, z3_intblast, bitwuzla, cvc5, cvc5_iand) plus two configurations of the earlier uncertified prototype checker (proofcert_nosmt without SMT, and proofcert_full with up to two Bitwuzla fallback calls within 10 s); no ROBDD configuration is included."
+    },
+    "five_smt_configs": {
+      "names": [
+        "z3",
+        "z3_intblast",
+        "bitwuzla",
+        "cvc5",
+        "cvc5_iand"
+      ],
+      "description": "Five 10-second SMT solver configurations only (z3, z3_intblast, bitwuzla, cvc5, cvc5_iand)."
+    }
+  },
+  "combined_suite_a_dedup_plus_b1": {
+    "n_rows": 23937,
+    "certified_proved": 21016,
+    "certified_proved_pct": 87.8,
+    "uncertified_only_proved": 1548,
+    "uncertified_only_proved_pct": 6.47,
+    "total_proved": 22564,
+    "total_proved_pct": 94.26,
+    "refuted": 1,
+    "refuted_qids": [
+      "qsynth_ea_full:232:gamba"
+    ],
+    "undecided": 1372,
+    "undecided_pct": 5.73,
+    "seven_baseline_configs": {
+      "configs": [
+        "z3",
+        "z3_intblast",
+        "bitwuzla",
+        "cvc5",
+        "cvc5_iand",
+        "proofcert_nosmt",
+        "proofcert_full"
+      ],
+      "undecided_proved_by_at_least_one": 1147,
+      "undecided_by_all_methods": 225
+    },
+    "five_smt_configs": {
+      "configs": [
+        "z3",
+        "z3_intblast",
+        "bitwuzla",
+        "cvc5",
+        "cvc5_iand"
+      ],
+      "undecided_proved_by_at_least_one": 551,
+      "undecided_by_all_methods": 821
+    },
+    "baseline_refutations_count": 1,
+    "baseline_refutations": [
+      {
+        "qid": "qsynth_ea_full:232:gamba",
+        "our_verdict": "REFUTED",
+        "refuting_configs": [
+          "z3",
+          "bitwuzla",
+          "cvc5",
+          "proofcert_nosmt",
+          "proofcert_full"
+        ],
+        "refuting_configs_count": 5
+      }
+    ]
+  },
+  "slices": {
+    "suite_a_dedup_ok": {
+      "n_rows": 11926,
+      "certified_proved": 10477,
+      "certified_proved_pct": 87.85,
+      "uncertified_only_proved": 976,
+      "uncertified_only_proved_pct": 8.18,
+      "total_proved": 11453,
+      "total_proved_pct": 96.03,
+      "refuted": 0,
+      "refuted_qids": [],
+      "undecided": 473,
+      "undecided_pct": 3.97,
+      "seven_baseline_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand",
+          "proofcert_nosmt",
+          "proofcert_full"
+        ],
+        "undecided_proved_by_at_least_one": 402,
+        "undecided_by_all_methods": 71
+      },
+      "five_smt_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand"
+        ],
+        "undecided_proved_by_at_least_one": 186,
+        "undecided_by_all_methods": 287
+      },
+      "baseline_refutations_count": 0,
+      "baseline_refutations": []
+    },
+    "suite_a_pre_dedup_ok": {
+      "n_rows": 12492,
+      "certified_proved": 11027,
+      "certified_proved_pct": 88.27,
+      "uncertified_only_proved": 991,
+      "uncertified_only_proved_pct": 7.93,
+      "total_proved": 12018,
+      "total_proved_pct": 96.21,
+      "refuted": 0,
+      "refuted_qids": [],
+      "undecided": 474,
+      "undecided_pct": 3.79,
+      "seven_baseline_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand",
+          "proofcert_nosmt",
+          "proofcert_full"
+        ],
+        "undecided_proved_by_at_least_one": 402,
+        "undecided_by_all_methods": 72
+      },
+      "five_smt_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand"
+        ],
+        "undecided_proved_by_at_least_one": 186,
+        "undecided_by_all_methods": 288
+      },
+      "baseline_refutations_count": 0,
+      "baseline_refutations": []
+    },
+    "suite_a_all_rows": {
+      "n_rows": 12506,
+      "certified_proved": 11029,
+      "certified_proved_pct": 88.19,
+      "uncertified_only_proved": 992,
+      "uncertified_only_proved_pct": 7.93,
+      "total_proved": 12021,
+      "total_proved_pct": 96.12,
+      "refuted": 0,
+      "refuted_qids": [],
+      "undecided": 485,
+      "undecided_pct": 3.88,
+      "seven_baseline_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand",
+          "proofcert_nosmt",
+          "proofcert_full"
+        ],
+        "undecided_proved_by_at_least_one": 413,
+        "undecided_by_all_methods": 72
+      },
+      "five_smt_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand"
+        ],
+        "undecided_proved_by_at_least_one": 197,
+        "undecided_by_all_methods": 288
+      },
+      "baseline_refutations_count": 0,
+      "baseline_refutations": []
+    },
+    "suite_b1_all": {
+      "n_rows": 12011,
+      "certified_proved": 10539,
+      "certified_proved_pct": 87.74,
+      "uncertified_only_proved": 572,
+      "uncertified_only_proved_pct": 4.76,
+      "total_proved": 11111,
+      "total_proved_pct": 92.51,
+      "refuted": 1,
+      "refuted_qids": [
+        "qsynth_ea_full:232:gamba"
+      ],
+      "undecided": 899,
+      "undecided_pct": 7.48,
+      "seven_baseline_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand",
+          "proofcert_nosmt",
+          "proofcert_full"
+        ],
+        "undecided_proved_by_at_least_one": 745,
+        "undecided_by_all_methods": 154
+      },
+      "five_smt_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand"
+        ],
+        "undecided_proved_by_at_least_one": 365,
+        "undecided_by_all_methods": 534
+      },
+      "baseline_refutations_count": 1,
+      "baseline_refutations": [
+        {
+          "qid": "qsynth_ea_full:232:gamba",
+          "our_verdict": "REFUTED",
+          "refuting_configs": [
+            "z3",
+            "bitwuzla",
+            "cvc5",
+            "proofcert_nosmt",
+            "proofcert_full"
+          ],
+          "refuting_configs_count": 5
+        }
+      ]
+    },
+    "suite_b2_out_differs": {
+      "n_rows": 11420,
+      "certified_proved": 10075,
+      "certified_proved_pct": 88.22,
+      "uncertified_only_proved": 445,
+      "uncertified_only_proved_pct": 3.9,
+      "total_proved": 10520,
+      "total_proved_pct": 92.12,
+      "refuted": 1,
+      "refuted_qids": [
+        "qsynth_ea_full:232:gamba"
+      ],
+      "undecided": 899,
+      "undecided_pct": 7.87,
+      "seven_baseline_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand",
+          "proofcert_nosmt",
+          "proofcert_full"
+        ],
+        "undecided_proved_by_at_least_one": 745,
+        "undecided_by_all_methods": 154
+      },
+      "five_smt_configs": {
+        "configs": [
+          "z3",
+          "z3_intblast",
+          "bitwuzla",
+          "cvc5",
+          "cvc5_iand"
+        ],
+        "undecided_proved_by_at_least_one": 365,
+        "undecided_by_all_methods": 534
+      },
+      "baseline_refutations_count": 1,
+      "baseline_refutations": [
+        {
+          "qid": "qsynth_ea_full:232:gamba",
+          "our_verdict": "REFUTED",
+          "refuting_configs": [
+            "z3",
+            "bitwuzla",
+            "cvc5",
+            "proofcert_nosmt",
+            "proofcert_full"
+          ],
+          "refuting_configs_count": 5
+        }
+      ]
+    }
+  }
+}

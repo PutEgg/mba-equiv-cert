@@ -1,0 +1,11 @@
+{
+  "id": "3_10",
+  "category": "3-JSON",
+  "description": "BigInt > 2^53: 9007199254740993 vs 9007199254740992 (w=64).",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "9007199254740993",
+  "out": "9007199254740992"
+}

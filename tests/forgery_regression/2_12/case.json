@@ -1,0 +1,11 @@
+{
+  "id": "2_12",
+  "category": "2-Parsing",
+  "description": "Leading zero 010 vs decimal 10 (w=8, spec §3.1).",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes(dec)",
+  "expected_post_fix": "ACCEPT",
+  "obf": "010",
+  "out": "10"
+}

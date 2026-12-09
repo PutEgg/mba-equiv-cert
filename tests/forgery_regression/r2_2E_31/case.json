@@ -1,0 +1,23 @@
+{
+  "id": "r2_2E_31",
+  "category": "R2-2E-BATCH",
+  "description": "12 MB single batch JSONL line",
+  "reconstructed": false,
+  "is_batch": true,
+  "pair_equal": "yes",
+  "pre_fix_py": "BATCH[ACCEPT]",
+  "pre_fix_js": "BATCH[ACCEPT]",
+  "expected_post_fix": "BATCH[ACCEPT]",
+  "width": 4,
+  "batch_file": "batch.jsonl",
+  "slow": true,
+  "timeout_s": 30.0,
+  "runtime_generate": {
+    "filename": "batch.jsonl",
+    "recipe": "prefix_plus_trailing_spaces_newline",
+    "prefix": "{\"id\":\"long1\",\"obf\":\"x\",\"out\":\"x\",\"width\":4,\"cert\":{\"cert_type\":\"RULE2_FALLING_FACTORIAL\",\"version\":1,\"width\":4,\"var_names\":[\"x\"],\"monomial_poly\":[],\"ff_terms\":[]}}",
+    "trailing_spaces": 12582912,
+    "expected_bytes": 12583077,
+    "expected_sha256": "1349e404da2e37457fec7cf971f2e57d5ecf3f0f4496f1b5ea5a60f168d62b8e"
+  }
+}

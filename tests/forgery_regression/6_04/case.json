@@ -1,0 +1,12 @@
+{
+  "id": "6_04",
+  "category": "6-Rule2",
+  "description": "Valid degree-1000 falling-factorial certificate for 2^63 * (x^1000 - x^999) == 0 at w=64.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "9223372036854775808 * (x**1000 - x**999)",
+  "out": "0",
+  "rule_note": "Spec Section 7.2: iterative Stirling conversion accepts valid degree-1000 falling-factorial certificate within MAX_MONOMIAL_EXP (2,048)."
+}

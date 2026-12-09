@@ -1,0 +1,11 @@
+{
+  "id": "2_13",
+  "category": "2-Parsing",
+  "description": "Hex literal 0x10 vs 0 (w=4, >= 2^w const).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "0x10",
+  "out": "0"
+}

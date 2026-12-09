@@ -1,0 +1,11 @@
+{
+  "id": "4_15",
+  "category": "4-A6",
+  "description": "Zero coeff [1, 0] in weighted.terms.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

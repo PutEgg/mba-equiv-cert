@@ -1,0 +1,8 @@
+{
+  "file": "results/matrix_v1/idle_audit_500.jsonl",
+  "sha256": "f84a80514cf0d1486d98727ddc32cae29b54bd03dbb3a118ead688014743f6f2",
+  "n_rows": 500,
+  "seed": 20261201,
+  "git_head": "a08e67e0c9c15856539c4f07b1e231b5480880bb",
+  "git_dirty": false
+}

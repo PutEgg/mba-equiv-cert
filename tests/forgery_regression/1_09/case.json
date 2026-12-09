@@ -1,0 +1,11 @@
+{
+  "id": "1_09",
+  "category": "1-Binding",
+  "description": "Extra unused var in var_names.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

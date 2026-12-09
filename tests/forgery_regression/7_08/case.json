@@ -1,0 +1,11 @@
+{
+  "id": "7_08",
+  "category": "7-Boundary",
+  "description": "Empty dag.nodes: [].",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "0",
+  "out": "0"
+}

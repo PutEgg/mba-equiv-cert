@@ -1,0 +1,11 @@
+{
+  "id": "2_17",
+  "category": "2-Parsing",
+  "description": "Non-ASCII Arabic digit 'x + ٢'.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "invalid",
+  "expected_post_fix": "REJECT",
+  "obf": "x + ٢",
+  "out": "x + 2"
+}

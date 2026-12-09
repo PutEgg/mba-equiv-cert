@@ -1,0 +1,11 @@
+{
+  "id": "7_02",
+  "category": "7-Boundary",
+  "description": "width = -1.",
+  "is_batch": false,
+  "width": -1,
+  "pair_equal": "invalid",
+  "expected_post_fix": "REJECT",
+  "obf": "0",
+  "out": "0"
+}

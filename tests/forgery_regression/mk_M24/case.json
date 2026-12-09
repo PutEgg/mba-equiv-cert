@@ -1,0 +1,12 @@
+{
+  "id": "mk_M24",
+  "category": "MK-C2-Rule1SubtreeResultId",
+  "target_mutation": "M24",
+  "description": "Equal pair at w=4 pointing simplified_subtrees[0].result_atom_id to duplicate verified atom.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "(((x ^ y) + 2 * (x & y) - x - y) | x) * z",
+  "out": "x * z"
+}

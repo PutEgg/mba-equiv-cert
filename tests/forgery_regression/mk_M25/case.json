@@ -1,0 +1,12 @@
+{
+  "id": "mk_M25",
+  "category": "MK-C2-Rule1SymbolicAtomDup",
+  "target_mutation": "M25",
+  "description": "Equal pair at w=4 with duplicate atom_id entry in symbolic_atoms.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) * x",
+  "out": "((y + x) & z) * x"
+}

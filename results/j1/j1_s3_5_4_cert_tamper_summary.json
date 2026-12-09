@@ -1,0 +1,66 @@
+{
+  "stage": "J1_s3_5_4_cert_tamper_control",
+  "provenance": {
+    "git_head": "65346087ffa153504d60fe93c6e8cc99ee473c72",
+    "git_dirty": false
+  },
+  "load_avg_start": {
+    "timestamp_utc": "2026-12-03T14:42:43+00:00",
+    "load_1m": 2.625,
+    "load_5m": 1.596,
+    "load_15m": 1.293,
+    "cpu_count": 28
+  },
+  "load_avg_end": {
+    "timestamp_utc": "2026-12-03T14:46:31+00:00",
+    "load_1m": 1.832,
+    "load_5m": 1.755,
+    "load_15m": 1.421,
+    "cpu_count": 28
+  },
+  "elapsed_s": 227.28,
+  "valid_checked": {
+    "A6_CARRY_AUTOMATON_POTENTIAL": 58,
+    "RULE1_ATOM_SIMP_MINTERM_POLY": 25,
+    "RULE1_SYNTACTIC_MINTERM_POLY": 50,
+    "RULE2_FALLING_FACTORIAL": 50
+  },
+  "valid_passed": {
+    "A6_CARRY_AUTOMATON_POTENTIAL": 58,
+    "RULE1_ATOM_SIMP_MINTERM_POLY": 25,
+    "RULE1_SYNTACTIC_MINTERM_POLY": 50,
+    "RULE2_FALLING_FACTORIAL": 50
+  },
+  "honest_cert_rejected": 0,
+  "honest_cert_acceptance_rate_pct": 100.0,
+  "tamper_tested": {
+    "A6_CARRY_AUTOMATON_POTENTIAL": 580,
+    "RULE1_ATOM_SIMP_MINTERM_POLY": 250,
+    "RULE1_SYNTACTIC_MINTERM_POLY": 500,
+    "RULE2_FALLING_FACTORIAL": 500
+  },
+  "tamper_rejected": {
+    "A6_CARRY_AUTOMATON_POTENTIAL": 580,
+    "RULE1_ATOM_SIMP_MINTERM_POLY": 250,
+    "RULE1_SYNTACTIC_MINTERM_POLY": 500,
+    "RULE2_FALLING_FACTORIAL": 500
+  },
+  "semantic_tamper_tested": {
+    "cross_expr_binding": 366,
+    "nexts_valid_swap": 15,
+    "paired_const_u00_consistent_dag": 58,
+    "paired_const_u00_direct": 58,
+    "state_map_valid_swap": 15
+  },
+  "semantic_tamper_rejected": {
+    "cross_expr_binding": 366,
+    "nexts_valid_swap": 15,
+    "paired_const_u00_consistent_dag": 58,
+    "paired_const_u00_direct": 58,
+    "state_map_valid_swap": 15
+  },
+  "all_semantic_controls_covered": true,
+  "failures_count": 0,
+  "failures": [],
+  "pass": true
+}

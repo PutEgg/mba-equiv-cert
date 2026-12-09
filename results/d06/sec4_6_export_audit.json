@@ -1,0 +1,113 @@
+{
+  "stage": "DIRECTIVE_06_sec4_6_and_4_7_release_candidate_export_audit",
+  "provenance": {
+    "git_head": "750a2dc7dcc83c10d0b3e01394ebd38b50c52b78",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-09T13:54:09+00:00",
+    "script_sha256": "abfdfd7eb50da7cda2f31d03e70d4a2a7861e242d492ffa3bdf698159fc2e3b5"
+  },
+  "rc_directory_name": "mba-equiv-cert",
+  "rc_tree_manifest_sha256": "c1cc65e0c5b14edb28465820d67c0e791433e26be3f5163c4e99d352838ba3fe",
+  "rc_total_files": 946,
+  "rc_total_bytes": 18441316,
+  "copied_component_counts": {
+    "root_files": 8,
+    "src": 25,
+    "tools": 2,
+    "scripts": 34,
+    "tests": 735,
+    "docs": 10,
+    "explore": 17,
+    "mba_neurosym_snapshot": 14,
+    "permissive_dataset_files": 2,
+    "benchmarks": 32,
+    "result_summaries": 49,
+    "paper": 16
+  },
+  "manifest_license_policy": {
+    "allowlisted_raw_redistribution_licenses": [
+      "MIT",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "Apache-2.0",
+      "CC-BY-4.0"
+    ],
+    "datasets_by_effective_license": {
+      "AGPL-3.0-only": 1,
+      "COMMERCIAL_UNKNOWN": 1,
+      "GPL-3.0-only": 49,
+      "MIT": 2,
+      "UNSPECIFIED": 2
+    },
+    "rows_by_effective_license": {
+      "AGPL-3.0-only": 25000,
+      "COMMERCIAL_UNKNOWN": 7,
+      "GPL-3.0-only": 56018,
+      "MIT": 3000,
+      "UNSPECIFIED": 3500
+    },
+    "redistributable_raw_datasets": 2,
+    "redistributable_raw_rows": 3000,
+    "non_redistributable_raw_datasets": 53,
+    "non_redistributable_raw_rows": 84525
+  },
+  "license_leak_self_check": {
+    "passed": true,
+    "elapsed_s": 17.36,
+    "forbidden_exact_expressions_indexed": 114151,
+    "forbidden_substring_obf_indexed": 81004,
+    "negative_controls_injected": 5,
+    "negative_controls_caught": 5,
+    "rc_files_scanned": 946,
+    "rc_bytes_scanned": 76575598,
+    "leak_count": 0,
+    "leaks": []
+  },
+  "hygiene_pii_self_check": {
+    "passed": true,
+    "elapsed_s": 0.51,
+    "rc_files_scanned": 946,
+    "unfilled_placeholder_files": 0,
+    "issue_count": 0,
+    "issues": []
+  },
+  "reader_doc_hygiene_self_check": {
+    "passed": true,
+    "elapsed_s": 1.54,
+    "reader_files_checked": 25,
+    "forbidden_role_substring_hits": 0,
+    "issue_count": 0,
+    "issues": []
+  },
+  "snapshot_stage7_self_check": {
+    "passed": true,
+    "elapsed_s": 2.55,
+    "exported_snapshot_modules": [
+      "diag_s0_pipe_and_oracle.py",
+      "diag_s6_vs_oracle.py",
+      "diag_s7_classical_frontier.py",
+      "egglog_engine.py",
+      "egglog_lemma_engine.py",
+      "external_parser.py",
+      "mba_ir.py",
+      "obfuscator_scrambler.py",
+      "obfuscator_tier2.py",
+      "obfuscator_tier3_nonsubtree.py",
+      "proof_cert.py",
+      "proof_chain.py",
+      "sentinels.py",
+      "symbolic_v3_engine.py"
+    ],
+    "exported_snapshot_count": 14,
+    "issues": []
+  },
+  "git_add_tracking_self_check": {
+    "passed": true,
+    "elapsed_s": 0.48,
+    "expected_files": 946,
+    "tracked_files": 946,
+    "expected_bytes": 18441316,
+    "tracked_bytes": 18441316
+  },
+  "all_self_checks_passed": true
+}

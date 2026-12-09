@@ -1,0 +1,418 @@
+{
+  "stage": "DIRECTIVE_06_sec4_4_dual_verifier_comparison",
+  "provenance": {
+    "git_head": "5eb5f70ae81eea69eaade363ce069103b2a91cb8",
+    "git_dirty": false,
+    "j1_frozen_commit": "6dd1812459933357fac6ce6f73c0e490c5f864af",
+    "src_diff_vs_j1_frozen_bytes": 0,
+    "python_version": "3.11.18",
+    "node_version": "v22.22.2",
+    "py_tcb_sha256": "ac8f6050637d016ea776bba60800a804aacc712bd7623ad418af8d4ecd1e9a1b",
+    "mjs_tcb_sha256": "609302dcf5395f754207018385114e9c1cebcfbaef83c623d14464e4e4469125",
+    "script_sha256": "d0adef6c67be78062a6e183baf572d8d59bfca0693b7897f93dac67fc60233ba"
+  },
+  "load_avg_start": {
+    "timestamp_utc": "2026-12-04T18:11:05+00:00",
+    "load_1m": 0.142,
+    "load_5m": 0.054,
+    "load_15m": 0.219
+  },
+  "load_avg_end": {
+    "timestamp_utc": "2026-12-04T18:35:50+00:00",
+    "load_1m": 1.107,
+    "load_5m": 1.214,
+    "load_15m": 1.484
+  },
+  "elapsed_s": 1484.79,
+  "second_implementation_inputs": {
+    "files_given_to_second_implementer": [
+      "CERTIFICATE_FORMAT.md (byte-identical to docs/CERTIFICATE_FORMAT.md, sha256=1d717d68de7b70ab0f24e6597b3fe85309ab42d3254cd59e2c8747c6c226a226)",
+      "sample_certs_20.jsonl (20 synthetic samples: 16 valid + 4 tampered, sha256=0b7ebdb39f644b92b0eaa3062670b320e2e983873d5eae411f0724443368d468)"
+    ],
+    "prover_or_verifier_source_provided": false
+  },
+  "j2_honest_certificates": {
+    "total_checked": 90336,
+    "python_tcb_accepted": 90336,
+    "nodejs_tcb_accepted": 90336,
+    "disagreement_count": 0,
+    "by_cert_type": {
+      "A6_CARRY_AUTOMATON_POTENTIAL": 76851,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 244,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 7654,
+      "RULE2_FALLING_FACTORIAL": 5587
+    },
+    "per_shard": [
+      {
+        "shard": "certs/suite_a_shard_000.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 4066,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 15,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 919
+        },
+        "py_stream_ms": 33271.26,
+        "mjs_stream_ms": 39576.84,
+        "wall_s": 74.72
+      },
+      {
+        "shard": "certs/suite_a_shard_001.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 3162,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 32,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 1806
+        },
+        "py_stream_ms": 61908.73,
+        "mjs_stream_ms": 72458.05,
+        "wall_s": 136.91
+      },
+      {
+        "shard": "certs/suite_a_shard_002.jsonl.gz",
+        "n_certs": 1029,
+        "py_accepted": 1029,
+        "mjs_accepted": 1029,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 939,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 27,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 63
+        },
+        "py_stream_ms": 2726.49,
+        "mjs_stream_ms": 2778.5,
+        "wall_s": 5.67
+      },
+      {
+        "shard": "certs/suite_b_shard_000.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 3789,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 55,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 578,
+          "RULE2_FALLING_FACTORIAL": 578
+        },
+        "py_stream_ms": 79220.18,
+        "mjs_stream_ms": 103091.45,
+        "wall_s": 185.87
+      },
+      {
+        "shard": "certs/suite_b_shard_001.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 791,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 2,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 796,
+          "RULE2_FALLING_FACTORIAL": 3411
+        },
+        "py_stream_ms": 16506.2,
+        "mjs_stream_ms": 8874.0,
+        "wall_s": 25.83
+      },
+      {
+        "shard": "certs/suite_b_shard_002.jsonl.gz",
+        "n_certs": 539,
+        "py_accepted": 539,
+        "mjs_accepted": 539,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 347,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 7,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 181,
+          "RULE2_FALLING_FACTORIAL": 4
+        },
+        "py_stream_ms": 1622.47,
+        "mjs_stream_ms": 1983.31,
+        "wall_s": 3.7
+      },
+      {
+        "shard": "certs/suite_c_shard_000.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 203908.99,
+        "mjs_stream_ms": 289392.54,
+        "wall_s": 500.23
+      },
+      {
+        "shard": "certs/suite_c_shard_001.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 72865.33,
+        "mjs_stream_ms": 101141.84,
+        "wall_s": 177.75
+      },
+      {
+        "shard": "certs/suite_c_shard_002.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 50826.77,
+        "mjs_stream_ms": 69643.3,
+        "wall_s": 123.21
+      },
+      {
+        "shard": "certs/suite_c_shard_003.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 14435.39,
+        "mjs_stream_ms": 14941.13,
+        "wall_s": 30.32
+      },
+      {
+        "shard": "certs/suite_c_shard_004.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 14330.27,
+        "mjs_stream_ms": 15085.55,
+        "wall_s": 30.34
+      },
+      {
+        "shard": "certs/suite_c_shard_005.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 13011.42,
+        "mjs_stream_ms": 13092.31,
+        "wall_s": 26.98
+      },
+      {
+        "shard": "certs/suite_c_shard_006.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 4267,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 44,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 689
+        },
+        "py_stream_ms": 18889.2,
+        "mjs_stream_ms": 21488.4,
+        "wall_s": 41.55
+      },
+      {
+        "shard": "certs/suite_c_shard_007.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 4457,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 543
+        },
+        "py_stream_ms": 33260.42,
+        "mjs_stream_ms": 39580.4,
+        "wall_s": 74.64
+      },
+      {
+        "shard": "certs/suite_c_shard_008.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 4982,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 11,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 7
+        },
+        "py_stream_ms": 23431.15,
+        "mjs_stream_ms": 26653.9,
+        "wall_s": 51.52
+      },
+      {
+        "shard": "certs/suite_c_shard_009.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 3769,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 7,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 1224
+        },
+        "py_stream_ms": 105950.43,
+        "mjs_stream_ms": 124000.14,
+        "wall_s": 233.41
+      },
+      {
+        "shard": "certs/suite_c_shard_010.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 548298.29,
+        "mjs_stream_ms": 587502.88,
+        "wall_s": 1149.04
+      },
+      {
+        "shard": "certs/suite_c_shard_011.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 49161.12,
+        "mjs_stream_ms": 61577.48,
+        "wall_s": 113.14
+      },
+      {
+        "shard": "certs/suite_c_shard_012.jsonl.gz",
+        "n_certs": 5000,
+        "py_accepted": 5000,
+        "mjs_accepted": 5000,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 5000
+        },
+        "py_stream_ms": 58961.9,
+        "mjs_stream_ms": 71098.6,
+        "wall_s": 132.69
+      },
+      {
+        "shard": "certs/suite_c_shard_013.jsonl.gz",
+        "n_certs": 3768,
+        "py_accepted": 3768,
+        "mjs_accepted": 3768,
+        "disagreements_count": 0,
+        "disagreement_samples": [],
+        "honest_rejection_samples": [],
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 1282,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 44,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 848,
+          "RULE2_FALLING_FACTORIAL": 1594
+        },
+        "py_stream_ms": 15961.88,
+        "mjs_stream_ms": 14111.14,
+        "wall_s": 30.8
+      }
+    ]
+  },
+  "j1_s3_5_4_honest_and_tampers": {
+    "elapsed_s": 208.6,
+    "dev_honest_checked": 183,
+    "dev_honest_both_accepted": 183,
+    "semantic_tamper_checked_total": 512,
+    "semantic_tamper_both_rejected_total": 512,
+    "semantic_tamper_by_kind_checked": {
+      "cross_expr_binding": 366,
+      "nexts_valid_swap": 15,
+      "paired_const_u00_consistent_dag": 58,
+      "paired_const_u00_direct": 58,
+      "state_map_valid_swap": 15
+    },
+    "semantic_tamper_by_kind_both_rejected": {
+      "cross_expr_binding": 366,
+      "nexts_valid_swap": 15,
+      "paired_const_u00_consistent_dag": 58,
+      "paired_const_u00_direct": 58,
+      "state_map_valid_swap": 15
+    },
+    "random_tamper_checked_total": 1830,
+    "random_tamper_both_rejected_total": 1830,
+    "random_tamper_by_type_checked": {
+      "A6_CARRY_AUTOMATON_POTENTIAL": 580,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 250,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 500,
+      "RULE2_FALLING_FACTORIAL": 500
+    },
+    "random_tamper_by_type_both_rejected": {
+      "A6_CARRY_AUTOMATON_POTENTIAL": 580,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 250,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 500,
+      "RULE2_FALLING_FACTORIAL": 500
+    },
+    "strict_json_edge_cases_checked": 3,
+    "strict_json_edge_cases_both_rejected": 3,
+    "disagreement_count": 0,
+    "disagreements": [],
+    "unexpected_outcomes": []
+  },
+  "grand_totals": {
+    "total_certificate_checks": 92864,
+    "total_disagreements": 0,
+    "all_checks_passed": true
+  }
+}

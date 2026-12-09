@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_09",
+  "category": "R2-2C-JSNUM",
+  "description": "6-var atomBit word boundary (S=64, nWords=2) valid",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 8,
+  "obf": "((v0 & v1) ^ (v2 | v3) ^ (v4 & v5)) + ((v0 & v1) ^ (v2 | v3) ^ (v4 & v5))",
+  "out": "2 * ((v0 & v1) ^ (v2 | v3) ^ (v4 & v5))"
+}

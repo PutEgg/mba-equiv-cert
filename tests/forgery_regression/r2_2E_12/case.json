@@ -1,0 +1,13 @@
+{
+  "id": "r2_2E_12",
+  "category": "R2-2E-JSON",
+  "description": "__proto__ as batch JSONL key",
+  "reconstructed": false,
+  "is_batch": true,
+  "pair_equal": "yes",
+  "pre_fix_py": "BATCH[ACCEPT]",
+  "pre_fix_js": "BATCH[ACCEPT]",
+  "expected_post_fix": "BATCH[ACCEPT]",
+  "width": 4,
+  "batch_file": "batch.jsonl"
+}

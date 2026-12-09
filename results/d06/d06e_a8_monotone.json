@@ -1,0 +1,228 @@
+{
+  "git_head": "fa7ca2c2d7a541819d4b7145099b34c38205e677",
+  "git_dirty": false,
+  "baseline_commit": "6d028bdecff085f7181622018171171bb38f6a7a",
+  "elapsed_s": 58.25,
+  "tcb_sha256": {
+    "docs/CERTIFICATE_FORMAT.md": "8b6dab6763d2f905d86e6dd5c2fcb5eb287aa59dcf2cbf420c348d5443b706bc",
+    "tools/verify_cert_standalone.py": "389b563e6ec19e9342a8ee33cb283082f1f8bf6d1178822d76c889d3df5bc1b8",
+    "tools/verify_cert_standalone.mjs": "589bb9c09a3a9467d5a41d02d98fae86a4494d63f27ce7b570c246c1e33a408f"
+  },
+  "totals": {
+    "reject_to_accept_total": 0,
+    "python_accept_to_reject_total": 3,
+    "nodejs_accept_to_reject_total": 20,
+    "divergence_total": 0,
+    "genuine_rejected_total": 0
+  },
+  "batches": {
+    "batch1_r1_117": {
+      "total_cases": 117,
+      "python": {
+        "reject_to_accept_count": 0,
+        "reject_to_accept_ids": [],
+        "accept_to_reject_count": 0,
+        "accept_to_reject_cases": []
+      },
+      "nodejs": {
+        "reject_to_accept_count": 0,
+        "reject_to_accept_ids": [],
+        "accept_to_reject_count": 0,
+        "accept_to_reject_cases": []
+      },
+      "divergence_count": 0,
+      "divergence_ids": [],
+      "genuine_rejected_count": 0
+    },
+    "batch2_r2_229": {
+      "total_cases": 229,
+      "python": {
+        "reject_to_accept_count": 0,
+        "reject_to_accept_ids": [],
+        "accept_to_reject_count": 3,
+        "accept_to_reject_by_class": {
+          "R2-D1": [],
+          "R2-D2": [],
+          "R2-D4": [
+            "r2_2D_24",
+            "r2_F_POLY_CAP_add",
+            "r2_F_POLY_CAP_add2"
+          ]
+        },
+        "accept_to_reject_cases": [
+          {
+            "id": "r2_2D_24",
+            "class": "R2-D4"
+          },
+          {
+            "id": "r2_F_POLY_CAP_add",
+            "class": "R2-D4"
+          },
+          {
+            "id": "r2_F_POLY_CAP_add2",
+            "class": "R2-D4"
+          }
+        ]
+      },
+      "nodejs": {
+        "reject_to_accept_count": 0,
+        "reject_to_accept_ids": [],
+        "accept_to_reject_count": 20,
+        "accept_to_reject_by_class": {
+          "R2-D1": [
+            "r2_2B_01",
+            "r2_2B_02",
+            "r2_2B_03",
+            "r2_2B_05b",
+            "r2_F_2B_r1s_zd",
+            "r2_F_2B_r1s_zd3",
+            "r2_F_pow_2x1024_4",
+            "r2_F_pow_4x1025_2"
+          ],
+          "R2-D2": [
+            "r2_2E_04",
+            "r2_F_2E_dup_100k_digits",
+            "r2_F_2E_dup_15",
+            "r2_F_2E_dup_4097",
+            "r2_F_2E_dup_batch_cj",
+            "r2_F_2E_dup_batch_outer",
+            "r2_F_2E_dup_float_batch",
+            "r2_F_2E_dup_neg_4097",
+            "r2_F_2E_dup_sci"
+          ],
+          "R2-D4": [
+            "r2_2D_24",
+            "r2_F_POLY_CAP_add",
+            "r2_F_POLY_CAP_add2"
+          ]
+        },
+        "accept_to_reject_cases": [
+          {
+            "id": "r2_2B_01",
+            "class": "R2-D1"
+          },
+          {
+            "id": "r2_2B_02",
+            "class": "R2-D1"
+          },
+          {
+            "id": "r2_2B_03",
+            "class": "R2-D1"
+          },
+          {
+            "id": "r2_2B_05b",
+            "class": "R2-D1"
+          },
+          {
+            "id": "r2_2D_24",
+            "class": "R2-D4"
+          },
+          {
+            "id": "r2_2E_04",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2B_r1s_zd",
+            "class": "R2-D1"
+          },
+          {
+            "id": "r2_F_2B_r1s_zd3",
+            "class": "R2-D1"
+          },
+          {
+            "id": "r2_F_2E_dup_100k_digits",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2E_dup_15",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2E_dup_4097",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2E_dup_batch_cj",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2E_dup_batch_outer",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2E_dup_float_batch",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2E_dup_neg_4097",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_2E_dup_sci",
+            "class": "R2-D2"
+          },
+          {
+            "id": "r2_F_POLY_CAP_add",
+            "class": "R2-D4"
+          },
+          {
+            "id": "r2_F_POLY_CAP_add2",
+            "class": "R2-D4"
+          },
+          {
+            "id": "r2_F_pow_2x1024_4",
+            "class": "R2-D1"
+          },
+          {
+            "id": "r2_F_pow_4x1025_2",
+            "class": "R2-D1"
+          }
+        ]
+      },
+      "divergence_count": 0,
+      "divergence_ids": [],
+      "genuine_rejected_count": 0
+    },
+    "batch3_archived_92864": {
+      "total_cases": 92864,
+      "genuine_certificates_total": 90519,
+      "tampered_and_edge_total": 2345,
+      "python": {
+        "reject_to_accept_count": 0,
+        "accept_to_reject_count": 0,
+        "accept_to_reject_cases": []
+      },
+      "nodejs": {
+        "reject_to_accept_count": 0,
+        "accept_to_reject_count": 0,
+        "accept_to_reject_cases": []
+      },
+      "divergence_count": 0,
+      "genuine_rejected_count": 0,
+      "verdict_change_count": 0
+    },
+    "batch4_small_width_105000": {
+      "seed": 20261207,
+      "total_cases": 105000,
+      "baseline_py_accepted": 32634,
+      "baseline_js_accepted": 32634,
+      "repaired_py_accepted": 32634,
+      "repaired_js_accepted": 32634,
+      "python": {
+        "reject_to_accept_count": 0,
+        "reject_to_accept_cases": [],
+        "accept_to_reject_count": 0,
+        "accept_to_reject_cases": []
+      },
+      "nodejs": {
+        "reject_to_accept_count": 0,
+        "reject_to_accept_cases": [],
+        "accept_to_reject_count": 0,
+        "accept_to_reject_cases": []
+      },
+      "divergence_count": 0,
+      "divergence_cases": [],
+      "genuine_rejected_count": 0
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_52",
+  "category": "R2-2A-SHL",
+  "description": "Rule2 dead 0 * (x << 16) REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "0 * (x << 16)",
+  "out": "0"
+}

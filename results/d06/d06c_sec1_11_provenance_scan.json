@@ -1,0 +1,1160 @@
+{
+  "section": "Code_Provenance_8Line_Similarity_Scan",
+  "provenance": {
+    "git_head": "c6823fed1c0b1cf0bc8c4559935e46037fcf29c8",
+    "git_dirty": false,
+    "scanned_from_exported_tree": true,
+    "elapsed_s": 16.31,
+    "generated_at_utc": "2026-12-09T13:53:46+00:00"
+  },
+  "gpl_derived_code_present": true,
+  "third_party_derived_code_present": true,
+  "controls_all_passed": true,
+  "controls": [
+    {
+      "control_id": "pos_1_gamba_verbatim",
+      "expected_hit": true,
+      "source_repo": "GAMBA",
+      "description": "Verbatim 8-line code slice from GAMBA src/simplify_general.py (lines 36-48)",
+      "normalized_line_count": 8,
+      "max_8line_window_chars": 359,
+      "matches_count": 1,
+      "matched_kinds": [
+        "exact_8line"
+      ],
+      "top_similarity": 1.0,
+      "passed": true
+    },
+    {
+      "control_id": "pos_2_gamba_renamed_and_commented",
+      "expected_hit": true,
+      "source_repo": "GAMBA",
+      "description": "GAMBA src/simplify_general.py (lines 36-48) with every non-keyword identifier renamed, comments added, and spacing changed",
+      "normalized_line_count": 8,
+      "max_8line_window_chars": 600,
+      "matches_count": 1,
+      "matched_kinds": [
+        "skeleton_8line"
+      ],
+      "top_similarity": 0.3837,
+      "passed": true
+    },
+    {
+      "control_id": "pos_3_gamba_middle_line_replaced",
+      "expected_hit": true,
+      "source_repo": "GAMBA",
+      "description": "GAMBA src/simplify_general.py (lines 41-52, 8 code lines) with middle line replaced",
+      "normalized_line_count": 8,
+      "max_8line_window_chars": 404,
+      "matches_count": 1,
+      "matched_kinds": [
+        "fuzzy_8line"
+      ],
+      "top_similarity": 0.9027,
+      "passed": true
+    },
+    {
+      "control_id": "pos_4_gamba_line_inserted",
+      "expected_hit": true,
+      "source_repo": "GAMBA",
+      "description": "GAMBA src/simplify_general.py 8-code-line slice with an extra statement inserted after line 4",
+      "normalized_line_count": 9,
+      "max_8line_window_chars": 399,
+      "matches_count": 1,
+      "matched_kinds": [
+        "fuzzy_8line"
+      ],
+      "top_similarity": 0.875,
+      "passed": true
+    },
+    {
+      "control_id": "pos_5_simba_gt200_renamed",
+      "expected_hit": true,
+      "source_repo": "SiMBA",
+      "description": "SiMBA src/simplify.py (>200 normalized chars) with every non-keyword identifier renamed and comments interleaved",
+      "normalized_line_count": 8,
+      "max_8line_window_chars": 685,
+      "matches_count": 1,
+      "matched_kinds": [
+        "skeleton_8line"
+      ],
+      "top_similarity": 0.4926,
+      "passed": true
+    },
+    {
+      "control_id": "pos_6_simba_gt200_middle_line_replaced",
+      "expected_hit": true,
+      "source_repo": "SiMBA",
+      "description": "SiMBA src/simplify.py (>200 normalized chars) with middle code line replaced",
+      "normalized_line_count": 8,
+      "max_8line_window_chars": 437,
+      "matches_count": 1,
+      "matched_kinds": [
+        "fuzzy_8line"
+      ],
+      "top_similarity": 0.9048,
+      "passed": true
+    },
+    {
+      "control_id": "neg_1_unrelated_crc16",
+      "expected_hit": false,
+      "source_repo": "NONE",
+      "description": "Synthetic 8-line CRC-16-CCITT function unrelated to any upstream MBA repository (must NOT match)",
+      "normalized_line_count": 8,
+      "max_8line_window_chars": 390,
+      "matches_count": 0,
+      "matched_kinds": [],
+      "top_similarity": 0.0,
+      "passed": true
+    }
+  ],
+  "scan_summary": {
+    "window_size": 8,
+    "thresholds": {
+      "fuzzy_similarity_ratio": 0.85,
+      "min_skeleton_chars": 64,
+      "min_shared_normalized_lines_candidate": 3,
+      "min_shared_skeleton_lines_candidate": 4,
+      "min_shared_token_trigrams_candidate": 4,
+      "sequence_matcher_autojunk": false
+    },
+    "window_char_length_stats": {
+      "total_windows": 98897,
+      "min_chars": 42,
+      "median_chars": 254,
+      "p90_chars": 394,
+      "max_chars": 3977,
+      "windows_ge_200_chars": 73827,
+      "windows_ge_200_pct": 74.65,
+      "sequence_matcher_autojunk": false
+    },
+    "upstream_repositories": [
+      {
+        "name": "GAMBA",
+        "url": "https://github.com/DenuvoSoftwareSolutions/GAMBA.git",
+        "commit": "96691c0f1c7fd1be66bd11a6f2b60ce6865ce68c",
+        "license": "GPL-3.0-only",
+        "source_files_scanned": 12,
+        "normalized_code_lines": 6504,
+        "indexed_8line_windows": 6388
+      },
+      {
+        "name": "SiMBA",
+        "url": "https://github.com/DenuvoSoftwareSolutions/SiMBA.git",
+        "commit": "228179970f5906ed763afb33fc8649de2846696e",
+        "license": "GPL-3.0-only",
+        "source_files_scanned": 3,
+        "normalized_code_lines": 780,
+        "indexed_8line_windows": 751
+      },
+      {
+        "name": "Simplifier",
+        "url": "https://github.com/mazeworks-security/Simplifier.git",
+        "commit": "813cdc7cdb34ef64ea42223e3261325dc73494c6",
+        "license": "GPL-3.0-only",
+        "source_files_scanned": 89,
+        "normalized_code_lines": 36589,
+        "indexed_8line_windows": 31470
+      },
+      {
+        "name": "MSiMBA",
+        "url": "https://github.com/mazeworks-security/MSiMBA.git",
+        "commit": "7a0fa6d24f2171158c726a9bd89554c530738a35",
+        "license": "GPL-3.0-only",
+        "source_files_scanned": 72,
+        "normalized_code_lines": 10603,
+        "indexed_8line_windows": 8363
+      },
+      {
+        "name": "CoBRA",
+        "url": "https://github.com/trailofbits/CoBRA.git",
+        "commit": "af44b8ad7c8ec548d431463475e93b0118e77a29",
+        "license": "Apache-2.0",
+        "source_files_scanned": 227,
+        "normalized_code_lines": 50362,
+        "indexed_8line_windows": 45590
+      },
+      {
+        "name": "MBA-Blast",
+        "url": "https://github.com/softsec-unh/MBA-Blast.git",
+        "commit": "ceb12c28ac25ada0b5b9f3ffbf4dcec8e8fa3c39",
+        "license": "UNSPECIFIED (no LICENSE file in upstream repository)",
+        "source_files_scanned": 21,
+        "normalized_code_lines": 2358,
+        "indexed_8line_windows": 2175
+      },
+      {
+        "name": "MBA-Solver",
+        "url": "https://github.com/softsec-unh/MBA-Solver.git",
+        "commit": "c76231aadb8b033d9e8e6be2baa05ff1464f247e",
+        "license": "GPL-3.0 (paper/license file in repository)",
+        "source_files_scanned": 38,
+        "normalized_code_lines": 3730,
+        "indexed_8line_windows": 3389
+      },
+      {
+        "name": "SaMBA",
+        "url": "https://github.com/CDL-AsTra/SaMBA.git",
+        "commit": "74ccd067f9d0b0b255f1140d0f581f499ed71cb9",
+        "license": "UNSPECIFIED (no LICENSE file in upstream repository)",
+        "source_files_scanned": 7,
+        "normalized_code_lines": 837,
+        "indexed_8line_windows": 771
+      }
+    ],
+    "total_upstream_8line_windows_indexed": 98897,
+    "matches_found_count": 2,
+    "gpl_matches_found_count": 2,
+    "matches": [
+      {
+        "kind": "skeleton_8line",
+        "similarity": 0.4292,
+        "target_file": "scripts/run_d06c_recomputations.py",
+        "target_lines": "100-107",
+        "upstream_repo": "GAMBA",
+        "upstream_file": "experiments/tests.py",
+        "upstream_lines": "61-68",
+        "target_normalized": "cert_proved = 0\nuncert_only_proved = 0\nrefuted = 0\nundecided = 0\nundecided_7_proved = 0\nundecided_7_none = 0\nundecided_5smt_proved = 0\nundecided_5smt_none = 0",
+        "upstream_normalized": "lineno = 0\nok = 0\nokz = 0\nz3 = 0\nto = 0\nng = 0\nnc = 0\nerr = 0",
+        "target_raw": "100:     cert_proved = 0\n101:     uncert_only_proved = 0\n102:     refuted = 0\n103:     undecided = 0\n104:     undecided_7_proved = 0\n105:     undecided_7_none = 0\n106:     undecided_5smt_proved = 0\n107:     undecided_5smt_none = 0",
+        "upstream_raw": "61:     lineno = 0 # line number in file\n62:     ok = 0     # expected results (completely equal to ground truth)\n63:     okz = 0    # not ok, but verified using GAMBA\n64:     z3 = 0     # not okz, but verified using Z3\n65:     to = 0     # timed out\n66:     ng = 0     # non-verifiable results\n67:     nc = 0     # unchecked expressions which do not meet requirements\n68:     err = 0    # error"
+      },
+      {
+        "kind": "skeleton_8line",
+        "similarity": 0.2949,
+        "target_file": "scripts/run_subset_repro.py",
+        "target_lines": "82-90",
+        "upstream_repo": "GAMBA",
+        "upstream_file": "experiments/tests.py",
+        "upstream_lines": "61-68",
+        "target_normalized": "cert_proved = 0\ntot_nosmt_proved = 0\nrefuted = 0\nunknown = 0\ncert_verify_failures = 0\nsemantic_contradictions = 0\nj2_cert_proved = 0\nj2_tot_nosmt_proved = 0",
+        "upstream_normalized": "lineno = 0\nok = 0\nokz = 0\nz3 = 0\nto = 0\nng = 0\nnc = 0\nerr = 0",
+        "target_raw": "82:     cert_proved = 0\n83:     tot_nosmt_proved = 0\n84:     refuted = 0\n85:     unknown = 0\n86:     cert_verify_failures = 0\n87:     semantic_contradictions = 0\n88: \n89:     j2_cert_proved = 0\n90:     j2_tot_nosmt_proved = 0",
+        "upstream_raw": "61:     lineno = 0 # line number in file\n62:     ok = 0     # expected results (completely equal to ground truth)\n63:     okz = 0    # not ok, but verified using GAMBA\n64:     z3 = 0     # not okz, but verified using Z3\n65:     to = 0     # timed out\n66:     ng = 0     # non-verifiable results\n67:     nc = 0     # unchecked expressions which do not meet requirements\n68:     err = 0    # error"
+      }
+    ],
+    "per_file_match_counts": {
+      "src/__init__.py": 0,
+      "src/a4x_wrapper.py": 0,
+      "src/automata.py": 0,
+      "src/bdd_prover.py": 0,
+      "src/cert_verify/__init__.py": 0,
+      "src/cert_verify/common_parse.py": 0,
+      "src/cert_verify/verify_a6.py": 0,
+      "src/cert_verify/verify_cert.py": 0,
+      "src/cert_verify/verify_rule1.py": 0,
+      "src/cert_verify/verify_rule2.py": 0,
+      "src/eval_ref.py": 0,
+      "src/ir.py": 0,
+      "src/joint/__init__.py": 0,
+      "src/joint/a4x_stage.py": 0,
+      "src/joint/a6_cert.py": 0,
+      "src/joint/common.py": 0,
+      "src/joint/dispatcher.py": 0,
+      "src/joint/howell.py": 0,
+      "src/joint/n1_fallback.py": 0,
+      "src/joint/n1d_local.py": 0,
+      "src/joint/rule1.py": 0,
+      "src/joint/rule2.py": 0,
+      "src/parser.py": 0,
+      "src/slow_ref.py": 0,
+      "src/smt.py": 0,
+      "tools/verify_cert_standalone.mjs": 0,
+      "tools/verify_cert_standalone.py": 0,
+      "scripts/build_redistributable_bench_data.py": 0,
+      "scripts/build_splits_and_classify.py": 0,
+      "scripts/build_track2_readonly_benchmarks.py": 0,
+      "scripts/build_worked_example.py": 0,
+      "scripts/fetch_third_party_datasets.py": 0,
+      "scripts/joint_cli.py": 0,
+      "scripts/mba_equiv_cli.py": 0,
+      "scripts/prove_cli.py": 0,
+      "scripts/rebuild_redacted_benchmarks.py": 0,
+      "scripts/run_checker_mutation_analysis.py": 0,
+      "scripts/run_d06_sec2_1_smt_300s.py": 0,
+      "scripts/run_d06_sec2_2_ablation.py": 0,
+      "scripts/run_d06_sec2_3_realworld_census.py": 0,
+      "scripts/run_d06_sec2_4_gt_eval.py": 0,
+      "scripts/run_d06_sec3_unsound_audit.py": 0,
+      "scripts/run_d06_sec4_4_cross_verify.py": 0,
+      "scripts/run_d06b_sec1_3_1_4_1_7.py": 0,
+      "scripts/run_d06c_recomputations.py": 1,
+      "scripts/run_d06d_a8_corpus_and_reverify.py": 0,
+      "scripts/run_d06d_adversarial_eval.py": 0,
+      "scripts/run_d06d_sec1_6_accounting.py": 0,
+      "scripts/run_j1_eval.py": 0,
+      "scripts/run_j2_eval.py": 0,
+      "scripts/run_parser_differential.py": 0,
+      "scripts/run_s1_dev_audit.py": 0,
+      "scripts/run_s1g_mutated_64bit.py": 0,
+      "scripts/run_s2_eval.py": 0,
+      "scripts/run_small_repro.py": 0,
+      "scripts/run_small_width_exhaustive.py": 0,
+      "scripts/run_subset_repro.py": 1,
+      "scripts/scan_code_provenance.py": 0,
+      "scripts/summarize_d06c_isolated_repro.py": 0,
+      "scripts/summarize_manifest_licenses.py": 0,
+      "scripts/upstream_repos.py": 0,
+      "tests/test_checker_r3_tightening.py": 0,
+      "tests/test_cli_hardening_matrix.py": 0,
+      "tests/test_core.py": 0,
+      "tests/test_d06_cli_and_tcb.py": 0,
+      "tests/test_forgery_regression.py": 0,
+      "tests/test_joint_j1.py": 0,
+      "tests/test_small_width_exhaustive.py": 0,
+      "tests/test_upstream_repos.py": 0,
+      "explore/n1_regular/bruteforce_ref.py": 0,
+      "explore/n1_regular/linear_rep.py": 0,
+      "explore/n1_regular/make_n1_summary.py": 0,
+      "explore/n1_regular/run_n1_2_small_width.py": 0,
+      "explore/n1_regular/run_n1_3_dev_census.py": 0,
+      "explore/n1_regular/run_n1_4_ablation_mut64.py": 0,
+      "explore/n1_regular/run_n1_4_dev64.py": 0,
+      "explore/n1_regular/test_howell_exhaustive.py": 0,
+      "explore/n1b/falling_factorial.py": 0,
+      "explore/n1b/make_n1b_summary.py": 0,
+      "explore/n1b/run_n1b_dev_full.py": 0,
+      "explore/n1b/run_n1b_mut64.py": 0,
+      "explore/n1b/run_n1b_real_small_width.py": 0,
+      "explore/n1b/test_howell_vs_echelon.py": 0,
+      "explore/n1c/run_n1c_all.py": 0,
+      "explore/n1d/local_simplify.py": 0,
+      "explore/n1d/run_n1d_all.py": 0,
+      "paper/generate_tables.py": 0,
+      "paper/verify_claims.py": 0,
+      "third_party/mba_neurosym_snapshot/diag_s0_pipe_and_oracle.py": 0,
+      "third_party/mba_neurosym_snapshot/diag_s6_vs_oracle.py": 0,
+      "third_party/mba_neurosym_snapshot/diag_s7_classical_frontier.py": 0,
+      "third_party/mba_neurosym_snapshot/egglog_engine.py": 0,
+      "third_party/mba_neurosym_snapshot/egglog_lemma_engine.py": 0,
+      "third_party/mba_neurosym_snapshot/external_parser.py": 0,
+      "third_party/mba_neurosym_snapshot/mba_ir.py": 0,
+      "third_party/mba_neurosym_snapshot/obfuscator_scrambler.py": 0,
+      "third_party/mba_neurosym_snapshot/obfuscator_tier2.py": 0,
+      "third_party/mba_neurosym_snapshot/obfuscator_tier3_nonsubtree.py": 0,
+      "third_party/mba_neurosym_snapshot/proof_cert.py": 0,
+      "third_party/mba_neurosym_snapshot/proof_chain.py": 0,
+      "third_party/mba_neurosym_snapshot/sentinels.py": 0,
+      "third_party/mba_neurosym_snapshot/symbolic_v3_engine.py": 0
+    }
+  },
+  "total_exported_code_files_scanned": 102,
+  "files": [
+    {
+      "path": "src/__init__.py",
+      "sha256_12": "12fbc990fd06",
+      "lines": 1,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/a4x_wrapper.py",
+      "sha256_12": "cd7e571eecef",
+      "lines": 206,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Adapter invoking non-SMT algebraic checks in `third_party/mba_neurosym_snapshot/` with SMT entry points disabled."
+    },
+    {
+      "path": "src/automata.py",
+      "sha256_12": "4c1c4eab01cd",
+      "lines": 1310,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Layered carry Mealy determinization, backward quotient minimization, and modulo-2^{w-i} potential dynamic programming (implements mathematical framework citing Zhou 2007 and Skees 2024 for stateless special cases; zero upstream code)."
+    },
+    {
+      "path": "src/bdd_prover.py",
+      "sha256_12": "e39f3f7869a8",
+      "lines": 452,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Baseline ROBDD prover built on the Python `dd` / `dd.cudd` packages."
+    },
+    {
+      "path": "src/cert_verify/__init__.py",
+      "sha256_12": "08490a9bf567",
+      "lines": 14,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Modular Python certificate checker package implementing `docs/CERTIFICATE_FORMAT.md`."
+    },
+    {
+      "path": "src/cert_verify/common_parse.py",
+      "sha256_12": "4f6ccf2ac1d2",
+      "lines": 528,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Modular Python certificate checker package implementing `docs/CERTIFICATE_FORMAT.md`."
+    },
+    {
+      "path": "src/cert_verify/verify_a6.py",
+      "sha256_12": "fd7980528f8a",
+      "lines": 983,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Modular Python certificate checker package implementing `docs/CERTIFICATE_FORMAT.md`."
+    },
+    {
+      "path": "src/cert_verify/verify_cert.py",
+      "sha256_12": "c44a7a224882",
+      "lines": 64,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Modular Python certificate checker package implementing `docs/CERTIFICATE_FORMAT.md`."
+    },
+    {
+      "path": "src/cert_verify/verify_rule1.py",
+      "sha256_12": "8c8f2e6741b7",
+      "lines": 539,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Modular Python certificate checker package implementing `docs/CERTIFICATE_FORMAT.md`."
+    },
+    {
+      "path": "src/cert_verify/verify_rule2.py",
+      "sha256_12": "7fb3e70c5e67",
+      "lines": 272,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Modular Python certificate checker package implementing `docs/CERTIFICATE_FORMAT.md`."
+    },
+    {
+      "path": "src/eval_ref.py",
+      "sha256_12": "a386c7170eba",
+      "lines": 278,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/ir.py",
+      "sha256_12": "bf26f963d452",
+      "lines": 405,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/__init__.py",
+      "sha256_12": "44d6bb07ce1d",
+      "lines": 8,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/a4x_stage.py",
+      "sha256_12": "9fd2d9d90484",
+      "lines": 55,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/a6_cert.py",
+      "sha256_12": "b9023c0b6adc",
+      "lines": 1223,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/common.py",
+      "sha256_12": "ac8c0618ffae",
+      "lines": 287,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/dispatcher.py",
+      "sha256_12": "d65e19e24ea8",
+      "lines": 304,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/howell.py",
+      "sha256_12": "4d4a2eb993f3",
+      "lines": 184,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Howell normal form modulo 2^w from algebraic specification (Storjohann 2000; Muller-Olm and Seidl 2007)."
+    },
+    {
+      "path": "src/joint/n1_fallback.py",
+      "sha256_12": "81e1fd599b6e",
+      "lines": 539,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/n1d_local.py",
+      "sha256_12": "4e6850081979",
+      "lines": 823,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/joint/rule1.py",
+      "sha256_12": "b97f896ec961",
+      "lines": 596,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "1-bit Boolean minterm-polynomial normalization from mathematical specification."
+    },
+    {
+      "path": "src/joint/rule2.py",
+      "sha256_12": "60ba299093ff",
+      "lines": 291,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Univariate and multivariate falling-factorial canonical reduction modulo 2^w (implements mathematical criterion of Singmaster 1974 and Hungerbuhler-Specker 2006; zero upstream code)."
+    },
+    {
+      "path": "src/parser.py",
+      "sha256_12": "9caaac1e76c4",
+      "lines": 205,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/slow_ref.py",
+      "sha256_12": "9ca2622a8ea5",
+      "lines": 301,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "src/smt.py",
+      "sha256_12": "491013571f34",
+      "lines": 335,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored equivalence checker, parser, evaluator, or SMT-baseline wrapper module."
+    },
+    {
+      "path": "tools/verify_cert_standalone.mjs",
+      "sha256_12": "589bb9c09a3a",
+      "lines": 3930,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Single-file zero-dependency Node.js certificate checker implementing `docs/CERTIFICATE_FORMAT.md` (initially written from the specification and 20 sample certificates; repaired alongside the Python checker from the revised specification)."
+    },
+    {
+      "path": "tools/verify_cert_standalone.py",
+      "sha256_12": "389b563e6ec1",
+      "lines": 2712,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Single-file zero-dependency Python certificate checker implementing `docs/CERTIFICATE_FORMAT.md`."
+    },
+    {
+      "path": "scripts/build_redistributable_bench_data.py",
+      "sha256_12": "60574bfce4ad",
+      "lines": 549,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/build_splits_and_classify.py",
+      "sha256_12": "fa52909c979d",
+      "lines": 171,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/build_track2_readonly_benchmarks.py",
+      "sha256_12": "70778b08685d",
+      "lines": 337,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/build_worked_example.py",
+      "sha256_12": "533c8a23f0f8",
+      "lines": 248,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/fetch_third_party_datasets.py",
+      "sha256_12": "0b32aef779d6",
+      "lines": 177,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/joint_cli.py",
+      "sha256_12": "9c84d09786fb",
+      "lines": 119,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/mba_equiv_cli.py",
+      "sha256_12": "efa0fc4e91b6",
+      "lines": 789,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/prove_cli.py",
+      "sha256_12": "cf1abddf8f3f",
+      "lines": 113,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/rebuild_redacted_benchmarks.py",
+      "sha256_12": "a7adb84772ed",
+      "lines": 83,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_checker_mutation_analysis.py",
+      "sha256_12": "562497f2c09a",
+      "lines": 1514,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06_sec2_1_smt_300s.py",
+      "sha256_12": "a7d5cc09562b",
+      "lines": 1065,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06_sec2_2_ablation.py",
+      "sha256_12": "02198d40aaa0",
+      "lines": 1191,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06_sec2_3_realworld_census.py",
+      "sha256_12": "e779b3a89f97",
+      "lines": 1468,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06_sec2_4_gt_eval.py",
+      "sha256_12": "4700349a9e2b",
+      "lines": 1201,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06_sec3_unsound_audit.py",
+      "sha256_12": "533a0fb6154f",
+      "lines": 452,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06_sec4_4_cross_verify.py",
+      "sha256_12": "191c21a4ebc8",
+      "lines": 596,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06b_sec1_3_1_4_1_7.py",
+      "sha256_12": "94d2ea97d94b",
+      "lines": 854,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06c_recomputations.py",
+      "sha256_12": "cc2799da0645",
+      "lines": 425,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 1,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06d_a8_corpus_and_reverify.py",
+      "sha256_12": "8924838b5a46",
+      "lines": 1176,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06d_adversarial_eval.py",
+      "sha256_12": "13be8084143d",
+      "lines": 443,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_d06d_sec1_6_accounting.py",
+      "sha256_12": "d541fa849254",
+      "lines": 190,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_j1_eval.py",
+      "sha256_12": "a0bda2395bb5",
+      "lines": 1375,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_j2_eval.py",
+      "sha256_12": "fe377edb3c43",
+      "lines": 2675,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_parser_differential.py",
+      "sha256_12": "397d9e04b2a8",
+      "lines": 878,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_s1_dev_audit.py",
+      "sha256_12": "5f60aadab30e",
+      "lines": 520,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_s1g_mutated_64bit.py",
+      "sha256_12": "9da0c69d2a06",
+      "lines": 485,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_s2_eval.py",
+      "sha256_12": "d8dd08b7607b",
+      "lines": 900,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_small_repro.py",
+      "sha256_12": "a6e8b6f1f073",
+      "lines": 290,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_small_width_exhaustive.py",
+      "sha256_12": "26896139ba33",
+      "lines": 816,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/run_subset_repro.py",
+      "sha256_12": "e92c41935076",
+      "lines": 386,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 1,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/scan_code_provenance.py",
+      "sha256_12": "b780fbb91eb4",
+      "lines": 1148,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/summarize_d06c_isolated_repro.py",
+      "sha256_12": "1b0525920ced",
+      "lines": 198,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/summarize_manifest_licenses.py",
+      "sha256_12": "e20d5278a8cd",
+      "lines": 85,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "scripts/upstream_repos.py",
+      "sha256_12": "6fe178783710",
+      "lines": 104,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored CLI, dataset-fetch/rebuild, benchmark evaluation, or reproducibility script."
+    },
+    {
+      "path": "tests/test_checker_r3_tightening.py",
+      "sha256_12": "8aa60f3fa170",
+      "lines": 196,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "tests/test_cli_hardening_matrix.py",
+      "sha256_12": "fb7dcce2aad9",
+      "lines": 374,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "tests/test_core.py",
+      "sha256_12": "b36348a0383e",
+      "lines": 161,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "tests/test_d06_cli_and_tcb.py",
+      "sha256_12": "6654c7681e52",
+      "lines": 292,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "tests/test_forgery_regression.py",
+      "sha256_12": "2c6bf22194cc",
+      "lines": 181,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "tests/test_joint_j1.py",
+      "sha256_12": "ea4fa2b73b5f",
+      "lines": 800,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "tests/test_small_width_exhaustive.py",
+      "sha256_12": "35fbce2835ca",
+      "lines": 31,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "tests/test_upstream_repos.py",
+      "sha256_12": "12fc26a50cc8",
+      "lines": 115,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored unit and regression test suite."
+    },
+    {
+      "path": "explore/n1_regular/bruteforce_ref.py",
+      "sha256_12": "6ea98ea1933c",
+      "lines": 100,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1_regular/linear_rep.py",
+      "sha256_12": "1e042b6f368b",
+      "lines": 1162,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1_regular/make_n1_summary.py",
+      "sha256_12": "35d42322faa3",
+      "lines": 123,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1_regular/run_n1_2_small_width.py",
+      "sha256_12": "e03d42841bb4",
+      "lines": 380,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1_regular/run_n1_3_dev_census.py",
+      "sha256_12": "db7074ee990c",
+      "lines": 192,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1_regular/run_n1_4_ablation_mut64.py",
+      "sha256_12": "82a7699c9f40",
+      "lines": 138,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1_regular/run_n1_4_dev64.py",
+      "sha256_12": "4fa743fc1382",
+      "lines": 296,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1_regular/test_howell_exhaustive.py",
+      "sha256_12": "45c6377dcae7",
+      "lines": 178,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1b/falling_factorial.py",
+      "sha256_12": "0f6a01155258",
+      "lines": 537,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1b/make_n1b_summary.py",
+      "sha256_12": "c62453f850a4",
+      "lines": 115,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1b/run_n1b_dev_full.py",
+      "sha256_12": "f7854a170c10",
+      "lines": 630,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1b/run_n1b_mut64.py",
+      "sha256_12": "ee4a50342e58",
+      "lines": 326,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1b/run_n1b_real_small_width.py",
+      "sha256_12": "1fa6bea5ff6d",
+      "lines": 243,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1b/test_howell_vs_echelon.py",
+      "sha256_12": "e71a09e012a7",
+      "lines": 565,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1c/run_n1c_all.py",
+      "sha256_12": "af7928d4e307",
+      "lines": 694,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1d/local_simplify.py",
+      "sha256_12": "d7134981e2da",
+      "lines": 625,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "explore/n1d/run_n1d_all.py",
+      "sha256_12": "7e1368dc6d28",
+      "lines": 555,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored exploratory prototype script."
+    },
+    {
+      "path": "paper/generate_tables.py",
+      "sha256_12": "3ab5ee581ee4",
+      "lines": 1223,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored table generator or claim-verification script for the accompanying paper."
+    },
+    {
+      "path": "paper/verify_claims.py",
+      "sha256_12": "73e9f83b3b96",
+      "lines": 305,
+      "provenance": "Original to this project",
+      "matches_ge_8_lines": 0,
+      "notes": "Project-authored table generator or claim-verification script for the accompanying paper."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/diag_s0_pipe_and_oracle.py",
+      "sha256_12": "bb52ffa3a71a",
+      "lines": 244,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/diag_s6_vs_oracle.py",
+      "sha256_12": "d5afccf6fe3e",
+      "lines": 294,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/diag_s7_classical_frontier.py",
+      "sha256_12": "769902de7038",
+      "lines": 254,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/egglog_engine.py",
+      "sha256_12": "6d82fdd0fb18",
+      "lines": 250,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/egglog_lemma_engine.py",
+      "sha256_12": "d7a55b5addf9",
+      "lines": 322,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/external_parser.py",
+      "sha256_12": "54ec2aa60bd5",
+      "lines": 150,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/mba_ir.py",
+      "sha256_12": "10e923d66e9d",
+      "lines": 302,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/obfuscator_scrambler.py",
+      "sha256_12": "63971f9187b4",
+      "lines": 368,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/obfuscator_tier2.py",
+      "sha256_12": "54a4d7196e15",
+      "lines": 249,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/obfuscator_tier3_nonsubtree.py",
+      "sha256_12": "e541d34a73da",
+      "lines": 322,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/proof_cert.py",
+      "sha256_12": "febdc2387b6e",
+      "lines": 667,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/proof_chain.py",
+      "sha256_12": "94948d35cd93",
+      "lines": 490,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier IR, parser, or evaluation module bundled under the same license; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/sentinels.py",
+      "sha256_12": "edab2920edab",
+      "lines": 413,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier NumPy/egglog implementation of linear-MBA Mobius transform, 1-3 variable Boolean tables, and algebraic rewrite rules; zero third-party code."
+    },
+    {
+      "path": "third_party/mba_neurosym_snapshot/symbolic_v3_engine.py",
+      "sha256_12": "d35fd5a14ed9",
+      "lines": 1148,
+      "provenance": "Original to author's earlier prototype (`third_party/mba_neurosym_snapshot/`)",
+      "matches_ge_8_lines": 0,
+      "notes": "Author's earlier NumPy/egglog implementation of linear-MBA Mobius transform, 1-3 variable Boolean tables, and algebraic rewrite rules; zero third-party code."
+    }
+  ]
+}

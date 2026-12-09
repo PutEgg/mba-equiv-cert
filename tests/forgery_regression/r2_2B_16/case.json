@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_16",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 (2*x)**2049 via nested ((2*x**1024)*(2*x**1024))",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 2,
+  "obf": "(2 * (x ** 1024)) * (2 * (x ** 1024))",
+  "out": "0"
+}

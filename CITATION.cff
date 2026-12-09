@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or its certificate checkers, please cite the accompanying paper."
+title: "mba-equiv-cert"
+version: "0.1.0"
+license: "MIT"
+repository-code: "https://github.com/PutEgg/mba-equiv-cert"
+authors:
+  - family-names: "Zhang"
+    given-names: "He-Yu"
+    affiliation: "Independent Researcher"
+preferred-citation:
+  type: article
+  title: "Certified Modular Equivalence Checking for Mixed Boolean-Arithmetic Simplifiers via Layered Carry Automata and Canonical Polynomials"
+  authors:
+    - family-names: "Zhang"
+      given-names: "He-Yu"
+      affiliation: "Independent Researcher"
+  year: 2026

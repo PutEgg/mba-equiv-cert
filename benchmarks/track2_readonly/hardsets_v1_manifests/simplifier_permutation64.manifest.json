@@ -1,0 +1,185 @@
+{
+  "file": "results/hardsets_v1/simplifier_permutation64.jsonl",
+  "sha256": "62b2bd3d1ae0a6ef574cd09cd41fe43d94561042c2b871f3d6519da59575a97e",
+  "n_rows": 52,
+  "git_head": "fc229dcec9a7bab7c81a71e62e45314d130acf51",
+  "git_head_short": "fc229dc",
+  "git_dirty": false,
+  "started_at_utc": "2026-12-02T13:28:45Z",
+  "finished_at_utc": "2026-12-02T13:39:28Z",
+  "frozen_shas": {
+    "src/symbolic_v3_engine.py": "c6ba88f4bfde16b6d62da71d75b9f4aed85e88decac83cf49240003405cb033e",
+    "src/proof_cert.py": "febdc2387b6ee730531a62c289d016cd6e80db6b9b898d56faac1262be6df43f",
+    "src/proof_chain.py": "94948d35cd93be39bd9efb21a83d898223be1a6032408fef60953dbac9a8e839",
+    "src/expr_tags.py": "ad87ea1b26ecd62f5fbb89cc696395f80c1d02c8302435e630168536ee1161d2",
+    "src/verifiers_v1.py": "c70111fa9694a1a8001505b19640c768219970f9501f001817610656327c3163",
+    "tools/cobra_batch.cpp": "50d9dfabeb479cb02baccab7a19ba24e63ca753e1f25bf28b9cd2b027294f06c"
+  },
+  "dataset": "simplifier_permutation64",
+  "source_url": "https://github.com/mazeworks-security/Simplifier.git (Simplifier/Datasets/permutation64.txt)",
+  "commit_or_version": "813cdc7cdb34ef64ea42223e3261325dc73494c6",
+  "license": "GPL-3.0-only",
+  "input_jsonl_sha256": "697add4842464bd2f1be81ec5dce85b18560ab3c5c7626017a1121e56ccfc0a5",
+  "n_input_expressions": 13,
+  "verifiers": [
+    "z3",
+    "z3_intblast",
+    "bitwuzla",
+    "cvc5",
+    "cvc5_iand",
+    "proofcert_nosmt",
+    "proofcert_full"
+  ],
+  "timeout_ms": 10000,
+  "host_load_start": {
+    "utc": "2026-12-02T13:35:18Z",
+    "phase": "simplifier_permutation64_start",
+    "loadavg_1m": 5.36,
+    "loadavg_5m": 6.79,
+    "loadavg_15m": 8.14,
+    "nproc": 28
+  },
+  "host_load_end": {
+    "utc": "2026-12-02T13:39:28Z",
+    "phase": "simplifier_permutation64_end",
+    "loadavg_1m": 5.4,
+    "loadavg_5m": 7.27,
+    "loadavg_15m": 8.1,
+    "nproc": 28
+  },
+  "verify_stats": {
+    "n_pairs": 32,
+    "verifiers": [
+      "z3",
+      "z3_intblast",
+      "bitwuzla",
+      "cvc5",
+      "cvc5_iand",
+      "proofcert_nosmt",
+      "proofcert_full"
+    ],
+    "timeout_ms": 10000,
+    "workers": 10,
+    "parent_hard_kill_enforced": true,
+    "per_pair_streaming_flush": true,
+    "parent_hard_kill_counts": {
+      "z3": 23,
+      "z3_intblast": 9,
+      "bitwuzla": 23,
+      "cvc5": 32,
+      "cvc5_iand": 20,
+      "proofcert_nosmt": 0,
+      "proofcert_full": 11
+    },
+    "wall_seconds": 233.2,
+    "host_load_samples": [
+      {
+        "utc": "2026-12-02T13:35:35Z",
+        "phase": "start",
+        "loadavg_1m": 4.9,
+        "loadavg_5m": 6.62,
+        "loadavg_15m": 8.06,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:36:28Z",
+        "phase": "mid_3",
+        "loadavg_1m": 7.97,
+        "loadavg_5m": 7.19,
+        "loadavg_15m": 8.18,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:36:38Z",
+        "phase": "mid_6",
+        "loadavg_1m": 8.28,
+        "loadavg_5m": 7.29,
+        "loadavg_15m": 8.2,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:36:40Z",
+        "phase": "mid_9",
+        "loadavg_1m": 8.28,
+        "loadavg_5m": 7.29,
+        "loadavg_15m": 8.2,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:37:25Z",
+        "phase": "mid_12",
+        "loadavg_1m": 9.31,
+        "loadavg_5m": 7.7,
+        "loadavg_15m": 8.29,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:37:36Z",
+        "phase": "mid_15",
+        "loadavg_1m": 9.42,
+        "loadavg_5m": 7.77,
+        "loadavg_15m": 8.31,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:37:41Z",
+        "phase": "mid_18",
+        "loadavg_1m": 9.46,
+        "loadavg_5m": 7.81,
+        "loadavg_15m": 8.32,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:38:22Z",
+        "phase": "mid_21",
+        "loadavg_1m": 9.75,
+        "loadavg_5m": 8.12,
+        "loadavg_15m": 8.4,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:38:32Z",
+        "phase": "mid_24",
+        "loadavg_1m": 9.71,
+        "loadavg_5m": 8.17,
+        "loadavg_15m": 8.42,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:38:42Z",
+        "phase": "mid_27",
+        "loadavg_1m": 9.28,
+        "loadavg_5m": 8.13,
+        "loadavg_15m": 8.4,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:38:49Z",
+        "phase": "mid_30",
+        "loadavg_1m": 8.78,
+        "loadavg_5m": 8.04,
+        "loadavg_15m": 8.37,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:39:28Z",
+        "phase": "mid_32",
+        "loadavg_1m": 5.4,
+        "loadavg_5m": 7.27,
+        "loadavg_15m": 8.1,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T13:39:28Z",
+        "phase": "end",
+        "loadavg_1m": 5.4,
+        "loadavg_5m": 7.27,
+        "loadavg_15m": 8.1,
+        "nproc": 28
+      }
+    ],
+    "n_total_parseable_tool_outputs": 32,
+    "n_unique_parsed_dag_pairs_verified": 32,
+    "dedup_exact_parsed_dag_pairs": true
+  }
+}

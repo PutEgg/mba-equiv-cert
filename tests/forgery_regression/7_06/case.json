@@ -1,0 +1,11 @@
+{
+  "id": "7_06",
+  "category": "7-Boundary",
+  "description": "0-var constants (3+5 == 9) invalid Rule2.",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "3 + 5",
+  "out": "9"
+}

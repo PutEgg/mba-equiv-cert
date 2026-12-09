@@ -1,0 +1,14 @@
+{
+  "id": "r2_2F_gz_00",
+  "category": "R2-2F-CRASH",
+  "description": "random malformed gz bytes len=66",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

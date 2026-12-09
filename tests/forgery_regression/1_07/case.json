@@ -1,0 +1,11 @@
+{
+  "id": "1_07",
+  "category": "1-Binding",
+  "description": "Const-folded dag1 (CONST 8) vs raw '3 + 5'.",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "3 + 5",
+  "out": "8"
+}

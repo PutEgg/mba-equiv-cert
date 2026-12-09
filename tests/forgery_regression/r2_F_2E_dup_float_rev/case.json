@@ -1,0 +1,14 @@
+{
+  "id": "r2_F_2E_dup_float_rev",
+  "category": "R2-2-Followup",
+  "description": "dup key int then float (4 then 4.0) - both reject?",
+  "reconstructed": false,
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

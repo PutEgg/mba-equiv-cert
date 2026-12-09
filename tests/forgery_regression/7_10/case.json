@@ -1,0 +1,12 @@
+{
+  "id": "7_10",
+  "category": "7-Boundary",
+  "description": "Syntactic minterm-polynomial input with 26 variables exceeding MAX_STREAM_VARS (25).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "v00+v01+v02+v03+v04+v05+v06+v07+v08+v09+v10+v11+v12+v13+v14+v15+v16+v17+v18+v19+v20+v21+v22+v23+v24+v25",
+  "out": "v00+v01+v02+v03+v04+v05+v06+v07+v08+v09+v10+v11+v12+v13+v14+v15+v16+v17+v18+v19+v20+v21+v22+v23+v24+v25",
+  "rule_note": "Spec Section 2.3 and Section 6.1 [STREAM_VARS]: 26 variables exceed MAX_STREAM_VARS (25)."
+}

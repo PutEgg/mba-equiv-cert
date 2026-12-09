@@ -1,0 +1,11 @@
+{
+  "id": "8_01",
+  "category": "8-Diff",
+  "description": "A6 (w=4): mutate out 'x+y' -> 'x+y+1', cert unchanged.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y + 1"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "0_03",
+  "category": "0-Baseline",
+  "description": "Valid atom-simplified minterm-polynomial baseline certificate at w=8.",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x * ((y + 1) & z) - x * ((1 + y) & z)",
+  "out": "0"
+}

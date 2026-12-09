@@ -1,0 +1,26 @@
+{
+  "id": "r2_2E_34",
+  "category": "R2-2E-CLI",
+  "description": "duplicate --width 4 --width 4",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "CLI_ERR(2)",
+  "pre_fix_js": "CLI_ERR(2)",
+  "expected_post_fix": "CLI_ERR(2)",
+  "width": 4,
+  "obf": "x",
+  "out": "x",
+  "cli_args": [
+    "--obf",
+    "x",
+    "--out",
+    "x",
+    "--width",
+    "4",
+    "--width",
+    "4",
+    "--cert",
+    "<CERT>"
+  ]
+}

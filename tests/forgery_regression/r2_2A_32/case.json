@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_32",
+  "category": "R2-2A-SHL",
+  "description": "w=4 opaque subtree (x>>16) vs (x>>16) prover",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x >> 16",
+  "out": "x >> 16"
+}

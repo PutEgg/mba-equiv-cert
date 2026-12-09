@@ -1,0 +1,10 @@
+{
+  "id": "6_06",
+  "category": "6-Rule2",
+  "description": "Batch JSONL stream containing an invalid degree-1000 record followed by a valid certificate record.",
+  "is_batch": true,
+  "width": 64,
+  "pair_equal": "batch",
+  "expected_post_fix": "BATCH[REJECT,ACCEPT]",
+  "rule_note": "Spec Section 7.2 and Section 8: batch verification rejects invalid record and accepts valid degree-1000 record without aborting stream."
+}

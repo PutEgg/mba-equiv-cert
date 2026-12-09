@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_11",
+  "category": "R2-2C-JSNUM",
+  "description": "Rule2 v2BigInt w=128 valid: 2^127 * (x^2 - x) == 0",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 128,
+  "obf": "170141183460469231731687303715884105728 * (x * x - x)",
+  "out": "0"
+}

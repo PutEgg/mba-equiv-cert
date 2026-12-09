@@ -1,0 +1,11 @@
+{
+  "id": "4_14",
+  "category": "4-A6",
+  "description": "Weighted coeff == 2^w (16 at w=4).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

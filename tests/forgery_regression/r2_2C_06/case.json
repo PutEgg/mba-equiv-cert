@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_06",
+  "category": "R2-2C-JSNUM",
+  "description": "Constants 2^53 vs 2^53+1 at w=64 (NON-EQUAL!)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "no",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 64,
+  "obf": "x + 9007199254740992",
+  "out": "x + 9007199254740993"
+}

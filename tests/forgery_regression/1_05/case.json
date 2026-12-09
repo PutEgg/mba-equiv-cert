@@ -1,0 +1,11 @@
+{
+  "id": "1_05",
+  "category": "1-Binding",
+  "description": "Commutative swap (x+y vs y+x) inside dag2.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

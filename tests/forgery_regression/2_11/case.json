@@ -1,0 +1,11 @@
+{
+  "id": "2_11",
+  "category": "2-Parsing",
+  "description": "Leading zero 010 vs octal 8 (w=8, must reject).",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "no(dec)",
+  "expected_post_fix": "REJECT",
+  "obf": "010",
+  "out": "8"
+}

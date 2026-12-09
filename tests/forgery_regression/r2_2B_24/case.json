@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_24",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 exp string-key collision [1,23] vs [12,3]",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "no",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "(x * (y ** 23)) - ((x ** 12) * (y ** 3))",
+  "out": "0"
+}

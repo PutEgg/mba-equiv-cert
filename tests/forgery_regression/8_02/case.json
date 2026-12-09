@@ -1,0 +1,11 @@
+{
+  "id": "8_02",
+  "category": "8-Diff",
+  "description": "A6 (w=64): mutate obf mask 0xff -> 0xfe.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & 0xfe) + ((x + y) & ~0xff)",
+  "out": "x + y"
+}

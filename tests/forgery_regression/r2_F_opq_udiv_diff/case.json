@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_opq_udiv_diff",
+  "category": "R2-2A-SHL",
+  "description": "Rule1_syn opaque ((x // 16) & 1) vs ((x // 0) & 1) at w=4 (exact-Z CONST distinct)",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "obf": "((x // 16) & 1)",
+  "out": "((x // 0) & 1)"
+}

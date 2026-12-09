@@ -1,0 +1,12 @@
+{
+  "id": "2_05",
+  "category": "2-Parsing",
+  "description": "SHL nested exact-Z vs modular: x << (1 << 64) vs 0 (w=64, Rule2).",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "no(QF_BV)",
+  "expected_post_fix": "REJECT",
+  "obf": "x << (1 << 64)",
+  "out": "0",
+  "rule_note": "Spec Section 1 and Section 3.3 [SHIFT_RANGE]: nested SHL shift constant subexpressions outside [0, 2^w - 1] are rejected."
+}

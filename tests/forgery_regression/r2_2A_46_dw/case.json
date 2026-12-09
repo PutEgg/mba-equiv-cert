@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_46_dw",
+  "category": "R2-2A-SHL",
+  "description": "A6 SHL_CONST tampered shift=4",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "(x << 1) & y",
+  "out": "(2 * x) & y"
+}

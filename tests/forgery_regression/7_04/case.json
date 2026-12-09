@@ -1,0 +1,11 @@
+{
+  "id": "7_04",
+  "category": "7-Boundary",
+  "description": "width = 128 (>64) valid A6.",
+  "is_batch": false,
+  "width": 128,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x",
+  "out": "x"
+}

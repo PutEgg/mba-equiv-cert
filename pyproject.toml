@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mba-equiv-cert"
+version = "0.1.0"
+description = "Certified non-SMT equivalence checking for fixed-width Mixed Boolean-Arithmetic (MBA) expressions via carry automata, minterm polynomials, and falling-factorial valuations."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "He-Yu Zhang" }
+]
+license = { text = "MIT" }
+dependencies = [
+  "numpy==2.4.6",
+  "egglog==13.2.0",
+]
+
+[project.urls]
+Repository = "https://github.com/PutEgg/mba-equiv-cert"
+Benchmarks = "https://github.com/PutEgg/mba-equiv-cert-benchmarks"
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+]
+baselines = [
+  "bitwuzla==0.11.0",
+  "z3-solver==5.4.1.0",
+  "cvc5==1.4.2",
+  "dd==0.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

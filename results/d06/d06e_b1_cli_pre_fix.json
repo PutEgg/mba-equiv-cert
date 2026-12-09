@@ -1,0 +1,990 @@
+{
+  "git_head": "59133c3511fc4b12d0f9c70224b15b4179107515",
+  "git_dirty": false,
+  "elapsed_s": 16.19,
+  "distinct_inputs_count": 17,
+  "total_runs": 51,
+  "mismatch_vs_recorded_count": 0,
+  "mismatches_vs_recorded": [],
+  "pre_fix_proved_equal_runs": [
+    {
+      "id": "shl_w4",
+      "mode": "no_verify_cert",
+      "exit_code": 0
+    },
+    {
+      "id": "shl_w64",
+      "mode": "no_verify_cert",
+      "exit_code": 0
+    },
+    {
+      "id": "n1d_onept_w64",
+      "mode": "allow_uncertified",
+      "exit_code": 0
+    },
+    {
+      "id": "howell_onept_w64",
+      "mode": "no_verify_cert",
+      "exit_code": 0
+    }
+  ],
+  "n1d_onept_w64_inequality_verification": {
+    "input_id": "n1d_onept_w64",
+    "width": 64,
+    "var_names": [
+      "x",
+      "y"
+    ],
+    "test_point": {
+      "x": 1,
+      "y": 1311768467463790320,
+      "y_hex": "0x123456789abcdef0"
+    },
+    "eval_dag_scalar": {
+      "obf_val": 9223372036854775808,
+      "obf_hex": "0x8000000000000000",
+      "out_val": 0,
+      "out_hex": "0x0",
+      "confirm_not_equal": true
+    },
+    "z3_smt": {
+      "verdict": "REFUTED",
+      "counterexample": {
+        "x": 9223372036854775809,
+        "y": 1311768467463790320
+      },
+      "elapsed_ms": 18.501,
+      "confirm_not_equal": true
+    },
+    "both_methods_confirm_inequality": true
+  },
+  "inputs": [
+    {
+      "id": "shl_w4",
+      "source_file": "part3k_cli_9runs.json",
+      "width": 4,
+      "obf": "x << (15 + 1)",
+      "out": "0",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 4,
+            "reason": "cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+            "stage": "A6",
+            "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+            "cert_verified": false,
+            "cert_error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+            "ms": 0.245
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":4,\"reason\":\"cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]\",\"stage\":\"A6\",\"cert_type\":\"A6_CARRY_AUTOMATON_POTENTIAL\",\"cert_verified\":false,\"cert_error\":\"Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]\",\"ms\":0.245}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 0,
+          "verdict": "PROVED_EQUAL",
+          "output": {
+            "verdict": "PROVED_EQUAL",
+            "width": 4,
+            "stage": "A6",
+            "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+            "cert_sha256": "198e37d0d64119a5e310610d869ad0df443b951b62daf6f08ef9b3917f91d26c",
+            "cert_verified": null,
+            "ms": 0.378,
+            "cert_path": null
+          },
+          "raw_stdout": "{\"verdict\":\"PROVED_EQUAL\",\"width\":4,\"stage\":\"A6\",\"cert_type\":\"A6_CARRY_AUTOMATON_POTENTIAL\",\"cert_sha256\":\"198e37d0d64119a5e310610d869ad0df443b951b62daf6f08ef9b3917f91d26c\",\"cert_verified\":null,\"ms\":0.378,\"cert_path\":null}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 4,
+            "reason": "cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+            "stage": "A6",
+            "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+            "cert_verified": false,
+            "cert_error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]",
+            "ms": 0.349
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":4,\"reason\":\"cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]\",\"stage\":\"A6\",\"cert_type\":\"A6_CARRY_AUTOMATON_POTENTIAL\",\"cert_verified\":false,\"cert_error\":\"Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^4 - 1]\",\"ms\":0.349}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "shl_w64",
+      "source_file": "part3k_cli_9runs.json",
+      "width": 64,
+      "obf": "x << (0xffffffffffffffff + 1)",
+      "out": "0",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "stage": "A6",
+            "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+            "cert_verified": false,
+            "cert_error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "ms": 0.301
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"stage\":\"A6\",\"cert_type\":\"A6_CARRY_AUTOMATON_POTENTIAL\",\"cert_verified\":false,\"cert_error\":\"Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"ms\":0.301}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 0,
+          "verdict": "PROVED_EQUAL",
+          "output": {
+            "verdict": "PROVED_EQUAL",
+            "width": 64,
+            "stage": "A6",
+            "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+            "cert_sha256": "8c81c911bd410a7cae1de655b989e4a613160af1c8d75defada97e37dab87933",
+            "cert_verified": null,
+            "ms": 0.384,
+            "cert_path": null
+          },
+          "raw_stdout": "{\"verdict\":\"PROVED_EQUAL\",\"width\":64,\"stage\":\"A6\",\"cert_type\":\"A6_CARRY_AUTOMATON_POTENTIAL\",\"cert_sha256\":\"8c81c911bd410a7cae1de655b989e4a613160af1c8d75defada97e37dab87933\",\"cert_verified\":null,\"ms\":0.384,\"cert_path\":null}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "stage": "A6",
+            "cert_type": "A6_CARRY_AUTOMATON_POTENTIAL",
+            "cert_verified": false,
+            "cert_error": "Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "ms": 0.354
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"cert_verification_failed:Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"stage\":\"A6\",\"cert_type\":\"A6_CARRY_AUTOMATON_POTENTIAL\",\"cert_verified\":false,\"cert_error\":\"Expression parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"ms\":0.354}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "shl_w64_rshift",
+      "source_file": "part3k_cli_9runs.json",
+      "width": 64,
+      "obf": "(x << (0xffffffffffffffff + 1)) >> 1",
+      "out": "0",
+      "runs": {
+        "default": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 2
+            },
+            "ms": 4.291
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":2},\"ms\":4.291}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 2
+            },
+            "ms": 4.889
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":2},\"ms\":4.889}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 2
+            },
+            "ms": 5.224
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":2},\"ms\":5.224}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "shl_w64_rshift_alt",
+      "source_file": "part3k_cli_9runs.json",
+      "width": 64,
+      "obf": "(x << (0xffffffffffffffff + 1)) >> 0",
+      "out": "0",
+      "runs": {
+        "default": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 1
+            },
+            "ms": 4.21
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":1},\"ms\":4.21}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 1
+            },
+            "ms": 4.196
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":1},\"ms\":4.196}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 1
+            },
+            "ms": 5.08
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":1},\"ms\":5.08}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "shl_w64_inprod",
+      "source_file": "part3k_cli_9runs.json",
+      "width": 64,
+      "obf": "(x * y) & (x << (0xffffffffffffffff + 1))",
+      "out": "0",
+      "runs": {
+        "default": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 1,
+              "y": 1
+            },
+            "ms": 5.615
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":1,\"y\":1},\"ms\":5.615}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 1,
+              "y": 1
+            },
+            "ms": 5.448
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":1,\"y\":1},\"ms\":5.448}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 1,
+              "y": 1
+            },
+            "ms": 4.496
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":1,\"y\":1},\"ms\":4.496}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "shl_w64_rshift_both",
+      "source_file": "part3k_cli_9runs.json",
+      "width": 64,
+      "obf": "((x << (0xffffffffffffffff + 1)) >> 1) + y",
+      "out": "y",
+      "runs": {
+        "default": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 2,
+              "y": 2
+            },
+            "ms": 5.515
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":2,\"y\":2},\"ms\":5.515}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 2,
+              "y": 2
+            },
+            "ms": 4.009
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":2,\"y\":2},\"ms\":4.009}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 10,
+          "verdict": "REFUTED",
+          "output": {
+            "verdict": "REFUTED",
+            "width": 64,
+            "stage": "A4X",
+            "counterexample": {
+              "x": 2,
+              "y": 2
+            },
+            "ms": 4.389
+          },
+          "raw_stdout": "{\"verdict\":\"REFUTED\",\"width\":64,\"stage\":\"A4X\",\"counterexample\":{\"x\":2,\"y\":2},\"ms\":4.389}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_crash_w4",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 4,
+      "obf": "(x * ((y << (15 + 1)) + 1)) & 1",
+      "out": "x & 1",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 4,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 47.61
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":4,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":47.61}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 4,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 71.487
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":4,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":71.487}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 4,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 41.848
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":4,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":41.848}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_crash_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "(x * ((y << (0xffffffffffffffff + 1)) + 1)) & 1",
+      "out": "x & 1",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 45.245
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":45.245}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 52.383
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":52.383}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 43.823
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":43.823}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_rare_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "(x * ((((v0 & v1 & v2 & v3 & v4 & v5 & v6 & v7 & v8 & v9 & v10 & v11 & v12 & v13 & v14 & v15) ^ 1) & (v0 & v1 & v2 & v3 & v4 & v5 & v6 & v7 & v8 & v9 & v10 & v11 & v12 & v13 & v14 & v15)) + 1)) & 1",
+      "out": "x & 1",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 173.657
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":173.657}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 184.469
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":184.469}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 179.23
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":179.23}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_onept_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "(x * (((((y ^ 17134975606245761295) & ~((y ^ 17134975606245761295) + 1)) & 9223372036854775808) << (0xffffffffffffffff + 1)) + 1)) & 9223372036854775808",
+      "out": "x & 9223372036854775808",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "uncertified_stage:N1D_A6",
+            "stage": "N1D_A6",
+            "ms": 5.283
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"uncertified_stage:N1D_A6\",\"stage\":\"N1D_A6\",\"ms\":5.283}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "uncertified_stage:N1D_A6",
+            "stage": "N1D_A6",
+            "ms": 7.869
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"uncertified_stage:N1D_A6\",\"stage\":\"N1D_A6\",\"ms\":7.869}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 0,
+          "verdict": "PROVED_EQUAL",
+          "output": {
+            "verdict": "PROVED_EQUAL",
+            "width": 64,
+            "stage": "N1D_A6",
+            "cert_type": "N1D_uncertified",
+            "cert_sha256": null,
+            "cert_verified": false,
+            "certified": false,
+            "ms": 7.737
+          },
+          "raw_stdout": "{\"verdict\":\"PROVED_EQUAL\",\"width\":64,\"stage\":\"N1D_A6\",\"cert_type\":\"N1D_uncertified\",\"cert_sha256\":null,\"cert_verified\":false,\"certified\":false,\"ms\":7.737}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_onept_add_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "((x * y) & 1) + ((((z ^ 17134975606245761295) & ~((z ^ 17134975606245761295) + 1)) & 9223372036854775808) << (0xffffffffffffffff + 1))",
+      "out": "(x * y) & 1",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 154.896
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":154.896}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 170.142
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":170.142}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 159.447
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":159.447}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_onept_w64_b",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "(x * ((((z ^ 17134975606245761295) & ~((z ^ 17134975606245761295) + 1)) << (0xffffffffffffffff + 1)) + 1)) & 1",
+      "out": "x & 1",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 45.801
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":45.801}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 62.56
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":62.56}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 43.36
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":43.36}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_30var_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "(x * (((v0 & v1 & v2 & v3 & v4 & v5 & v6 & v7 & v8 & v9 & v10 & v11 & v12 & v13 & v14 & v15 & v16 & v17 & v18 & v19 & 1) << (0xffffffffffffffff + 1)) + 1)) & 1",
+      "out": "x & 1",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 192.521
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":192.521}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 170.294
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":170.294}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "unproved",
+            "stage": "NONE",
+            "ms": 184.885
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"unproved\",\"stage\":\"NONE\",\"ms\":184.885}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "howell_onept_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "x * (y + ((((z ^ 17134975606245761295) & ~((z ^ 17134975606245761295) + 1)) & 9223372036854775808) << (0xffffffffffffffff + 1)))",
+      "out": "x * y",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "cert_verification_failed:Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "stage": "RULE1_SYNTACTIC",
+            "cert_type": "RULE1_SYNTACTIC_MINTERM_POLY",
+            "cert_verified": false,
+            "cert_error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "ms": 0.469
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"cert_verification_failed:Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"stage\":\"RULE1_SYNTACTIC\",\"cert_type\":\"RULE1_SYNTACTIC_MINTERM_POLY\",\"cert_verified\":false,\"cert_error\":\"Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"ms\":0.469}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 0,
+          "verdict": "PROVED_EQUAL",
+          "output": {
+            "verdict": "PROVED_EQUAL",
+            "width": 64,
+            "stage": "RULE1_SYNTACTIC",
+            "cert_type": "RULE1_SYNTACTIC_MINTERM_POLY",
+            "cert_sha256": "7772105aa41f385c9f1a13cc15ef5f451394b6f3e4f3f70985d216ff151e3a16",
+            "cert_verified": null,
+            "ms": 0.537,
+            "cert_path": null
+          },
+          "raw_stdout": "{\"verdict\":\"PROVED_EQUAL\",\"width\":64,\"stage\":\"RULE1_SYNTACTIC\",\"cert_type\":\"RULE1_SYNTACTIC_MINTERM_POLY\",\"cert_sha256\":\"7772105aa41f385c9f1a13cc15ef5f451394b6f3e4f3f70985d216ff151e3a16\",\"cert_verified\":null,\"ms\":0.537,\"cert_path\":null}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "cert_verification_failed:Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "stage": "RULE1_SYNTACTIC",
+            "cert_type": "RULE1_SYNTACTIC_MINTERM_POLY",
+            "cert_verified": false,
+            "cert_error": "Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]",
+            "ms": 0.501
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"cert_verification_failed:Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"stage\":\"RULE1_SYNTACTIC\",\"cert_type\":\"RULE1_SYNTACTIC_MINTERM_POLY\",\"cert_verified\":false,\"cert_error\":\"Parse error: [SHIFT_RANGE] SHL shift count out of [0, 2^64 - 1]\",\"ms\":0.501}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_onept_bit0_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "(x * ((((y & (y ^ 1) & (y + 0x123456789abcdef)) << (0xffffffffffffffff + 1)) + 1))) & 1",
+      "out": "x & 1",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 52.56
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":52.56}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 45.544
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":45.544}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 60.525
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":60.525}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_onept_shift64_msb",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "(x * ((((z ^ 0xedcba9876543210f) & ~((z ^ 0xedcba9876543210f) + 1)) << (0xffffffffffffffff + 1)) + 1)) & 0x8000000000000000",
+      "out": "x & 0x8000000000000000",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 48.249
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":48.249}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 40.738
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":40.738}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "child_oom_killed",
+            "stage": "CHILD_OOM",
+            "ms": 54.836
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"child_oom_killed\",\"stage\":\"CHILD_OOM\",\"ms\":54.836}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    },
+    {
+      "id": "n1d_a4x_rshift_onept_w64",
+      "source_file": "part3k_cli_n1d_probe.json",
+      "width": 64,
+      "obf": "((((z ^ 0xedcba9876543210f) & ~((z ^ 0xedcba9876543210f) + 1)) & 0x8000000000000000) << (0xffffffffffffffff + 1)) >> 63",
+      "out": "0",
+      "runs": {
+        "default": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "abstract_conflict",
+            "stage": "NONE",
+            "ms": 166.614
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"abstract_conflict\",\"stage\":\"NONE\",\"ms\":166.614}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "no_verify_cert": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "abstract_conflict",
+            "stage": "NONE",
+            "ms": 162.768
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"abstract_conflict\",\"stage\":\"NONE\",\"ms\":162.768}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        },
+        "allow_uncertified": {
+          "exit_code": 20,
+          "verdict": "UNKNOWN",
+          "output": {
+            "verdict": "UNKNOWN",
+            "width": 64,
+            "reason": "abstract_conflict",
+            "stage": "NONE",
+            "ms": 164.116
+          },
+          "raw_stdout": "{\"verdict\":\"UNKNOWN\",\"width\":64,\"reason\":\"abstract_conflict\",\"stage\":\"NONE\",\"ms\":164.116}",
+          "raw_stderr": "",
+          "matches_recorded": true
+        }
+      }
+    }
+  ]
+}

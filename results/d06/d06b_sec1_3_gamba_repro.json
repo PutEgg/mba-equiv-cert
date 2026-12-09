@@ -1,0 +1,86 @@
+{
+  "provenance": {
+    "git_head": "074bd0512bd31eb3c007635f843544346fd2382b",
+    "git_dirty": false,
+    "j1_frozen_diff_bytes": 0,
+    "generated_at_utc": "2026-12-06T21:14:54+00:00"
+  },
+  "section": "DIRECTIVE_06B_Section_1_3_GAMBA_Single_Row_Reproduction",
+  "qid": "qsynth_ea_full:232:gamba",
+  "gamba_repo": "https://github.com/DenuvoSoftwareSolutions/GAMBA.git",
+  "gamba_commit": "96691c0f1c7fd1be66bd11a6f2b60ce6865ce68c",
+  "verdict_tier": "TIER_1_OFFICIAL_CLI_DEFAULT_ALSO_UNSOUND",
+  "code_comparison_cli_vs_simplify": {
+    "official_cli_entry": "src/simplify_general.py:695-712 -> simplify_mba (L677-680) -> GeneralSimplifier.simplify (L645-673)",
+    "track2_entry": "GeneralSimplifier(64, False, None)._simplify(expr, d) -> d[0].to_string() under 10.0s SIGALRM",
+    "differences": [
+      "Official `simplify()` wraps `self._simplify(expr, returnDict)` in a `multiprocessing.Process` with a 30s `p.join(30)` timeout (`simplify_general.py:648-663`), whereas Track-2 called `self._simplify(expr, d)` in-process with a 10.0s `ITIMER_REAL` timeout.",
+      "Both convert the resulting AST via identical `root.to_string()` (`simplify_general.py:668` vs `eval_common.py:454`).",
+      "Under official CLI default flags (`bitCount=64, useZ3=False, modRed=False, verifyBitCount=None`), `useZ3` is `False` (`simplify_general.py:670` skipped) and `self.__verifBitCount` is `None` (`__check_verify` at `simplify_general.py:626-627` immediately returns `True` without evaluating any inputs).",
+      "Optional verification flags exist (`-v <bits>` for exhaustive k-bit evaluation check; `-z True` for Z3 60s check, note `simplify_general.py:698` declares `type=bool` rather than `action='store_true'`, and `verify_using_z3` at `simplify_general.py:26-28` returns `False` whenever `'**'` appears), and both are OFF by default."
+    ]
+  },
+  "hashes_and_witness": {
+    "obf_sha256": "b331b779c859a442de9d63f76982bc9f0eb042634ad2dad946d9ebc30923b74e",
+    "tgt_sha256": "1d7ca6df175a864b1a00b4ecb728ff4491c86a04e4d6a4bff77c8f8fcd1c3e24",
+    "track2_recorded_out_sha256": "d972ddcabe3fe2cff0ae88174ef050d5ba7b8c7e280b70ecaeb3c8b23797888a",
+    "witness_env": {
+      "d": 1,
+      "e": 1
+    },
+    "obf_eval_at_d1_e1_mod_2_64": 1,
+    "tgt_eval_at_d1_e1_mod_2_64": 1,
+    "recorded_out_eval_at_d1_e1_mod_2_64": 0
+  },
+  "reproduction_runs_60s_budget": {
+    "run_1_track2_invocation": {
+      "returncode": 0,
+      "elapsed_ms": 263.83,
+      "out_nonempty": true,
+      "matches_track2_recorded_out_exact": true,
+      "out_sha256": "d972ddcabe3fe2cff0ae88174ef050d5ba7b8c7e280b70ecaeb3c8b23797888a",
+      "eval_at_d1_e1_mod_2_64": 0,
+      "unequal_to_obf": true
+    },
+    "run_2a_official_cli_default_stdin": {
+      "command_template": "python3 src/simplify_general.py < single_expr_row232.txt",
+      "returncode": 0,
+      "elapsed_ms": 313.45,
+      "out_nonempty": true,
+      "matches_track2_recorded_out_exact": true,
+      "out_sha256": "d972ddcabe3fe2cff0ae88174ef050d5ba7b8c7e280b70ecaeb3c8b23797888a",
+      "eval_at_d1_e1_mod_2_64": 0,
+      "unequal_to_obf": true
+    },
+    "run_2b_official_cli_default_positional": {
+      "command_template": "python3 src/simplify_general.py -- \"<row_232_obf>\"",
+      "returncode": 0,
+      "elapsed_ms": 302.93,
+      "out_nonempty": true,
+      "matches_track2_recorded_out_exact": true,
+      "out_sha256": "d972ddcabe3fe2cff0ae88174ef050d5ba7b8c7e280b70ecaeb3c8b23797888a",
+      "eval_at_d1_e1_mod_2_64": 0,
+      "unequal_to_obf": true
+    },
+    "run_3a_official_cli_with_v4_flag": {
+      "command_template": "python3 src/simplify_general.py -v 4 < single_expr_row232.txt",
+      "returncode": 0,
+      "elapsed_ms": 302.5,
+      "out_empty_rejected": true,
+      "detected_mismatch_message": true
+    },
+    "run_3b_official_cli_with_z3_flag": {
+      "command_template": "python3 src/simplify_general.py -z True < single_expr_row232.txt",
+      "returncode": 1,
+      "elapsed_ms": 927.77,
+      "rejected_by_z3_or_power_guard": true
+    }
+  },
+  "gamba_row_counts_in_j2": {
+    "suite_a_all_rows": 3752,
+    "suite_a_full_ok_rows": 3752,
+    "suite_a_dedup_ok_rows": 3565,
+    "suite_b_B1_rows": 2646,
+    "suite_b_B2_rows": 2621
+  }
+}

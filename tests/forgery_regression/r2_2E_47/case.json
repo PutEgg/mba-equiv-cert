@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_47",
+  "category": "R2-2E-PARSE",
+  "description": "octal literal 0o10",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 8,
+  "obf": "0o10",
+  "out": "8"
+}

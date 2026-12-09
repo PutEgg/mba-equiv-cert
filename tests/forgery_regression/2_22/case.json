@@ -1,0 +1,11 @@
+{
+  "id": "2_22",
+  "category": "2-Parsing",
+  "description": "Exponent > 1024 (x**1025).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x**1025",
+  "out": "x**1025"
+}

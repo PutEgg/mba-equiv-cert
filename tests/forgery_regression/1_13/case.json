@@ -1,0 +1,11 @@
+{
+  "id": "1_13",
+  "category": "1-Binding",
+  "description": "dag1 NEG(CONST(1)) vs raw '-1' (unary minus fold).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "-1",
+  "out": "15"
+}

@@ -1,0 +1,24 @@
+{
+  "file": "results/matrix_v1/extra_cols_gamba_5000.jsonl",
+  "sha256": "a249bd046d2dc8ded519a94f415386afdcf8afcbdc68403a520f194810f528a0",
+  "n_rows": 5000,
+  "git_head": "d7b0084f3b0815aaa777a1f9a3f349311784ce66",
+  "git_head_short": "d7b0084",
+  "git_dirty": false,
+  "started_at_utc": "2026-12-02T07:18:18Z",
+  "finished_at_utc": "2026-12-02T13:26:05Z",
+  "frozen_shas": {
+    "src/symbolic_v3_engine.py": "c6ba88f4bfde16b6d62da71d75b9f4aed85e88decac83cf49240003405cb033e",
+    "src/proof_cert.py": "febdc2387b6ee730531a62c289d016cd6e80db6b9b898d56faac1262be6df43f",
+    "src/proof_chain.py": "94948d35cd93be39bd9efb21a83d898223be1a6032408fef60953dbac9a8e839",
+    "src/expr_tags.py": "ad87ea1b26ecd62f5fbb89cc696395f80c1d02c8302435e630168536ee1161d2",
+    "src/verifiers_v1.py": "c70111fa9694a1a8001505b19640c768219970f9501f001817610656327c3163",
+    "tools/cobra_batch.cpp": "50d9dfabeb479cb02baccab7a19ba24e63ca753e1f25bf28b9cd2b027294f06c"
+  },
+  "extra_verifiers": [
+    "z3_intblast",
+    "cvc5_iand"
+  ],
+  "tool": "gamba",
+  "timeout_ms": 10000
+}

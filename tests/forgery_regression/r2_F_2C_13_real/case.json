@@ -1,0 +1,14 @@
+{
+  "id": "r2_F_2C_13_real",
+  "category": "R2-2-Followup",
+  "description": "CARRY_DET real non-empty stateful_pos qt[0]==radix",
+  "reconstructed": false,
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "obf": "(((x + y) & z) + x) & y",
+  "out": "(((y + x) & z) + x) & y"
+}

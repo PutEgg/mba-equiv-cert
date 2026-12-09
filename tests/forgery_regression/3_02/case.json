@@ -1,0 +1,12 @@
+{
+  "id": "3_02",
+  "category": "3-JSON",
+  "description": "Scientific notation 0e0 and -0.0 tokens inside stateless atom.nexts table.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x",
+  "rule_note": "Spec Section 2.2 [JSON_FLOAT]: floating-point tokens 0e0 and -0.0 in stateless atom.nexts are rejected at JSON parse time."
+}

@@ -1,0 +1,59 @@
+{
+  "provenance": {
+    "git_head": "da18d58a6fc73ad540776a83e03bb60260ca20fd",
+    "git_dirty": false,
+    "seed": 20261207,
+    "generation_elapsed_s": 12.55,
+    "total_elapsed_s": 48.56,
+    "generated_at_utc": "2026-12-08T03:54:44+00:00",
+    "spec_sha256": "8b6dab6763d2f905d86e6dd5c2fcb5eb287aa59dcf2cbf420c348d5443b706bc",
+    "py_tcb_sha256": "389b563e6ec19e9342a8ee33cb283082f1f8bf6d1178822d76c889d3df5bc1b8",
+    "mjs_tcb_sha256": "589bb9c09a3a9467d5a41d02d98fae86a4494d63f27ce7b570c246c1e33a408f",
+    "script_sha256": "ab1379f4f90f85ee8feea7dacfed178e8e26e9e7529dd9c5f00efd0abbee74e7"
+  },
+  "post_fix_evaluation": {
+    "elapsed_s": 36.01,
+    "total_cases": 105000,
+    "by_source_total": {
+      "mutated_certificate_field": 35000,
+      "mutated_expression": 35000,
+      "prover_certified": 35000
+    },
+    "by_source_python_accepted": {
+      "mutated_certificate_field": 33,
+      "prover_certified": 32601
+    },
+    "by_source_nodejs_accepted": {
+      "mutated_certificate_field": 33,
+      "prover_certified": 32601
+    },
+    "by_source_either_accepted": {
+      "mutated_certificate_field": 33,
+      "prover_certified": 32601
+    },
+    "accepted_by_cert_type": {
+      "A6_CARRY_AUTOMATON_POTENTIAL": 13774,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 5364,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 9649,
+      "RULE2_FALLING_FACTORIAL": 3847
+    },
+    "by_width_total": {
+      "1": 25983,
+      "2": 26436,
+      "3": 26304,
+      "4": 26277
+    },
+    "python_accepted_total": 32634,
+    "nodejs_accepted_total": 32634,
+    "either_accepted_total": 32634,
+    "exhaustive_oracle_pairs_checked": 32634,
+    "exhaustive_truth_table_points_evaluated": 1626821,
+    "python_crash_count": 0,
+    "nodejs_crash_count": 0,
+    "divergence_count": 0,
+    "divergence_samples": [],
+    "accepted_nonequal_forgery_count": 0,
+    "forgery_samples": []
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "4_11",
+  "category": "4-A6",
+  "description": "CARRY_DET merge inequivalent states.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

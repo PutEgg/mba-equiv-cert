@@ -1,0 +1,1629 @@
+{
+  "section": "DIRECTIVE_06_Section_2_2_Carry_Automaton_Contribution_and_Ablation",
+  "provenance": {
+    "git_head": "89c5544dd20dd2286c86a2faf6435c1b0a551d48",
+    "git_dirty": false,
+    "j1_frozen_commit": "6dd1812459933357fac6ce6f73c0e490c5f864af",
+    "src_diff_vs_j1_frozen_bytes": 0,
+    "generated_at_utc": "2026-12-06T20:52:16+00:00",
+    "load_1m": 0.447,
+    "load_5m": 0.378,
+    "load_15m": 0.274,
+    "recomputed_from_jsonl": true,
+    "original_stage_run_git_head": "da3092fdf36b25bba7b30244c721a5f07cb9718e"
+  },
+  "elapsed_s": 1756.02,
+  "suite_a_distinct_datasets": {
+    "count": 12,
+    "datasets": [
+      "GAMBA-Flatten",
+      "GAMBA-Nonlinear",
+      "LOKI-HardTail",
+      "MBA-Blast-64bit",
+      "MBA-Obf-NonPoly",
+      "MBA-Obf-Poly",
+      "NeuReduce",
+      "Official-SaMBA-ASIA26",
+      "PLDI-NonPoly",
+      "PLDI-Poly",
+      "QSynth-TigressEA",
+      "Syntia-USENIX"
+    ]
+  },
+  "a3_vs_a4_definition": {
+    "A3": "Strict 2-layer Zhou linear MBA theorem (`src/automata.py:make_arm_config('A3')`: `enable_carry_det=False, enable_masks=False, enable_abstraction=False`). Bitwise operands must be pure Boolean (`VAR, 0, -1, ~, &, |, ^`); rejects arbitrary constant bitmasks (`M`), arithmetic inside bitwise (`N`), and out-of-class subterms (`P`, `S`).",
+    "A4": "Extended linear MBA baseline (`src/automata.py:make_arm_config('A4')`: `enable_carry_det=False, enable_masks=True, enable_abstraction=True`). Adds per-bit layer-varying 1-state constant bitmasks (`M`) and shared out-of-class subterm congruence abstraction (`_StreamRegistry`), while still forbidding stateful carry determinization (`N`) inside bitwise operators.",
+    "A6_cert_vs_A6_s2": "`A6_cert` (`src/joint/a6_cert.py`, exact J1 Stage 1) sets `enable_carry_det=True, enable_masks=True, enable_abstraction=False` so every proof carries a zero-import machine-checkable automaton+potential certificate; `A6_s2` (`src/automata.py:make_arm_config('A6')`) additionally enables `_StreamRegistry` congruence abstraction on out-of-class subterms."
+  },
+  "bdd_reference_note": "Per DIRECTIVE_06 §2.2, BDD is evaluated on the 400-pair sample in §2.1 (`sec2_1_smt_300s_summary.json`) and cites frozen S2 (`results/s2_test_sampled_competitors_summary.json`): on the 2,098-row S2 stratified sample, `A6` beat `A7b_msb_fix` (`CUDD`, `node_cap=200000`) by +19.32 pp macro / +14.08 pp micro on `H_in`, and on 312 outer `|c| > 2^16` IN rows, `A6` proved 312/312 while all 6 BDD arms proved 0/312.",
+  "isolation_stats": {
+    "suite_a_dedup_11926": {
+      "workers": 8,
+      "parent_hard_killed_stage_runs": 9,
+      "child_oom_killed_stage_runs": 0,
+      "proactive_worker_recycles": 38
+    },
+    "suite_b_12011": {
+      "workers": 8,
+      "parent_hard_killed_stage_runs": 4,
+      "child_oom_killed_stage_runs": 0,
+      "proactive_worker_recycles": 37
+    },
+    "suite_c_test_out_6115": {
+      "workers": 8,
+      "parent_hard_killed_stage_runs": 3,
+      "child_oom_killed_stage_runs": 0,
+      "proactive_worker_recycles": 16
+    },
+    "suite_c_test_in_63757_r1_r2": {
+      "workers": 8,
+      "parent_hard_killed_stage_runs": 0,
+      "child_oom_killed_stage_runs": 0,
+      "proactive_worker_recycles": 72
+    },
+    "s2_c_out_repro_mismatches_A3_A4_A6s2": 0
+  },
+  "suite_a_dedup_11926": {
+    "n": 11926,
+    "standalone": {
+      "A6_cert": {
+        "proved": 7948,
+        "pct": 66.64,
+        "refuted": 0,
+        "unknown": 3978
+      },
+      "A6_s2": {
+        "proved": 8309,
+        "pct": 69.67,
+        "refuted": 0,
+        "unknown": 3617
+      },
+      "RULE1_SYNTACTIC": {
+        "proved": 6645,
+        "pct": 55.72,
+        "refuted": 0,
+        "unknown": 5281
+      },
+      "RULE1_ATOM_SIMP": {
+        "proved": 9195,
+        "pct": 77.1,
+        "refuted": 0,
+        "unknown": 2731
+      },
+      "RULE2_FF": {
+        "proved": 114,
+        "pct": 0.96,
+        "refuted": 0,
+        "unknown": 11812
+      },
+      "N1": {
+        "proved": 10659,
+        "pct": 89.38,
+        "refuted": 0,
+        "unknown": 1267
+      },
+      "A4x": {
+        "proved": 5717,
+        "pct": 47.94,
+        "refuted": 0,
+        "unknown": 6209
+      },
+      "A4": {
+        "proved": 5013,
+        "pct": 42.03,
+        "refuted": 0,
+        "unknown": 6913
+      },
+      "A3": {
+        "proved": 4507,
+        "pct": 37.79,
+        "refuted": 0,
+        "unknown": 7419
+      },
+      "RULE1_UNION": {
+        "proved": 9195,
+        "pct": 77.1
+      }
+    },
+    "exclusive_among_literal_7_stages": {
+      "A6_cert": {
+        "exclusive_proved": 16,
+        "pct_of_denom": 0.13
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 126,
+        "pct_of_denom": 1.06
+      },
+      "A4x": {
+        "exclusive_proved": 167,
+        "pct_of_denom": 1.4
+      },
+      "A4": {
+        "exclusive_proved": 50,
+        "pct_of_denom": 0.42
+      }
+    },
+    "exclusive_among_j1_6_stages": {
+      "A6_cert": {
+        "exclusive_proved": 16,
+        "pct_of_denom": 0.13
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 126,
+        "pct_of_denom": 1.06
+      },
+      "A4x": {
+        "exclusive_proved": 201,
+        "pct_of_denom": 1.69
+      }
+    },
+    "exclusive_among_certified_4_stages": {
+      "A6_cert": {
+        "exclusive_proved": 1318,
+        "pct_of_denom": 11.05
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 70,
+        "pct_of_denom": 0.59
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      }
+    },
+    "exclusive_among_5_families_plus_increments": {
+      "A6_cert": {
+        "exclusive_proved": 1197,
+        "pct_of_denom": 10.04
+      },
+      "RULE1_UNION": {
+        "exclusive_proved": 1508,
+        "pct_of_denom": 12.64
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "A4x": {
+        "exclusive_proved": 203,
+        "pct_of_denom": 1.7
+      },
+      "A4": {
+        "exclusive_proved": 50,
+        "pct_of_denom": 0.42
+      },
+      "N1_beyond_A6_Rule1_Rule2_A4x_A4": {
+        "proved": 126,
+        "pct_of_denom": 1.06
+      },
+      "RULE1_ATOM_SIMP_beyond_RULE1_SYNTACTIC": {
+        "proved": 2550,
+        "pct_of_denom": 21.38
+      },
+      "A4_beyond_A3_masks_and_abstraction": {
+        "proved": 506,
+        "pct_of_denom": 4.24
+      }
+    },
+    "carry_automaton_vs_classical_decomposition": {
+      "certified_stages_union": {
+        "proved": 10513,
+        "pct": 88.15
+      },
+      "certified_and_classical_A4_R1syn_Rule2": {
+        "proved": 7390,
+        "pct": 61.97,
+        "share_of_certified_pct": 70.29
+      },
+      "classical_but_uncertified_A4_only": {
+        "proved": 84,
+        "pct": 0.7
+      },
+      "classical_linear_A4_plus_R1syn_plus_Rule2": {
+        "proved": 7474,
+        "pct": 62.67,
+        "certified_and_classical_proved": 7390,
+        "certified_and_classical_pct": 61.97,
+        "classical_but_uncertified_proved": 84,
+        "share_of_certified_pct": 70.29
+      },
+      "two_classic_out_rules_R1syn_plus_Rule2": {
+        "proved": 6645,
+        "pct": 55.72
+      },
+      "A6_cert_beyond_A4_stateful_carry": {
+        "proved": 3059,
+        "pct": 25.65
+      },
+      "certified_beyond_A4_R1syn_Rule2": {
+        "proved": 3123,
+        "pct": 26.19,
+        "share_of_certified_pct": 29.71
+      },
+      "carry_strictly_required_beyond_A4_R1syn_Rule2_A4x": {
+        "proved": 2971,
+        "pct": 24.91,
+        "share_of_certified_pct": 28.26
+      }
+    },
+    "n1d_ablation": {
+      "j1_full_certified_proved": 10477,
+      "j1_no_n1d_certified_proved": 10477,
+      "delta_certified_rows": 0,
+      "j1_full_total_nosmt_proved": 11453,
+      "j1_full_total_nosmt_pct": 96.03,
+      "j1_no_n1d_total_nosmt_proved": 10849,
+      "j1_no_n1d_total_nosmt_pct": 90.97,
+      "delta_total_nosmt_rows": 604,
+      "delta_total_nosmt_pp": 5.06,
+      "rows_proved_at_N1D_stage_in_full": 692,
+      "n1d_rows_recovered_by_A4x_when_n1d_disabled": 92,
+      "n1d_rows_uniquely_lost_when_n1d_disabled": 604
+    }
+  },
+  "suite_a_all_7_unknown_2366": {
+    "n": 2366,
+    "standalone": {
+      "A6_cert": {
+        "proved": 735,
+        "pct": 31.07,
+        "refuted": 0,
+        "unknown": 1631
+      },
+      "A6_s2": {
+        "proved": 770,
+        "pct": 32.54,
+        "refuted": 0,
+        "unknown": 1596
+      },
+      "RULE1_SYNTACTIC": {
+        "proved": 1373,
+        "pct": 58.03,
+        "refuted": 0,
+        "unknown": 993
+      },
+      "RULE1_ATOM_SIMP": {
+        "proved": 1446,
+        "pct": 61.12,
+        "refuted": 0,
+        "unknown": 920
+      },
+      "RULE2_FF": {
+        "proved": 0,
+        "pct": 0.0,
+        "refuted": 0,
+        "unknown": 2366
+      },
+      "N1": {
+        "proved": 2142,
+        "pct": 90.53,
+        "refuted": 0,
+        "unknown": 224
+      },
+      "A4x": {
+        "proved": 9,
+        "pct": 0.38,
+        "refuted": 0,
+        "unknown": 2357
+      },
+      "A4": {
+        "proved": 39,
+        "pct": 1.65,
+        "refuted": 0,
+        "unknown": 2327
+      },
+      "A3": {
+        "proved": 6,
+        "pct": 0.25,
+        "refuted": 0,
+        "unknown": 2360
+      },
+      "RULE1_UNION": {
+        "proved": 1446,
+        "pct": 61.12
+      }
+    },
+    "exclusive_among_literal_7_stages": {
+      "A6_cert": {
+        "exclusive_proved": 16,
+        "pct_of_denom": 0.68
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 41,
+        "pct_of_denom": 1.73
+      },
+      "A4x": {
+        "exclusive_proved": 6,
+        "pct_of_denom": 0.25
+      },
+      "A4": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      }
+    },
+    "exclusive_among_j1_6_stages": {
+      "A6_cert": {
+        "exclusive_proved": 16,
+        "pct_of_denom": 0.68
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 41,
+        "pct_of_denom": 1.73
+      },
+      "A4x": {
+        "exclusive_proved": 6,
+        "pct_of_denom": 0.25
+      }
+    },
+    "exclusive_among_certified_4_stages": {
+      "A6_cert": {
+        "exclusive_proved": 671,
+        "pct_of_denom": 28.36
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 15,
+        "pct_of_denom": 0.63
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      }
+    },
+    "exclusive_among_5_families_plus_increments": {
+      "A6_cert": {
+        "exclusive_proved": 654,
+        "pct_of_denom": 27.64
+      },
+      "RULE1_UNION": {
+        "exclusive_proved": 1363,
+        "pct_of_denom": 57.61
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "A4x": {
+        "exclusive_proved": 6,
+        "pct_of_denom": 0.25
+      },
+      "A4": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1_beyond_A6_Rule1_Rule2_A4x_A4": {
+        "proved": 41,
+        "pct_of_denom": 1.73
+      },
+      "RULE1_ATOM_SIMP_beyond_RULE1_SYNTACTIC": {
+        "proved": 73,
+        "pct_of_denom": 3.09
+      },
+      "A4_beyond_A3_masks_and_abstraction": {
+        "proved": 33,
+        "pct_of_denom": 1.39
+      }
+    },
+    "carry_automaton_vs_classical_decomposition": {
+      "certified_stages_union": {
+        "proved": 2117,
+        "pct": 89.48
+      },
+      "certified_and_classical_A4_R1syn_Rule2": {
+        "proved": 1391,
+        "pct": 58.79,
+        "share_of_certified_pct": 65.71
+      },
+      "classical_but_uncertified_A4_only": {
+        "proved": 0,
+        "pct": 0.0
+      },
+      "classical_linear_A4_plus_R1syn_plus_Rule2": {
+        "proved": 1391,
+        "pct": 58.79,
+        "certified_and_classical_proved": 1391,
+        "certified_and_classical_pct": 58.79,
+        "classical_but_uncertified_proved": 0,
+        "share_of_certified_pct": 65.71
+      },
+      "two_classic_out_rules_R1syn_plus_Rule2": {
+        "proved": 1373,
+        "pct": 58.03
+      },
+      "A6_cert_beyond_A4_stateful_carry": {
+        "proved": 712,
+        "pct": 30.09
+      },
+      "certified_beyond_A4_R1syn_Rule2": {
+        "proved": 726,
+        "pct": 30.68,
+        "share_of_certified_pct": 34.29
+      },
+      "carry_strictly_required_beyond_A4_R1syn_Rule2_A4x": {
+        "proved": 726,
+        "pct": 30.68,
+        "share_of_certified_pct": 34.29
+      }
+    },
+    "n1d_ablation": {
+      "j1_full_certified_proved": 2117,
+      "j1_no_n1d_certified_proved": 2117,
+      "delta_certified_rows": 0,
+      "j1_full_total_nosmt_proved": 2295,
+      "j1_full_total_nosmt_pct": 97.0,
+      "j1_no_n1d_total_nosmt_proved": 2163,
+      "j1_no_n1d_total_nosmt_pct": 91.42,
+      "delta_total_nosmt_rows": 132,
+      "delta_total_nosmt_pp": 5.58,
+      "rows_proved_at_N1D_stage_in_full": 137,
+      "n1d_rows_recovered_by_A4x_when_n1d_disabled": 5,
+      "n1d_rows_uniquely_lost_when_n1d_disabled": 132
+    }
+  },
+  "suite_b_B1_12011": {
+    "n": 12011,
+    "standalone": {
+      "A6_cert": {
+        "proved": 4990,
+        "pct": 41.55,
+        "refuted": 0,
+        "unknown": 7021
+      },
+      "A6_s2": {
+        "proved": 5856,
+        "pct": 48.76,
+        "refuted": 1,
+        "unknown": 6154
+      },
+      "RULE1_SYNTACTIC": {
+        "proved": 3172,
+        "pct": 26.41,
+        "refuted": 0,
+        "unknown": 8839
+      },
+      "RULE1_ATOM_SIMP": {
+        "proved": 4726,
+        "pct": 39.35,
+        "refuted": 0,
+        "unknown": 7285
+      },
+      "RULE2_FF": {
+        "proved": 5361,
+        "pct": 44.63,
+        "refuted": 0,
+        "unknown": 6650
+      },
+      "N1": {
+        "proved": 10724,
+        "pct": 89.28,
+        "refuted": 0,
+        "unknown": 1287
+      },
+      "A4x": {
+        "proved": 2423,
+        "pct": 20.17,
+        "refuted": 1,
+        "unknown": 9587
+      },
+      "A4": {
+        "proved": 4889,
+        "pct": 40.7,
+        "refuted": 0,
+        "unknown": 7122
+      },
+      "A3": {
+        "proved": 1442,
+        "pct": 12.01,
+        "refuted": 0,
+        "unknown": 10569
+      },
+      "RULE1_UNION": {
+        "proved": 4861,
+        "pct": 40.47
+      }
+    },
+    "exclusive_among_literal_7_stages": {
+      "A6_cert": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 1,
+        "pct_of_denom": 0.01
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 159,
+        "pct_of_denom": 1.32
+      },
+      "A4x": {
+        "exclusive_proved": 87,
+        "pct_of_denom": 0.72
+      },
+      "A4": {
+        "exclusive_proved": 166,
+        "pct_of_denom": 1.38
+      }
+    },
+    "exclusive_among_j1_6_stages": {
+      "A6_cert": {
+        "exclusive_proved": 5,
+        "pct_of_denom": 0.04
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 6,
+        "pct_of_denom": 0.05
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 167,
+        "pct_of_denom": 1.39
+      },
+      "A4x": {
+        "exclusive_proved": 191,
+        "pct_of_denom": 1.59
+      }
+    },
+    "exclusive_among_certified_4_stages": {
+      "A6_cert": {
+        "exclusive_proved": 1862,
+        "pct_of_denom": 15.5
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 135,
+        "pct_of_denom": 1.12
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 58,
+        "pct_of_denom": 0.48
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 3993,
+        "pct_of_denom": 33.24
+      }
+    },
+    "exclusive_among_5_families_plus_increments": {
+      "A6_cert": {
+        "exclusive_proved": 518,
+        "pct_of_denom": 4.31
+      },
+      "RULE1_UNION": {
+        "exclusive_proved": 224,
+        "pct_of_denom": 1.86
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 3993,
+        "pct_of_denom": 33.24
+      },
+      "A4x": {
+        "exclusive_proved": 95,
+        "pct_of_denom": 0.79
+      },
+      "A4": {
+        "exclusive_proved": 174,
+        "pct_of_denom": 1.45
+      },
+      "N1_beyond_A6_Rule1_Rule2_A4x_A4": {
+        "proved": 159,
+        "pct_of_denom": 1.32
+      },
+      "RULE1_ATOM_SIMP_beyond_RULE1_SYNTACTIC": {
+        "proved": 1689,
+        "pct_of_denom": 14.06
+      },
+      "A4_beyond_A3_masks_and_abstraction": {
+        "proved": 3447,
+        "pct_of_denom": 28.7
+      }
+    },
+    "carry_automaton_vs_classical_decomposition": {
+      "certified_stages_union": {
+        "proved": 10716,
+        "pct": 89.22
+      },
+      "certified_and_classical_A4_R1syn_Rule2": {
+        "proved": 9910,
+        "pct": 82.51,
+        "share_of_certified_pct": 92.48
+      },
+      "classical_but_uncertified_A4_only": {
+        "proved": 278,
+        "pct": 2.31
+      },
+      "classical_linear_A4_plus_R1syn_plus_Rule2": {
+        "proved": 10188,
+        "pct": 84.82,
+        "certified_and_classical_proved": 9910,
+        "certified_and_classical_pct": 82.51,
+        "classical_but_uncertified_proved": 278,
+        "share_of_certified_pct": 92.48
+      },
+      "two_classic_out_rules_R1syn_plus_Rule2": {
+        "proved": 7165,
+        "pct": 59.65
+      },
+      "A6_cert_beyond_A4_stateful_carry": {
+        "proved": 762,
+        "pct": 6.34
+      },
+      "certified_beyond_A4_R1syn_Rule2": {
+        "proved": 806,
+        "pct": 6.71,
+        "share_of_certified_pct": 7.52
+      },
+      "carry_strictly_required_beyond_A4_R1syn_Rule2_A4x": {
+        "proved": 706,
+        "pct": 5.88,
+        "share_of_certified_pct": 6.59
+      }
+    },
+    "n1d_ablation": {
+      "j1_full_certified_proved": 10539,
+      "j1_no_n1d_certified_proved": 10539,
+      "delta_certified_rows": 0,
+      "j1_full_total_nosmt_proved": 11111,
+      "j1_full_total_nosmt_pct": 92.51,
+      "j1_no_n1d_total_nosmt_proved": 11061,
+      "j1_no_n1d_total_nosmt_pct": 92.09,
+      "delta_total_nosmt_rows": 50,
+      "delta_total_nosmt_pp": 0.42,
+      "rows_proved_at_N1D_stage_in_full": 84,
+      "n1d_rows_recovered_by_A4x_when_n1d_disabled": 30,
+      "n1d_rows_uniquely_lost_when_n1d_disabled": 50
+    }
+  },
+  "suite_b_B2_11420": {
+    "n": 11420,
+    "standalone": {
+      "A6_cert": {
+        "proved": 4609,
+        "pct": 40.36,
+        "refuted": 0,
+        "unknown": 6811
+      },
+      "A6_s2": {
+        "proved": 5265,
+        "pct": 46.1,
+        "refuted": 1,
+        "unknown": 6154
+      },
+      "RULE1_SYNTACTIC": {
+        "proved": 2695,
+        "pct": 23.6,
+        "refuted": 0,
+        "unknown": 8725
+      },
+      "RULE1_ATOM_SIMP": {
+        "proved": 4271,
+        "pct": 37.4,
+        "refuted": 0,
+        "unknown": 7149
+      },
+      "RULE2_FF": {
+        "proved": 5234,
+        "pct": 45.83,
+        "refuted": 0,
+        "unknown": 6186
+      },
+      "N1": {
+        "proved": 10269,
+        "pct": 89.92,
+        "refuted": 0,
+        "unknown": 1151
+      },
+      "A4x": {
+        "proved": 1832,
+        "pct": 16.04,
+        "refuted": 1,
+        "unknown": 9587
+      },
+      "A4": {
+        "proved": 4298,
+        "pct": 37.64,
+        "refuted": 0,
+        "unknown": 7122
+      },
+      "A3": {
+        "proved": 1289,
+        "pct": 11.29,
+        "refuted": 0,
+        "unknown": 10131
+      },
+      "RULE1_UNION": {
+        "proved": 4280,
+        "pct": 37.48
+      }
+    },
+    "exclusive_among_literal_7_stages": {
+      "A6_cert": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 1,
+        "pct_of_denom": 0.01
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 159,
+        "pct_of_denom": 1.39
+      },
+      "A4x": {
+        "exclusive_proved": 87,
+        "pct_of_denom": 0.76
+      },
+      "A4": {
+        "exclusive_proved": 166,
+        "pct_of_denom": 1.45
+      }
+    },
+    "exclusive_among_j1_6_stages": {
+      "A6_cert": {
+        "exclusive_proved": 5,
+        "pct_of_denom": 0.04
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 6,
+        "pct_of_denom": 0.05
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 167,
+        "pct_of_denom": 1.46
+      },
+      "A4x": {
+        "exclusive_proved": 190,
+        "pct_of_denom": 1.66
+      }
+    },
+    "exclusive_among_certified_4_stages": {
+      "A6_cert": {
+        "exclusive_proved": 1853,
+        "pct_of_denom": 16.23
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 9,
+        "pct_of_denom": 0.08
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 56,
+        "pct_of_denom": 0.49
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 3993,
+        "pct_of_denom": 34.96
+      }
+    },
+    "exclusive_among_5_families_plus_increments": {
+      "A6_cert": {
+        "exclusive_proved": 518,
+        "pct_of_denom": 4.54
+      },
+      "RULE1_UNION": {
+        "exclusive_proved": 224,
+        "pct_of_denom": 1.96
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 3993,
+        "pct_of_denom": 34.96
+      },
+      "A4x": {
+        "exclusive_proved": 95,
+        "pct_of_denom": 0.83
+      },
+      "A4": {
+        "exclusive_proved": 174,
+        "pct_of_denom": 1.52
+      },
+      "N1_beyond_A6_Rule1_Rule2_A4x_A4": {
+        "proved": 159,
+        "pct_of_denom": 1.39
+      },
+      "RULE1_ATOM_SIMP_beyond_RULE1_SYNTACTIC": {
+        "proved": 1585,
+        "pct_of_denom": 13.88
+      },
+      "A4_beyond_A3_masks_and_abstraction": {
+        "proved": 3009,
+        "pct_of_denom": 26.35
+      }
+    },
+    "carry_automaton_vs_classical_decomposition": {
+      "certified_stages_union": {
+        "proved": 10126,
+        "pct": 88.67
+      },
+      "certified_and_classical_A4_R1syn_Rule2": {
+        "proved": 9320,
+        "pct": 81.61,
+        "share_of_certified_pct": 92.04
+      },
+      "classical_but_uncertified_A4_only": {
+        "proved": 277,
+        "pct": 2.43
+      },
+      "classical_linear_A4_plus_R1syn_plus_Rule2": {
+        "proved": 9597,
+        "pct": 84.04,
+        "certified_and_classical_proved": 9320,
+        "certified_and_classical_pct": 81.61,
+        "classical_but_uncertified_proved": 277,
+        "share_of_certified_pct": 92.04
+      },
+      "two_classic_out_rules_R1syn_plus_Rule2": {
+        "proved": 6688,
+        "pct": 58.56
+      },
+      "A6_cert_beyond_A4_stateful_carry": {
+        "proved": 762,
+        "pct": 6.67
+      },
+      "certified_beyond_A4_R1syn_Rule2": {
+        "proved": 806,
+        "pct": 7.06,
+        "share_of_certified_pct": 7.96
+      },
+      "carry_strictly_required_beyond_A4_R1syn_Rule2_A4x": {
+        "proved": 706,
+        "pct": 6.18,
+        "share_of_certified_pct": 6.97
+      }
+    },
+    "n1d_ablation": {
+      "j1_full_certified_proved": 10075,
+      "j1_no_n1d_certified_proved": 10075,
+      "delta_certified_rows": 0,
+      "j1_full_total_nosmt_proved": 10520,
+      "j1_full_total_nosmt_pct": 92.12,
+      "j1_no_n1d_total_nosmt_proved": 10470,
+      "j1_no_n1d_total_nosmt_pct": 91.68,
+      "delta_total_nosmt_rows": 50,
+      "delta_total_nosmt_pp": 0.44,
+      "rows_proved_at_N1D_stage_in_full": 84,
+      "n1d_rows_recovered_by_A4x_when_n1d_disabled": 30,
+      "n1d_rows_uniquely_lost_when_n1d_disabled": 50
+    }
+  },
+  "suite_b_all_7_unknown_3486": {
+    "n": 3486,
+    "standalone": {
+      "A6_cert": {
+        "proved": 1151,
+        "pct": 33.02,
+        "refuted": 0,
+        "unknown": 2335
+      },
+      "A6_s2": {
+        "proved": 1186,
+        "pct": 34.02,
+        "refuted": 0,
+        "unknown": 2300
+      },
+      "RULE1_SYNTACTIC": {
+        "proved": 173,
+        "pct": 4.96,
+        "refuted": 0,
+        "unknown": 3313
+      },
+      "RULE1_ATOM_SIMP": {
+        "proved": 190,
+        "pct": 5.45,
+        "refuted": 0,
+        "unknown": 3296
+      },
+      "RULE2_FF": {
+        "proved": 1950,
+        "pct": 55.94,
+        "refuted": 0,
+        "unknown": 1536
+      },
+      "N1": {
+        "proved": 3325,
+        "pct": 95.38,
+        "refuted": 0,
+        "unknown": 161
+      },
+      "A4x": {
+        "proved": 2,
+        "pct": 0.06,
+        "refuted": 0,
+        "unknown": 3484
+      },
+      "A4": {
+        "proved": 1117,
+        "pct": 32.04,
+        "refuted": 0,
+        "unknown": 2369
+      },
+      "A3": {
+        "proved": 5,
+        "pct": 0.14,
+        "refuted": 0,
+        "unknown": 3481
+      },
+      "RULE1_UNION": {
+        "proved": 191,
+        "pct": 5.48
+      }
+    },
+    "exclusive_among_literal_7_stages": {
+      "A6_cert": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 48,
+        "pct_of_denom": 1.38
+      },
+      "A4x": {
+        "exclusive_proved": 2,
+        "pct_of_denom": 0.06
+      },
+      "A4": {
+        "exclusive_proved": 5,
+        "pct_of_denom": 0.14
+      }
+    },
+    "exclusive_among_j1_6_stages": {
+      "A6_cert": {
+        "exclusive_proved": 5,
+        "pct_of_denom": 0.14
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 1,
+        "pct_of_denom": 0.03
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 51,
+        "pct_of_denom": 1.46
+      },
+      "A4x": {
+        "exclusive_proved": 2,
+        "pct_of_denom": 0.06
+      }
+    },
+    "exclusive_among_certified_4_stages": {
+      "A6_cert": {
+        "exclusive_proved": 1139,
+        "pct_of_denom": 32.67
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 1,
+        "pct_of_denom": 0.03
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 6,
+        "pct_of_denom": 0.17
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 1950,
+        "pct_of_denom": 55.94
+      }
+    },
+    "exclusive_among_5_families_plus_increments": {
+      "A6_cert": {
+        "exclusive_proved": 47,
+        "pct_of_denom": 1.35
+      },
+      "RULE1_UNION": {
+        "exclusive_proved": 167,
+        "pct_of_denom": 4.79
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 1950,
+        "pct_of_denom": 55.94
+      },
+      "A4x": {
+        "exclusive_proved": 2,
+        "pct_of_denom": 0.06
+      },
+      "A4": {
+        "exclusive_proved": 8,
+        "pct_of_denom": 0.23
+      },
+      "N1_beyond_A6_Rule1_Rule2_A4x_A4": {
+        "proved": 48,
+        "pct_of_denom": 1.38
+      },
+      "RULE1_ATOM_SIMP_beyond_RULE1_SYNTACTIC": {
+        "proved": 18,
+        "pct_of_denom": 0.52
+      },
+      "A4_beyond_A3_masks_and_abstraction": {
+        "proved": 1112,
+        "pct_of_denom": 31.9
+      }
+    },
+    "carry_automaton_vs_classical_decomposition": {
+      "certified_stages_union": {
+        "proved": 3280,
+        "pct": 94.09
+      },
+      "certified_and_classical_A4_R1syn_Rule2": {
+        "proved": 3221,
+        "pct": 92.4,
+        "share_of_certified_pct": 98.2
+      },
+      "classical_but_uncertified_A4_only": {
+        "proved": 8,
+        "pct": 0.23
+      },
+      "classical_linear_A4_plus_R1syn_plus_Rule2": {
+        "proved": 3229,
+        "pct": 92.63,
+        "certified_and_classical_proved": 3221,
+        "certified_and_classical_pct": 92.4,
+        "classical_but_uncertified_proved": 8,
+        "share_of_certified_pct": 98.2
+      },
+      "two_classic_out_rules_R1syn_plus_Rule2": {
+        "proved": 2123,
+        "pct": 60.9
+      },
+      "A6_cert_beyond_A4_stateful_carry": {
+        "proved": 54,
+        "pct": 1.55
+      },
+      "certified_beyond_A4_R1syn_Rule2": {
+        "proved": 59,
+        "pct": 1.69,
+        "share_of_certified_pct": 1.8
+      },
+      "carry_strictly_required_beyond_A4_R1syn_Rule2_A4x": {
+        "proved": 59,
+        "pct": 1.69,
+        "share_of_certified_pct": 1.8
+      }
+    },
+    "n1d_ablation": {
+      "j1_full_certified_proved": 3279,
+      "j1_no_n1d_certified_proved": 3279,
+      "delta_certified_rows": 0,
+      "j1_full_total_nosmt_proved": 3332,
+      "j1_full_total_nosmt_pct": 95.58,
+      "j1_no_n1d_total_nosmt_proved": 3332,
+      "j1_no_n1d_total_nosmt_pct": 95.58,
+      "delta_total_nosmt_rows": 0,
+      "delta_total_nosmt_pp": 0.0,
+      "rows_proved_at_N1D_stage_in_full": 0,
+      "n1d_rows_recovered_by_A4x_when_n1d_disabled": 0,
+      "n1d_rows_uniquely_lost_when_n1d_disabled": 0
+    }
+  },
+  "suite_c_test_OUT_6115": {
+    "n": 6115,
+    "standalone": {
+      "A6_cert": {
+        "proved": 57,
+        "pct": 0.93,
+        "refuted": 0,
+        "unknown": 6058
+      },
+      "A6_s2": {
+        "proved": 129,
+        "pct": 2.11,
+        "refuted": 0,
+        "unknown": 5986
+      },
+      "RULE1_SYNTACTIC": {
+        "proved": 3311,
+        "pct": 54.15,
+        "refuted": 0,
+        "unknown": 2804
+      },
+      "RULE1_ATOM_SIMP": {
+        "proved": 3424,
+        "pct": 55.99,
+        "refuted": 0,
+        "unknown": 2691
+      },
+      "RULE2_FF": {
+        "proved": 1594,
+        "pct": 26.07,
+        "refuted": 0,
+        "unknown": 4521
+      },
+      "N1": {
+        "proved": 5163,
+        "pct": 84.43,
+        "refuted": 0,
+        "unknown": 952
+      },
+      "A4x": {
+        "proved": 2022,
+        "pct": 33.07,
+        "refuted": 0,
+        "unknown": 4093
+      },
+      "A4": {
+        "proved": 58,
+        "pct": 0.95,
+        "refuted": 0,
+        "unknown": 6057
+      },
+      "A3": {
+        "proved": 29,
+        "pct": 0.47,
+        "refuted": 0,
+        "unknown": 6086
+      },
+      "RULE1_UNION": {
+        "proved": 3424,
+        "pct": 55.99
+      }
+    },
+    "exclusive_among_literal_7_stages": {
+      "A6_cert": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 67,
+        "pct_of_denom": 1.1
+      },
+      "A4x": {
+        "exclusive_proved": 232,
+        "pct_of_denom": 3.79
+      },
+      "A4": {
+        "exclusive_proved": 1,
+        "pct_of_denom": 0.02
+      }
+    },
+    "exclusive_among_j1_6_stages": {
+      "A6_cert": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1": {
+        "exclusive_proved": 67,
+        "pct_of_denom": 1.1
+      },
+      "A4x": {
+        "exclusive_proved": 247,
+        "pct_of_denom": 4.04
+      }
+    },
+    "exclusive_among_certified_4_stages": {
+      "A6_cert": {
+        "exclusive_proved": 21,
+        "pct_of_denom": 0.34
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 105,
+        "pct_of_denom": 1.72
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 1594,
+        "pct_of_denom": 26.07
+      }
+    },
+    "exclusive_among_5_families_plus_increments": {
+      "A6_cert": {
+        "exclusive_proved": 20,
+        "pct_of_denom": 0.33
+      },
+      "RULE1_UNION": {
+        "exclusive_proved": 1674,
+        "pct_of_denom": 27.38
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 1594,
+        "pct_of_denom": 26.07
+      },
+      "A4x": {
+        "exclusive_proved": 289,
+        "pct_of_denom": 4.73
+      },
+      "A4": {
+        "exclusive_proved": 1,
+        "pct_of_denom": 0.02
+      },
+      "N1_beyond_A6_Rule1_Rule2_A4x_A4": {
+        "proved": 67,
+        "pct_of_denom": 1.1
+      },
+      "RULE1_ATOM_SIMP_beyond_RULE1_SYNTACTIC": {
+        "proved": 113,
+        "pct_of_denom": 1.85
+      },
+      "A4_beyond_A3_masks_and_abstraction": {
+        "proved": 29,
+        "pct_of_denom": 0.47
+      }
+    },
+    "carry_automaton_vs_classical_decomposition": {
+      "certified_stages_union": {
+        "proved": 5039,
+        "pct": 82.4
+      },
+      "certified_and_classical_A4_R1syn_Rule2": {
+        "proved": 4909,
+        "pct": 80.28,
+        "share_of_certified_pct": 97.42
+      },
+      "classical_but_uncertified_A4_only": {
+        "proved": 16,
+        "pct": 0.26
+      },
+      "classical_linear_A4_plus_R1syn_plus_Rule2": {
+        "proved": 4925,
+        "pct": 80.54,
+        "certified_and_classical_proved": 4909,
+        "certified_and_classical_pct": 80.28,
+        "classical_but_uncertified_proved": 16,
+        "share_of_certified_pct": 97.42
+      },
+      "two_classic_out_rules_R1syn_plus_Rule2": {
+        "proved": 4905,
+        "pct": 80.21
+      },
+      "A6_cert_beyond_A4_stateful_carry": {
+        "proved": 26,
+        "pct": 0.43
+      },
+      "certified_beyond_A4_R1syn_Rule2": {
+        "proved": 130,
+        "pct": 2.13,
+        "share_of_certified_pct": 2.58
+      },
+      "carry_strictly_required_beyond_A4_R1syn_Rule2_A4x": {
+        "proved": 117,
+        "pct": 1.91,
+        "share_of_certified_pct": 2.32
+      }
+    },
+    "n1d_ablation": {
+      "j1_full_certified_proved": 5011,
+      "j1_no_n1d_certified_proved": 5011,
+      "delta_certified_rows": 0,
+      "j1_full_total_nosmt_proved": 5864,
+      "j1_full_total_nosmt_pct": 95.9,
+      "j1_no_n1d_total_nosmt_proved": 5389,
+      "j1_no_n1d_total_nosmt_pct": 88.13,
+      "delta_total_nosmt_rows": 475,
+      "delta_total_nosmt_pp": 7.77,
+      "rows_proved_at_N1D_stage_in_full": 621,
+      "n1d_rows_recovered_by_A4x_when_n1d_disabled": 138,
+      "n1d_rows_uniquely_lost_when_n1d_disabled": 475
+    },
+    "s2_frozen_reference": {
+      "A3_proved": 29,
+      "A4_proved": 58,
+      "A4x_proved": 1898,
+      "A5_proved": 57,
+      "A6_proved": 129
+    }
+  },
+  "suite_c_test_IN_63757": {
+    "n": 63757,
+    "standalone": {
+      "A6_cert": {
+        "proved": 63757,
+        "pct": 100.0,
+        "refuted": 0,
+        "unknown": 0
+      },
+      "A6_s2": {
+        "proved": 63757,
+        "pct": 100.0,
+        "refuted": 0,
+        "unknown": 0
+      },
+      "RULE1_SYNTACTIC": {
+        "proved": 31541,
+        "pct": 49.47,
+        "refuted": 0,
+        "unknown": 32216
+      },
+      "RULE1_ATOM_SIMP": {
+        "proved": 45214,
+        "pct": 70.92,
+        "refuted": 0,
+        "unknown": 18543
+      },
+      "RULE2_FF": {
+        "proved": 1137,
+        "pct": 1.78,
+        "refuted": 0,
+        "unknown": 62620
+      },
+      "N1": {
+        "status": "not_run_per_directive_06_sec2_2"
+      },
+      "A4x": {
+        "proved": 32028,
+        "pct": 50.23,
+        "refuted": 0,
+        "unknown": 31729
+      },
+      "A4": {
+        "proved": 54211,
+        "pct": 85.03,
+        "refuted": 0,
+        "unknown": 9546
+      },
+      "A3": {
+        "proved": 34757,
+        "pct": 54.51,
+        "refuted": 0,
+        "unknown": 29000
+      },
+      "RULE1_UNION": {
+        "proved": 45214,
+        "pct": 70.92
+      }
+    },
+    "exclusive_among_literal_7_stages": {
+      "A6_cert": {
+        "exclusive_proved": 4205,
+        "pct_of_denom": 6.6
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "A4x": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "A4": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      }
+    },
+    "exclusive_among_j1_6_stages": {
+      "A6_cert": {
+        "exclusive_proved": 18443,
+        "pct_of_denom": 28.93
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "A4x": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      }
+    },
+    "exclusive_among_certified_4_stages": {
+      "A6_cert": {
+        "exclusive_proved": 18543,
+        "pct_of_denom": 29.08
+      },
+      "RULE1_SYNTACTIC": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE1_ATOM_SIMP": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      }
+    },
+    "exclusive_among_5_families_plus_increments": {
+      "A6_cert": {
+        "exclusive_proved": 4205,
+        "pct_of_denom": 6.6
+      },
+      "RULE1_UNION": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "RULE2_FF": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "A4x": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "A4": {
+        "exclusive_proved": 0,
+        "pct_of_denom": 0.0
+      },
+      "N1_beyond_A6_Rule1_Rule2_A4x_A4": {
+        "status": "not_run_per_directive_06_sec2_2"
+      },
+      "RULE1_ATOM_SIMP_beyond_RULE1_SYNTACTIC": {
+        "proved": 13673,
+        "pct_of_denom": 21.45
+      },
+      "A4_beyond_A3_masks_and_abstraction": {
+        "proved": 19454,
+        "pct_of_denom": 30.51
+      }
+    },
+    "carry_automaton_vs_classical_decomposition": {
+      "certified_stages_union": {
+        "proved": 63757,
+        "pct": 100.0
+      },
+      "certified_and_classical_A4_R1syn_Rule2": {
+        "proved": 54211,
+        "pct": 85.03,
+        "share_of_certified_pct": 85.03
+      },
+      "classical_but_uncertified_A4_only": {
+        "proved": 0,
+        "pct": 0.0
+      },
+      "classical_linear_A4_plus_R1syn_plus_Rule2": {
+        "proved": 54211,
+        "pct": 85.03,
+        "certified_and_classical_proved": 54211,
+        "certified_and_classical_pct": 85.03,
+        "classical_but_uncertified_proved": 0,
+        "share_of_certified_pct": 85.03
+      },
+      "two_classic_out_rules_R1syn_plus_Rule2": {
+        "proved": 31541,
+        "pct": 49.47
+      },
+      "A6_cert_beyond_A4_stateful_carry": {
+        "proved": 9546,
+        "pct": 14.97
+      },
+      "certified_beyond_A4_R1syn_Rule2": {
+        "proved": 9546,
+        "pct": 14.97,
+        "share_of_certified_pct": 14.97
+      },
+      "carry_strictly_required_beyond_A4_R1syn_Rule2_A4x": {
+        "proved": 9314,
+        "pct": 14.61,
+        "share_of_certified_pct": 14.61
+      }
+    }
+  }
+}

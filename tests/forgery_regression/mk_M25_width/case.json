@@ -1,0 +1,12 @@
+{
+  "id": "mk_M25_width",
+  "category": "MK-C2-Rule1SymbolicAtomWidth",
+  "target_mutation": "M25",
+  "description": "Equal pair at w=4 with truncated width-3 stateful atom listed in width-4 symbolic_atoms.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) * x",
+  "out": "((y + x) & z) * x"
+}

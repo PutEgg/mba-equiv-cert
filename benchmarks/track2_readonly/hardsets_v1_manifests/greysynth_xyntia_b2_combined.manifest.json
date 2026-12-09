@@ -1,0 +1,241 @@
+{
+  "file": "results/hardsets_v1/greysynth_xyntia_b2_combined.jsonl",
+  "sha256": "ec0558f87b0ccc55c93ec4cfec3ec5412c63cf7fc15dd25fb77d2b0e5c62b70e",
+  "n_rows": 2536,
+  "git_head": "6d146f3ab5233404ebeaa7608d7c12e65e76829a",
+  "git_head_short": "6d146f3",
+  "git_dirty": false,
+  "started_at_utc": "2026-12-02T19:07:07Z",
+  "finished_at_utc": "2026-12-02T23:59:30Z",
+  "frozen_shas": {
+    "src/symbolic_v3_engine.py": "c6ba88f4bfde16b6d62da71d75b9f4aed85e88decac83cf49240003405cb033e",
+    "src/proof_cert.py": "febdc2387b6ee730531a62c289d016cd6e80db6b9b898d56faac1262be6df43f",
+    "src/proof_chain.py": "94948d35cd93be39bd9efb21a83d898223be1a6032408fef60953dbac9a8e839",
+    "src/expr_tags.py": "ad87ea1b26ecd62f5fbb89cc696395f80c1d02c8302435e630168536ee1161d2",
+    "src/verifiers_v1.py": "c70111fa9694a1a8001505b19640c768219970f9501f001817610656327c3163",
+    "tools/cobra_batch.cpp": "50d9dfabeb479cb02baccab7a19ba24e63ca753e1f25bf28b9cd2b027294f06c"
+  },
+  "dataset": "greysynth_xyntia_b2_combined",
+  "source_url": "https://github.com/binsec/greysynth.git (outside_tools/xyntia/datasets/b2_combined)",
+  "commit_or_version": "ec490c757d43b3b6de159be144e1b61277227ee8",
+  "license": "LGPL-2.1",
+  "input_jsonl_sha256": "331036b70fd089d0485ebef733813b6db1fae4f93616fecb1c059d407bb21092",
+  "n_input_expressions": 634,
+  "verifiers": [
+    "z3",
+    "z3_intblast",
+    "bitwuzla",
+    "cvc5",
+    "cvc5_iand",
+    "proofcert_nosmt",
+    "proofcert_full"
+  ],
+  "timeout_ms": 10000,
+  "host_load_start": {
+    "utc": "2026-12-02T23:16:04Z",
+    "phase": "greysynth_xyntia_b2_combined_start",
+    "loadavg_1m": 7.64,
+    "loadavg_5m": 9.48,
+    "loadavg_15m": 9.82,
+    "nproc": 28
+  },
+  "host_load_end": {
+    "utc": "2026-12-02T23:59:30Z",
+    "phase": "greysynth_xyntia_b2_combined_end",
+    "loadavg_1m": 7.07,
+    "loadavg_5m": 9.3,
+    "loadavg_15m": 9.76,
+    "nproc": 28
+  },
+  "verify_stats": {
+    "n_pairs": 1741,
+    "verifiers": [
+      "z3",
+      "z3_intblast",
+      "bitwuzla",
+      "cvc5",
+      "cvc5_iand",
+      "proofcert_nosmt",
+      "proofcert_full"
+    ],
+    "timeout_ms": 10000,
+    "workers": 10,
+    "parent_hard_kill_enforced": true,
+    "per_pair_streaming_flush": true,
+    "parent_hard_kill_counts": {
+      "z3": 34,
+      "z3_intblast": 358,
+      "bitwuzla": 0,
+      "cvc5": 141,
+      "cvc5_iand": 408,
+      "proofcert_nosmt": 0,
+      "proofcert_full": 4
+    },
+    "wall_seconds": 2487.0,
+    "host_load_samples": [
+      {
+        "utc": "2026-12-02T23:18:03Z",
+        "phase": "start",
+        "loadavg_1m": 6.86,
+        "loadavg_5m": 8.97,
+        "loadavg_15m": 9.61,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:19:04Z",
+        "phase": "mid_100",
+        "loadavg_1m": 8.85,
+        "loadavg_5m": 9.16,
+        "loadavg_15m": 9.64,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:19:59Z",
+        "phase": "mid_200",
+        "loadavg_1m": 9.54,
+        "loadavg_5m": 9.3,
+        "loadavg_15m": 9.66,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:22:13Z",
+        "phase": "mid_300",
+        "loadavg_1m": 9.99,
+        "loadavg_5m": 9.58,
+        "loadavg_15m": 9.72,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:22:40Z",
+        "phase": "mid_400",
+        "loadavg_1m": 9.99,
+        "loadavg_5m": 9.61,
+        "loadavg_15m": 9.73,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:23:04Z",
+        "phase": "mid_500",
+        "loadavg_1m": 10.0,
+        "loadavg_5m": 9.64,
+        "loadavg_15m": 9.74,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:24:15Z",
+        "phase": "mid_600",
+        "loadavg_1m": 9.97,
+        "loadavg_5m": 9.71,
+        "loadavg_15m": 9.75,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:26:32Z",
+        "phase": "mid_700",
+        "loadavg_1m": 10.0,
+        "loadavg_5m": 9.83,
+        "loadavg_15m": 9.8,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:29:30Z",
+        "phase": "mid_800",
+        "loadavg_1m": 10.0,
+        "loadavg_5m": 9.92,
+        "loadavg_15m": 9.84,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:31:16Z",
+        "phase": "mid_900",
+        "loadavg_1m": 10.02,
+        "loadavg_5m": 9.96,
+        "loadavg_15m": 9.87,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:33:21Z",
+        "phase": "mid_1000",
+        "loadavg_1m": 10.02,
+        "loadavg_5m": 10.0,
+        "loadavg_15m": 9.9,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:36:15Z",
+        "phase": "mid_1100",
+        "loadavg_1m": 9.98,
+        "loadavg_5m": 10.0,
+        "loadavg_15m": 9.92,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:39:29Z",
+        "phase": "mid_1200",
+        "loadavg_1m": 10.07,
+        "loadavg_5m": 10.03,
+        "loadavg_15m": 9.95,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:42:46Z",
+        "phase": "mid_1300",
+        "loadavg_1m": 10.0,
+        "loadavg_5m": 10.01,
+        "loadavg_15m": 9.97,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:45:29Z",
+        "phase": "mid_1400",
+        "loadavg_1m": 10.0,
+        "loadavg_5m": 10.01,
+        "loadavg_15m": 9.99,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:48:52Z",
+        "phase": "mid_1500",
+        "loadavg_1m": 10.07,
+        "loadavg_5m": 10.04,
+        "loadavg_15m": 10.0,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:51:54Z",
+        "phase": "mid_1600",
+        "loadavg_1m": 10.15,
+        "loadavg_5m": 10.07,
+        "loadavg_15m": 10.01,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:57:28Z",
+        "phase": "mid_1700",
+        "loadavg_1m": 10.0,
+        "loadavg_5m": 10.02,
+        "loadavg_15m": 10.0,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:59:30Z",
+        "phase": "mid_1741",
+        "loadavg_1m": 7.07,
+        "loadavg_5m": 9.3,
+        "loadavg_15m": 9.76,
+        "nproc": 28
+      },
+      {
+        "utc": "2026-12-02T23:59:30Z",
+        "phase": "end",
+        "loadavg_1m": 7.07,
+        "loadavg_5m": 9.3,
+        "loadavg_15m": 9.76,
+        "nproc": 28
+      }
+    ],
+    "n_total_parseable_tool_outputs": 1998,
+    "n_unique_parsed_dag_pairs_verified": 1741,
+    "dedup_exact_parsed_dag_pairs": true
+  }
+}

@@ -1,0 +1,3649 @@
+{
+  "provenance": {
+    "git_head": "074bd0512bd31eb3c007635f843544346fd2382b",
+    "git_dirty": false,
+    "j1_frozen_diff_bytes": 0,
+    "generated_at_utc": "2026-12-06T21:14:54+00:00"
+  },
+  "section": "DIRECTIVE_06B_Section_1_4_CoBRA_OSES_Multiwidth_Audit",
+  "dataset": "cobra_oses_all",
+  "total_rows_in_dataset": 466,
+  "rows_with_ground_truth_tgt": 140,
+  "rows_not_refuted_at_64bit": 90,
+  "rows_refuted_at_64bit_audited": 50,
+  "upstream_declared_bitwidth": "未声明 (undeclared in third_party/CoBRA/test/datasets/oses/oses_all.txt header and DATASETS.md)",
+  "suite_b_cobra_oses_all_64bit_note": {
+    "suite_b_B1_rows_evaluated_at_64bit": 1451,
+    "suite_b_B2_rows_evaluated_at_64bit": 1320,
+    "remaining_gt_rows_evaluated_at_64bit": 90
+  },
+  "four_category_counts": {
+    "equal_at_smaller_width_4_8_16_32": 44,
+    "unequal_all_widths": 6,
+    "parser_precedence_diff": 0,
+    "other": 0
+  },
+  "smaller_width_subset_breakdown": {
+    "4,8": 44
+  },
+  "unequal_all_widths_rows_detail": [
+    {
+      "qid": "cobra_oses_all:8",
+      "row_idx": 8,
+      "obf_sha256": "f0093ee927e03cd85a33420ec154d5c31dda95edc3b748770825f9c60e09c8e8",
+      "tgt_sha256": "75a481f88f4c1773b59e07e2bb126a0c3acf4c0ca340e85d9fdfb25e25b7617a",
+      "n_vars": 2,
+      "hex_literal_count": 0,
+      "max_hex_nibbles": 0,
+      "max_const_bit_length": 3,
+      "cobra_vs_python_parser_identical": true,
+      "tiny_width_1bit_equal": true,
+      "tiny_width_2bit_equal": true,
+      "any_timeout_at_4_8_16_32_64": false
+    },
+    {
+      "qid": "cobra_oses_all:23",
+      "row_idx": 23,
+      "obf_sha256": "877a09076eab52d8caa4e2d5ef95f49889b70136d58c01db622a95bd00e32a0a",
+      "tgt_sha256": "ee3c02ab7bb08d5dfe2a3c81f8c619c16424fee0b6372b66377760d617ebc0e0",
+      "n_vars": 2,
+      "hex_literal_count": 0,
+      "max_hex_nibbles": 0,
+      "max_const_bit_length": 2,
+      "cobra_vs_python_parser_identical": true,
+      "tiny_width_1bit_equal": true,
+      "tiny_width_2bit_equal": false,
+      "any_timeout_at_4_8_16_32_64": false
+    },
+    {
+      "qid": "cobra_oses_all:142",
+      "row_idx": 142,
+      "obf_sha256": "b379a8f019639db2e25b6846b533308b00beb022c4a9cf9106240bf5ba520e75",
+      "tgt_sha256": "4c211ba72aaec60efcf6d22e31b8d51cffc23446389d076c1d2f09dd93d4ed57",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "tiny_width_1bit_equal": false,
+      "tiny_width_2bit_equal": false,
+      "any_timeout_at_4_8_16_32_64": false
+    },
+    {
+      "qid": "cobra_oses_all:148",
+      "row_idx": 148,
+      "obf_sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+      "tgt_sha256": "69c60f1e0d396fb653469200c7e895dbdacdc7c676379722daa1ed31aa0a0b3b",
+      "n_vars": 1,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 8,
+      "max_const_bit_length": 32,
+      "cobra_vs_python_parser_identical": true,
+      "tiny_width_1bit_equal": false,
+      "tiny_width_2bit_equal": false,
+      "any_timeout_at_4_8_16_32_64": false
+    },
+    {
+      "qid": "cobra_oses_all:352",
+      "row_idx": 352,
+      "obf_sha256": "91a671c582c1fe18cfeaef4a6d2e22e34574ea21f9a638b72b0b480fb5a5fddc",
+      "tgt_sha256": "343668928e077b7dcd3532a035bcd0e89b59fe03f1853dea96d5535c0999ec73",
+      "n_vars": 4,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 16,
+      "max_const_bit_length": 64,
+      "cobra_vs_python_parser_identical": true,
+      "tiny_width_1bit_equal": false,
+      "tiny_width_2bit_equal": false,
+      "any_timeout_at_4_8_16_32_64": false
+    },
+    {
+      "qid": "cobra_oses_all:393",
+      "row_idx": 393,
+      "obf_sha256": "e582b593caff18970a2d0d6c258dabd886a4448a450f8d9b4fe6afe8d6aa2638",
+      "tgt_sha256": "9339b9140a07b2c869807f5edc5d5f49ce37195908f4a58b3208e1f9ced58dc0",
+      "n_vars": 9,
+      "hex_literal_count": 0,
+      "max_hex_nibbles": 0,
+      "max_const_bit_length": 0,
+      "cobra_vs_python_parser_identical": true,
+      "tiny_width_1bit_equal": false,
+      "tiny_width_2bit_equal": false,
+      "any_timeout_at_4_8_16_32_64": false
+    }
+  ],
+  "per_row_50": [
+    {
+      "qid": "cobra_oses_all:8",
+      "row_idx": 8,
+      "obf_sha256": "f0093ee927e03cd85a33420ec154d5c31dda95edc3b748770825f9c60e09c8e8",
+      "tgt_sha256": "75a481f88f4c1773b59e07e2bb126a0c3acf4c0ca340e85d9fdfb25e25b7617a",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 0,
+      "max_hex_nibbles": 0,
+      "max_const_bit_length": 3,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "unequal_all_widths"
+    },
+    {
+      "qid": "cobra_oses_all:14",
+      "row_idx": 14,
+      "obf_sha256": "f41c9e03598bc87820431f3016a07607b9ecfec740af6c57e7a86a004681aa6b",
+      "tgt_sha256": "b2eaa1e517a063f21e72f17322e2e973a17a8179ef527711d9d43e164c7e217d",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9965,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:23",
+      "row_idx": 23,
+      "obf_sha256": "877a09076eab52d8caa4e2d5ef95f49889b70136d58c01db622a95bd00e32a0a",
+      "tgt_sha256": "ee3c02ab7bb08d5dfe2a3c81f8c619c16424fee0b6372b66377760d617ebc0e0",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 0,
+      "max_hex_nibbles": 0,
+      "max_const_bit_length": 2,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "unequal_all_widths"
+    },
+    {
+      "qid": "cobra_oses_all:46",
+      "row_idx": 46,
+      "obf_sha256": "abcbd9a9dfedf54f1d4dcb2e5db913aaa6485f595739b4bd62dacb1e6c851fb3",
+      "tgt_sha256": "bf3f641d3ded013210b4d068783a47ef6fa98b94ce1d5a61757de64f39d3e378",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 3,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:51",
+      "row_idx": 51,
+      "obf_sha256": "9b74a7d85f742d4354448c10816663ae029090c6855febe2ed3a35cc780b4f4e",
+      "tgt_sha256": "38649fdb712be3847f8121f0190451660a4badbbe74ff0d69251764b0de19641",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9977,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:52",
+      "row_idx": 52,
+      "obf_sha256": "9d7792c1fb85cdafc9ae044410e68d67831830acddb9e03a38267765654f7e5b",
+      "tgt_sha256": "06a8c41604170259b6611ff21838a6de9031213e30ec0fb100b5f7ea1b75187e",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:56",
+      "row_idx": 56,
+      "obf_sha256": "3b917905adab5ab7da758d6542cca589b571dd64e15ee6df0efcd3893167e5c2",
+      "tgt_sha256": "3d722767b89c01041b063fe8575e10aeb8b750eb15595c36213d9164ef371d30",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:74",
+      "row_idx": 74,
+      "obf_sha256": "36d481e11a004db47c5ca70b80af106677b3e24b76b96a622587c959b8ec7315",
+      "tgt_sha256": "21c4adeb12695c3a832688699c3cf4dd34a778a30fc51d1ba79bb59a485d4944",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9780,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:76",
+      "row_idx": 76,
+      "obf_sha256": "189ebeb9928c01d3285cf998f1ff9cf4de8a767ab15b8f5ace13c5c518de065d",
+      "tgt_sha256": "84175bf7453c5dcef16343fbb7fa2f141e7f5a95ca015aeeaeccc8bdd230eabd",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9936,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:77",
+      "row_idx": 77,
+      "obf_sha256": "3aa3b76edd464018eb25559bd98971a8b458985b4ad5e9fdd29c4cebcb5d08cf",
+      "tgt_sha256": "06a8c41604170259b6611ff21838a6de9031213e30ec0fb100b5f7ea1b75187e",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:80",
+      "row_idx": 80,
+      "obf_sha256": "b484333717ca2fb084ded4db3b4e83677f6561df98a9dcc2fc7c87e1c9ee8d99",
+      "tgt_sha256": "3d722767b89c01041b063fe8575e10aeb8b750eb15595c36213d9164ef371d30",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 9,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:81",
+      "row_idx": 81,
+      "obf_sha256": "23c107a1506ddeec0ca67ada399c36cdf4d023867bf3da1cb86a5b76239b6cab",
+      "tgt_sha256": "b1858369295c165a3fba50a5503a78027c7fdd09f97786ae15ebf5475eeda5ca",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9770,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:83",
+      "row_idx": 83,
+      "obf_sha256": "998d9a98b063ed95619150f9198ac4fd1158df670baef97225f0e3ec44094023",
+      "tgt_sha256": "7b873c25a28f30d79123530e307e1ad2a1cb4de3bbbab8d2d5a3d86955046b41",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9997,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:84",
+      "row_idx": 84,
+      "obf_sha256": "cff3cc3c4633e03a8a6720803f456adc08fb40e35fe9d7b068f04e36c9ed822d",
+      "tgt_sha256": "0e5347f4cd3cb3ee8d5c61b6c37f91d2668c51b83e677036c41dd747b586e4ae",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 10,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 6657,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9592,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 9991,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:89",
+      "row_idx": 89,
+      "obf_sha256": "a22e67b6725a5b8589d5405dd8b2bb91cd8f8765e8d46d81582663a430659af6",
+      "tgt_sha256": "eb08f58d4b0189f0bc181d5f2dbedc0e9105709df22d44a0688213c1d7c7cec7",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 4,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9476,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9999,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:90",
+      "row_idx": 90,
+      "obf_sha256": "65d759a1ce0e4a10db9b02abae75afb576b24305aea483bc0d9c2ef01a0dc220",
+      "tgt_sha256": "2588d1112c49eb74fd581d5d08b8e471cedd4548c693accf72874ff71498233b",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 4,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9964,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:91",
+      "row_idx": 91,
+      "obf_sha256": "3908ba4cdfbbfe3ac277b276ca82cf24d9dfe78a83752d559d5d493c2775fafc",
+      "tgt_sha256": "cf8db5f663e7713a68192b088142e7020d436e0595677e5a13f66c57cf17f0de",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 4,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_ATOM_SIMP",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_ATOM_SIMP",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9988,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:97",
+      "row_idx": 97,
+      "obf_sha256": "57047d816fae3cc51c61edab821dd81bf028becb9eeb64b22deb6b292d5df3f7",
+      "tgt_sha256": "6b20863df16117cf45a1dfc969d367733631078a961b12813f65fc027842b597",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9041,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9992,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:98",
+      "row_idx": 98,
+      "obf_sha256": "b88eeae3050a363715a0db2eccd3831986e4be424b1629919c3a91b2dacca1c9",
+      "tgt_sha256": "50822555eeec0fb33003de6226aa9aac0e486eaf3b83b2a27733a7f0f7efb913",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9961,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:101",
+      "row_idx": 101,
+      "obf_sha256": "8f38e4b89db656c430f61e984f4de0d9b650fa316ef31f7e9e43bac27fd00022",
+      "tgt_sha256": "d248bc210b3cafcc374541dffbd58a5b7c48bc98ac345e934006c11daf0d35a8",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 9,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8959,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9995,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:102",
+      "row_idx": 102,
+      "obf_sha256": "f564f0c6bcf7d57692f1fbb5e2f1cae64065088416dff5926216551da0dd3039",
+      "tgt_sha256": "f1dd656f0fdd688915a46fcfc46d55afc42f8d57a533d9ea0004c34317a4168f",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 3,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9964,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:107",
+      "row_idx": 107,
+      "obf_sha256": "df842f1d0856a4eb30e93574fceea79763df9e1e15e271606733bfbb917e6dcb",
+      "tgt_sha256": "b346de73b13d46c770f28a2fcfd3112c655a3a4d64f92d564d968f80ce8725d5",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9962,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:110",
+      "row_idx": 110,
+      "obf_sha256": "5b144eaa5df9a15add9cbbca1e6aa93d72de78b79ca08e7ce8f1fd9c70cdc2e5",
+      "tgt_sha256": "6a1fdd0c68bd16079e6967709d1e47f9a8bd89994d911919a6584ecb074949c3",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9972,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:112",
+      "row_idx": 112,
+      "obf_sha256": "438a902f8a215a7f9fced990d4341f127698d5df655cf3e38b245fd762118187",
+      "tgt_sha256": "badfdea51764443adb6b3210234c285282509b5fea959311dc65100901790649",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9015,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9988,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:113",
+      "row_idx": 113,
+      "obf_sha256": "fca50baf0118ef4bf5c85e9b8f8fc01fde28e3789a3746c554cc22a512d6e1e7",
+      "tgt_sha256": "d4c89235d99fd0f9f159d5e81c0f7c275cba4310bc230dc995decc803bb9de14",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8949,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9984,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:114",
+      "row_idx": 114,
+      "obf_sha256": "53453bef8dcf01f1232568616c6bf885186460dd8602d702f8b5525b201ac2b4",
+      "tgt_sha256": "e3cc8076fbcbd7734d75392b31e1945d48b4f584d54f9651db389db63305840f",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8997,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9989,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:115",
+      "row_idx": 115,
+      "obf_sha256": "c350943f2fb75b633513f82b22c2fcd5020874d9741604c99e7749f99ebedb9e",
+      "tgt_sha256": "e63a34d52aa7df6fa8f822be197722908648376e8d006d60740164620ec1dd07",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9997,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:124",
+      "row_idx": 124,
+      "obf_sha256": "5bee16f8d97e0458bd521d3e2c03353e4ed798c7a7c73735160626cc1332edbe",
+      "tgt_sha256": "b3712887a4dad48e66e4d2a5f18fce11c0650f90be4681b4a8d032751d2d46b7",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 1,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "RULE1_SYNTACTIC",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9945,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:136",
+      "row_idx": 136,
+      "obf_sha256": "4efddaee678cf483da27bd7035ff65e8cf1b7f51be329f28e93db8b22c0f437e",
+      "tgt_sha256": "5628be1ffa883363f5b91383c61bc75203f771ca4ccd0e0d108eb77eea6c4b91",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 0,
+      "max_hex_nibbles": 0,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9955,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:142",
+      "row_idx": 142,
+      "obf_sha256": "b379a8f019639db2e25b6846b533308b00beb022c4a9cf9106240bf5ba520e75",
+      "tgt_sha256": "4c211ba72aaec60efcf6d22e31b8d51cffc23446389d076c1d2f09dd93d4ed57",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        },
+        "2": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 9385,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 9964,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "UNKNOWN",
+          "prover_stage": "NONE",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": "REFUTED"
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A4X",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "unequal_all_widths"
+    },
+    {
+      "qid": "cobra_oses_all:145",
+      "row_idx": 145,
+      "obf_sha256": "d78a99420cf058e19c8642223818730f8222d8c05a303cf234904b50db7679a8",
+      "tgt_sha256": "61ed02516d61558c8c69421dbddd33d5fed0b76cbfe98304ff0267aa83085f0a",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 139,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "UNKNOWN",
+          "z3_fallback_if_unknown": "PROVED_EQUAL",
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "UNKNOWN",
+          "z3_fallback_if_unknown": "PROVED_EQUAL",
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "UNKNOWN",
+          "prover_stage": "NONE",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": "PROVED_EQUAL"
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "UNKNOWN",
+          "prover_stage": "NONE",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": "PROVED_EQUAL"
+        },
+        "16": {
+          "random_10k_mismatches": 9962,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "PROBE_CEX",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "PROBE_CEX",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A4X",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:148",
+      "row_idx": 148,
+      "obf_sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+      "tgt_sha256": "69c60f1e0d396fb653469200c7e895dbdacdc7c676379722daa1ed31aa0a0b3b",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 1,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 8,
+      "max_const_bit_length": 32,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        },
+        "2": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 9410,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 9963,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "unequal_all_widths"
+    },
+    {
+      "qid": "cobra_oses_all:157",
+      "row_idx": 157,
+      "obf_sha256": "f16c5876e7cbdc5e2cec654f2a6d0841962c12625a0ad413ea97ec4a347c448a",
+      "tgt_sha256": "1aae4f69f5c54fc1f71945f0b8d12744be94c3ccbae5cf4fbffce46962fe81d3",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:162",
+      "row_idx": 162,
+      "obf_sha256": "fc0db064ef564e52810487bdcaee16087ee90598663c853af27f3cb0e8165cae",
+      "tgt_sha256": "b836e3d398c5f8da9065f9750d9ed106711332e2028a8b4b4788d57317b6824e",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8970,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9987,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:166",
+      "row_idx": 166,
+      "obf_sha256": "0f5ff4effcd7ba292aff030121427643033132516a0a1c188c76b4be44529de3",
+      "tgt_sha256": "4af1b0dddeefabe43d4cf4971b82b89b3c972d17a5e3c8701cedd28e924a6c5a",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:167",
+      "row_idx": 167,
+      "obf_sha256": "b4d1040af6b7cc70cd52f9527e4dc19360e37edbedb357a2c0716855f77fba1c",
+      "tgt_sha256": "972570fa122c475ff55fe8ad2b93c56221f862915a1f61c4e76d19445cfc5d06",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9001,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9994,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:179",
+      "row_idx": 179,
+      "obf_sha256": "adabf5b482a544d46080181e695307bb302d890b56d6d8681dbfacb6ad693fbc",
+      "tgt_sha256": "d6505f94cb6e71260e0bf6f7856313da1a7860f031ca8b1a766259cc744a2bf7",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8951,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9994,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:180",
+      "row_idx": 180,
+      "obf_sha256": "9fdd8478c345e1c0cf21a77cb945e3022aac2f72f6a74aa55694767382c3e75a",
+      "tgt_sha256": "67156e319e8744e0f9ea7214b7d27e1e7b577203c2a52fcb015c254bce520adf",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8936,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9984,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:182",
+      "row_idx": 182,
+      "obf_sha256": "36a9ffa05ca5c9fbccb07ea04a0bf9872417f67a3ba18149f9381ee24b39f8ba",
+      "tgt_sha256": "61742a0b66c5bcf7b65e8720a1ecf0520b4132d906fb9396e34cfdaecc333b89",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9018,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9985,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:185",
+      "row_idx": 185,
+      "obf_sha256": "984cfb136e277922ac07eb57dc251d2875eee2e83e13ebea16eb81e2dd5a26e1",
+      "tgt_sha256": "a78144c56baf3c5fd993e0a18005d039213eb7c6e3bc7242d4a3bbae295e0728",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:189",
+      "row_idx": 189,
+      "obf_sha256": "643a1980d17c397ddd5e86834d9294e43d5cb4b01a9fd0b7f774d0398cf054ef",
+      "tgt_sha256": "7922733ffa6ddae13004d71bb0e20bd9194e8f535270c7753c5394b58ee8ac37",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9965,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:192",
+      "row_idx": 192,
+      "obf_sha256": "2310a83991ce5c6466d4eee9158eeb3b42049864dfe8d7ba51a6984e20685187",
+      "tgt_sha256": "196f78fb819da02903418e4965dadee1bdf07475a6cf1c82221bbd97783d819d",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8963,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9987,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:193",
+      "row_idx": 193,
+      "obf_sha256": "5c8c32e5a90f86f00f5dada855598b9596918dbd97affc897350eb8fff3fa3e0",
+      "tgt_sha256": "a5ed631106b65a8510cfb8660f5b78692bf91d1c64c54a5bc6d0d8cf94b6d696",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8957,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9992,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:194",
+      "row_idx": 194,
+      "obf_sha256": "0f476bcf3b097703ff90da2b43dddb9ea62a395905751332e761532604c4d7e3",
+      "tgt_sha256": "4a9c529126e5978d690cdc2f5d85b544095d1b5bd65ba635b165d5227130eb27",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:195",
+      "row_idx": 195,
+      "obf_sha256": "9a796b167f3057e266933b5971644f64e2a63ada7a4ba94e8a3bf6e9cdecd605",
+      "tgt_sha256": "0c79e579e944af74eafc7d81303d6d55a0383d901ea9dc17fd49a5b7c3eb5303",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 3,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9962,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:197",
+      "row_idx": 197,
+      "obf_sha256": "d1d9f333c9a12e5264a3fc2672aebc43241a4fcd376bd14a01c77e9626560f1b",
+      "tgt_sha256": "b361e36f743c077dcf27770dbeed06ea3c3a17a8a64f921d0ca45de63c014469",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9017,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9995,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:200",
+      "row_idx": 200,
+      "obf_sha256": "223eafc01f289a3c0a4195801e06e6243985669118e2d1bf01dd7e19547ec436",
+      "tgt_sha256": "34563515710f3c708ed71a1b32aca750b89769365c0e0c0b2832feace7774775",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 2,
+      "hex_literal_count": 2,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9911,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:202",
+      "row_idx": 202,
+      "obf_sha256": "f812748758a06b863b78c68ce7830c552462d11942f06e68f07d325494968cd6",
+      "tgt_sha256": "5fa1c64502af147cdc358221f1dd8ee7a4c0edeac86cde88c805ac7828e203e5",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 3,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 2,
+      "max_const_bit_length": 8,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [
+        4,
+        8
+      ],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        },
+        "2": {
+          "prover_verdict": "PROVED_EQUAL",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": true
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 0,
+          "random_10k_all_equal": true,
+          "prover_verdict": "PROVED_EQUAL",
+          "prover_stage": "A6",
+          "cert_verified": true,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 6507,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9626,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 9995,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "equal_at_smaller_width_4_8_16_32"
+    },
+    {
+      "qid": "cobra_oses_all:352",
+      "row_idx": 352,
+      "obf_sha256": "91a671c582c1fe18cfeaef4a6d2e22e34574ea21f9a638b72b0b480fb5a5fddc",
+      "tgt_sha256": "343668928e077b7dcd3532a035bcd0e89b59fe03f1853dea96d5535c0999ec73",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 4,
+      "hex_literal_count": 1,
+      "max_hex_nibbles": 16,
+      "max_const_bit_length": 64,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        },
+        "2": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 8167,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 9774,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 9998,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 10000,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "N1",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "unequal_all_widths"
+    },
+    {
+      "qid": "cobra_oses_all:393",
+      "row_idx": 393,
+      "obf_sha256": "e582b593caff18970a2d0d6c258dabd886a4448a450f8d9b4fe6afe8d6aa2638",
+      "tgt_sha256": "9339b9140a07b2c869807f5edc5d5f49ce37195908f4a58b3208e1f9ced58dc0",
+      "declared_bitwidth_upstream": "未声明 (undeclared in oses_all.txt header and CoBRA DATASETS.md)",
+      "n_vars": 9,
+      "hex_literal_count": 0,
+      "max_hex_nibbles": 0,
+      "max_const_bit_length": 0,
+      "cobra_vs_python_parser_identical": true,
+      "equal_widths_in_4_8_16_32_64": [],
+      "tiny_width_parity_1_2": {
+        "1": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        },
+        "2": {
+          "prover_verdict": "REFUTED",
+          "z3_fallback_if_unknown": null,
+          "equal_mod_2_pow_w": false
+        }
+      },
+      "widths_4_8_16_32_64": {
+        "4": {
+          "random_10k_mismatches": 4137,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "8": {
+          "random_10k_mismatches": 6453,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "16": {
+          "random_10k_mismatches": 8786,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "32": {
+          "random_10k_mismatches": 9883,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        },
+        "64": {
+          "random_10k_mismatches": 9998,
+          "random_10k_all_equal": false,
+          "prover_verdict": "REFUTED",
+          "prover_stage": "A6",
+          "cert_verified": null,
+          "z3_fallback_if_unknown": null
+        }
+      },
+      "category": "unequal_all_widths"
+    }
+  ]
+}

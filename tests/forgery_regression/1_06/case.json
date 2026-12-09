@@ -1,0 +1,11 @@
+{
+  "id": "1_06",
+  "category": "1-Binding",
+  "description": "Associative swap in dag1 ((x+y)+z vs x+(y+z)).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "(x + y) + z",
+  "out": "x + (y + z)"
+}

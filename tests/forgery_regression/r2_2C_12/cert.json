@@ -1,0 +1,1 @@
+{"cert_type":"RULE2_FALLING_FACTORIAL","version":1,"width":128,"var_names":["x"],"monomial_poly":[{"exps":[2],"coeff":85070591730234615865843651857942052864},{"exps":[1],"coeff":255211775190703847597530955573826158592}],"ff_terms":[{"exps":[2],"coeff":85070591730234615865843651857942052864,"v2_sum":127}]}

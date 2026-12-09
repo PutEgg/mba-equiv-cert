@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_pow0_bad_shl",
+  "category": "R2-2A-SHL",
+  "description": "Rule2 (x << 16) ** 0 vs 1 at w=4 (eager SHL check before ** 0 fold)",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "obf": "(x << 16) ** 0",
+  "out": "1"
+}

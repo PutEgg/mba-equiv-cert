@@ -1,0 +1,13 @@
+{
+  "id": "r2_2E_33",
+  "category": "R2-2E-BATCH",
+  "description": "batch both cert and cert_json present REJECT",
+  "reconstructed": false,
+  "is_batch": true,
+  "pair_equal": "yes",
+  "pre_fix_py": "BATCH[REJECT]",
+  "pre_fix_js": "BATCH[REJECT]",
+  "expected_post_fix": "BATCH[REJECT]",
+  "width": 4,
+  "batch_file": "batch.jsonl"
+}

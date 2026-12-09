@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_48",
+  "category": "R2-2A-SHL",
+  "description": "Rule1_atom_simp subdag SHL shift=256",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 8,
+  "obf": "x * ((y + 1) & z) - x * ((1 + y) & z)",
+  "out": "0"
+}

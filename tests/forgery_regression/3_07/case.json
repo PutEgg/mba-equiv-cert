@@ -1,0 +1,11 @@
+{
+  "id": "3_07",
+  "category": "3-JSON",
+  "description": "String '0' masquerading as int K.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

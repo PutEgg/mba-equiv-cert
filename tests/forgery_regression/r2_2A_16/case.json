@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_16",
+  "category": "R2-2A-SHL",
+  "description": "w=4 inner SHL in [w, 2^w-1] masked: ((1 << 4) & 15) = 0",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "x << ((1 << 4) & 15)",
+  "out": "x"
+}

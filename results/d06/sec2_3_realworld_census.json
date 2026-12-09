@@ -1,0 +1,1411 @@
+{
+  "section": "D06_sec2_3_realworld_demand_census",
+  "timestamp_utc": "2026-12-07T02:01:09.595473+00:00",
+  "git_head": "46d2c161fb95b52e29250b2c6e5547b0f837318b",
+  "git_dirty": false,
+  "read_only_compliance": {
+    "prover_code_written": false,
+    "prover_invoked": false,
+    "smt_solver_invoked": false,
+    "xsmir_zenodo_record": "17036259",
+    "xsmir_cached_outside_tmp_and_repo": true,
+    "xsmir_sample_seed": 20261206,
+    "xsmir_sample_size": 200
+  },
+  "histogram_columns": [
+    "const_shift",
+    "var_shift",
+    "rotate",
+    "cmp",
+    "select",
+    "div_rem",
+    "mixed_width",
+    "mem_array",
+    "mul_nonconst"
+  ],
+  "provenance_tag_legend": {
+    "[Lit]": "Number directly reported in the primary peer-reviewed paper.",
+    "[Art]": "Number directly counted by this read-only script from official public repository or Zenodo artifact files.",
+    "[Unv]": "Unverified secondary claim (0 instances in this file; every number is tagged [Lit] or [Art])."
+  },
+  "key_findings_summary": {
+    "where_needed_and_compatible": "Word-level MBA deobfuscation benchmarks and multi-layer linear/semi-linear/outer-polynomial MBA corpora (e.g., PLDI'21 MBA-Solver `full-dataset/` has 3019 pairs: 100.0% raw C-infix parseable and 98.64% inside certified non-mul-in-bitwise fragment; separately, in the upstream artifact's 64-bit pre-simplification log `dataset/pldi_dataset_{linear,poly,nonpoly}_MBA.txt.z3.verify.64bit.before.simplify.txt`, 59/62 = 95.16% time out under Z3 5 s [Art]).",
+    "where_not_directly_usable_without_lifting_or_extensions": "Raw binary symbolic-execution traces (`XSmir tigress-mba`: 100% memory arrays & mixed widths -> 0.0% direct compatibility prior to stack-slot slicing [Art]), general compiler IR translation validation (`Alive2 alive-tv`: 25/1191 = 2.1% pure poison-free single-width BV; `lean-mlir InstCombine`: 567/4520 = 12.54% pure poison-free single-width BV [Art]), SyGuS division rewrite benchmarks (`20220315-ecrw`: 0.0% [Art]), and real-program slices with right shifts or inner products (50 real-program slices: certified 22.0% vs Z3 96.0% and Bitwuzla 86.0% [Art]; O-LLVM opaque predicates in BB-DSE Tables V & VI at k=16: 5,556/5,556 opaque predicates detected with 0 false negatives, 0 Z3 timeouts, 372 false positives on 5,183 genuine branches, and 0.018 s mean per query [Lit])."
+  },
+  "corpora": [
+    {
+      "corpus_id": "lean_mlir_hackers_delight",
+      "display_name": "lean-mlir HackersDelight (Ch. 2.1-2.2)",
+      "category": "peephole_formalization",
+      "source_and_license": "opencompl/lean-mlir (`SSA/Projects/InstCombine/HackersDelight/*.lean`), Apache-2.0",
+      "license_spdx": "Apache-2.0",
+      "license_tag": "[Art]",
+      "item_count": 31,
+      "item_count_tag": "[Art]",
+      "item_unit": "symbolic-width BitVec theorem",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 31,
+        "supported_fragment_after_frontend_pct": 100.0,
+        "certified_fragment_no_mul_in_bw_count": 31,
+        "certified_fragment_no_mul_in_bw_pct": 100.0,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "Not separately reported [Lit] (Boving et al. OOPSLA 2025 and Bhat et al. OOPSLA 2026 evaluate fixed-width and symbolic-width tactic runtimes without tabulating SMT timeouts on these 31 Ch. 2 identities)",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "All 31 theorems are pure arithmetic-bitwise identities (De Morgan and add/sub/bitwise combinations) with zero shifts, comparisons, or variable products, written in Lean `~~~/&&&/|||/^^^` syntax (0.0% raw C-infix parseable without a syntax frontend) [Art]."
+    },
+    {
+      "corpus_id": "lean_mlir_alive_theorems",
+      "display_name": "lean-mlir Alive Peephole Theorems (`AliveStatements.lean`)",
+      "category": "peephole_formalization",
+      "source_and_license": "opencompl/lean-mlir (`SSA/Projects/InstCombine/AliveStatements.lean`), Apache-2.0",
+      "license_spdx": "Apache-2.0",
+      "license_tag": "[Art]",
+      "item_count": 93,
+      "item_count_tag": "[Art]",
+      "item_unit": "symbolic-width LLVM peephole refinement theorem",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 1,
+          "pct": 1.08,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 9,
+          "pct": 9.68,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 13,
+          "pct": 13.98,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 4,
+          "pct": 4.3,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 7,
+          "pct": 7.53,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 5,
+          "pct": 5.38,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 8,
+          "pct": 8.6,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 7,
+          "pct": 7.53,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 60,
+        "supported_fragment_after_frontend_pct": 64.52,
+        "certified_fragment_no_mul_in_bw_count": 60,
+        "certified_fragment_no_mul_in_bw_pct": 64.52,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "Not separately reported [Lit] (Bhat et al. ITP 2024 p. 13 translate 93 precondition-free theorems from 435 Alive tests and prove 54/93 = 58.06% automatically in Lean [Lit]; fixed-width SMT timeouts are not tabulated)",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "Out of 93 symbolic-width `LLVM.IntW w` refinement theorems, 60/93 (64.52%) are free of poison flags, comparisons, selects, divisions, and variable shifts [Art].",
+      "extra_metadata": {
+        "pure_total_bv_subset_count": 60,
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "lean_mlir_instcombine_all",
+      "display_name": "lean-mlir LLVM InstCombine Suite (All `*_thm` Theorems)",
+      "category": "compiler_peephole",
+      "source_and_license": "opencompl/lean-mlir (`SSA/Projects/InstCombine/Tests/proofs/*.lean`), Apache-2.0",
+      "license_spdx": "Apache-2.0",
+      "license_tag": "[Art]",
+      "item_count": 4520,
+      "item_count_tag": "[Art]",
+      "item_unit": "concrete-width LLVM InstCombine refinement theorem (`*_thm`)",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 557,
+          "pct": 12.32,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 457,
+          "pct": 10.11,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 2682,
+          "pct": 59.34,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 1260,
+          "pct": 27.88,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 324,
+          "pct": 7.17,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 1887,
+          "pct": 41.75,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 114,
+          "pct": 2.52,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 587,
+          "pct": 12.99,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 25,
+          "pct": 0.55,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 517,
+        "supported_fragment_after_frontend_pct": 11.44,
+        "certified_fragment_no_mul_in_bw_count": 507,
+        "certified_fragment_no_mul_in_bw_pct": 11.22,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "Not separately reported [Lit] (Boving et al. OOPSLA 2025 `bv_decide` compare Lean kernel proof times against Bitwuzla; artifact `15762083` does not tabulate an unverified Bitwuzla timeout rate)",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "Scanned 365 proof files containing 4520 `*_thm` theorems (excluding `*_proof` wrapper aliases) [Art]; 1310/4520 (28.98%) carry `nsw/nuw/exact/disjoint/nneg` poison-refinement flags [Art].",
+      "extra_metadata": {
+        "proof_file_count": 365,
+        "poison_flag_theorem_count": 1310,
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "lean_mlir_instcombine_pure_bv",
+      "display_name": "lean-mlir LLVM InstCombine Pure Single-Width BV Subset",
+      "category": "compiler_peephole_pure_bv",
+      "source_and_license": "opencompl/lean-mlir (`Tests/proofs/*.lean` single-width poison-free subset), Apache-2.0",
+      "license_spdx": "Apache-2.0",
+      "license_tag": "[Art]",
+      "item_count": 567,
+      "item_count_tag": "[Art]",
+      "item_unit": "pure single-width poison-free BitVec identity theorem",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 92,
+          "pct": 16.23,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 32,
+          "pct": 5.64,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 50,
+          "pct": 8.82,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 10,
+          "pct": 1.76,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 517,
+        "supported_fragment_after_frontend_pct": 91.18,
+        "certified_fragment_no_mul_in_bw_count": 507,
+        "certified_fragment_no_mul_in_bw_pct": 89.42,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "Not separately reported [Lit]",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "Single-width subset of the 4520 InstCombine theorems with no `nsw/nuw/exact/disjoint/nneg` poison flags and no width casts, comparisons, selects, divisions, or variable shifts (567/4520 = 12.54%) [Art]; constant right shifts (`lshr/ashr`) remain outside our supported operator set."
+    },
+    {
+      "corpus_id": "alive2_alivetv_all",
+      "display_name": "Alive2 Built-in `alive-tv` Test Suite (All Function Pairs)",
+      "category": "compiler_translation_validation",
+      "source_and_license": "AliveToolkit/alive2 (`tests/alive-tv/**/*.ll`), MIT",
+      "license_spdx": "MIT",
+      "license_tag": "[Art]",
+      "item_count": 1191,
+      "item_count_tag": "[Art]",
+      "item_unit": "LLVM IR `@src/@tgt` translation-validation function pair",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 23,
+          "pct": 1.93,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 25,
+          "pct": 2.1,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 1,
+          "pct": 0.08,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 278,
+          "pct": 23.34,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 84,
+          "pct": 7.05,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 38,
+          "pct": 3.19,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 604,
+          "pct": 50.71,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 753,
+          "pct": 63.22,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 6,
+          "pct": 0.5,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 35,
+          "pct": 2.94,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 25,
+        "supported_fragment_after_frontend_pct": 2.1,
+        "certified_fragment_no_mul_in_bw_count": 25,
+        "certified_fragment_no_mul_in_bw_pct": 2.1,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "22.4% (5,472 / 24,400 non-identical LLVM transformation pairs under Z3 60 s timeout, or 45.3% of the 12,078 Alive2-supported pairs, plus 462 >1 GB memory outs; raising timeout from 1 min to 5 min adds <5% solved) [Lit] (Lopes et al. PLDI 2021 §8.2 & Fig. 7)",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "Scanned 1281 `.ll` files under `tests/alive-tv/`, extracting 1191 `@src/@tgt` function pairs [Art]; nearly all use memory pointers, multi-block CFG, calls, `nsw/nuw/poison` refinement, or mixed bitwidths.",
+      "extra_metadata": {
+        "ll_file_count": 1281,
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "alive2_alivetv_pure_bv",
+      "display_name": "Alive2 `alive-tv` Pure Single-Width BV Subset",
+      "category": "compiler_translation_validation_pure_bv",
+      "source_and_license": "AliveToolkit/alive2 (`tests/alive-tv/` straight-line pure single-width BV subset), MIT",
+      "license_spdx": "MIT",
+      "license_tag": "[Art]",
+      "item_count": 25,
+      "item_count_tag": "[Art]",
+      "item_unit": "straight-line poison-free single-width integer function pair",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 25,
+        "supported_fragment_after_frontend_pct": 100.0,
+        "certified_fragment_no_mul_in_bw_count": 25,
+        "certified_fragment_no_mul_in_bw_pct": 100.0,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "Not separately reported [Lit] (Lopes et al. PLDI 2021 Fig. 7 report timeouts per application rather than on the poison-free straight-line single-width subset)",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "Only 25/1191 (2.1%) of `alive-tv` pairs are straight-line, single-width, and free of memory, pointers, vectors, floats, calls, branches, and poison attributes [Art]."
+    },
+    {
+      "corpus_id": "smtlib_qfbv_ecrw_peephole",
+      "display_name": "SMT-LIB `QF_BV/20220315-ecrw` (Peephole Rewrite Equivalence, 512-bit)",
+      "category": "smtlib_peephole_equiv",
+      "source_and_license": "SMT-LIB `QF_BV/20220315-ecrw` (Zohar et al. VMCAI 2022), CC-BY-4.0",
+      "license_spdx": "CC-BY-4.0",
+      "license_tag": "[Art]",
+      "item_count": 22,
+      "item_count_tag": "[Art]",
+      "item_unit": "SMT-LIB2 `.smt2` rewrite-rule equivalence query",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 8,
+          "pct": 36.36,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 22,
+          "pct": 100.0,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 10,
+          "pct": 45.45,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 2,
+          "pct": 9.09,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 0,
+        "supported_fragment_after_frontend_pct": 0.0,
+        "certified_fragment_no_mul_in_bw_count": 0,
+        "certified_fragment_no_mul_in_bw_pct": 0.0,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "SMT-LIB 2024 non-incremental `QF_BV/20220315-ecrw` (22 queries, 20 min CPU time and 8 GB RAM, Onderka et al. FMCAD 2026 artifact `main-artefact/summary/*.tsv` and `main-artefact/plots/tool_stats.txt`): Bitwuzla 0.9.0 timed out on 10/22 = 45.45% (solved 12/22); `bv_decide` timed out on 6/22 = 27.27% and ran out of memory on 16/22 = 72.73% (solved 0/22); Roole timed out on 21/22 = 95.45% (solved 1/22). Across all 46191 SMT-LIB 2024 `QF_BV` benchmarks, Bitwuzla solved 45823 (346 timeouts, 22 OOM), `bv_decide` solved 44662 (988 timeouts, 534 OOM), and Roole solved 26379/46191 = 57.11% (`main-artefact/plots/tool_stats.txt`) [Art]",
+      "published_smt_timeout_tag": "[Art]",
+      "notes": "All 22 queries are 512-bit SyGuS peephole rewrite equivalence checks and 22/22 (100.0%) contain unsigned division/remainder (`bvudiv/bvurem`), giving 0.0% operator-fragment coverage [Art]. Full SMT-LIB 2024 non-incremental `QF_BV` contains 46191 benchmarks across 56 families (including `20190311-bv-term-small-rw-Noetzli` 1575, `spear` 1695, and `brummayerbiere*` 206) [Art].",
+      "extra_metadata": {
+        "smtlib_2024_total_qfbv_files": 46191,
+        "onderka_fmcad26_artifact_ecrw_22": {
+          "bitwuzla_0_9_0": {
+            "total": 22,
+            "ok_solved": 12,
+            "out_of_time": 10,
+            "out_of_memory": 0,
+            "other_fail": 0
+          },
+          "bv_decide_lean_4_29_1": {
+            "total": 22,
+            "ok_solved": 0,
+            "out_of_time": 6,
+            "out_of_memory": 16,
+            "other_fail": 0
+          },
+          "roole_0_1_0": {
+            "total": 22,
+            "ok_solved": 1,
+            "out_of_time": 21,
+            "out_of_memory": 0,
+            "other_fail": 0
+          }
+        },
+        "onderka_fmcad26_artifact_all_46191": {
+          "bitwuzla_0_9_0": {
+            "total": 46191,
+            "ok_solved": 45823,
+            "out_of_time": 346,
+            "out_of_memory": 22,
+            "other_fail": 0
+          },
+          "bv_decide_lean_4_29_1": {
+            "total": 46191,
+            "ok_solved": 44662,
+            "out_of_time": 988,
+            "out_of_memory": 534,
+            "other_fail": 7
+          },
+          "roole_0_1_0": {
+            "total": 46191,
+            "ok_solved": 26379,
+            "out_of_time": 18860,
+            "out_of_memory": 560,
+            "other_fail": 392
+          }
+        },
+        "smtlib_2024_selected_family_counts": {
+          "20220315-ecrw": 22,
+          "20190311-bv-term-small-rw-Noetzli": 1575,
+          "20200328-Favaro": 1,
+          "spear": 1695,
+          "brummayerbiere_1_to_4": 206
+        },
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "smtlib_qfbv_circt_cryptol_equiv",
+      "display_name": "SMT-LIB `QF_BV` `20250812-Circt` + `20260613-cryptol-bv-math`",
+      "category": "smtlib_datapath_and_bv_equiv",
+      "source_and_license": "SMT-LIB `benchmark-submission` (`20250812-Circt` 18 + `20260613-cryptol-bv-math` 29), CC-BY-4.0",
+      "license_spdx": "CC-BY-4.0",
+      "license_tag": "[Art]",
+      "item_count": 47,
+      "item_count_tag": "[Art]",
+      "item_unit": "SMT-LIB2 `.smt2` equivalence / abstract-domain soundness query",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 4,
+          "pct": 8.51,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 12,
+          "pct": 25.53,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 20,
+          "pct": 42.55,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 11,
+          "pct": 23.4,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 38,
+          "pct": 80.85,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 30,
+          "pct": 63.83,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 5,
+        "supported_fragment_after_frontend_pct": 10.64,
+        "certified_fragment_no_mul_in_bw_count": 5,
+        "certified_fragment_no_mul_in_bw_pct": 10.64,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "Not separately reported [Art] (2025-2026 submission families without published per-family timeout tables)",
+      "published_smt_timeout_tag": "[Art]",
+      "notes": "Covers CIRCT hardware datapath equivalence (18 queries) and Cryptol / Linux kernel `tnum` bitvector arithmetic verification (29 queries), predominantly using mixed-width `extract/concat`, comparisons, `ite`, and variable multiplication [Art].",
+      "extra_metadata": {
+        "circt_count": 18,
+        "cryptol_bv_math_count": 29,
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "mba_solver_pldi21_obf",
+      "display_name": "MBA-Solver PLDI'21 Full Corpus (`linear` + `poly` + `nonpoly`)",
+      "category": "mba_obfuscation_benchmark",
+      "source_and_license": "softsec-unh/MBA-Solver@c76231aadb8b (`full-dataset/pldi_dataset_*_MBA.txt`), GPL-3.0-or-later (`license` file)",
+      "license_spdx": "GPL-3.0-or-later",
+      "license_tag": "[Art]",
+      "item_count": 3019,
+      "item_count_tag": "[Art]",
+      "item_unit": "64-bit obfuscated/ground-truth C-infix MBA pair",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 1164,
+          "pct": 38.56,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 41,
+          "pct": 1.36,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 3019,
+        "raw_c_infix_pct": 100.0,
+        "supported_fragment_after_frontend_count": 3019,
+        "supported_fragment_after_frontend_pct": 100.0,
+        "certified_fragment_no_mul_in_bw_count": 2978,
+        "certified_fragment_no_mul_in_bw_pct": 98.64,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "In the upstream 64-bit pre-simplification sample log (`dataset/pldi_dataset_{linear,poly,nonpoly}_MBA.txt.z3.verify.64bit.before.simplify.txt`, 62 pairs rather than the 3019-pair `full-dataset/`), Z3 (5 s limit) timed out on 59/62 = 95.16% [Art]; MBA-Blast USENIX'21 Table 5 reports Z3 (5 h limit) timeouts of 9,569/10,000 = 95.69% on Arybo outputs and 7,450/10,000 = 74.50% on SSPAM outputs across 10,000 Dataset 2 expressions [Lit]",
+      "published_smt_timeout_tag": "[Art]",
+      "notes": "Contains 3019 pairs (`linear` 1008 + `poly` 1008 + `nonpoly` 1003) [Art]; 100.0% parse directly as C-infix, and 1164 pairs contain variable products (41 inside bitwise operators, leaving 2978/3019 = 98.64% inside our certified fragment) [Art].",
+      "extra_metadata": {
+        "z3_before_simplify_sample_total": 62,
+        "z3_before_simplify_sample_timeout": 59,
+        "per_kind_counts": {
+          "linear": 1008,
+          "poly": 1008,
+          "nonpoly": 1003
+        },
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "opaque_predicates_zfp_and_ollvm",
+      "display_name": "Zero-Footprint Opaque Predicates (`dataset.tar.gz`) + BB-DSE O-LLVM OP",
+      "category": "opaque_predicates",
+      "source_and_license": "yellowbyte/zero-footprint-opaque-predicates (`dataset.tar.gz`), MIT; David, Bardin, & Marion IEEE S&P 2017 (`arXiv:1612.05675`)",
+      "license_spdx": "MIT",
+      "license_tag": "[Art]",
+      "item_count": 24,
+      "item_count_tag": "[Art]",
+      "item_unit": "opaque-predicate C/ELF benchmark program (`op_locations.zfp`)",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 2,
+          "pct": 8.33,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 24,
+          "pct": 100.0,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 6,
+          "pct": 25.0,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 7,
+          "pct": 29.17,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 24,
+          "pct": 100.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 24,
+          "pct": 100.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 24,
+          "pct": 100.0,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 1,
+          "pct": 4.17,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 0,
+        "supported_fragment_after_frontend_pct": 0.0,
+        "certified_fragment_no_mul_in_bw_count": 0,
+        "certified_fragment_no_mul_in_bw_pct": 0.0,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "BB-DSE (David, Bardin, & Marion IEEE S&P 2017 Tables V & VI across 10,739 O-LLVM branch queries: 5,556 opaque predicates + 5,183 genuine branches under Z3 5 s limit): at k = 16, 5,556/5,556 opaque predicates detected with 0 false negatives, 0 timeouts, 372 false positives, and 0.018 s mean per query; at k = 50, 79/10,739 = 0.74% timeouts (12 false negatives, 725 false positives, 0.189 s mean) [Lit]; Loki USENIX'22 point-function/factorization key encodings report 31%-100% Z3 timeouts at 1 h limit [Lit]",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "`zero-footprint-opaque-predicates` contains 24 C/x86 programs with 323 opaque-predicate binary locations [Art]; opaque predicates are Boolean comparison predicates (`cmp`) embedded in memory/I/O program state, and BB-DSE Tables V & VI detect all 5,556 O-LLVM opaque predicates at k = 16 with 0 false negatives, 0 timeouts, 372 false positives, and 0.018 s mean per query [Lit].",
+      "extra_metadata": {
+        "op_binary_locations_count": 323,
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "xsmir_tigress_mba_sample200",
+      "display_name": "XSmir `tigress-mba` Binary Trace Corpus (200-Item Sample, Seed `20261206`)",
+      "category": "binary_deobfuscation_traces",
+      "source_and_license": "Zenodo `17036259` (`ccs25-smir-artifact/docker_content/tigress-mba.zip`, Attias et al. CCS 2025), CC-BY-4.0",
+      "license_spdx": "CC-BY-4.0",
+      "license_tag": "[Art]",
+      "item_count": 200,
+      "item_count_tag": "[Art]",
+      "item_unit": "BINSEC SMT-LIB2 x86-64 trace `formula` (200 sampled from 16968)",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 4,
+          "pct": 2.0,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 1,
+          "pct": 0.5,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 1,
+          "pct": 0.5,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 200,
+          "pct": 100.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 200,
+          "pct": 100.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 5,
+          "pct": 2.5,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 2,
+          "pct": 1.0,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 0,
+        "raw_c_infix_pct": 0.0,
+        "supported_fragment_after_frontend_count": 0,
+        "supported_fragment_after_frontend_pct": 0.0,
+        "certified_fragment_no_mul_in_bw_count": 0,
+        "certified_fragment_no_mul_in_bw_pct": 0.0,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "Not separately reported [Lit] (Attias et al. CCS 2025 evaluate black-box I/O synthesis via XSmir/Xyntia/cvc5-SyGuS without reporting SMT equivalence-proving timeout rates on raw BINSEC memory-array traces)",
+      "published_smt_timeout_tag": "[Lit]",
+      "notes": "Archive contains 16968 `formula` files and 11428 `eax.json` I/O sample files [Art]; all 200 formulas sampled with seed `20261206` use 64-bit stack memory arrays `(Array (_ BitVec 64) (_ BitVec 8))` and mixed 8/32/64-bit extracts/concats, yielding 0.0% direct compatibility prior to stack-slot slicing [Art].",
+      "extra_metadata": {
+        "total_formula_files_in_archive": 16968,
+        "total_eax_json_files_in_archive": 11428,
+        "sample_seed": 20261206,
+        "sample_size": 200,
+        "sampled_by_subdir": {
+          "mba_lvl1": 72,
+          "mba_lvl2": 63,
+          "mba_lvl3": 65
+        },
+        "sampled_paths_sha256": "c2fc7d1780d285461f97ec0bde57f2872a5f506f54edb2a2b02eddbc867457c9",
+        "tag": "[Art]"
+      }
+    },
+    {
+      "corpus_id": "real_50_track2_slices",
+      "display_name": "50 Real-Program Slices (Tigress 4 C `43` + ObfuscatorX `7`)",
+      "category": "real_program_mba_slices",
+      "source_and_license": "`real_samba_tigress_c` (43 slices from `CDL-AsTra/SaMBA@74ccd067f9d0` `benchmark/mba_obf/`, UNSPECIFIED: repository has no LICENSE file; Tigress 4.0.11 C files carry research-use header and wrap GPL-3.0-or-later GNU Coreutils `base64`/`sha512sum` programs) + `real_cobra_obfuscatorx` (7 slices from `trailofbits/CoBRA@af44b8ad7c8e` `test/datasets/obfuscatorx.txt`, COMMERCIAL_UNKNOWN per CoBRA `THIRD_PARTY_LICENSES` L36, L148-152)",
+      "license_spdx": "UNSPECIFIED + COMMERCIAL_UNKNOWN",
+      "license_tag": "[Art]",
+      "item_count": 50,
+      "item_count_tag": "[Art]",
+      "item_unit": "64-bit real C/binary MBA expression slice",
+      "operator_histogram": {
+        "const_shift": {
+          "count": 19,
+          "pct": 38.0,
+          "tag": "[Art]"
+        },
+        "var_shift": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "rotate": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "cmp": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "select": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "div_rem": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mixed_width": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mem_array": {
+          "count": 0,
+          "pct": 0.0,
+          "tag": "[Art]"
+        },
+        "mul_nonconst": {
+          "count": 35,
+          "pct": 70.0,
+          "tag": "[Art]"
+        }
+      },
+      "additional_blockers": {
+        "right_shift": {
+          "count": 6,
+          "pct": 12.0,
+          "tag": "[Art]"
+        },
+        "mul_inside_bitwise": {
+          "count": 16,
+          "pct": 32.0,
+          "tag": "[Art]"
+        }
+      },
+      "directly_parseable": {
+        "raw_c_infix_count": 50,
+        "raw_c_infix_pct": 100.0,
+        "supported_fragment_after_frontend_count": 40,
+        "supported_fragment_after_frontend_pct": 80.0,
+        "certified_fragment_no_mul_in_bw_count": 24,
+        "certified_fragment_no_mul_in_bw_pct": 48.0,
+        "tag": "[Art]"
+      },
+      "published_smt_timeout_rate": "On `symbolic_v3` outputs (`results/j2/j2_suite_b.jsonl`, 50 slices, 10 s limit): Z3 timed out on 2/50 = 4.0% (proved 48/50 = 96.0%: Tigress 43/43, ObfuscatorX 5/7); Bitwuzla timed out on 7/50 = 14.0% (proved 43/50 = 86.0%: Tigress 43/43, ObfuscatorX 0/7) [Art]",
+      "published_smt_timeout_tag": "[Art]",
+      "notes": "All 50 real-program slices parse directly as C-infix (100.0%), but 6 ObfuscatorX slices contain constant right shifts `>>` (unsupported) and 16 contain variable products inside bitwise operators, leaving 24/50 = 48.0% inside our certified fragment [Art]. On `symbolic_v3` outputs, our checker certifies 11/50 = 22.0% (42/50 = 84.0% including uncertified stages), whereas Z3 proves 48/50 = 96.0% and Bitwuzla proves 43/50 = 86.0% within 10 s [Art].",
+      "extra_metadata": {
+        "j2_frozen_real_50_summary": {
+          "row_level_symbolic_v3_counts": {
+            "n_total": 50,
+            "n_tigress": 43,
+            "n_obfuscatorx": 7,
+            "certified_proved": 11,
+            "certified_pct": 22.0,
+            "total_nosmt_proved": 42,
+            "total_nosmt_pct": 84.0,
+            "z3_10s_proved": 48,
+            "z3_10s_pct": 96.0,
+            "z3_10s_tigress_proved": 43,
+            "z3_10s_obfuscatorx_proved": 5,
+            "bitwuzla_10s_proved": 43,
+            "bitwuzla_10s_pct": 86.0,
+            "bitwuzla_10s_tigress_proved": 43,
+            "bitwuzla_10s_obfuscatorx_proved": 0
+          },
+          "REAL_50_verification_B1": {
+            "n": 136,
+            "J1_CERTIFIED_NOSMT": {
+              "proved": 41,
+              "pct": 30.15,
+              "pct4": 30.1471
+            },
+            "J1_TOTAL_NOSMT": {
+              "proved": 117,
+              "pct": 86.03,
+              "pct4": 86.0294,
+              "uncertified_proved": 76,
+              "uncertified_pct_of_denom": 55.88,
+              "uncertified_pct_of_proved": 64.96,
+              "uncertified_by_stage": {
+                "N1": 37,
+                "N1D_A6": 38,
+                "N1D_N1": 1
+              }
+            },
+            "refuted": 0,
+            "unknown": 19,
+            "parent_hard_killed": 1,
+            "child_oom_killed": 0,
+            "honest_cert_checked": 41,
+            "honest_cert_accepted": 41,
+            "honest_cert_fail": 0,
+            "honest_cert_acceptance_rate_pct": 100.0,
+            "by_stage": {
+              "PROVED_EQUAL:A6": 33,
+              "PROVED_EQUAL:N1": 37,
+              "PROVED_EQUAL:N1D_A6": 38,
+              "PROVED_EQUAL:N1D_N1": 1,
+              "PROVED_EQUAL:RULE1_ATOM_SIMP": 8,
+              "UNKNOWN:HARD_KILL": 1,
+              "UNKNOWN:NONE": 18
+            },
+            "by_cert_type": {
+              "A6_CARRY_AUTOMATON_POTENTIAL": 33,
+              "N1D_uncertified": 39,
+              "N1_uncertified": 37,
+              "RULE1_ATOM_SIMP_MINTERM_POLY": 8
+            },
+            "prove_ms": {
+              "median": 23.137,
+              "p90": 186.971,
+              "p99": 405.273
+            },
+            "cert_verify_ms": {
+              "median": 14.459,
+              "p90": 24.631,
+              "p99": 45.578
+            },
+            "track2_7verifiers": {
+              "z3": {
+                "proved": 127,
+                "refuted": 0,
+                "unknown": 9,
+                "pct": 93.38,
+                "pct4": 93.3824
+              },
+              "z3_intblast": {
+                "proved": 21,
+                "refuted": 0,
+                "unknown": 115,
+                "pct": 15.44,
+                "pct4": 15.4412
+              },
+              "bitwuzla": {
+                "proved": 120,
+                "refuted": 0,
+                "unknown": 16,
+                "pct": 88.24,
+                "pct4": 88.2353
+              },
+              "cvc5": {
+                "proved": 120,
+                "refuted": 0,
+                "unknown": 16,
+                "pct": 88.24,
+                "pct4": 88.2353
+              },
+              "cvc5_iand": {
+                "proved": 29,
+                "refuted": 0,
+                "unknown": 107,
+                "pct": 21.32,
+                "pct4": 21.3235
+              },
+              "proofcert_nosmt": {
+                "proved": 35,
+                "refuted": 0,
+                "unknown": 101,
+                "pct": 25.74,
+                "pct4": 25.7353
+              },
+              "proofcert_full": {
+                "proved": 126,
+                "refuted": 0,
+                "unknown": 10,
+                "pct": 92.65,
+                "pct4": 92.6471
+              }
+            },
+            "strongest_single_smt": {
+              "name": "z3",
+              "proved": 127,
+              "pct": 93.38,
+              "pct4": 93.3824
+            },
+            "vbs_5smt": {
+              "proved": 127,
+              "pct": 93.38,
+              "pct4": 93.3824
+            },
+            "vbs_7all": {
+              "proved": 129,
+              "pct": 94.85,
+              "pct4": 94.8529
+            }
+          },
+          "REAL_50_solved_rate_4simplifiers": {
+            "dataset": "REAL_50",
+            "n_problems": 50,
+            "none_solved_J1_CERTIFIED_NOSMT": 39,
+            "none_solved_J1_TOTAL_NOSMT": 8,
+            "none_solved_orig_7verifiers": 0,
+            "symbolic_v3_exclusive_J1_CERTIFIED_NOSMT": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "symbolic_v3_exclusive_J1_TOTAL_NOSMT": {
+              "count": 5,
+              "pct": 10.0
+            },
+            "symbolic_v3_exclusive_orig_7verifiers": {
+              "count": 11,
+              "pct": 22.0
+            },
+            "tools": {
+              "symbolic_v3": {
+                "n_problems": 50,
+                "solved_J1_CERTIFIED_NOSMT": {
+                  "count": 11,
+                  "pct": 22.0
+                },
+                "solved_J1_TOTAL_NOSMT": {
+                  "count": 42,
+                  "pct": 84.0
+                },
+                "solved_orig_7verifiers_any": {
+                  "count": 50,
+                  "pct": 100.0
+                },
+                "solved_5smt_vbs": {
+                  "count": 48,
+                  "pct": 96.0
+                },
+                "solved_z3": {
+                  "count": 48,
+                  "pct": 96.0
+                },
+                "solved_proofcert_nosmt": {
+                  "count": 12,
+                  "pct": 24.0
+                },
+                "solved_unverified_size_only": {
+                  "count": 50,
+                  "pct": 100.0
+                }
+              },
+              "cobra": {
+                "n_problems": 50,
+                "solved_J1_CERTIFIED_NOSMT": {
+                  "count": 11,
+                  "pct": 22.0
+                },
+                "solved_J1_TOTAL_NOSMT": {
+                  "count": 37,
+                  "pct": 74.0
+                },
+                "solved_orig_7verifiers_any": {
+                  "count": 39,
+                  "pct": 78.0
+                },
+                "solved_5smt_vbs": {
+                  "count": 39,
+                  "pct": 78.0
+                },
+                "solved_z3": {
+                  "count": 39,
+                  "pct": 78.0
+                },
+                "solved_proofcert_nosmt": {
+                  "count": 12,
+                  "pct": 24.0
+                },
+                "solved_unverified_size_only": {
+                  "count": 45,
+                  "pct": 90.0
+                }
+              },
+              "gamba": {
+                "n_problems": 50,
+                "solved_J1_CERTIFIED_NOSMT": {
+                  "count": 11,
+                  "pct": 22.0
+                },
+                "solved_J1_TOTAL_NOSMT": {
+                  "count": 22,
+                  "pct": 44.0
+                },
+                "solved_orig_7verifiers_any": {
+                  "count": 22,
+                  "pct": 44.0
+                },
+                "solved_5smt_vbs": {
+                  "count": 22,
+                  "pct": 44.0
+                },
+                "solved_z3": {
+                  "count": 22,
+                  "pct": 44.0
+                },
+                "solved_proofcert_nosmt": {
+                  "count": 11,
+                  "pct": 22.0
+                },
+                "solved_unverified_size_only": {
+                  "count": 22,
+                  "pct": 44.0
+                }
+              },
+              "simba": {
+                "n_problems": 50,
+                "solved_J1_CERTIFIED_NOSMT": {
+                  "count": 0,
+                  "pct": 0.0
+                },
+                "solved_J1_TOTAL_NOSMT": {
+                  "count": 0,
+                  "pct": 0.0
+                },
+                "solved_orig_7verifiers_any": {
+                  "count": 0,
+                  "pct": 0.0
+                },
+                "solved_5smt_vbs": {
+                  "count": 0,
+                  "pct": 0.0
+                },
+                "solved_z3": {
+                  "count": 0,
+                  "pct": 0.0
+                },
+                "solved_proofcert_nosmt": {
+                  "count": 0,
+                  "pct": 0.0
+                },
+                "solved_unverified_size_only": {
+                  "count": 0,
+                  "pct": 0.0
+                }
+              }
+            }
+          }
+        },
+        "tag": "[Art]"
+      }
+    }
+  ]
+}

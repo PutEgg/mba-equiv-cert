@@ -1,0 +1,12 @@
+{
+  "id": "mk_M12_neq",
+  "category": "MK-C4-CarryDetTransition",
+  "target_mutation": "M12",
+  "description": "Non-equal pair (x + 1) & 2 vs x & 2 at w=2 with forged CARRY_DET transition mapping.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(x + 1) & 2",
+  "out": "x & 2"
+}

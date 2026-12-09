@@ -1,0 +1,14 @@
+{
+  "id": "r2_2D_15",
+  "category": "R2-2D-CAP",
+  "description": "JSON int 4097 digits REJECT [INT_DIGITS]",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "3_13",
+  "category": "3-JSON",
+  "description": "Deeply nested JSON (depth 2500).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_14",
+  "category": "R2-2C-JSNUM",
+  "description": "A6 dag1 node id=2^53 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

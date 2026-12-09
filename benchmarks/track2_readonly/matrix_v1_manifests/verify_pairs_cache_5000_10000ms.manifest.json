@@ -1,0 +1,9 @@
+{
+  "file": "results/matrix_v1/verify_pairs_cache_5000_10000ms.jsonl",
+  "sha256": "e73910c07a9327dc52631cf760e3e8a969c158fd91d7cb653c055b449c63d0fe",
+  "n_rows": 11136,
+  "git_head": "49b1010cdf2a707f123156b510f7e1fd00ce6b3f",
+  "git_head_short": "49b1010",
+  "git_dirty": false,
+  "description": "Complete 11,136-pair verification cache produced during Task 1 Stage 1B (archived from /tmp checkpoint)."
+}

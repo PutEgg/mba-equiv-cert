@@ -1,0 +1,15 @@
+{
+  "id": "r2_2B_01",
+  "category": "R2-2B-EXP",
+  "description": "CATCH#1 Rule2 zero-divisor exp=2049 w=4: (4*(x**1024)*(x**1024))*(4*x) vs 0",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "REJECT",
+  "tightening_class": "R2-D1",
+  "width": 4,
+  "obf": "(4 * (x ** 1024) * (x ** 1024)) * (4 * x)",
+  "out": "0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_21",
+  "category": "R2-2E-JSON",
+  "description": "UTF-8 BOM in cert.json REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x",
+  "out": "x"
+}

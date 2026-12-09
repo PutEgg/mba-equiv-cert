@@ -1,0 +1,12 @@
+{
+  "id": "mk_M27",
+  "category": "MK-C4-Rule2MonomialPolyCoeff",
+  "target_mutation": "M27",
+  "description": "Equal pair 8 * (x * x - x) vs 0 at w=4 with tampered monomial_poly coefficient and valid ff_terms.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "8 * (x * x - x)",
+  "out": "0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "2_08",
+  "category": "2-Parsing",
+  "description": "Precedence: -x**2 vs (-x)**2 (w=4, Rule2).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "-x**2",
+  "out": "(-x)**2"
+}

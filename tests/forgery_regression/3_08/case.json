@@ -1,0 +1,11 @@
+{
+  "id": "3_08",
+  "category": "3-JSON",
+  "description": "Negative zero -0 in integer field K.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x",
+  "out": "x"
+}

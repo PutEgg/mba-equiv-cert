@@ -1,0 +1,11 @@
+{
+  "id": "4_09",
+  "category": "4-A6",
+  "description": "Paired shift K+1, U[0][0]-1 mod 16.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

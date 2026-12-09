@@ -1,0 +1,11 @@
+{
+  "id": "5_06",
+  "category": "5-Rule1",
+  "description": "Unused entry in opaque_atoms.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x * ((y + 1) & z) + y * ((y + 1) & z)",
+  "out": "(x + y) * ((y + 1) & z)"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "r2_2D_22",
+  "category": "R2-2D-CAP",
+  "description": "MAX_CONST_BITS exact (0x10000)**1024 = 2^16384 in expr (outside shift!)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "(0x10000) ** 1024",
+  "out": "0"
+}

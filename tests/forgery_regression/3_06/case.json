@@ -1,0 +1,11 @@
+{
+  "id": "3_06",
+  "category": "3-JSON",
+  "description": "Boolean true in width (w=1).",
+  "is_batch": false,
+  "width": 1,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

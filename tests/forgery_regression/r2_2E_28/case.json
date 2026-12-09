@@ -1,0 +1,15 @@
+{
+  "id": "r2_2E_28",
+  "category": "R2-2E-GZIP",
+  "description": "CATCH#3f batch .jsonl.gz with trailing garbage!",
+  "reconstructed": false,
+  "is_batch": true,
+  "pair_equal": "yes",
+  "pre_fix_py": "EXIT_CODE(1)",
+  "pre_fix_js": "EXIT_CODE(1)",
+  "expected_post_fix": "EXIT_CODE(1)",
+  "width": 4,
+  "batch_file": "batch.jsonl.gz",
+  "exit_code_only": true,
+  "expected_exit_code": 1
+}

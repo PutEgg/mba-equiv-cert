@@ -1,0 +1,12 @@
+{
+  "id": "2_01",
+  "category": "2-Parsing",
+  "description": "SHL exact-Z vs modular: x << (15 + 1) vs 0 (w=4, A6).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no(QF_BV)",
+  "expected_post_fix": "REJECT",
+  "obf": "x << (15 + 1)",
+  "out": "0",
+  "rule_note": "Spec Section 1 and Section 3.3 [SHIFT_RANGE]: SHL shift constant subexpressions outside [0, 2^w - 1] are rejected."
+}

@@ -1,0 +1,54 @@
+{
+  "stage": "J1_s3_5_3_small_width_exhaustive",
+  "provenance": {
+    "git_head": "65346087ffa153504d60fe93c6e8cc99ee473c72",
+    "git_dirty": false
+  },
+  "load_avg_start": {
+    "timestamp_utc": "2026-12-03T14:46:31+00:00",
+    "load_1m": 1.832,
+    "load_5m": 1.755,
+    "load_15m": 1.421,
+    "cpu_count": 28
+  },
+  "load_avg_end": {
+    "timestamp_utc": "2026-12-03T14:47:24+00:00",
+    "load_1m": 3.77,
+    "load_5m": 2.231,
+    "load_15m": 1.599,
+    "cpu_count": 28
+  },
+  "elapsed_s": 53.61,
+  "total_checked": 2000,
+  "by_width": {
+    "6": 553,
+    "8": 1447
+  },
+  "disagreements_count": 0,
+  "disagreements_samples": [],
+  "honest_cert_checked": 1917,
+  "honest_cert_accepted": 1917,
+  "honest_cert_rejected": 0,
+  "honest_cert_acceptance_rate_pct": 100.0,
+  "cert_failures_count": 0,
+  "cert_failures_samples": [],
+  "cex_failures_count": 0,
+  "pass": true,
+  "verdict_vs_truth": {
+    "truth=True|PROVED_EQUAL": 1964,
+    "truth=True|UNKNOWN": 36
+  },
+  "by_stage": {
+    "PROVED_EQUAL:A6": 1686,
+    "PROVED_EQUAL:N1": 15,
+    "PROVED_EQUAL:N1D_A6": 32,
+    "PROVED_EQUAL:RULE1_ATOM_SIMP": 5,
+    "PROVED_EQUAL:RULE1_SYNTACTIC": 226,
+    "UNKNOWN:NONE": 36
+  },
+  "timings_ms": {
+    "median": 1.562,
+    "p90": 8.896,
+    "p99": 158.117
+  }
+}

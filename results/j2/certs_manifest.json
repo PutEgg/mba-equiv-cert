@@ -1,0 +1,137 @@
+{
+  "stage": "J2_sharded_certificates_manifest",
+  "provenance": {
+    "git_head": "e9c279f4a062ff8ef97f066bbbb97824f4a7f9a7",
+    "git_dirty": false,
+    "j1_frozen_commit": "6dd1812459933357fac6ce6f73c0e490c5f864af",
+    "j2_harness_v1_frozen_commit": "8cd9a9516a022e54fe82118af64de6f89d83d71e",
+    "j2_harness_v2_frozen_commit": "e9c279f4a062ff8ef97f066bbbb97824f4a7f9a7",
+    "src_and_cli_diff_vs_j1_frozen_bytes": 0,
+    "harness_sha256": "810b1d11b222552eda8851cfae821cc122c082322bcd2670a8a4dea645d37af4"
+  },
+  "total_shards": 20,
+  "total_verified_certificates": 90336,
+  "total_compressed_bytes": 435546209,
+  "shards": [
+    {
+      "shard": "certs/suite_a_shard_000.jsonl.gz",
+      "sha256": "110f58c919288a89c27d1e141ff9da0c31ec124859e20b938d06319112b72910",
+      "compressed_bytes": 10517944,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_a_shard_001.jsonl.gz",
+      "sha256": "0651079ec2e85ee630a7a50aff36b05885ae60f09bed25a802280f5bc05087bb",
+      "compressed_bytes": 16367239,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_a_shard_002.jsonl.gz",
+      "sha256": "99cb0b64daf2adc94da0a4c677d63e8d877b683e41a6cd72db7381b9320f533c",
+      "compressed_bytes": 612661,
+      "n_certs": 1029
+    },
+    {
+      "shard": "certs/suite_b_shard_000.jsonl.gz",
+      "sha256": "b613221a6b6da1a82f72d2f4b3ea4454e60b5095bc66153fb77a6a06ce6e2f50",
+      "compressed_bytes": 20774288,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_b_shard_001.jsonl.gz",
+      "sha256": "5d8a16429c99a5decde24578a49ed3d2eb6de7b05cd8b708f8fb80e06f46f42c",
+      "compressed_bytes": 1936454,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_b_shard_002.jsonl.gz",
+      "sha256": "3714d06112a52fb65a97924d723b06c930a3c2dbd936428965af5c723e117730",
+      "compressed_bytes": 291573,
+      "n_certs": 539
+    },
+    {
+      "shard": "certs/suite_c_shard_000.jsonl.gz",
+      "sha256": "79692ae35fcc47525af528b651093c4b8a4ffe17f9e2d5b7f0d873daed06f342",
+      "compressed_bytes": 46359081,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_001.jsonl.gz",
+      "sha256": "3bb1d07d4c239077177e39d043dfba2a5a176789ece68b704c01021c98690a49",
+      "compressed_bytes": 22581978,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_002.jsonl.gz",
+      "sha256": "7d7fae2f6b4159409dc6f1321447d5068ece7e1f91e89fc6ee8b78350141290a",
+      "compressed_bytes": 15552302,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_003.jsonl.gz",
+      "sha256": "0c40d09538b3170225616cf2b50aaf71b4943191451e6a49b38a63ab07321b7a",
+      "compressed_bytes": 4052561,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_004.jsonl.gz",
+      "sha256": "c019027e630afd4b50241078d36235d223e920ed3212988e51b9d588c864cf31",
+      "compressed_bytes": 4094032,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_005.jsonl.gz",
+      "sha256": "a49dcf8ff35972e25f2a807d53287a595a9f69bd7d9520ee48af0bc9450b6690",
+      "compressed_bytes": 3580177,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_006.jsonl.gz",
+      "sha256": "db80f2ea70d35349570b62d5027323eea63e39eceed01ffb6e4639ebdf4e15cc",
+      "compressed_bytes": 6484565,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_007.jsonl.gz",
+      "sha256": "6fb0e97aa07205b15ee032bce39b1421520302a7bb9aed0d1a939e496342834d",
+      "compressed_bytes": 11528205,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_008.jsonl.gz",
+      "sha256": "8edce015dd3294363ae9617883352fb2a41040f61be91c8c4d039c5ebff69ac4",
+      "compressed_bytes": 8661667,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_009.jsonl.gz",
+      "sha256": "0e5f644552a2aeeeb3cd4c3f6df106c9ec78641164a80fd2127a2671c3b6ccfc",
+      "compressed_bytes": 28254563,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_010.jsonl.gz",
+      "sha256": "b9706582ea62c06ddf5361c5cef622f13be1381d00ccdf72d13b176a02b8fc5e",
+      "compressed_bytes": 175066048,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_011.jsonl.gz",
+      "sha256": "8e15be06d66b36e8ef092b96e177c48e147eb4c9899883c66d1f2c90a09d4e68",
+      "compressed_bytes": 24411251,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_012.jsonl.gz",
+      "sha256": "00ebedb05ae680ca16266747d47c7c989c07b6c35fbf1a2de457ef0c59e180c6",
+      "compressed_bytes": 29538918,
+      "n_certs": 5000
+    },
+    {
+      "shard": "certs/suite_c_shard_013.jsonl.gz",
+      "sha256": "063936beba7d553aafb2ee3b36b82a6a4f3c98a6ce7af79094d5679391b99b40",
+      "compressed_bytes": 4880702,
+      "n_certs": 3768
+    }
+  ]
+}

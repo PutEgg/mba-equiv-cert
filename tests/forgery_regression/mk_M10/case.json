@@ -1,0 +1,12 @@
+{
+  "id": "mk_M10",
+  "category": "MK-C4-ShlConstOutBit",
+  "target_mutation": "M10",
+  "description": "Non-equal pair (2 * x) & 2 vs 2 at w=2 with forged SHL_CONST output bits.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(2 * x) & 2",
+  "out": "2"
+}

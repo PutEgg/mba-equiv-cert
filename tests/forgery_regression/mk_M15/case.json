@@ -1,0 +1,12 @@
+{
+  "id": "mk_M15",
+  "category": "MK-C2-Factor2Divisibility",
+  "target_mutation": "M15",
+  "description": "Non-equal pair (3 * x) & y vs (2 * x) & y at w=4 with odd coefficient in FACTOR2_SHL.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(3 * x) & y",
+  "out": "(2 * x) & y"
+}

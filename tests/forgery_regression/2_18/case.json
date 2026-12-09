@@ -1,0 +1,11 @@
+{
+  "id": "2_18",
+  "category": "2-Parsing",
+  "description": "Python underscore literal '1_000'.",
+  "is_batch": false,
+  "width": 16,
+  "pair_equal": "invalid",
+  "expected_post_fix": "REJECT",
+  "obf": "1_000",
+  "out": "1000"
+}

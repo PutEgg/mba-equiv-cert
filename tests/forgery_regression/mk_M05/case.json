@@ -1,0 +1,12 @@
+{
+  "id": "mk_M05",
+  "category": "MK-C3-OrphanAtom",
+  "target_mutation": "M05",
+  "description": "Appended unverified orphan atom in A6 certificate atoms list at w=2.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

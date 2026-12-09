@@ -1,0 +1,11 @@
+{
+  "id": "6_10",
+  "category": "6-Rule2",
+  "description": "Multivariate x(x-1)y(y-1) mod 8 (v2 sum=2 < 3, FALSE at x=y=2).",
+  "is_batch": false,
+  "width": 3,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x*(x-1)*y*(y-1)",
+  "out": "0"
+}

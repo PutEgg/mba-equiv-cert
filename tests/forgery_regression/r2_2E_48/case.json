@@ -1,0 +1,14 @@
+{
+  "id": "r2_2E_48",
+  "category": "R2-2E-PARSE",
+  "description": "uppercase hex 0XFF",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 8,
+  "obf": "0XFF",
+  "out": "255"
+}

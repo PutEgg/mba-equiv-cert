@@ -1,0 +1,11 @@
+{
+  "id": "1_14",
+  "category": "1-Binding",
+  "description": "Swap var idx (dag2 uses x instead of y).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "y"
+}

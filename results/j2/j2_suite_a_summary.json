@@ -1,0 +1,3559 @@
+{
+  "suite": "J2_Suite_A_deploy_queries_v1_test",
+  "load_avg_start": {
+    "timestamp_utc": "2026-12-03T17:18:29+00:00",
+    "load_1m": 1.794,
+    "load_5m": 0.612,
+    "load_15m": 0.387,
+    "cpu_count": 28
+  },
+  "load_avg_end": {
+    "timestamp_utc": "2026-12-03T17:20:34+00:00",
+    "load_1m": 10.138,
+    "load_5m": 4.417,
+    "load_15m": 1.83,
+    "cpu_count": 28
+  },
+  "elapsed_s": 124.58,
+  "jsonl_path": "results/j2/j2_suite_a.jsonl",
+  "jsonl_sha256": "9c3f2b84886176b150eb6940a0606538b91c09b41e64a80d1b5e2e84fea938da",
+  "semantic_contradictions_count": 0,
+  "semantic_contradictions_samples": [],
+  "cex_failures": 0,
+  "honest_cert_fail_total": 0,
+  "isolation_stats": {
+    "workers": 8,
+    "parent_hard_killed_slots_total": 2,
+    "child_oom_killed_slots_total": 0,
+    "proactive_worker_recycles_total": 22,
+    "parent_hard_killed_qids": [
+      "QSynth-TigressEA:213:symbolic_v3",
+      "QSynth-TigressEA:213:cobra"
+    ],
+    "child_oom_killed_qids": []
+  },
+  "endpoint_1": {
+    "denom_n": 11926,
+    "j1_certified_nosmt_proved": 10477,
+    "j1_certified_nosmt_pct": 87.85,
+    "j1_total_nosmt_proved": 11453,
+    "j1_total_nosmt_pct": 96.03,
+    "strongest_single_smt_name": "bitwuzla",
+    "bitwuzla_pct": 32.36,
+    "vbs_5smt_pct": 32.8,
+    "proofcert_nosmt_pct": 64.06,
+    "delta_vs_bitwuzla_pp": 55.49,
+    "delta_vs_vbs_5smt_pp": 55.05,
+    "delta_vs_proofcert_nosmt_pp": 23.79,
+    "req_vs_smt_ge_45pp": true,
+    "req_vs_pc_nosmt_ge_15pp": true,
+    "pass": true
+  },
+  "dedup_status_ok_primary": {
+    "n": 11926,
+    "J1_CERTIFIED_NOSMT": {
+      "proved": 10477,
+      "pct": 87.85,
+      "pct4": 87.8501
+    },
+    "J1_TOTAL_NOSMT": {
+      "proved": 11453,
+      "pct": 96.03,
+      "pct4": 96.0339,
+      "uncertified_proved": 976,
+      "uncertified_pct_of_denom": 8.18,
+      "uncertified_pct_of_proved": 8.52,
+      "uncertified_by_stage": {
+        "A4X": 122,
+        "N1": 162,
+        "N1D_A6": 626,
+        "N1D_N1": 66
+      }
+    },
+    "refuted": 0,
+    "unknown": 473,
+    "parent_hard_killed": 2,
+    "child_oom_killed": 0,
+    "honest_cert_checked": 10477,
+    "honest_cert_accepted": 10477,
+    "honest_cert_fail": 0,
+    "honest_cert_acceptance_rate_pct": 100.0,
+    "by_stage": {
+      "PROVED_EQUAL:A4X": 122,
+      "PROVED_EQUAL:A6": 7888,
+      "PROVED_EQUAL:N1": 162,
+      "PROVED_EQUAL:N1D_A6": 626,
+      "PROVED_EQUAL:N1D_N1": 66,
+      "PROVED_EQUAL:RULE1_ATOM_SIMP": 73,
+      "PROVED_EQUAL:RULE1_SYNTACTIC": 2516,
+      "UNKNOWN:HARD_KILL": 2,
+      "UNKNOWN:NONE": 471
+    },
+    "by_cert_type": {
+      "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 54,
+      "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 29,
+      "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 39,
+      "A6_CARRY_AUTOMATON_POTENTIAL": 7888,
+      "N1D_uncertified": 692,
+      "N1_uncertified": 162,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 73,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 2516
+    },
+    "prove_ms": {
+      "median": 5.864,
+      "p90": 125.472,
+      "p99": 428.085
+    },
+    "cert_verify_ms": {
+      "median": 5.684,
+      "p90": 35.403,
+      "p99": 268.836
+    },
+    "track2_7verifiers": {
+      "z3": {
+        "proved": 2601,
+        "refuted": 0,
+        "unknown": 9325,
+        "pct": 21.81,
+        "pct4": 21.8095
+      },
+      "z3_intblast": {
+        "proved": 345,
+        "refuted": 0,
+        "unknown": 11581,
+        "pct": 2.89,
+        "pct4": 2.8928
+      },
+      "bitwuzla": {
+        "proved": 3859,
+        "refuted": 0,
+        "unknown": 8067,
+        "pct": 32.36,
+        "pct4": 32.3579
+      },
+      "cvc5": {
+        "proved": 2632,
+        "refuted": 0,
+        "unknown": 9294,
+        "pct": 22.07,
+        "pct4": 22.0694
+      },
+      "cvc5_iand": {
+        "proved": 773,
+        "refuted": 0,
+        "unknown": 11153,
+        "pct": 6.48,
+        "pct4": 6.4816
+      },
+      "proofcert_nosmt": {
+        "proved": 7640,
+        "refuted": 0,
+        "unknown": 4286,
+        "pct": 64.06,
+        "pct4": 64.0617
+      },
+      "proofcert_full": {
+        "proved": 9387,
+        "refuted": 0,
+        "unknown": 2539,
+        "pct": 78.71,
+        "pct4": 78.7104
+      }
+    },
+    "strongest_single_smt": {
+      "name": "bitwuzla",
+      "proved": 3859,
+      "pct": 32.36,
+      "pct4": 32.3579
+    },
+    "vbs_5smt": {
+      "proved": 3912,
+      "pct": 32.8,
+      "pct4": 32.8023
+    },
+    "vbs_7all": {
+      "proved": 9560,
+      "pct": 80.16,
+      "pct4": 80.161
+    }
+  },
+  "full_status_ok": {
+    "n": 12492,
+    "J1_CERTIFIED_NOSMT": {
+      "proved": 11027,
+      "pct": 88.27,
+      "pct4": 88.2725
+    },
+    "J1_TOTAL_NOSMT": {
+      "proved": 12018,
+      "pct": 96.21,
+      "pct4": 96.2056,
+      "uncertified_proved": 991,
+      "uncertified_pct_of_denom": 7.93,
+      "uncertified_pct_of_proved": 8.25,
+      "uncertified_by_stage": {
+        "A4X": 122,
+        "N1": 177,
+        "N1D_A6": 626,
+        "N1D_N1": 66
+      }
+    },
+    "refuted": 0,
+    "unknown": 474,
+    "parent_hard_killed": 2,
+    "child_oom_killed": 0,
+    "honest_cert_checked": 11027,
+    "honest_cert_accepted": 11027,
+    "honest_cert_fail": 0,
+    "honest_cert_acceptance_rate_pct": 100.0,
+    "by_stage": {
+      "PROVED_EQUAL:A4X": 122,
+      "PROVED_EQUAL:A6": 8166,
+      "PROVED_EQUAL:N1": 177,
+      "PROVED_EQUAL:N1D_A6": 626,
+      "PROVED_EQUAL:N1D_N1": 66,
+      "PROVED_EQUAL:RULE1_ATOM_SIMP": 73,
+      "PROVED_EQUAL:RULE1_SYNTACTIC": 2788,
+      "UNKNOWN:HARD_KILL": 2,
+      "UNKNOWN:NONE": 472
+    },
+    "by_cert_type": {
+      "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 54,
+      "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 29,
+      "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 39,
+      "A6_CARRY_AUTOMATON_POTENTIAL": 8166,
+      "N1D_uncertified": 692,
+      "N1_uncertified": 177,
+      "RULE1_ATOM_SIMP_MINTERM_POLY": 73,
+      "RULE1_SYNTACTIC_MINTERM_POLY": 2788
+    },
+    "prove_ms": {
+      "median": 5.771,
+      "p90": 119.996,
+      "p99": 420.139
+    },
+    "cert_verify_ms": {
+      "median": 5.628,
+      "p90": 34.257,
+      "p99": 264.605
+    },
+    "track2_7verifiers": {
+      "z3": {
+        "proved": 2648,
+        "refuted": 0,
+        "unknown": 9844,
+        "pct": 21.2,
+        "pct4": 21.1976
+      },
+      "z3_intblast": {
+        "proved": 357,
+        "refuted": 0,
+        "unknown": 12135,
+        "pct": 2.86,
+        "pct4": 2.8578
+      },
+      "bitwuzla": {
+        "proved": 3909,
+        "refuted": 0,
+        "unknown": 8583,
+        "pct": 31.29,
+        "pct4": 31.292
+      },
+      "cvc5": {
+        "proved": 2679,
+        "refuted": 0,
+        "unknown": 9813,
+        "pct": 21.45,
+        "pct4": 21.4457
+      },
+      "cvc5_iand": {
+        "proved": 791,
+        "refuted": 0,
+        "unknown": 11701,
+        "pct": 6.33,
+        "pct4": 6.3321
+      },
+      "proofcert_nosmt": {
+        "proved": 8008,
+        "refuted": 0,
+        "unknown": 4484,
+        "pct": 64.11,
+        "pct4": 64.105
+      },
+      "proofcert_full": {
+        "proved": 9777,
+        "refuted": 0,
+        "unknown": 2715,
+        "pct": 78.27,
+        "pct4": 78.2661
+      }
+    },
+    "strongest_single_smt": {
+      "name": "bitwuzla",
+      "proved": 3909,
+      "pct": 31.29,
+      "pct4": 31.292
+    },
+    "vbs_5smt": {
+      "proved": 3965,
+      "pct": 31.74,
+      "pct4": 31.7403
+    },
+    "vbs_7all": {
+      "proved": 9955,
+      "pct": 79.69,
+      "pct4": 79.691
+    }
+  },
+  "all_rows_with_14_unsupported_note": {
+    "n_unsupported_unchanged_full": 14,
+    "n_unsupported_unchanged_dedup": 14,
+    "unsupported_unchanged_summary": {
+      "n": 14,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 2,
+        "pct": 14.29,
+        "pct4": 14.2857
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3,
+        "pct": 21.43,
+        "pct4": 21.4286,
+        "uncertified_proved": 1,
+        "uncertified_pct_of_denom": 7.14,
+        "uncertified_pct_of_proved": 33.33,
+        "uncertified_by_stage": {
+          "A4X": 1
+        }
+      },
+      "refuted": 0,
+      "unknown": 11,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 2,
+      "honest_cert_accepted": 2,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 1,
+        "PROVED_EQUAL:A6": 1,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 1,
+        "UNKNOWN:NONE": 11
+      },
+      "by_cert_type": {
+        "A4X_RING_AND_DISJOINT_MASK+STRUCTURAL_ID": 1,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 1,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 1
+      },
+      "prove_ms": {
+        "median": 243.346,
+        "p90": 393.762,
+        "p99": 526.829
+      },
+      "cert_verify_ms": {
+        "median": 22.159,
+        "p90": 32.534,
+        "p99": 32.534
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 11,
+          "refuted": 0,
+          "unknown": 3,
+          "pct": 78.57,
+          "pct4": 78.5714
+        },
+        "z3_intblast": {
+          "proved": 1,
+          "refuted": 0,
+          "unknown": 13,
+          "pct": 7.14,
+          "pct4": 7.1429
+        },
+        "bitwuzla": {
+          "proved": 13,
+          "refuted": 0,
+          "unknown": 1,
+          "pct": 92.86,
+          "pct4": 92.8571
+        },
+        "cvc5": {
+          "proved": 10,
+          "refuted": 0,
+          "unknown": 4,
+          "pct": 71.43,
+          "pct4": 71.4286
+        },
+        "cvc5_iand": {
+          "proved": 14,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "proofcert_nosmt": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 14,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "proofcert_full": {
+          "proved": 13,
+          "refuted": 0,
+          "unknown": 1,
+          "pct": 92.86,
+          "pct4": 92.8571
+        }
+      },
+      "strongest_single_smt": {
+        "name": "cvc5_iand",
+        "proved": 14,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "vbs_5smt": {
+        "proved": 14,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "vbs_7all": {
+        "proved": 14,
+        "pct": 100.0,
+        "pct4": 100.0
+      }
+    },
+    "full_all_12506": {
+      "n": 12506,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 11029,
+        "pct": 88.19,
+        "pct4": 88.1897
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 12021,
+        "pct": 96.12,
+        "pct4": 96.1219,
+        "uncertified_proved": 992,
+        "uncertified_pct_of_denom": 7.93,
+        "uncertified_pct_of_proved": 8.25,
+        "uncertified_by_stage": {
+          "A4X": 123,
+          "N1": 177,
+          "N1D_A6": 626,
+          "N1D_N1": 66
+        }
+      },
+      "refuted": 0,
+      "unknown": 485,
+      "parent_hard_killed": 2,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 11029,
+      "honest_cert_accepted": 11029,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 123,
+        "PROVED_EQUAL:A6": 8167,
+        "PROVED_EQUAL:N1": 177,
+        "PROVED_EQUAL:N1D_A6": 626,
+        "PROVED_EQUAL:N1D_N1": 66,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 74,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 2788,
+        "UNKNOWN:HARD_KILL": 2,
+        "UNKNOWN:NONE": 483
+      },
+      "by_cert_type": {
+        "A4X_RING_AND_DISJOINT_MASK+STRUCTURAL_ID": 1,
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 54,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 29,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 39,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 8167,
+        "N1D_uncertified": 692,
+        "N1_uncertified": 177,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 74,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 2788
+      },
+      "prove_ms": {
+        "median": 5.781,
+        "p90": 120.707,
+        "p99": 420.726
+      },
+      "cert_verify_ms": {
+        "median": 5.629,
+        "p90": 34.257,
+        "p99": 264.605
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 2659,
+          "refuted": 0,
+          "unknown": 9847,
+          "pct": 21.26,
+          "pct4": 21.2618
+        },
+        "z3_intblast": {
+          "proved": 358,
+          "refuted": 0,
+          "unknown": 12148,
+          "pct": 2.86,
+          "pct4": 2.8626
+        },
+        "bitwuzla": {
+          "proved": 3922,
+          "refuted": 0,
+          "unknown": 8584,
+          "pct": 31.36,
+          "pct4": 31.3609
+        },
+        "cvc5": {
+          "proved": 2689,
+          "refuted": 0,
+          "unknown": 9817,
+          "pct": 21.5,
+          "pct4": 21.5017
+        },
+        "cvc5_iand": {
+          "proved": 805,
+          "refuted": 0,
+          "unknown": 11701,
+          "pct": 6.44,
+          "pct4": 6.4369
+        },
+        "proofcert_nosmt": {
+          "proved": 8008,
+          "refuted": 0,
+          "unknown": 4498,
+          "pct": 64.03,
+          "pct4": 64.0333
+        },
+        "proofcert_full": {
+          "proved": 9790,
+          "refuted": 0,
+          "unknown": 2716,
+          "pct": 78.28,
+          "pct4": 78.2824
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 3922,
+        "pct": 31.36,
+        "pct4": 31.3609
+      },
+      "vbs_5smt": {
+        "proved": 3979,
+        "pct": 31.82,
+        "pct4": 31.8167
+      },
+      "vbs_7all": {
+        "proved": 9969,
+        "pct": 79.71,
+        "pct4": 79.7137
+      }
+    },
+    "dedup_all": {
+      "n": 11940,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 10479,
+        "pct": 87.76,
+        "pct4": 87.7638
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 11456,
+        "pct": 95.95,
+        "pct4": 95.9464,
+        "uncertified_proved": 977,
+        "uncertified_pct_of_denom": 8.18,
+        "uncertified_pct_of_proved": 8.53,
+        "uncertified_by_stage": {
+          "A4X": 123,
+          "N1": 162,
+          "N1D_A6": 626,
+          "N1D_N1": 66
+        }
+      },
+      "refuted": 0,
+      "unknown": 484,
+      "parent_hard_killed": 2,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 10479,
+      "honest_cert_accepted": 10479,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 123,
+        "PROVED_EQUAL:A6": 7889,
+        "PROVED_EQUAL:N1": 162,
+        "PROVED_EQUAL:N1D_A6": 626,
+        "PROVED_EQUAL:N1D_N1": 66,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 74,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 2516,
+        "UNKNOWN:HARD_KILL": 2,
+        "UNKNOWN:NONE": 482
+      },
+      "by_cert_type": {
+        "A4X_RING_AND_DISJOINT_MASK+STRUCTURAL_ID": 1,
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 54,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 29,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 39,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 7889,
+        "N1D_uncertified": 692,
+        "N1_uncertified": 162,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 74,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 2516
+      },
+      "prove_ms": {
+        "median": 5.868,
+        "p90": 126.573,
+        "p99": 428.623
+      },
+      "cert_verify_ms": {
+        "median": 5.684,
+        "p90": 35.403,
+        "p99": 268.836
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 2612,
+          "refuted": 0,
+          "unknown": 9328,
+          "pct": 21.88,
+          "pct4": 21.876
+        },
+        "z3_intblast": {
+          "proved": 346,
+          "refuted": 0,
+          "unknown": 11594,
+          "pct": 2.9,
+          "pct4": 2.8978
+        },
+        "bitwuzla": {
+          "proved": 3872,
+          "refuted": 0,
+          "unknown": 8068,
+          "pct": 32.43,
+          "pct4": 32.4288
+        },
+        "cvc5": {
+          "proved": 2642,
+          "refuted": 0,
+          "unknown": 9298,
+          "pct": 22.13,
+          "pct4": 22.1273
+        },
+        "cvc5_iand": {
+          "proved": 787,
+          "refuted": 0,
+          "unknown": 11153,
+          "pct": 6.59,
+          "pct4": 6.5913
+        },
+        "proofcert_nosmt": {
+          "proved": 7640,
+          "refuted": 0,
+          "unknown": 4300,
+          "pct": 63.99,
+          "pct4": 63.9866
+        },
+        "proofcert_full": {
+          "proved": 9400,
+          "refuted": 0,
+          "unknown": 2540,
+          "pct": 78.73,
+          "pct4": 78.727
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 3872,
+        "pct": 32.43,
+        "pct4": 32.4288
+      },
+      "vbs_5smt": {
+        "proved": 3926,
+        "pct": 32.88,
+        "pct4": 32.8811
+      },
+      "vbs_7all": {
+        "proved": 9574,
+        "pct": 80.18,
+        "pct4": 80.1843
+      }
+    }
+  },
+  "by_tool_dedup_ok": {
+    "symbolic_v3": {
+      "n": 3764,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 3215,
+        "pct": 85.41,
+        "pct4": 85.4145
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3609,
+        "pct": 95.88,
+        "pct4": 95.882,
+        "uncertified_proved": 394,
+        "uncertified_pct_of_denom": 10.47,
+        "uncertified_pct_of_proved": 10.92,
+        "uncertified_by_stage": {
+          "A4X": 53,
+          "N1": 57,
+          "N1D_A6": 279,
+          "N1D_N1": 5
+        }
+      },
+      "refuted": 0,
+      "unknown": 155,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 3215,
+      "honest_cert_accepted": 3215,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 53,
+        "PROVED_EQUAL:A6": 2354,
+        "PROVED_EQUAL:N1": 57,
+        "PROVED_EQUAL:N1D_A6": 279,
+        "PROVED_EQUAL:N1D_N1": 5,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 19,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 842,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 154
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 19,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 14,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 20,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 2354,
+        "N1D_uncertified": 284,
+        "N1_uncertified": 57,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 19,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 842
+      },
+      "prove_ms": {
+        "median": 6.249,
+        "p90": 141.817,
+        "p99": 506.208
+      },
+      "cert_verify_ms": {
+        "median": 5.728,
+        "p90": 41.432,
+        "p99": 336.057
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 794,
+          "refuted": 0,
+          "unknown": 2970,
+          "pct": 21.09,
+          "pct4": 21.0946
+        },
+        "z3_intblast": {
+          "proved": 92,
+          "refuted": 0,
+          "unknown": 3672,
+          "pct": 2.44,
+          "pct4": 2.4442
+        },
+        "bitwuzla": {
+          "proved": 1198,
+          "refuted": 0,
+          "unknown": 2566,
+          "pct": 31.83,
+          "pct4": 31.8278
+        },
+        "cvc5": {
+          "proved": 812,
+          "refuted": 0,
+          "unknown": 2952,
+          "pct": 21.57,
+          "pct4": 21.5728
+        },
+        "cvc5_iand": {
+          "proved": 216,
+          "refuted": 0,
+          "unknown": 3548,
+          "pct": 5.74,
+          "pct4": 5.7386
+        },
+        "proofcert_nosmt": {
+          "proved": 2319,
+          "refuted": 0,
+          "unknown": 1445,
+          "pct": 61.61,
+          "pct4": 61.61
+        },
+        "proofcert_full": {
+          "proved": 2891,
+          "refuted": 0,
+          "unknown": 873,
+          "pct": 76.81,
+          "pct4": 76.8066
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 1198,
+        "pct": 31.83,
+        "pct4": 31.8278
+      },
+      "vbs_5smt": {
+        "proved": 1206,
+        "pct": 32.04,
+        "pct4": 32.0404
+      },
+      "vbs_7all": {
+        "proved": 2942,
+        "pct": 78.16,
+        "pct4": 78.1615
+      }
+    },
+    "cobra": {
+      "n": 3585,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 3097,
+        "pct": 86.39,
+        "pct4": 86.3877
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3449,
+        "pct": 96.21,
+        "pct4": 96.2064,
+        "uncertified_proved": 352,
+        "uncertified_pct_of_denom": 9.82,
+        "uncertified_pct_of_proved": 10.21,
+        "uncertified_by_stage": {
+          "A4X": 40,
+          "N1": 61,
+          "N1D_A6": 249,
+          "N1D_N1": 2
+        }
+      },
+      "refuted": 0,
+      "unknown": 136,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 3097,
+      "honest_cert_accepted": 3097,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 40,
+        "PROVED_EQUAL:A6": 2243,
+        "PROVED_EQUAL:N1": 61,
+        "PROVED_EQUAL:N1D_A6": 249,
+        "PROVED_EQUAL:N1D_N1": 2,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 25,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 829,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 135
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 15,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 12,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 13,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 2243,
+        "N1D_uncertified": 251,
+        "N1_uncertified": 61,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 25,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 829
+      },
+      "prove_ms": {
+        "median": 5.982,
+        "p90": 125.472,
+        "p99": 423.699
+      },
+      "cert_verify_ms": {
+        "median": 5.513,
+        "p90": 33.37,
+        "p99": 252.586
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 821,
+          "refuted": 0,
+          "unknown": 2764,
+          "pct": 22.9,
+          "pct4": 22.901
+        },
+        "z3_intblast": {
+          "proved": 99,
+          "refuted": 0,
+          "unknown": 3486,
+          "pct": 2.76,
+          "pct4": 2.7615
+        },
+        "bitwuzla": {
+          "proved": 1167,
+          "refuted": 0,
+          "unknown": 2418,
+          "pct": 32.55,
+          "pct4": 32.5523
+        },
+        "cvc5": {
+          "proved": 812,
+          "refuted": 0,
+          "unknown": 2773,
+          "pct": 22.65,
+          "pct4": 22.6499
+        },
+        "cvc5_iand": {
+          "proved": 225,
+          "refuted": 0,
+          "unknown": 3360,
+          "pct": 6.28,
+          "pct4": 6.2762
+        },
+        "proofcert_nosmt": {
+          "proved": 2261,
+          "refuted": 0,
+          "unknown": 1324,
+          "pct": 63.07,
+          "pct4": 63.0683
+        },
+        "proofcert_full": {
+          "proved": 2798,
+          "refuted": 0,
+          "unknown": 787,
+          "pct": 78.05,
+          "pct4": 78.0474
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 1167,
+        "pct": 32.55,
+        "pct4": 32.5523
+      },
+      "vbs_5smt": {
+        "proved": 1194,
+        "pct": 33.31,
+        "pct4": 33.3054
+      },
+      "vbs_7all": {
+        "proved": 2873,
+        "pct": 80.14,
+        "pct4": 80.1395
+      }
+    },
+    "gamba": {
+      "n": 3565,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 3153,
+        "pct": 88.44,
+        "pct4": 88.4432
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3383,
+        "pct": 94.89,
+        "pct4": 94.8948,
+        "uncertified_proved": 230,
+        "uncertified_pct_of_denom": 6.45,
+        "uncertified_pct_of_proved": 6.8,
+        "uncertified_by_stage": {
+          "A4X": 29,
+          "N1": 44,
+          "N1D_A6": 98,
+          "N1D_N1": 59
+        }
+      },
+      "refuted": 0,
+      "unknown": 182,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 3153,
+      "honest_cert_accepted": 3153,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 29,
+        "PROVED_EQUAL:A6": 2279,
+        "PROVED_EQUAL:N1": 44,
+        "PROVED_EQUAL:N1D_A6": 98,
+        "PROVED_EQUAL:N1D_N1": 59,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 29,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 845,
+        "UNKNOWN:NONE": 182
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 20,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 3,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 6,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 2279,
+        "N1D_uncertified": 157,
+        "N1_uncertified": 44,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 29,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 845
+      },
+      "prove_ms": {
+        "median": 5.611,
+        "p90": 134.432,
+        "p99": 430.934
+      },
+      "cert_verify_ms": {
+        "median": 5.584,
+        "p90": 33.485,
+        "p99": 260.351
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 775,
+          "refuted": 0,
+          "unknown": 2790,
+          "pct": 21.74,
+          "pct4": 21.7391
+        },
+        "z3_intblast": {
+          "proved": 95,
+          "refuted": 0,
+          "unknown": 3470,
+          "pct": 2.66,
+          "pct4": 2.6648
+        },
+        "bitwuzla": {
+          "proved": 1140,
+          "refuted": 0,
+          "unknown": 2425,
+          "pct": 31.98,
+          "pct4": 31.9776
+        },
+        "cvc5": {
+          "proved": 803,
+          "refuted": 0,
+          "unknown": 2762,
+          "pct": 22.52,
+          "pct4": 22.5245
+        },
+        "cvc5_iand": {
+          "proved": 230,
+          "refuted": 0,
+          "unknown": 3335,
+          "pct": 6.45,
+          "pct4": 6.4516
+        },
+        "proofcert_nosmt": {
+          "proved": 2048,
+          "refuted": 0,
+          "unknown": 1517,
+          "pct": 57.45,
+          "pct4": 57.4474
+        },
+        "proofcert_full": {
+          "proved": 2686,
+          "refuted": 0,
+          "unknown": 879,
+          "pct": 75.34,
+          "pct4": 75.3436
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 1140,
+        "pct": 31.98,
+        "pct4": 31.9776
+      },
+      "vbs_5smt": {
+        "proved": 1149,
+        "pct": 32.23,
+        "pct4": 32.23
+      },
+      "vbs_7all": {
+        "proved": 2733,
+        "pct": 76.66,
+        "pct4": 76.662
+      }
+    },
+    "simba": {
+      "n": 1012,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 1012,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 1012,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 1012,
+      "honest_cert_accepted": 1012,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 1012
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 1012
+      },
+      "prove_ms": {
+        "median": 5.315,
+        "p90": 38.975,
+        "p99": 131.477
+      },
+      "cert_verify_ms": {
+        "median": 6.337,
+        "p90": 34.973,
+        "p99": 106.075
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 211,
+          "refuted": 0,
+          "unknown": 801,
+          "pct": 20.85,
+          "pct4": 20.8498
+        },
+        "z3_intblast": {
+          "proved": 59,
+          "refuted": 0,
+          "unknown": 953,
+          "pct": 5.83,
+          "pct4": 5.83
+        },
+        "bitwuzla": {
+          "proved": 354,
+          "refuted": 0,
+          "unknown": 658,
+          "pct": 34.98,
+          "pct4": 34.9802
+        },
+        "cvc5": {
+          "proved": 205,
+          "refuted": 0,
+          "unknown": 807,
+          "pct": 20.26,
+          "pct4": 20.2569
+        },
+        "cvc5_iand": {
+          "proved": 102,
+          "refuted": 0,
+          "unknown": 910,
+          "pct": 10.08,
+          "pct4": 10.0791
+        },
+        "proofcert_nosmt": {
+          "proved": 1012,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "proofcert_full": {
+          "proved": 1012,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 354,
+        "pct": 34.98,
+        "pct4": 34.9802
+      },
+      "vbs_5smt": {
+        "proved": 363,
+        "pct": 35.87,
+        "pct4": 35.8696
+      },
+      "vbs_7all": {
+        "proved": 1012,
+        "pct": 100.0,
+        "pct4": 100.0
+      }
+    }
+  },
+  "by_tool_full_ok": {
+    "symbolic_v3": {
+      "n": 3947,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 3393,
+        "pct": 85.96,
+        "pct4": 85.964
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3792,
+        "pct": 96.07,
+        "pct4": 96.073,
+        "uncertified_proved": 399,
+        "uncertified_pct_of_denom": 10.11,
+        "uncertified_pct_of_proved": 10.52,
+        "uncertified_by_stage": {
+          "A4X": 53,
+          "N1": 62,
+          "N1D_A6": 279,
+          "N1D_N1": 5
+        }
+      },
+      "refuted": 0,
+      "unknown": 155,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 3393,
+      "honest_cert_accepted": 3393,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 53,
+        "PROVED_EQUAL:A6": 2441,
+        "PROVED_EQUAL:N1": 62,
+        "PROVED_EQUAL:N1D_A6": 279,
+        "PROVED_EQUAL:N1D_N1": 5,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 19,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 933,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 154
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 19,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 14,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 20,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 2441,
+        "N1D_uncertified": 284,
+        "N1_uncertified": 62,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 19,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 933
+      },
+      "prove_ms": {
+        "median": 6.119,
+        "p90": 136.62,
+        "p99": 499.784
+      },
+      "cert_verify_ms": {
+        "median": 5.648,
+        "p90": 40.58,
+        "p99": 329.026
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 804,
+          "refuted": 0,
+          "unknown": 3143,
+          "pct": 20.37,
+          "pct4": 20.3699
+        },
+        "z3_intblast": {
+          "proved": 92,
+          "refuted": 0,
+          "unknown": 3855,
+          "pct": 2.33,
+          "pct4": 2.3309
+        },
+        "bitwuzla": {
+          "proved": 1209,
+          "refuted": 0,
+          "unknown": 2738,
+          "pct": 30.63,
+          "pct4": 30.6309
+        },
+        "cvc5": {
+          "proved": 822,
+          "refuted": 0,
+          "unknown": 3125,
+          "pct": 20.83,
+          "pct4": 20.8259
+        },
+        "cvc5_iand": {
+          "proved": 218,
+          "refuted": 0,
+          "unknown": 3729,
+          "pct": 5.52,
+          "pct4": 5.5232
+        },
+        "proofcert_nosmt": {
+          "proved": 2446,
+          "refuted": 0,
+          "unknown": 1501,
+          "pct": 61.97,
+          "pct4": 61.9711
+        },
+        "proofcert_full": {
+          "proved": 3021,
+          "refuted": 0,
+          "unknown": 926,
+          "pct": 76.54,
+          "pct4": 76.5391
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 1209,
+        "pct": 30.63,
+        "pct4": 30.6309
+      },
+      "vbs_5smt": {
+        "proved": 1218,
+        "pct": 30.86,
+        "pct4": 30.8589
+      },
+      "vbs_7all": {
+        "proved": 3073,
+        "pct": 77.86,
+        "pct4": 77.8566
+      }
+    },
+    "cobra": {
+      "n": 3772,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 3278,
+        "pct": 86.9,
+        "pct4": 86.9035
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3635,
+        "pct": 96.37,
+        "pct4": 96.368,
+        "uncertified_proved": 357,
+        "uncertified_pct_of_denom": 9.46,
+        "uncertified_pct_of_proved": 9.82,
+        "uncertified_by_stage": {
+          "A4X": 40,
+          "N1": 66,
+          "N1D_A6": 249,
+          "N1D_N1": 2
+        }
+      },
+      "refuted": 0,
+      "unknown": 137,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 3278,
+      "honest_cert_accepted": 3278,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 40,
+        "PROVED_EQUAL:A6": 2334,
+        "PROVED_EQUAL:N1": 66,
+        "PROVED_EQUAL:N1D_A6": 249,
+        "PROVED_EQUAL:N1D_N1": 2,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 25,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 919,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 136
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 15,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 12,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 13,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 2334,
+        "N1D_uncertified": 251,
+        "N1_uncertified": 66,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 25,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 919
+      },
+      "prove_ms": {
+        "median": 5.889,
+        "p90": 118.147,
+        "p99": 418.419
+      },
+      "cert_verify_ms": {
+        "median": 5.442,
+        "p90": 32.238,
+        "p99": 248.807
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 835,
+          "refuted": 0,
+          "unknown": 2937,
+          "pct": 22.14,
+          "pct4": 22.1368
+        },
+        "z3_intblast": {
+          "proved": 103,
+          "refuted": 0,
+          "unknown": 3669,
+          "pct": 2.73,
+          "pct4": 2.7306
+        },
+        "bitwuzla": {
+          "proved": 1182,
+          "refuted": 0,
+          "unknown": 2590,
+          "pct": 31.34,
+          "pct4": 31.3362
+        },
+        "cvc5": {
+          "proved": 826,
+          "refuted": 0,
+          "unknown": 2946,
+          "pct": 21.9,
+          "pct4": 21.8982
+        },
+        "cvc5_iand": {
+          "proved": 231,
+          "refuted": 0,
+          "unknown": 3541,
+          "pct": 6.12,
+          "pct4": 6.1241
+        },
+        "proofcert_nosmt": {
+          "proved": 2393,
+          "refuted": 0,
+          "unknown": 1379,
+          "pct": 63.44,
+          "pct4": 63.4411
+        },
+        "proofcert_full": {
+          "proved": 2934,
+          "refuted": 0,
+          "unknown": 838,
+          "pct": 77.78,
+          "pct4": 77.7837
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 1182,
+        "pct": 31.34,
+        "pct4": 31.3362
+      },
+      "vbs_5smt": {
+        "proved": 1210,
+        "pct": 32.08,
+        "pct4": 32.0785
+      },
+      "vbs_7all": {
+        "proved": 3012,
+        "pct": 79.85,
+        "pct4": 79.8515
+      }
+    },
+    "gamba": {
+      "n": 3752,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 3335,
+        "pct": 88.89,
+        "pct4": 88.8859
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3570,
+        "pct": 95.15,
+        "pct4": 95.1493,
+        "uncertified_proved": 235,
+        "uncertified_pct_of_denom": 6.26,
+        "uncertified_pct_of_proved": 6.58,
+        "uncertified_by_stage": {
+          "A4X": 29,
+          "N1": 49,
+          "N1D_A6": 98,
+          "N1D_N1": 59
+        }
+      },
+      "refuted": 0,
+      "unknown": 182,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 3335,
+      "honest_cert_accepted": 3335,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 29,
+        "PROVED_EQUAL:A6": 2370,
+        "PROVED_EQUAL:N1": 49,
+        "PROVED_EQUAL:N1D_A6": 98,
+        "PROVED_EQUAL:N1D_N1": 59,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 29,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 936,
+        "UNKNOWN:NONE": 182
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 20,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 3,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 6,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 2370,
+        "N1D_uncertified": 157,
+        "N1_uncertified": 49,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 29,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 936
+      },
+      "prove_ms": {
+        "median": 5.56,
+        "p90": 126.573,
+        "p99": 415.634
+      },
+      "cert_verify_ms": {
+        "median": 5.545,
+        "p90": 32.696,
+        "p99": 253.713
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 789,
+          "refuted": 0,
+          "unknown": 2963,
+          "pct": 21.03,
+          "pct4": 21.0288
+        },
+        "z3_intblast": {
+          "proved": 99,
+          "refuted": 0,
+          "unknown": 3653,
+          "pct": 2.64,
+          "pct4": 2.6386
+        },
+        "bitwuzla": {
+          "proved": 1155,
+          "refuted": 0,
+          "unknown": 2597,
+          "pct": 30.78,
+          "pct4": 30.7836
+        },
+        "cvc5": {
+          "proved": 817,
+          "refuted": 0,
+          "unknown": 2935,
+          "pct": 21.78,
+          "pct4": 21.7751
+        },
+        "cvc5_iand": {
+          "proved": 236,
+          "refuted": 0,
+          "unknown": 3516,
+          "pct": 6.29,
+          "pct4": 6.29
+        },
+        "proofcert_nosmt": {
+          "proved": 2148,
+          "refuted": 0,
+          "unknown": 1604,
+          "pct": 57.25,
+          "pct4": 57.2495
+        },
+        "proofcert_full": {
+          "proved": 2801,
+          "refuted": 0,
+          "unknown": 951,
+          "pct": 74.65,
+          "pct4": 74.6535
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 1155,
+        "pct": 30.78,
+        "pct4": 30.7836
+      },
+      "vbs_5smt": {
+        "proved": 1165,
+        "pct": 31.05,
+        "pct4": 31.0501
+      },
+      "vbs_7all": {
+        "proved": 2849,
+        "pct": 75.93,
+        "pct4": 75.9328
+      }
+    },
+    "simba": {
+      "n": 1021,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 1021,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 1021,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 1021,
+      "honest_cert_accepted": 1021,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 1021
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 1021
+      },
+      "prove_ms": {
+        "median": 5.251,
+        "p90": 37.901,
+        "p99": 131.477
+      },
+      "cert_verify_ms": {
+        "median": 6.237,
+        "p90": 34.821,
+        "p99": 106.075
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 220,
+          "refuted": 0,
+          "unknown": 801,
+          "pct": 21.55,
+          "pct4": 21.5475
+        },
+        "z3_intblast": {
+          "proved": 63,
+          "refuted": 0,
+          "unknown": 958,
+          "pct": 6.17,
+          "pct4": 6.1704
+        },
+        "bitwuzla": {
+          "proved": 363,
+          "refuted": 0,
+          "unknown": 658,
+          "pct": 35.55,
+          "pct4": 35.5534
+        },
+        "cvc5": {
+          "proved": 214,
+          "refuted": 0,
+          "unknown": 807,
+          "pct": 20.96,
+          "pct4": 20.9598
+        },
+        "cvc5_iand": {
+          "proved": 106,
+          "refuted": 0,
+          "unknown": 915,
+          "pct": 10.38,
+          "pct4": 10.382
+        },
+        "proofcert_nosmt": {
+          "proved": 1021,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "proofcert_full": {
+          "proved": 1021,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 363,
+        "pct": 35.55,
+        "pct4": 35.5534
+      },
+      "vbs_5smt": {
+        "proved": 372,
+        "pct": 36.43,
+        "pct4": 36.4349
+      },
+      "vbs_7all": {
+        "proved": 1021,
+        "pct": 100.0,
+        "pct4": 100.0
+      }
+    }
+  },
+  "by_route_dedup_ok": {
+    "HARD_KILL": {
+      "n": 2,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 2,
+      "parent_hard_killed": 2,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "UNKNOWN:HARD_KILL": 2
+      },
+      "by_cert_type": {},
+      "prove_ms": {
+        "median": 10155.887,
+        "p90": 10200.419,
+        "p99": 10200.419
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 2,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "z3_intblast": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 2,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "bitwuzla": {
+          "proved": 2,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "cvc5": {
+          "proved": 2,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "cvc5_iand": {
+          "proved": 2,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "proofcert_nosmt": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 2,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "proofcert_full": {
+          "proved": 2,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 100.0,
+          "pct4": 100.0
+        }
+      },
+      "strongest_single_smt": {
+        "name": "z3",
+        "proved": 2,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "vbs_5smt": {
+        "proved": 2,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "vbs_7all": {
+        "proved": 2,
+        "pct": 100.0,
+        "pct4": 100.0
+      }
+    },
+    "IN": {
+      "n": 7888,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 7888,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 7888,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 7888,
+      "honest_cert_accepted": 7888,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 7888
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 7888
+      },
+      "prove_ms": {
+        "median": 6.569,
+        "p90": 66.193,
+        "p99": 457.323
+      },
+      "cert_verify_ms": {
+        "median": 7.613,
+        "p90": 47.135,
+        "p99": 327.834
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 2306,
+          "refuted": 0,
+          "unknown": 5582,
+          "pct": 29.23,
+          "pct4": 29.2343
+        },
+        "z3_intblast": {
+          "proved": 341,
+          "refuted": 0,
+          "unknown": 7547,
+          "pct": 4.32,
+          "pct4": 4.323
+        },
+        "bitwuzla": {
+          "proved": 3131,
+          "refuted": 0,
+          "unknown": 4757,
+          "pct": 39.69,
+          "pct4": 39.6932
+        },
+        "cvc5": {
+          "proved": 2290,
+          "refuted": 0,
+          "unknown": 5598,
+          "pct": 29.03,
+          "pct4": 29.0314
+        },
+        "cvc5_iand": {
+          "proved": 695,
+          "refuted": 0,
+          "unknown": 7193,
+          "pct": 8.81,
+          "pct4": 8.8109
+        },
+        "proofcert_nosmt": {
+          "proved": 6251,
+          "refuted": 0,
+          "unknown": 1637,
+          "pct": 79.25,
+          "pct4": 79.247
+        },
+        "proofcert_full": {
+          "proved": 7093,
+          "refuted": 0,
+          "unknown": 795,
+          "pct": 89.92,
+          "pct4": 89.9214
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 3131,
+        "pct": 39.69,
+        "pct4": 39.6932
+      },
+      "vbs_5smt": {
+        "proved": 3161,
+        "pct": 40.07,
+        "pct4": 40.0735
+      },
+      "vbs_7all": {
+        "proved": 7159,
+        "pct": 90.76,
+        "pct4": 90.7581
+      }
+    },
+    "OUT_MUL_INSIDE": {
+      "n": 1285,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 814,
+        "pct": 63.35,
+        "pct4": 63.3463,
+        "uncertified_proved": 814,
+        "uncertified_pct_of_denom": 63.35,
+        "uncertified_pct_of_proved": 100.0,
+        "uncertified_by_stage": {
+          "A4X": 122,
+          "N1D_A6": 626,
+          "N1D_N1": 66
+        }
+      },
+      "refuted": 0,
+      "unknown": 471,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 122,
+        "PROVED_EQUAL:N1D_A6": 626,
+        "PROVED_EQUAL:N1D_N1": 66,
+        "UNKNOWN:NONE": 471
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 54,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 29,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 39,
+        "N1D_uncertified": 692
+      },
+      "prove_ms": {
+        "median": 148.107,
+        "p90": 253.441,
+        "p99": 498.022
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 249,
+          "refuted": 0,
+          "unknown": 1036,
+          "pct": 19.38,
+          "pct4": 19.3774
+        },
+        "z3_intblast": {
+          "proved": 1,
+          "refuted": 0,
+          "unknown": 1284,
+          "pct": 0.08,
+          "pct4": 0.0778
+        },
+        "bitwuzla": {
+          "proved": 679,
+          "refuted": 0,
+          "unknown": 606,
+          "pct": 52.84,
+          "pct4": 52.8405
+        },
+        "cvc5": {
+          "proved": 311,
+          "refuted": 0,
+          "unknown": 974,
+          "pct": 24.2,
+          "pct4": 24.2023
+        },
+        "cvc5_iand": {
+          "proved": 59,
+          "refuted": 0,
+          "unknown": 1226,
+          "pct": 4.59,
+          "pct4": 4.5914
+        },
+        "proofcert_nosmt": {
+          "proved": 286,
+          "refuted": 0,
+          "unknown": 999,
+          "pct": 22.26,
+          "pct4": 22.2568
+        },
+        "proofcert_full": {
+          "proved": 1048,
+          "refuted": 0,
+          "unknown": 237,
+          "pct": 81.56,
+          "pct4": 81.5564
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 679,
+        "pct": 52.84,
+        "pct4": 52.8405
+      },
+      "vbs_5smt": {
+        "proved": 681,
+        "pct": 53.0,
+        "pct4": 52.9961
+      },
+      "vbs_7all": {
+        "proved": 1077,
+        "pct": 83.81,
+        "pct4": 83.8132
+      }
+    },
+    "OUT_MUL_OUTSIDE": {
+      "n": 2751,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 2589,
+        "pct": 94.11,
+        "pct4": 94.1112
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 2751,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 162,
+        "uncertified_pct_of_denom": 5.89,
+        "uncertified_pct_of_proved": 5.89,
+        "uncertified_by_stage": {
+          "N1": 162
+        }
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 2589,
+      "honest_cert_accepted": 2589,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:N1": 162,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 73,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 2516
+      },
+      "by_cert_type": {
+        "N1_uncertified": 162,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 73,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 2516
+      },
+      "prove_ms": {
+        "median": 1.127,
+        "p90": 3.831,
+        "p99": 120.407
+      },
+      "cert_verify_ms": {
+        "median": 0.826,
+        "p90": 2.159,
+        "p99": 8.038
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 44,
+          "refuted": 0,
+          "unknown": 2707,
+          "pct": 1.6,
+          "pct4": 1.5994
+        },
+        "z3_intblast": {
+          "proved": 3,
+          "refuted": 0,
+          "unknown": 2748,
+          "pct": 0.11,
+          "pct4": 0.1091
+        },
+        "bitwuzla": {
+          "proved": 47,
+          "refuted": 0,
+          "unknown": 2704,
+          "pct": 1.71,
+          "pct4": 1.7085
+        },
+        "cvc5": {
+          "proved": 29,
+          "refuted": 0,
+          "unknown": 2722,
+          "pct": 1.05,
+          "pct4": 1.0542
+        },
+        "cvc5_iand": {
+          "proved": 17,
+          "refuted": 0,
+          "unknown": 2734,
+          "pct": 0.62,
+          "pct4": 0.618
+        },
+        "proofcert_nosmt": {
+          "proved": 1103,
+          "refuted": 0,
+          "unknown": 1648,
+          "pct": 40.09,
+          "pct4": 40.0945
+        },
+        "proofcert_full": {
+          "proved": 1244,
+          "refuted": 0,
+          "unknown": 1507,
+          "pct": 45.22,
+          "pct4": 45.2199
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 47,
+        "pct": 1.71,
+        "pct4": 1.7085
+      },
+      "vbs_5smt": {
+        "proved": 68,
+        "pct": 2.47,
+        "pct4": 2.4718
+      },
+      "vbs_7all": {
+        "proved": 1322,
+        "pct": 48.06,
+        "pct4": 48.0553
+      }
+    }
+  },
+  "by_track4_bucket_dedup_ok": {
+    "in_class": {
+      "n": 7888,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 7888,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 7888,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 7888,
+      "honest_cert_accepted": 7888,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 7888
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 7888
+      },
+      "prove_ms": {
+        "median": 6.569,
+        "p90": 66.193,
+        "p99": 457.323
+      },
+      "cert_verify_ms": {
+        "median": 7.613,
+        "p90": 47.135,
+        "p99": 327.834
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 2306,
+          "refuted": 0,
+          "unknown": 5582,
+          "pct": 29.23,
+          "pct4": 29.2343
+        },
+        "z3_intblast": {
+          "proved": 341,
+          "refuted": 0,
+          "unknown": 7547,
+          "pct": 4.32,
+          "pct4": 4.323
+        },
+        "bitwuzla": {
+          "proved": 3131,
+          "refuted": 0,
+          "unknown": 4757,
+          "pct": 39.69,
+          "pct4": 39.6932
+        },
+        "cvc5": {
+          "proved": 2290,
+          "refuted": 0,
+          "unknown": 5598,
+          "pct": 29.03,
+          "pct4": 29.0314
+        },
+        "cvc5_iand": {
+          "proved": 695,
+          "refuted": 0,
+          "unknown": 7193,
+          "pct": 8.81,
+          "pct4": 8.8109
+        },
+        "proofcert_nosmt": {
+          "proved": 6251,
+          "refuted": 0,
+          "unknown": 1637,
+          "pct": 79.25,
+          "pct4": 79.247
+        },
+        "proofcert_full": {
+          "proved": 7093,
+          "refuted": 0,
+          "unknown": 795,
+          "pct": 89.92,
+          "pct4": 89.9214
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 3131,
+        "pct": 39.69,
+        "pct4": 39.6932
+      },
+      "vbs_5smt": {
+        "proved": 3161,
+        "pct": 40.07,
+        "pct4": 40.0735
+      },
+      "vbs_7all": {
+        "proved": 7159,
+        "pct": 90.76,
+        "pct4": 90.7581
+      }
+    },
+    "mul_outside_bitwise": {
+      "n": 2751,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 2589,
+        "pct": 94.11,
+        "pct4": 94.1112
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 2751,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 162,
+        "uncertified_pct_of_denom": 5.89,
+        "uncertified_pct_of_proved": 5.89,
+        "uncertified_by_stage": {
+          "N1": 162
+        }
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 2589,
+      "honest_cert_accepted": 2589,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:N1": 162,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 73,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 2516
+      },
+      "by_cert_type": {
+        "N1_uncertified": 162,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 73,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 2516
+      },
+      "prove_ms": {
+        "median": 1.127,
+        "p90": 3.831,
+        "p99": 120.407
+      },
+      "cert_verify_ms": {
+        "median": 0.826,
+        "p90": 2.159,
+        "p99": 8.038
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 44,
+          "refuted": 0,
+          "unknown": 2707,
+          "pct": 1.6,
+          "pct4": 1.5994
+        },
+        "z3_intblast": {
+          "proved": 3,
+          "refuted": 0,
+          "unknown": 2748,
+          "pct": 0.11,
+          "pct4": 0.1091
+        },
+        "bitwuzla": {
+          "proved": 47,
+          "refuted": 0,
+          "unknown": 2704,
+          "pct": 1.71,
+          "pct4": 1.7085
+        },
+        "cvc5": {
+          "proved": 29,
+          "refuted": 0,
+          "unknown": 2722,
+          "pct": 1.05,
+          "pct4": 1.0542
+        },
+        "cvc5_iand": {
+          "proved": 17,
+          "refuted": 0,
+          "unknown": 2734,
+          "pct": 0.62,
+          "pct4": 0.618
+        },
+        "proofcert_nosmt": {
+          "proved": 1103,
+          "refuted": 0,
+          "unknown": 1648,
+          "pct": 40.09,
+          "pct4": 40.0945
+        },
+        "proofcert_full": {
+          "proved": 1244,
+          "refuted": 0,
+          "unknown": 1507,
+          "pct": 45.22,
+          "pct4": 45.2199
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 47,
+        "pct": 1.71,
+        "pct4": 1.7085
+      },
+      "vbs_5smt": {
+        "proved": 68,
+        "pct": 2.47,
+        "pct4": 2.4718
+      },
+      "vbs_7all": {
+        "proved": 1322,
+        "pct": 48.06,
+        "pct4": 48.0553
+      }
+    },
+    "mul_inside_bitwise": {
+      "n": 1287,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 814,
+        "pct": 63.25,
+        "pct4": 63.2479,
+        "uncertified_proved": 814,
+        "uncertified_pct_of_denom": 63.25,
+        "uncertified_pct_of_proved": 100.0,
+        "uncertified_by_stage": {
+          "A4X": 122,
+          "N1D_A6": 626,
+          "N1D_N1": 66
+        }
+      },
+      "refuted": 0,
+      "unknown": 473,
+      "parent_hard_killed": 2,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 122,
+        "PROVED_EQUAL:N1D_A6": 626,
+        "PROVED_EQUAL:N1D_N1": 66,
+        "UNKNOWN:HARD_KILL": 2,
+        "UNKNOWN:NONE": 471
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 54,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 29,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 39,
+        "N1D_uncertified": 692
+      },
+      "prove_ms": {
+        "median": 148.117,
+        "p90": 253.514,
+        "p99": 514.917
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 251,
+          "refuted": 0,
+          "unknown": 1036,
+          "pct": 19.5,
+          "pct4": 19.5027
+        },
+        "z3_intblast": {
+          "proved": 1,
+          "refuted": 0,
+          "unknown": 1286,
+          "pct": 0.08,
+          "pct4": 0.0777
+        },
+        "bitwuzla": {
+          "proved": 681,
+          "refuted": 0,
+          "unknown": 606,
+          "pct": 52.91,
+          "pct4": 52.9138
+        },
+        "cvc5": {
+          "proved": 313,
+          "refuted": 0,
+          "unknown": 974,
+          "pct": 24.32,
+          "pct4": 24.3201
+        },
+        "cvc5_iand": {
+          "proved": 61,
+          "refuted": 0,
+          "unknown": 1226,
+          "pct": 4.74,
+          "pct4": 4.7397
+        },
+        "proofcert_nosmt": {
+          "proved": 286,
+          "refuted": 0,
+          "unknown": 1001,
+          "pct": 22.22,
+          "pct4": 22.2222
+        },
+        "proofcert_full": {
+          "proved": 1050,
+          "refuted": 0,
+          "unknown": 237,
+          "pct": 81.59,
+          "pct4": 81.5851
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 681,
+        "pct": 52.91,
+        "pct4": 52.9138
+      },
+      "vbs_5smt": {
+        "proved": 683,
+        "pct": 53.07,
+        "pct4": 53.0692
+      },
+      "vbs_7all": {
+        "proved": 1079,
+        "pct": 83.84,
+        "pct4": 83.8384
+      }
+    },
+    "has_rshift_or_rot": {
+      "n": 0,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {},
+      "by_cert_type": {},
+      "prove_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "z3_intblast": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "bitwuzla": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "cvc5": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "cvc5_iand": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "proofcert_nosmt": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "proofcert_full": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        }
+      },
+      "strongest_single_smt": {
+        "name": "z3",
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "vbs_5smt": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "vbs_7all": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      }
+    }
+  },
+  "by_track4_bucket_full_ok": {
+    "in_class": {
+      "n": 8166,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 8166,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 8166,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 8166,
+      "honest_cert_accepted": 8166,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 8166
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 8166
+      },
+      "prove_ms": {
+        "median": 6.594,
+        "p90": 64.961,
+        "p99": 446.296
+      },
+      "cert_verify_ms": {
+        "median": 7.66,
+        "p90": 46.714,
+        "p99": 325.299
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 2350,
+          "refuted": 0,
+          "unknown": 5816,
+          "pct": 28.78,
+          "pct4": 28.7779
+        },
+        "z3_intblast": {
+          "proved": 353,
+          "refuted": 0,
+          "unknown": 7813,
+          "pct": 4.32,
+          "pct4": 4.3228
+        },
+        "bitwuzla": {
+          "proved": 3178,
+          "refuted": 0,
+          "unknown": 4988,
+          "pct": 38.92,
+          "pct4": 38.9175
+        },
+        "cvc5": {
+          "proved": 2334,
+          "refuted": 0,
+          "unknown": 5832,
+          "pct": 28.58,
+          "pct4": 28.5819
+        },
+        "cvc5_iand": {
+          "proved": 707,
+          "refuted": 0,
+          "unknown": 7459,
+          "pct": 8.66,
+          "pct4": 8.6578
+        },
+        "proofcert_nosmt": {
+          "proved": 6487,
+          "refuted": 0,
+          "unknown": 1679,
+          "pct": 79.44,
+          "pct4": 79.4391
+        },
+        "proofcert_full": {
+          "proved": 7329,
+          "refuted": 0,
+          "unknown": 837,
+          "pct": 89.75,
+          "pct4": 89.7502
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 3178,
+        "pct": 38.92,
+        "pct4": 38.9175
+      },
+      "vbs_5smt": {
+        "proved": 3208,
+        "pct": 39.28,
+        "pct4": 39.2848
+      },
+      "vbs_7all": {
+        "proved": 7395,
+        "pct": 90.56,
+        "pct4": 90.5584
+      }
+    },
+    "mul_outside_bitwise": {
+      "n": 3038,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 2861,
+        "pct": 94.17,
+        "pct4": 94.1738
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 3038,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 177,
+        "uncertified_pct_of_denom": 5.83,
+        "uncertified_pct_of_proved": 5.83,
+        "uncertified_by_stage": {
+          "N1": 177
+        }
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 2861,
+      "honest_cert_accepted": 2861,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:N1": 177,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 73,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 2788
+      },
+      "by_cert_type": {
+        "N1_uncertified": 177,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 73,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 2788
+      },
+      "prove_ms": {
+        "median": 1.073,
+        "p90": 3.674,
+        "p99": 116.45
+      },
+      "cert_verify_ms": {
+        "median": 0.796,
+        "p90": 2.02,
+        "p99": 7.819
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 47,
+          "refuted": 0,
+          "unknown": 2991,
+          "pct": 1.55,
+          "pct4": 1.5471
+        },
+        "z3_intblast": {
+          "proved": 3,
+          "refuted": 0,
+          "unknown": 3035,
+          "pct": 0.1,
+          "pct4": 0.0987
+        },
+        "bitwuzla": {
+          "proved": 50,
+          "refuted": 0,
+          "unknown": 2988,
+          "pct": 1.65,
+          "pct4": 1.6458
+        },
+        "cvc5": {
+          "proved": 32,
+          "refuted": 0,
+          "unknown": 3006,
+          "pct": 1.05,
+          "pct4": 1.0533
+        },
+        "cvc5_iand": {
+          "proved": 23,
+          "refuted": 0,
+          "unknown": 3015,
+          "pct": 0.76,
+          "pct4": 0.7571
+        },
+        "proofcert_nosmt": {
+          "proved": 1235,
+          "refuted": 0,
+          "unknown": 1803,
+          "pct": 40.65,
+          "pct4": 40.6517
+        },
+        "proofcert_full": {
+          "proved": 1398,
+          "refuted": 0,
+          "unknown": 1640,
+          "pct": 46.02,
+          "pct4": 46.0171
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 50,
+        "pct": 1.65,
+        "pct4": 1.6458
+      },
+      "vbs_5smt": {
+        "proved": 74,
+        "pct": 2.44,
+        "pct4": 2.4358
+      },
+      "vbs_7all": {
+        "proved": 1481,
+        "pct": 48.75,
+        "pct4": 48.7492
+      }
+    },
+    "mul_inside_bitwise": {
+      "n": 1288,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 814,
+        "pct": 63.2,
+        "pct4": 63.1988,
+        "uncertified_proved": 814,
+        "uncertified_pct_of_denom": 63.2,
+        "uncertified_pct_of_proved": 100.0,
+        "uncertified_by_stage": {
+          "A4X": 122,
+          "N1D_A6": 626,
+          "N1D_N1": 66
+        }
+      },
+      "refuted": 0,
+      "unknown": 474,
+      "parent_hard_killed": 2,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 122,
+        "PROVED_EQUAL:N1D_A6": 626,
+        "PROVED_EQUAL:N1D_N1": 66,
+        "UNKNOWN:HARD_KILL": 2,
+        "UNKNOWN:NONE": 472
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 54,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 29,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 39,
+        "N1D_uncertified": 692
+      },
+      "prove_ms": {
+        "median": 148.822,
+        "p90": 253.514,
+        "p99": 514.917
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 251,
+          "refuted": 0,
+          "unknown": 1037,
+          "pct": 19.49,
+          "pct4": 19.4876
+        },
+        "z3_intblast": {
+          "proved": 1,
+          "refuted": 0,
+          "unknown": 1287,
+          "pct": 0.08,
+          "pct4": 0.0776
+        },
+        "bitwuzla": {
+          "proved": 681,
+          "refuted": 0,
+          "unknown": 607,
+          "pct": 52.87,
+          "pct4": 52.8727
+        },
+        "cvc5": {
+          "proved": 313,
+          "refuted": 0,
+          "unknown": 975,
+          "pct": 24.3,
+          "pct4": 24.3012
+        },
+        "cvc5_iand": {
+          "proved": 61,
+          "refuted": 0,
+          "unknown": 1227,
+          "pct": 4.74,
+          "pct4": 4.736
+        },
+        "proofcert_nosmt": {
+          "proved": 286,
+          "refuted": 0,
+          "unknown": 1002,
+          "pct": 22.2,
+          "pct4": 22.205
+        },
+        "proofcert_full": {
+          "proved": 1050,
+          "refuted": 0,
+          "unknown": 238,
+          "pct": 81.52,
+          "pct4": 81.5217
+        }
+      },
+      "strongest_single_smt": {
+        "name": "bitwuzla",
+        "proved": 681,
+        "pct": 52.87,
+        "pct4": 52.8727
+      },
+      "vbs_5smt": {
+        "proved": 683,
+        "pct": 53.03,
+        "pct4": 53.028
+      },
+      "vbs_7all": {
+        "proved": 1079,
+        "pct": 83.77,
+        "pct4": 83.7733
+      }
+    },
+    "has_rshift_or_rot": {
+      "n": 0,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {},
+      "by_cert_type": {},
+      "prove_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "track2_7verifiers": {
+        "z3": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "z3_intblast": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "bitwuzla": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "cvc5": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "cvc5_iand": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "proofcert_nosmt": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "proofcert_full": {
+          "proved": 0,
+          "refuted": 0,
+          "unknown": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        }
+      },
+      "strongest_single_smt": {
+        "name": "z3",
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "vbs_5smt": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "vbs_7all": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      }
+    }
+  },
+  "all_7_verifiers_unknown_dedup_2366": {
+    "overall": {
+      "n": 2366,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 2117,
+        "pct": 89.48,
+        "pct4": 89.4759
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 2295,
+        "pct": 97.0,
+        "pct4": 96.9992,
+        "uncertified_proved": 178,
+        "uncertified_pct_of_denom": 7.52,
+        "uncertified_pct_of_proved": 7.76,
+        "uncertified_by_stage": {
+          "N1": 41,
+          "N1D_A6": 131,
+          "N1D_N1": 6
+        }
+      },
+      "refuted": 0,
+      "unknown": 71,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 2117,
+      "honest_cert_accepted": 2117,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 729,
+        "PROVED_EQUAL:N1": 41,
+        "PROVED_EQUAL:N1D_A6": 131,
+        "PROVED_EQUAL:N1D_N1": 6,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 15,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 1373,
+        "UNKNOWN:NONE": 71
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 729,
+        "N1D_uncertified": 137,
+        "N1_uncertified": 41,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 15,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 1373
+      },
+      "prove_ms": {
+        "median": 2.118,
+        "p90": 231.591,
+        "p99": 791.189
+      },
+      "cert_verify_ms": {
+        "median": 1.296,
+        "p90": 153.805,
+        "p99": 529.074
+      }
+    },
+    "by_track4_bucket": {
+      "in_class": {
+        "n": 729,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 729,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 729,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 729,
+        "honest_cert_accepted": 729,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:A6": 729
+        },
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 729
+        },
+        "prove_ms": {
+          "median": 83.569,
+          "p90": 443.713,
+          "p99": 993.202
+        },
+        "cert_verify_ms": {
+          "median": 67.509,
+          "p90": 336.251,
+          "p99": 696.976
+        }
+      },
+      "mul_outside_bitwise": {
+        "n": 1429,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 1388,
+          "pct": 97.13,
+          "pct4": 97.1309
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 1429,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 41,
+          "uncertified_pct_of_denom": 2.87,
+          "uncertified_pct_of_proved": 2.87,
+          "uncertified_by_stage": {
+            "N1": 41
+          }
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 1388,
+        "honest_cert_accepted": 1388,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:N1": 41,
+          "PROVED_EQUAL:RULE1_ATOM_SIMP": 15,
+          "PROVED_EQUAL:RULE1_SYNTACTIC": 1373
+        },
+        "by_cert_type": {
+          "N1_uncertified": 41,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 15,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 1373
+        },
+        "prove_ms": {
+          "median": 1.168,
+          "p90": 3.059,
+          "p99": 160.023
+        },
+        "cert_verify_ms": {
+          "median": 0.847,
+          "p90": 2.219,
+          "p99": 4.441
+        }
+      },
+      "mul_inside_bitwise": {
+        "n": 208,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 137,
+          "pct": 65.87,
+          "pct4": 65.8654,
+          "uncertified_proved": 137,
+          "uncertified_pct_of_denom": 65.87,
+          "uncertified_pct_of_proved": 100.0,
+          "uncertified_by_stage": {
+            "N1D_A6": 131,
+            "N1D_N1": 6
+          }
+        },
+        "refuted": 0,
+        "unknown": 71,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:N1D_A6": 131,
+          "PROVED_EQUAL:N1D_N1": 6,
+          "UNKNOWN:NONE": 71
+        },
+        "by_cert_type": {
+          "N1D_uncertified": 137
+        },
+        "prove_ms": {
+          "median": 138.596,
+          "p90": 261.554,
+          "p99": 466.898
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      },
+      "has_rshift_or_rot": {
+        "n": 0,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {},
+        "by_cert_type": {},
+        "prove_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      }
+    }
+  },
+  "all_7_verifiers_unknown_full_2537": {
+    "overall": {
+      "n": 2537,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 2281,
+        "pct": 89.91,
+        "pct4": 89.9093
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 2465,
+        "pct": 97.16,
+        "pct4": 97.162,
+        "uncertified_proved": 184,
+        "uncertified_pct_of_denom": 7.25,
+        "uncertified_pct_of_proved": 7.46,
+        "uncertified_by_stage": {
+          "N1": 47,
+          "N1D_A6": 131,
+          "N1D_N1": 6
+        }
+      },
+      "refuted": 0,
+      "unknown": 72,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 2281,
+      "honest_cert_accepted": 2281,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 771,
+        "PROVED_EQUAL:N1": 47,
+        "PROVED_EQUAL:N1D_A6": 131,
+        "PROVED_EQUAL:N1D_N1": 6,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 15,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 1495,
+        "UNKNOWN:NONE": 72
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 771,
+        "N1D_uncertified": 137,
+        "N1_uncertified": 47,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 15,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 1495
+      },
+      "prove_ms": {
+        "median": 1.948,
+        "p90": 218.99,
+        "p99": 782.488
+      },
+      "cert_verify_ms": {
+        "median": 1.214,
+        "p90": 146.681,
+        "p99": 501.429
+      }
+    },
+    "by_track4_bucket": {
+      "in_class": {
+        "n": 771,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 771,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 771,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 771,
+        "honest_cert_accepted": 771,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:A6": 771
+        },
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 771
+        },
+        "prove_ms": {
+          "median": 78.67,
+          "p90": 435.306,
+          "p99": 976.435
+        },
+        "cert_verify_ms": {
+          "median": 64.694,
+          "p90": 329.026,
+          "p99": 690.686
+        }
+      },
+      "mul_outside_bitwise": {
+        "n": 1557,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 1510,
+          "pct": 96.98,
+          "pct4": 96.9814
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 1557,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 47,
+          "uncertified_pct_of_denom": 3.02,
+          "uncertified_pct_of_proved": 3.02,
+          "uncertified_by_stage": {
+            "N1": 47
+          }
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 1510,
+        "honest_cert_accepted": 1510,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:N1": 47,
+          "PROVED_EQUAL:RULE1_ATOM_SIMP": 15,
+          "PROVED_EQUAL:RULE1_SYNTACTIC": 1495
+        },
+        "by_cert_type": {
+          "N1_uncertified": 47,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 15,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 1495
+        },
+        "prove_ms": {
+          "median": 1.119,
+          "p90": 2.978,
+          "p99": 111.206
+        },
+        "cert_verify_ms": {
+          "median": 0.813,
+          "p90": 2.114,
+          "p99": 4.368
+        }
+      },
+      "mul_inside_bitwise": {
+        "n": 209,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 137,
+          "pct": 65.55,
+          "pct4": 65.5502,
+          "uncertified_proved": 137,
+          "uncertified_pct_of_denom": 65.55,
+          "uncertified_pct_of_proved": 100.0,
+          "uncertified_by_stage": {
+            "N1D_A6": 131,
+            "N1D_N1": 6
+          }
+        },
+        "refuted": 0,
+        "unknown": 72,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:N1D_A6": 131,
+          "PROVED_EQUAL:N1D_N1": 6,
+          "UNKNOWN:NONE": 72
+        },
+        "by_cert_type": {
+          "N1D_uncertified": 137
+        },
+        "prove_ms": {
+          "median": 138.596,
+          "p90": 261.554,
+          "p99": 466.898
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      },
+      "has_rshift_or_rot": {
+        "n": 0,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {},
+        "by_cert_type": {},
+        "prove_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      }
+    }
+  },
+  "remaining_unknown_anatomy_dedup": [
+    {
+      "dataset": "QSynth-TigressEA",
+      "tool": "gamba",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 115
+    },
+    {
+      "dataset": "QSynth-TigressEA",
+      "tool": "symbolic_v3",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 109
+    },
+    {
+      "dataset": "QSynth-TigressEA",
+      "tool": "cobra",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 87
+    },
+    {
+      "dataset": "Official-SaMBA-ASIA26",
+      "tool": "gamba",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 66
+    },
+    {
+      "dataset": "Official-SaMBA-ASIA26",
+      "tool": "symbolic_v3",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 45
+    },
+    {
+      "dataset": "Official-SaMBA-ASIA26",
+      "tool": "cobra",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 45
+    },
+    {
+      "dataset": "GAMBA-Flatten",
+      "tool": "cobra",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 1
+    },
+    {
+      "dataset": "PLDI-Poly",
+      "tool": "cobra",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 1
+    },
+    {
+      "dataset": "QSynth-TigressEA",
+      "tool": "symbolic_v3",
+      "route": "HARD_KILL",
+      "reason": "parent_hard_killed",
+      "count": 1
+    },
+    {
+      "dataset": "QSynth-TigressEA",
+      "tool": "cobra",
+      "route": "HARD_KILL",
+      "reason": "parent_hard_killed",
+      "count": 1
+    },
+    {
+      "dataset": "Syntia-USENIX",
+      "tool": "cobra",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 1
+    },
+    {
+      "dataset": "Syntia-USENIX",
+      "tool": "gamba",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 1
+    }
+  ]
+}

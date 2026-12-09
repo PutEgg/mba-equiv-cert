@@ -1,0 +1,11 @@
+{
+  "id": "2_10",
+  "category": "2-Parsing",
+  "description": "Precedence: ~x + 1 vs ~(x + 1) (w=4, Rule2).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "~x + 1",
+  "out": "~(x + 1)"
+}

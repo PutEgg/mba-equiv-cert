@@ -1,0 +1,11 @@
+{
+  "id": "5_09",
+  "category": "5-Rule1",
+  "description": "Rule1_atom_simp wrong result_atom_id.",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x * ((y + 1) & z) - x * ((1 + y) & z)",
+  "out": "0"
+}

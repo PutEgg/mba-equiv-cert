@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_pow0_rshift",
+  "category": "R2-2A-SHL",
+  "description": "Rule2 (x >> 1) ** 0 vs 1 at w=4 (rshift discarded by ** 0 fold)",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "obf": "(x >> 1) ** 0",
+  "out": "1"
+}

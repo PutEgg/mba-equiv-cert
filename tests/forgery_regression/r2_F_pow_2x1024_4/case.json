@@ -1,0 +1,16 @@
+{
+  "id": "r2_F_pow_2x1024_4",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 fast-pow zero-divisor (2*(x**1024))**4 vs 0 at w=4 (exp=4096)",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "REJECT",
+  "obf": "(2*(x**1024))**4",
+  "out": "0",
+  "tightening_class": "R2-D1"
+}

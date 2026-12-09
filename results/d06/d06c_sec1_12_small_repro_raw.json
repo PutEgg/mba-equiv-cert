@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "elapsed_s": 5.07,
+  "queries_run": 120,
+  "verdicts": {
+    "PROVED_EQUAL": 114,
+    "REFUTED": 3,
+    "UNKNOWN": 3
+  },
+  "cert_types_covered": {
+    "A6_CARRY_AUTOMATON_POTENTIAL": 74,
+    "RULE1_ATOM_SIMP_MINTERM_POLY": 3,
+    "RULE1_SYNTACTIC_MINTERM_POLY": 33,
+    "RULE2_FALLING_FACTORIAL": 4
+  },
+  "suite_breakdown": {
+    "SuiteA_MIT_symbolic_v3:PROVED_EQUAL": 40,
+    "SuiteC_MIT_mba_obfuscator__ground.linear.nonpoly:PROVED_EQUAL": 30,
+    "SuiteC_MIT_mba_obfuscator__ground.linear.poly:PROVED_EQUAL": 30,
+    "Synthetic_Coverage:PROVED_EQUAL": 14,
+    "Synthetic_Coverage:REFUTED": 3,
+    "Synthetic_Coverage:UNKNOWN": 3
+  },
+  "dual_tcb_checks": 228,
+  "dual_tcb_disagreements": 0
+}

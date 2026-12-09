@@ -1,0 +1,12 @@
+{
+  "id": "2_14",
+  "category": "2-Parsing",
+  "description": "Whitespace divergence: ASCII FS \\x1c inside expr.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x\u001c+\u001cy",
+  "out": "x + y",
+  "rule_note": "Spec Section 3.1 [PARSE_ERROR]: only space, tab, LF, and CR are valid expression whitespace; ASCII FS (0x1C) is rejected."
+}

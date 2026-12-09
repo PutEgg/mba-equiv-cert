@@ -1,0 +1,11 @@
+{
+  "id": "7_11",
+  "category": "7-Boundary",
+  "description": "Valid carry-automaton certificate with 4,097 states in atom[1].outs[1].",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x",
+  "out": "x"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "6_02",
+  "category": "6-Rule2",
+  "description": "High-degree polynomial pair x^(2^53) vs x^(2^53 + 1) at w=2 with empty falling-factorial certificate.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(((((x**1024)**1024)**1024)**1024)**1024)**8",
+  "out": "((((((x**1024)**1024)**1024)**1024)**1024)**8)*x",
+  "rule_note": "Spec Section 2.3 and Section 7.2 [EXP_LIMIT]: monomial exponent 2^53 + 1 exceeds MAX_MONOMIAL_EXP (2,048)."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "6_14",
+  "category": "6-Rule2",
+  "description": "Non-polynomial bitwise operator (x & y) in Rule2.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x & y",
+  "out": "x & y"
+}

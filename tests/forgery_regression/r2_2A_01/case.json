@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_01",
+  "category": "R2-2A-SHL",
+  "description": "w=1 shift=0 valid",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 1,
+  "obf": "x << 0",
+  "out": "x"
+}

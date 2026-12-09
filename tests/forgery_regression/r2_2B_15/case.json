@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_15",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 zero-base ** exp=1025 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "0 ** 1025",
+  "out": "0"
+}

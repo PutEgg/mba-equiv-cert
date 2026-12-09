@@ -1,0 +1,12 @@
+{
+  "id": "mk_M06",
+  "category": "MK-C3-Layer0InitStates",
+  "target_mutation": "M06",
+  "description": "Atom layer 0 declares two initial states instead of one at w=2.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x & x",
+  "out": "x"
+}

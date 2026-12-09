@@ -1,0 +1,11 @@
+{
+  "id": "0_01",
+  "category": "0-Baseline",
+  "description": "Valid carry-automaton baseline certificate at w=4.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

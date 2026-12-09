@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_39",
+  "category": "R2-2A-SHL",
+  "description": "w=4 ** with wrapped exp: x ** (15 + 1) = x^16 (NOT x^0=1)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "no",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x ** (15 + 1)",
+  "out": "1"
+}

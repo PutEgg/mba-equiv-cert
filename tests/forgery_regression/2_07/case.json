@@ -1,0 +1,11 @@
+{
+  "id": "2_07",
+  "category": "2-Parsing",
+  "description": "Shift == w: x << 4 vs 0 (w=4, Rule2).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "x << 4",
+  "out": "0"
+}

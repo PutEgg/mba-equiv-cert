@@ -1,0 +1,56 @@
+{
+  "stage": "J1_s3_5_2_track2_dev_mutations",
+  "provenance": {
+    "git_head": "65346087ffa153504d60fe93c6e8cc99ee473c72",
+    "git_dirty": false
+  },
+  "load_avg_start": {
+    "timestamp_utc": "2026-12-03T14:52:21+00:00",
+    "load_1m": 5.566,
+    "load_5m": 2.908,
+    "load_15m": 1.945,
+    "cpu_count": 28
+  },
+  "load_avg_end": {
+    "timestamp_utc": "2026-12-03T14:53:56+00:00",
+    "load_1m": 5.684,
+    "load_5m": 3.89,
+    "load_15m": 2.403,
+    "cpu_count": 28
+  },
+  "elapsed_s": 95.57,
+  "source_dev_rows": 3273,
+  "total_mutations": 16365,
+  "false_proved_equal_count": 0,
+  "false_proved_equal_samples": [],
+  "cex_failures": 0,
+  "pass": true,
+  "verdicts": {
+    "REFUTED": 16355,
+    "UNKNOWN": 10
+  },
+  "by_stage": {
+    "REFUTED:A4X": 1296,
+    "REFUTED:A6": 9519,
+    "REFUTED:N1": 4708,
+    "REFUTED:N1D_A6": 296,
+    "REFUTED:N1D_N1": 146,
+    "REFUTED:RULE1_ATOM_SIMP": 21,
+    "REFUTED:RULE1_SYNTACTIC": 361,
+    "REFUTED:RULE2_FF": 8,
+    "UNKNOWN:NONE": 10
+  },
+  "by_mut_kind": {
+    "coeff_delta": 3214,
+    "const_bitflip": 3215,
+    "fallback_const_add": 39,
+    "highbit_poly_perturb": 3481,
+    "op_swap": 3227,
+    "var_or_not_mut": 3189
+  },
+  "timings_ms": {
+    "median": 7.593,
+    "p90": 51.15,
+    "p99": 238.025
+  }
+}

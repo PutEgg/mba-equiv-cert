@@ -1,0 +1,14 @@
+{
+  "id": "r2_2B_13",
+  "category": "R2-2B-EXP",
+  "description": "Rule2 zero-divisor fast pow (4*x**1024)**4 REJECT?",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 4,
+  "obf": "(4 * (x ** 1024)) ** 4",
+  "out": "0"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "6_05",
+  "category": "6-Rule2",
+  "description": "Non-equal degree-1000 polynomial pair x^1000 vs 0 with empty falling-factorial certificate.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x**1000",
+  "out": "0",
+  "rule_note": "Spec Section 7.2: iterative Stirling conversion rejects non-equal degree-1000 pair without recursion overflow."
+}

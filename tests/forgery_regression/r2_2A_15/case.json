@@ -1,0 +1,14 @@
+{
+  "id": "r2_2A_15",
+  "category": "R2-2A-SHL",
+  "description": "w=4 inner SHL in [w, 2^w-1]: (1 << 4) = 16 REJECT",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "no",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x << (1 << 4)",
+  "out": "0"
+}

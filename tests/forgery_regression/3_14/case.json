@@ -1,0 +1,12 @@
+{
+  "id": "3_14",
+  "category": "3-JSON",
+  "description": "Invalid UTF-8 byte 0xff in extra JSON field.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x",
+  "rule_note": "Spec Section 2.1 [UTF8_INVALID]: invalid UTF-8 byte 0xFF inside certificate JSON is rejected."
+}

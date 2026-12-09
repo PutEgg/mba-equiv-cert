@@ -1,0 +1,12 @@
+# Exact pinned environment lock for certified MBA equivalence prover & benchmark harnesses (Python 3.11)
+# Note: The standalone certificate verifiers (`tools/verify_cert_standalone.py` and `tools/verify_cert_standalone.mjs`)
+# require ZERO third-party Python or npm packages (Python >= 3.10 stdlib / Node.js >= 20.12 stdlib only).
+numpy==2.4.6
+egglog==13.2.0
+pytest==9.2.0
+# Optional baseline / comparison solvers used only in §§2.1, 2.4, and §3 baseline scripts (NEVER invoked by the prover):
+bitwuzla==0.11.0
+z3-solver==5.4.1.0
+cvc5==1.4.2
+dd==0.6.0
+oxidd==0.13.0

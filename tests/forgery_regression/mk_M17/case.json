@@ -1,0 +1,12 @@
+{
+  "id": "mk_M17",
+  "category": "MK-C2-PotentialClosure",
+  "target_mutation": "M17",
+  "description": "Non-equal pair (x + 1) & 2 vs x & 2 at w=2 omitting reachable carry state from potential.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "(x + 1) & 2",
+  "out": "x & 2"
+}

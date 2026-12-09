@@ -1,0 +1,11 @@
+{
+  "id": "1_04",
+  "category": "1-Binding",
+  "description": "2-node cycle in dag1.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x",
+  "out": "x"
+}

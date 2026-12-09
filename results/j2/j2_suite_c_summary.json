@@ -1,0 +1,1405 @@
+{
+  "suite": "J2_Suite_C_repo_splits_test_69872",
+  "load_avg_start": {
+    "timestamp_utc": "2026-12-03T17:23:30+00:00",
+    "load_1m": 13.261,
+    "load_5m": 8.096,
+    "load_15m": 3.676,
+    "cpu_count": 28
+  },
+  "load_avg_end": {
+    "timestamp_utc": "2026-12-03T17:33:18+00:00",
+    "load_1m": 7.393,
+    "load_5m": 7.867,
+    "load_15m": 5.686,
+    "cpu_count": 28
+  },
+  "elapsed_s": 587.82,
+  "jsonl_path": "results/j2/j2_suite_c.jsonl",
+  "jsonl_sha256": "aa308f87353f7a60e9a47add9ae61889ec5f2f2938fec6453e265f00893b0d53",
+  "semantic_contradictions_count": 0,
+  "semantic_contradictions_samples": [],
+  "cex_failures": 0,
+  "honest_cert_fail_total": 0,
+  "isolation_stats": {
+    "workers": 8,
+    "parent_hard_killed_slots_total": 1,
+    "child_oom_killed_slots_total": 0,
+    "proactive_worker_recycles_total": 136,
+    "parent_hard_killed_qids": [
+      "test:gamba__qsynth_ea#467"
+    ],
+    "child_oom_killed_qids": []
+  },
+  "endpoint_3": {
+    "test_IN_63757": {
+      "n": 63757,
+      "j1_certified_nosmt_proved": 63757,
+      "j1_certified_nosmt_pct": 100.0,
+      "pass": true
+    },
+    "test_OUT_6115": {
+      "n": 6115,
+      "j1_certified_nosmt_proved": 5011,
+      "j1_certified_nosmt_pct": 81.946,
+      "j1_total_nosmt_proved": 5864,
+      "j1_total_nosmt_pct": 95.8953,
+      "s2_A6_baseline_proved": 129,
+      "s2_A6_baseline_pct": 2.11,
+      "s2_A4x_baseline_proved": 1898,
+      "s2_A4x_baseline_pct": 31.04,
+      "delta_cert_vs_s2_A6_pp": 79.84,
+      "delta_cert_vs_s2_A4x_pp": 50.91,
+      "pass": true
+    },
+    "pass": true
+  },
+  "raw_69872": {
+    "overall": {
+      "n": 69872,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 68768,
+        "pct": 98.42,
+        "pct4": 98.42
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 69621,
+        "pct": 99.64,
+        "pct4": 99.6408,
+        "uncertified_proved": 853,
+        "uncertified_pct_of_denom": 1.22,
+        "uncertified_pct_of_proved": 1.23,
+        "uncertified_by_stage": {
+          "A4X": 111,
+          "N1": 121,
+          "N1D_A6": 600,
+          "N1D_N1": 21
+        }
+      },
+      "refuted": 0,
+      "unknown": 251,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 68768,
+      "honest_cert_accepted": 68768,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 111,
+        "PROVED_EQUAL:A6": 63757,
+        "PROVED_EQUAL:N1": 121,
+        "PROVED_EQUAL:N1D_A6": 600,
+        "PROVED_EQUAL:N1D_N1": 21,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 106,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 3311,
+        "PROVED_EQUAL:RULE2_FF": 1594,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 250
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 18,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 27,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 66,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 63757,
+        "N1D_uncertified": 621,
+        "N1_uncertified": 121,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 106,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 3311,
+        "RULE2_FALLING_FACTORIAL": 1594
+      },
+      "prove_ms": {
+        "median": 4.466,
+        "p90": 51.177,
+        "p99": 816.274
+      },
+      "cert_verify_ms": {
+        "median": 4.519,
+        "p90": 41.654,
+        "p99": 538.664
+      }
+    },
+    "IN_63757": {
+      "n": 63757,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 63757,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 63757,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 63757,
+      "honest_cert_accepted": 63757,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 63757
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 63757
+      },
+      "prove_ms": {
+        "median": 4.685,
+        "p90": 47.484,
+        "p99": 833.784
+      },
+      "cert_verify_ms": {
+        "median": 4.999,
+        "p90": 42.588,
+        "p99": 542.136
+      }
+    },
+    "OUT_6115": {
+      "n": 6115,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 5011,
+        "pct": 81.95,
+        "pct4": 81.946
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 5864,
+        "pct": 95.9,
+        "pct4": 95.8953,
+        "uncertified_proved": 853,
+        "uncertified_pct_of_denom": 13.95,
+        "uncertified_pct_of_proved": 14.55,
+        "uncertified_by_stage": {
+          "A4X": 111,
+          "N1": 121,
+          "N1D_A6": 600,
+          "N1D_N1": 21
+        }
+      },
+      "refuted": 0,
+      "unknown": 251,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 5011,
+      "honest_cert_accepted": 5011,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 111,
+        "PROVED_EQUAL:N1": 121,
+        "PROVED_EQUAL:N1D_A6": 600,
+        "PROVED_EQUAL:N1D_N1": 21,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 106,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 3311,
+        "PROVED_EQUAL:RULE2_FF": 1594,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 250
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 18,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 27,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 66,
+        "N1D_uncertified": 621,
+        "N1_uncertified": 121,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 106,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 3311,
+        "RULE2_FALLING_FACTORIAL": 1594
+      },
+      "prove_ms": {
+        "median": 1.884,
+        "p90": 94.139,
+        "p99": 268.055
+      },
+      "cert_verify_ms": {
+        "median": 0.853,
+        "p90": 9.263,
+        "p99": 12.213
+      }
+    },
+    "by_route": {
+      "HARD_KILL": {
+        "n": 1,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 1,
+        "parent_hard_killed": 1,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "UNKNOWN:HARD_KILL": 1
+        },
+        "by_cert_type": {},
+        "prove_ms": {
+          "median": 10200.85,
+          "p90": 10200.85,
+          "p99": 10200.85
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      },
+      "IN": {
+        "n": 63757,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 63757,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 63757,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 63757,
+        "honest_cert_accepted": 63757,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:A6": 63757
+        },
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 63757
+        },
+        "prove_ms": {
+          "median": 4.685,
+          "p90": 47.484,
+          "p99": 833.784
+        },
+        "cert_verify_ms": {
+          "median": 4.999,
+          "p90": 42.588,
+          "p99": 542.136
+        }
+      },
+      "OUT_MUL_INSIDE": {
+        "n": 978,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 732,
+          "pct": 74.85,
+          "pct4": 74.8466,
+          "uncertified_proved": 732,
+          "uncertified_pct_of_denom": 74.85,
+          "uncertified_pct_of_proved": 100.0,
+          "uncertified_by_stage": {
+            "A4X": 111,
+            "N1D_A6": 600,
+            "N1D_N1": 21
+          }
+        },
+        "refuted": 0,
+        "unknown": 246,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:A4X": 111,
+          "PROVED_EQUAL:N1D_A6": 600,
+          "PROVED_EQUAL:N1D_N1": 21,
+          "UNKNOWN:NONE": 246
+        },
+        "by_cert_type": {
+          "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 18,
+          "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 27,
+          "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 66,
+          "N1D_uncertified": 621
+        },
+        "prove_ms": {
+          "median": 109.789,
+          "p90": 207.273,
+          "p99": 760.855
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      },
+      "OUT_MUL_OUTSIDE": {
+        "n": 5132,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 5011,
+          "pct": 97.64,
+          "pct4": 97.6422
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 5132,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 121,
+          "uncertified_pct_of_denom": 2.36,
+          "uncertified_pct_of_proved": 2.36,
+          "uncertified_by_stage": {
+            "N1": 121
+          }
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 5011,
+        "honest_cert_accepted": 5011,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:N1": 121,
+          "PROVED_EQUAL:RULE1_ATOM_SIMP": 106,
+          "PROVED_EQUAL:RULE1_SYNTACTIC": 3311,
+          "PROVED_EQUAL:RULE2_FF": 1594
+        },
+        "by_cert_type": {
+          "N1_uncertified": 121,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 106,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 3311,
+          "RULE2_FALLING_FACTORIAL": 1594
+        },
+        "prove_ms": {
+          "median": 1.213,
+          "p90": 65.517,
+          "p99": 87.822
+        },
+        "cert_verify_ms": {
+          "median": 0.853,
+          "p90": 9.263,
+          "p99": 12.213
+        }
+      },
+      "S_ONLY_A4X": {
+        "n": 4,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 4,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "UNKNOWN:NONE": 4
+        },
+        "by_cert_type": {},
+        "prove_ms": {
+          "median": 300.003,
+          "p90": 328.679,
+          "p99": 328.679
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      }
+    }
+  },
+  "dedup_obf_hash_66426": {
+    "overall": {
+      "n": 66426,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 65354,
+        "pct": 98.39,
+        "pct4": 98.3862
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 66175,
+        "pct": 99.62,
+        "pct4": 99.6221,
+        "uncertified_proved": 821,
+        "uncertified_pct_of_denom": 1.24,
+        "uncertified_pct_of_proved": 1.24,
+        "uncertified_by_stage": {
+          "A4X": 111,
+          "N1": 89,
+          "N1D_A6": 600,
+          "N1D_N1": 21
+        }
+      },
+      "refuted": 0,
+      "unknown": 251,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 65354,
+      "honest_cert_accepted": 65354,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 111,
+        "PROVED_EQUAL:A6": 61629,
+        "PROVED_EQUAL:N1": 89,
+        "PROVED_EQUAL:N1D_A6": 600,
+        "PROVED_EQUAL:N1D_N1": 21,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 62,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 2069,
+        "PROVED_EQUAL:RULE2_FF": 1594,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 250
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 18,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 27,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 66,
+        "A6_CARRY_AUTOMATON_POTENTIAL": 61629,
+        "N1D_uncertified": 621,
+        "N1_uncertified": 89,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 62,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 2069,
+        "RULE2_FALLING_FACTORIAL": 1594
+      },
+      "prove_ms": {
+        "median": 4.547,
+        "p90": 52.72,
+        "p99": 827.7
+      },
+      "cert_verify_ms": {
+        "median": 4.609,
+        "p90": 42.249,
+        "p99": 541.119
+      }
+    },
+    "IN": {
+      "n": 61629,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 61629,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 61629,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 61629,
+      "honest_cert_accepted": 61629,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A6": 61629
+      },
+      "by_cert_type": {
+        "A6_CARRY_AUTOMATON_POTENTIAL": 61629
+      },
+      "prove_ms": {
+        "median": 4.648,
+        "p90": 48.197,
+        "p99": 839.934
+      },
+      "cert_verify_ms": {
+        "median": 4.934,
+        "p90": 42.934,
+        "p99": 543.052
+      }
+    },
+    "OUT": {
+      "n": 4797,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 3725,
+        "pct": 77.65,
+        "pct4": 77.6527
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 4546,
+        "pct": 94.77,
+        "pct4": 94.7676,
+        "uncertified_proved": 821,
+        "uncertified_pct_of_denom": 17.11,
+        "uncertified_pct_of_proved": 18.06,
+        "uncertified_by_stage": {
+          "A4X": 111,
+          "N1": 89,
+          "N1D_A6": 600,
+          "N1D_N1": 21
+        }
+      },
+      "refuted": 0,
+      "unknown": 251,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 3725,
+      "honest_cert_accepted": 3725,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 111,
+        "PROVED_EQUAL:N1": 89,
+        "PROVED_EQUAL:N1D_A6": 600,
+        "PROVED_EQUAL:N1D_N1": 21,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 62,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 2069,
+        "PROVED_EQUAL:RULE2_FF": 1594,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 250
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 18,
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 27,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 66,
+        "N1D_uncertified": 621,
+        "N1_uncertified": 89,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 62,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 2069,
+        "RULE2_FALLING_FACTORIAL": 1594
+      },
+      "prove_ms": {
+        "median": 2.406,
+        "p90": 113.649,
+        "p99": 296.091
+      },
+      "cert_verify_ms": {
+        "median": 0.954,
+        "p90": 10.075,
+        "p99": 12.54
+      }
+    },
+    "by_route": {
+      "HARD_KILL": {
+        "n": 1,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 1,
+        "parent_hard_killed": 1,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "UNKNOWN:HARD_KILL": 1
+        },
+        "by_cert_type": {},
+        "prove_ms": {
+          "median": 10200.85,
+          "p90": 10200.85,
+          "p99": 10200.85
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      },
+      "IN": {
+        "n": 61629,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 61629,
+          "pct": 100.0,
+          "pct4": 100.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 61629,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 61629,
+        "honest_cert_accepted": 61629,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:A6": 61629
+        },
+        "by_cert_type": {
+          "A6_CARRY_AUTOMATON_POTENTIAL": 61629
+        },
+        "prove_ms": {
+          "median": 4.648,
+          "p90": 48.197,
+          "p99": 839.934
+        },
+        "cert_verify_ms": {
+          "median": 4.934,
+          "p90": 42.934,
+          "p99": 543.052
+        }
+      },
+      "OUT_MUL_INSIDE": {
+        "n": 978,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 732,
+          "pct": 74.85,
+          "pct4": 74.8466,
+          "uncertified_proved": 732,
+          "uncertified_pct_of_denom": 74.85,
+          "uncertified_pct_of_proved": 100.0,
+          "uncertified_by_stage": {
+            "A4X": 111,
+            "N1D_A6": 600,
+            "N1D_N1": 21
+          }
+        },
+        "refuted": 0,
+        "unknown": 246,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:A4X": 111,
+          "PROVED_EQUAL:N1D_A6": 600,
+          "PROVED_EQUAL:N1D_N1": 21,
+          "UNKNOWN:NONE": 246
+        },
+        "by_cert_type": {
+          "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 18,
+          "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 27,
+          "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 66,
+          "N1D_uncertified": 621
+        },
+        "prove_ms": {
+          "median": 109.789,
+          "p90": 207.273,
+          "p99": 760.855
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      },
+      "OUT_MUL_OUTSIDE": {
+        "n": 3814,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 3725,
+          "pct": 97.67,
+          "pct4": 97.6665
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 3814,
+          "pct": 100.0,
+          "pct4": 100.0,
+          "uncertified_proved": 89,
+          "uncertified_pct_of_denom": 2.33,
+          "uncertified_pct_of_proved": 2.33,
+          "uncertified_by_stage": {
+            "N1": 89
+          }
+        },
+        "refuted": 0,
+        "unknown": 0,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 3725,
+        "honest_cert_accepted": 3725,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "PROVED_EQUAL:N1": 89,
+          "PROVED_EQUAL:RULE1_ATOM_SIMP": 62,
+          "PROVED_EQUAL:RULE1_SYNTACTIC": 2069,
+          "PROVED_EQUAL:RULE2_FF": 1594
+        },
+        "by_cert_type": {
+          "N1_uncertified": 89,
+          "RULE1_ATOM_SIMP_MINTERM_POLY": 62,
+          "RULE1_SYNTACTIC_MINTERM_POLY": 2069,
+          "RULE2_FALLING_FACTORIAL": 1594
+        },
+        "prove_ms": {
+          "median": 1.985,
+          "p90": 70.531,
+          "p99": 90.909
+        },
+        "cert_verify_ms": {
+          "median": 0.954,
+          "p90": 10.075,
+          "p99": 12.54
+        }
+      },
+      "S_ONLY_A4X": {
+        "n": 4,
+        "J1_CERTIFIED_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0
+        },
+        "J1_TOTAL_NOSMT": {
+          "proved": 0,
+          "pct": 0.0,
+          "pct4": 0.0,
+          "uncertified_proved": 0,
+          "uncertified_pct_of_denom": 0.0,
+          "uncertified_pct_of_proved": 0.0,
+          "uncertified_by_stage": {}
+        },
+        "refuted": 0,
+        "unknown": 4,
+        "parent_hard_killed": 0,
+        "child_oom_killed": 0,
+        "honest_cert_checked": 0,
+        "honest_cert_accepted": 0,
+        "honest_cert_fail": 0,
+        "honest_cert_acceptance_rate_pct": 100.0,
+        "by_stage": {
+          "UNKNOWN:NONE": 4
+        },
+        "by_cert_type": {},
+        "prove_ms": {
+          "median": 300.003,
+          "p90": 328.679,
+          "p99": 328.679
+        },
+        "cert_verify_ms": {
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0
+        }
+      }
+    }
+  },
+  "OUT_by_dataset_raw": {
+    "cobra__obfuscatorx": {
+      "n": 5,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 1,
+        "pct": 20.0,
+        "pct4": 20.0,
+        "uncertified_proved": 1,
+        "uncertified_pct_of_denom": 20.0,
+        "uncertified_pct_of_proved": 100.0,
+        "uncertified_by_stage": {
+          "N1": 1
+        }
+      },
+      "refuted": 0,
+      "unknown": 4,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:N1": 1,
+        "UNKNOWN:NONE": 4
+      },
+      "by_cert_type": {
+        "N1_uncertified": 1
+      },
+      "prove_ms": {
+        "median": 296.091,
+        "p90": 328.679,
+        "p99": 328.679
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      }
+    },
+    "gamba__mba_flatten": {
+      "n": 908,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 876,
+        "pct": 96.48,
+        "pct4": 96.4758
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 908,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 32,
+        "uncertified_pct_of_denom": 3.52,
+        "uncertified_pct_of_proved": 3.52,
+        "uncertified_by_stage": {
+          "N1": 32
+        }
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 876,
+      "honest_cert_accepted": 876,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:N1": 32,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 44,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 832
+      },
+      "by_cert_type": {
+        "N1_uncertified": 32,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 44,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 832
+      },
+      "prove_ms": {
+        "median": 0.593,
+        "p90": 2.657,
+        "p99": 41.602
+      },
+      "cert_verify_ms": {
+        "median": 0.419,
+        "p90": 1.019,
+        "p99": 6.781
+      }
+    },
+    "gamba__mba_obf_nonlinear": {
+      "n": 400,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 400,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 400,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 400,
+      "honest_cert_accepted": 400,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 400
+      },
+      "by_cert_type": {
+        "RULE1_SYNTACTIC_MINTERM_POLY": 400
+      },
+      "prove_ms": {
+        "median": 0.818,
+        "p90": 1.181,
+        "p99": 1.436
+      },
+      "cert_verify_ms": {
+        "median": 0.593,
+        "p90": 0.767,
+        "p99": 1.082
+      }
+    },
+    "gamba__qsynth_ea": {
+      "n": 225,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 10,
+        "pct": 4.44,
+        "pct4": 4.4444
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 84,
+        "pct": 37.33,
+        "pct4": 37.3333,
+        "uncertified_proved": 74,
+        "uncertified_pct_of_denom": 32.89,
+        "uncertified_pct_of_proved": 88.1,
+        "uncertified_by_stage": {
+          "A4X": 42,
+          "N1": 25,
+          "N1D_A6": 7
+        }
+      },
+      "refuted": 0,
+      "unknown": 141,
+      "parent_hard_killed": 1,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 10,
+      "honest_cert_accepted": 10,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 42,
+        "PROVED_EQUAL:N1": 25,
+        "PROVED_EQUAL:N1D_A6": 7,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 9,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 1,
+        "UNKNOWN:HARD_KILL": 1,
+        "UNKNOWN:NONE": 140
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 9,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 33,
+        "N1D_uncertified": 7,
+        "N1_uncertified": 25,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 9,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 1
+      },
+      "prove_ms": {
+        "median": 124.552,
+        "p90": 194.697,
+        "p99": 1585.892
+      },
+      "cert_verify_ms": {
+        "median": 2.355,
+        "p90": 6.04,
+        "p99": 10.598
+      }
+    },
+    "gamba__syntia": {
+      "n": 75,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 39,
+        "pct": 52.0,
+        "pct4": 52.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 75,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 36,
+        "uncertified_pct_of_denom": 48.0,
+        "uncertified_pct_of_proved": 48.0,
+        "uncertified_by_stage": {
+          "A4X": 22,
+          "N1": 14
+        }
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 39,
+      "honest_cert_accepted": 39,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 22,
+        "PROVED_EQUAL:N1": 14,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 9,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 30
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+CONGRUENCE_ABSTR": 9,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 13,
+        "N1_uncertified": 14,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 9,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 30
+      },
+      "prove_ms": {
+        "median": 3.539,
+        "p90": 89.484,
+        "p99": 103.255
+      },
+      "cert_verify_ms": {
+        "median": 0.283,
+        "p90": 3.248,
+        "p99": 5.212
+      }
+    },
+    "mba_obfuscator__ground.linear.poly": {
+      "n": 1200,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 1200,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 1200,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 1200,
+      "honest_cert_accepted": 1200,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 1200
+      },
+      "by_cert_type": {
+        "RULE1_SYNTACTIC_MINTERM_POLY": 1200
+      },
+      "prove_ms": {
+        "median": 1.17,
+        "p90": 2.422,
+        "p99": 3.531
+      },
+      "cert_verify_ms": {
+        "median": 0.875,
+        "p90": 1.998,
+        "p99": 3.001
+      }
+    },
+    "pldi__pldi_dataset_nonpoly_MBA": {
+      "n": 109,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 77,
+        "pct": 70.64,
+        "pct4": 70.6422
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 109,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 32,
+        "uncertified_pct_of_denom": 29.36,
+        "uncertified_pct_of_proved": 29.36,
+        "uncertified_by_stage": {
+          "N1": 32
+        }
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 77,
+      "honest_cert_accepted": 77,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:N1": 32,
+        "PROVED_EQUAL:RULE1_ATOM_SIMP": 44,
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 33
+      },
+      "by_cert_type": {
+        "N1_uncertified": 32,
+        "RULE1_ATOM_SIMP_MINTERM_POLY": 44,
+        "RULE1_SYNTACTIC_MINTERM_POLY": 33
+      },
+      "prove_ms": {
+        "median": 6.231,
+        "p90": 41.022,
+        "p99": 52.39
+      },
+      "cert_verify_ms": {
+        "median": 5.57,
+        "p90": 7.401,
+        "p99": 7.904
+      }
+    },
+    "pldi__pldi_dataset_poly_MBA": {
+      "n": 805,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 805,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 805,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 805,
+      "honest_cert_accepted": 805,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 805
+      },
+      "by_cert_type": {
+        "RULE1_SYNTACTIC_MINTERM_POLY": 805
+      },
+      "prove_ms": {
+        "median": 0.573,
+        "p90": 1.185,
+        "p99": 3.358
+      },
+      "cert_verify_ms": {
+        "median": 0.426,
+        "p90": 1.002,
+        "p99": 2.414
+      }
+    },
+    "samba__results_gamba": {
+      "n": 784,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 0,
+        "pct": 0.0,
+        "pct4": 0.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 678,
+        "pct": 86.48,
+        "pct4": 86.4796,
+        "uncertified_proved": 678,
+        "uncertified_pct_of_denom": 86.48,
+        "uncertified_pct_of_proved": 100.0,
+        "uncertified_by_stage": {
+          "A4X": 47,
+          "N1": 17,
+          "N1D_A6": 593,
+          "N1D_N1": 21
+        }
+      },
+      "refuted": 0,
+      "unknown": 106,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 0,
+      "honest_cert_accepted": 0,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:A4X": 47,
+        "PROVED_EQUAL:N1": 17,
+        "PROVED_EQUAL:N1D_A6": 593,
+        "PROVED_EQUAL:N1D_N1": 21,
+        "UNKNOWN:NONE": 106
+      },
+      "by_cert_type": {
+        "A4X_UNIV_ALGEBRAIC_RULES+LINEAR_THM": 27,
+        "A4X_UNIV_ALGEBRAIC_RULES+STRUCTURAL_ID": 20,
+        "N1D_uncertified": 614,
+        "N1_uncertified": 17
+      },
+      "prove_ms": {
+        "median": 94.139,
+        "p90": 210.452,
+        "p99": 529.525
+      },
+      "cert_verify_ms": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      }
+    },
+    "simplifier__multivariate64": {
+      "n": 794,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 794,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 794,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 794,
+      "honest_cert_accepted": 794,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:RULE2_FF": 794
+      },
+      "by_cert_type": {
+        "RULE2_FALLING_FACTORIAL": 794
+      },
+      "prove_ms": {
+        "median": 68.461,
+        "p90": 85.464,
+        "p99": 101.889
+      },
+      "cert_verify_ms": {
+        "median": 9.898,
+        "p90": 11.877,
+        "p99": 29.8
+      }
+    },
+    "simplifier__permutation64": {
+      "n": 10,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 10,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 10,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 10,
+      "honest_cert_accepted": 10,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:RULE1_SYNTACTIC": 10
+      },
+      "by_cert_type": {
+        "RULE1_SYNTACTIC_MINTERM_POLY": 10
+      },
+      "prove_ms": {
+        "median": 6.414,
+        "p90": 41.96,
+        "p99": 48.469
+      },
+      "cert_verify_ms": {
+        "median": 6.325,
+        "p90": 33.473,
+        "p99": 39.374
+      }
+    },
+    "simplifier__univariate64": {
+      "n": 800,
+      "J1_CERTIFIED_NOSMT": {
+        "proved": 800,
+        "pct": 100.0,
+        "pct4": 100.0
+      },
+      "J1_TOTAL_NOSMT": {
+        "proved": 800,
+        "pct": 100.0,
+        "pct4": 100.0,
+        "uncertified_proved": 0,
+        "uncertified_pct_of_denom": 0.0,
+        "uncertified_pct_of_proved": 0.0,
+        "uncertified_by_stage": {}
+      },
+      "refuted": 0,
+      "unknown": 0,
+      "parent_hard_killed": 0,
+      "child_oom_killed": 0,
+      "honest_cert_checked": 800,
+      "honest_cert_accepted": 800,
+      "honest_cert_fail": 0,
+      "honest_cert_acceptance_rate_pct": 100.0,
+      "by_stage": {
+        "PROVED_EQUAL:RULE2_FF": 800
+      },
+      "by_cert_type": {
+        "RULE2_FALLING_FACTORIAL": 800
+      },
+      "prove_ms": {
+        "median": 2.297,
+        "p90": 2.839,
+        "p99": 3.582
+      },
+      "cert_verify_ms": {
+        "median": 0.953,
+        "p90": 1.247,
+        "p99": 1.741
+      }
+    }
+  },
+  "remaining_unknown_anatomy_raw": [
+    {
+      "dataset_id": "gamba__qsynth_ea",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 140
+    },
+    {
+      "dataset_id": "samba__results_gamba",
+      "route": "OUT_MUL_INSIDE",
+      "reason": "unproved",
+      "count": 106
+    },
+    {
+      "dataset_id": "cobra__obfuscatorx",
+      "route": "S_ONLY_A4X",
+      "reason": "abstract_conflict",
+      "count": 4
+    },
+    {
+      "dataset_id": "gamba__qsynth_ea",
+      "route": "HARD_KILL",
+      "reason": "parent_hard_killed",
+      "count": 1
+    }
+  ]
+}

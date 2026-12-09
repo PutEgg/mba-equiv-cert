@@ -1,0 +1,11 @@
+{
+  "id": "1_12",
+  "category": "1-Binding",
+  "description": "dag1 CONST(15) vs raw '-1' (exact Z AST check).",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "-1",
+  "out": "15"
+}

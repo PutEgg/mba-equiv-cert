@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_2B_r1s_zd3",
+  "category": "R2-2-Followup",
+  "description": "Rule1_syn clean 3-var zero-divisor total deg 2049 w=4",
+  "reconstructed": false,
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "REJECT",
+  "obf": "x * (y ^ z) + 2 * x * (y & z) + (4 * (x ** 1024) * (y ** 1024)) * (4 * z)",
+  "out": "x * (y + z)",
+  "tightening_class": "R2-D1"
+}

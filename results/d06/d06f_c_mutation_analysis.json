@@ -1,0 +1,3349 @@
+{
+  "provenance": {
+    "git_head": "4afc589d0a1fcd9db01cdff95f53a0842a6e9db2",
+    "git_dirty": false,
+    "seed": 20261207,
+    "small_width_total_cases": 105000,
+    "generation_elapsed_s": 11.09,
+    "total_elapsed_s": 487.87,
+    "generated_at_utc": "2026-12-09T10:36:54+00:00",
+    "spec_sha256": "8b6dab6763d2f905d86e6dd5c2fcb5eb287aa59dcf2cbf420c348d5443b706bc",
+    "py_tcb_sha256": "389b563e6ec19e9342a8ee33cb283082f1f8bf6d1178822d76c889d3df5bc1b8",
+    "mjs_tcb_sha256": "589bb9c09a3a9467d5a41d02d98fae86a4494d63f27ce7b570c246c1e33a408f",
+    "script_sha256": "562497f2c09a7552fb8ed18436bbe4ced8f43cf9a769e23c1e1b6f20fe702ea9"
+  },
+  "regression_suite_counts": {
+    "orig_117": 117,
+    "r2": 229,
+    "mk": 18,
+    "total": 364
+  },
+  "python_target_adaptations_post_r3": [
+    "M04",
+    "M21"
+  ],
+  "provably_verdict_equivalent_ids": [
+    "M04",
+    "M07",
+    "M09"
+  ],
+  "structural_notes": {
+    "M02": "Python checks float tokens via json.loads(..., parse_float=bad_float); Node.js enforces [JSON_FLOAT] in both scanRawJsonNumbers (pre-JSON.parse) and jsonLosslessReviver.",
+    "M04": "Python target adapted from {lhs} to {_fmt_int(lhs)} after R3 integer-formatting hardening; provably verdict-equivalent in both checkers because node_map/nodeMap only contains IDs in [0, MAX_DAG_NODE_ID] and the immediately following membership check rejects any out-of-range integer.",
+    "M07": "Provably verdict-equivalent in both checkers: layer 0 of every atom has length 1, state_map[0] is non-empty, and every triple [q1, q2, qo] in state_map[0] satisfies 0 <= q1, q2, qo < 1, forcing [0, 0, 0].",
+    "M08": "Python separates stateless BITWISE mask checking from stateful per-signature checking; Node.js uses a unified loop, so the Node.js mutation disables output comparison specifically when all three atoms are stateless.",
+    "M09": "Provably verdict-equivalent in both checkers: when dw > sa.width, iterating i = 0..dw-1 with non-empty state_map[i] indexes sa.outs[sa.width], raising IndexError/TypeError caught by verify_certificate/verifyCertificate and returned as REJECT.",
+    "M21": "Python target adapted from {width!r} to {_fmt_int(width)} after R3 integer-formatting hardening.",
+    "M24": "After checking result_atom_id == root_ba, Python indexes atoms[res_aid] (allowing non-equal pair forgery mk_M24_py_neq when deleted), whereas Node.js indexes atoms[rootBitAtom] (rejecting non-equal pairs even when deleted, but accepting wrong-ID equal-pair 5_09 and mk_M24).",
+    "M25": "Python combines duplicate atom_id and width != cert.width in one `or` condition; Node.js splits them into two consecutive `if` blocks. Measured both combined (`M25`) and split (`M25a`, `M25b`). Only equal pairs can kill M25 because every subtree root verified at certificate width w already has atom.width == w, and duplicate symbolic_atoms entries map an atom deterministically to one symbol ID.",
+    "M27": "Python compares full dictionaries `decl_mon != true_mon`; Node.js checks per-entry membership/coefficient (`M27a`) plus term count (`M27b`). Measured both combined (`M27`) and split (`M27a`, `M27b`). Only equal pairs can kill M27 because both checkers compute the falling-factorial basis directly from the independently expanded `true_mon`/`trueMon`, so `monomial_poly` is purely a declared intermediate witness.",
+    "M28": "In Python (`int` exponents), dropping MAX_MONOMIAL_EXP in `_ep_mul` relaxes only the resource cap on equal zero-divisor pairs; in Node.js (`Number` exponent addition `x1[i] + x2[i]`), dropping MAX_MONOMIAL_EXP in `epMul` permits >2^53 IEEE-754 precision loss on non-equal pairs 6_01..6_03."
+  },
+  "python_vs_nodejs_category_differences": {
+    "killed_set_identical": true,
+    "unkilled_set_identical": true,
+    "nonequal_only_in_python": [
+      "M24"
+    ],
+    "nonequal_only_in_nodejs": [
+      "M28"
+    ],
+    "explanations": {
+      "M24": "After checking result_atom_id == root_ba, Python indexes atoms[res_aid] (allowing non-equal pair forgery mk_M24_py_neq when deleted), whereas Node.js indexes atoms[rootBitAtom] (rejecting non-equal pairs even when deleted, but accepting wrong-ID equal-pair 5_09 and mk_M24).",
+      "M28": "In Python (`int` exponents), dropping MAX_MONOMIAL_EXP in `_ep_mul` relaxes only the resource cap on equal zero-divisor pairs; in Node.js (`Number` exponent addition `x1[i] + x2[i]`), dropping MAX_MONOMIAL_EXP in `epMul` permits >2^53 IEEE-754 precision loss on non-equal pairs 6_01..6_03."
+    }
+  },
+  "python_checker": {
+    "summary": {
+      "elapsed_s": 132.8,
+      "total_mutations": 28,
+      "regression_cases_evaluated": 364,
+      "small_width_cases_evaluated": 105000,
+      "killed_by_regression_count": 25,
+      "killed_by_regression_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M08",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "killed_by_regression_nonequal_count": 13,
+      "killed_by_regression_nonequal_ids": [
+        "M08",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M17",
+        "M18",
+        "M19",
+        "M23",
+        "M24",
+        "M26"
+      ],
+      "killed_by_regression_equal_only_count": 12,
+      "killed_by_regression_equal_only_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M16",
+        "M20",
+        "M21",
+        "M22",
+        "M25",
+        "M27",
+        "M28"
+      ],
+      "killed_by_small_width_count": 8,
+      "killed_by_small_width_ids": [
+        "M01",
+        "M08",
+        "M11",
+        "M12",
+        "M18",
+        "M21",
+        "M23",
+        "M27"
+      ],
+      "killed_by_small_width_nonequal_count": 1,
+      "killed_by_small_width_nonequal_ids": [
+        "M23"
+      ],
+      "killed_union_count": 25,
+      "killed_union_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M08",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "unkilled_by_regression_ids": [
+        "M04",
+        "M07",
+        "M09"
+      ],
+      "unkilled_union_ids": [
+        "M04",
+        "M07",
+        "M09"
+      ],
+      "killed_by_regression_equal_only_proved_count": 3,
+      "killed_by_regression_equal_only_proved_ids": [
+        "M25",
+        "M27",
+        "M28"
+      ],
+      "killed_by_regression_equal_only_unclaimed_count": 9,
+      "killed_by_regression_equal_only_unclaimed_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M16",
+        "M20",
+        "M21",
+        "M22"
+      ]
+    },
+    "per_mutation": [
+      {
+        "id": "M01",
+        "family": "Common/Parser",
+        "description": "Skip validate_shl_shift_z at expression parse time",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_F_pow0_bad_shl"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c4_s1_1635",
+            "c12_s1_2121"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M02",
+        "family": "Common/JSON",
+        "description": "Allow floating-point JSON tokens via int(float(tok))",
+        "structural_note": "Python checks float tokens via json.loads(..., parse_float=bad_float); Node.js enforces [JSON_FLOAT] in both scanRawJsonNumbers (pre-JSON.parse) and jsonLosslessReviver.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 12,
+          "reject_to_accept_count": 12,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "3_01",
+            "3_02",
+            "3_03",
+            "3_04",
+            "5_11",
+            "r2_2E_04",
+            "r2_F_2E_dup_15",
+            "r2_F_2E_dup_batch_cj"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M03",
+        "family": "Common/JSON",
+        "description": "Skip leading UTF-8 BOM check in _decode_utf8_no_bom",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_2E_21",
+            "r2_2E_22b"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M04",
+        "family": "Common/DAG",
+        "description": "Drop MAX_DAG_NODE_ID child bound for unary nodes",
+        "structural_note": "Python target adapted from {lhs} to {_fmt_int(lhs)} after R3 integer-formatting hardening; provably verdict-equivalent in both checkers because node_map/nodeMap only contains IDs in [0, MAX_DAG_NODE_ID] and the immediately following membership check rejects any out-of-range integer.",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M05",
+        "family": "Common/Atom",
+        "description": "Drop unverified orphan atom check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M05"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M06",
+        "family": "A6",
+        "description": "Drop atom layer-0 single initial state check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M06"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M07",
+        "family": "A6",
+        "description": "Drop BITWISE initial bisimulation R[0](0,0)==0 check",
+        "structural_note": "Provably verdict-equivalent in both checkers: layer 0 of every atom has length 1, state_map[0] is non-empty, and every triple [q1, q2, qo] in state_map[0] satisfies 0 <= q1, q2, qo < 1, forcing [0, 0, 0].",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M08",
+        "family": "A6",
+        "description": "Drop stateless BITWISE output mask equality check",
+        "structural_note": "Python separates stateless BITWISE mask checking from stateful per-signature checking; Node.js uses a unified loop, so the Node.js mutation disables output comparison specifically when all three atoms are stateless.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M08"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M08"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 21,
+          "reject_to_accept_count": 21,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_840",
+            "c0_s3_1970",
+            "c1_s3_528",
+            "c1_s3_604",
+            "c2_s3_364"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M09",
+        "family": "A6",
+        "description": "Drop TRUNC width upper bound dw <= sa.width",
+        "structural_note": "Provably verdict-equivalent in both checkers: when dw > sa.width, iterating i = 0..dw-1 with non-empty state_map[i] indexes sa.outs[sa.width], raising IndexError/TypeError caught by verify_certificate/verifyCertificate and returned as REJECT.",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M10",
+        "family": "A6",
+        "description": "Drop SHL_CONST output bit equality check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M10"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M10"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M11",
+        "family": "A6",
+        "description": "Drop SHL_CONST transition bisimulation check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M11_neq",
+            "r2_2C_01"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M11_neq"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 3,
+          "reject_to_accept_count": 3,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c3_s3_1900",
+            "c8_s3_110",
+            "c11_s3_1506"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M12",
+        "family": "A6",
+        "description": "Drop CARRY_DET transition bisimulation check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M12_neq",
+            "r2_2C_04"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M12_neq"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 5,
+          "reject_to_accept_count": 5,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c4_s3_1316",
+            "c6_s3_116",
+            "c9_s3_1524",
+            "c11_s3_120",
+            "c12_s3_382"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M13",
+        "family": "A6",
+        "description": "Drop lowering proof IDENTITY atom_id match check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M13"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M13"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M14",
+        "family": "A6",
+        "description": "Drop lowering proof CARRY_DET atom_id check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M14"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M14"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M15",
+        "family": "A6",
+        "description": "Drop FACTOR2 coefficient divisibility by 2^shift check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M15"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M15"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M16",
+        "family": "A6",
+        "description": "Drop SHL node_proof shift_z equality check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_2A_47"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M17",
+        "family": "A6",
+        "description": "Drop potential state closure check nq_idx is None",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M17"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M17"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M18",
+        "family": "A6",
+        "description": "Drop potential recurrence equality u_cur != rhs_val",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M18"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M18"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 178,
+          "reject_to_accept_count": 178,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_1110",
+            "c0_s3_1198",
+            "c0_s3_1914",
+            "c0_s3_2098",
+            "c0_s3_2116"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M19",
+        "family": "A6",
+        "description": "Drop final potential identity (K + U[0][0]) mod 2^w == 0",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M19"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M19"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M20",
+        "family": "RULE1_SYN",
+        "description": "Drop MAX_MONOMIAL_EXP degree check in _poly_mul",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 3,
+          "reject_to_accept_count": 3,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_2B_05b",
+            "r2_F_2B_r1s_zd",
+            "r2_F_2B_r1s_zd3"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M21",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn expanded_poly == [] check",
+        "structural_note": "Python target adapted from {width!r} to {_fmt_int(width)} after R3 integer-formatting hardening.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_03"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 1095,
+          "reject_to_accept_count": 1095,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_32",
+            "c0_s3_82",
+            "c0_s3_94",
+            "c0_s3_114",
+            "c0_s3_126"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M22",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn unused opaque_atoms check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_06"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M23",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn final diff == 0 check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 2,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_04",
+            "8_04"
+          ],
+          "sample_nonequal_killing_cases": [
+            "5_04",
+            "8_04"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 5490,
+          "reject_to_accept_count": 5490,
+          "nonequal_false_accept_count": 5490,
+          "sample_killing_ids": [
+            "c0_s2_12",
+            "c0_s2_13",
+            "c0_s2_14",
+            "c0_s2_19",
+            "c0_s2_28"
+          ],
+          "sample_nonequal_forgeries": [
+            {
+              "id": "c0_s2_12",
+              "width": 3,
+              "obf": "((x ** (1 + 1)) ** (3 - 1))",
+              "out": "(((x ** 2) * (x ** (1 + 1))) + 1)"
+            },
+            {
+              "id": "c0_s2_13",
+              "width": 2,
+              "obf": "(((x ** (1 + 1)) ** (3 - 1)) + 1)",
+              "out": "((x ** 2) * (x ** (1 + 1)))"
+            },
+            {
+              "id": "c0_s2_14",
+              "width": 4,
+              "obf": "((x ** (1 + 1)) ** (3 - 1))",
+              "out": "(((x ** 2) * (x ** (1 + 1))) + 1)"
+            }
+          ]
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M24",
+        "family": "RULE1_ATOM_SIMP",
+        "description": "Drop result_atom_id != root_ba check",
+        "structural_note": "After checking result_atom_id == root_ba, Python indexes atoms[res_aid] (allowing non-equal pair forgery mk_M24_py_neq when deleted), whereas Node.js indexes atoms[rootBitAtom] (rejecting non-equal pairs even when deleted, but accepting wrong-ID equal-pair 5_09 and mk_M24).",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M24",
+            "mk_M24_py_neq"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M24_py_neq"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M25",
+        "family": "RULE1_ATOM_SIMP",
+        "description": "Drop symbolic_atoms duplicate/wrong-width check",
+        "structural_note": "Python combines duplicate atom_id and width != cert.width in one `or` condition; Node.js splits them into two consecutive `if` blocks. Measured both combined (`M25`) and split (`M25a`, `M25b`). Only equal pairs can kill M25 because every subtree root verified at certificate width w already has atom.width == w, and duplicate symbolic_atoms entries map an atom deterministically to one symbol ID.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M25",
+            "mk_M25_width"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M26",
+        "family": "RULE2",
+        "description": "Off-by-one 2-adic valuation lower bound: true_v2s < width - 1",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 2,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "6_08",
+            "6_10"
+          ],
+          "sample_nonequal_killing_cases": [
+            "6_08",
+            "6_10"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M27",
+        "family": "RULE2",
+        "description": "Drop monomial_poly equality check decl_mon != true_mon",
+        "structural_note": "Python compares full dictionaries `decl_mon != true_mon`; Node.js checks per-entry membership/coefficient (`M27a`) plus term count (`M27b`). Measured both combined (`M27`) and split (`M27a`, `M27b`). Only equal pairs can kill M27 because both checkers compute the falling-factorial basis directly from the independently expanded `true_mon`/`trueMon`, so `monomial_poly` is purely a declared intermediate witness.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M27",
+            "mk_M27_len"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 134,
+          "reject_to_accept_count": 134,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_414",
+            "c0_s3_686",
+            "c0_s3_884",
+            "c0_s3_1232",
+            "c0_s3_1586"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M28",
+        "family": "RULE2",
+        "description": "Drop MAX_MONOMIAL_EXP check in _ep_mul",
+        "structural_note": "In Python (`int` exponents), dropping MAX_MONOMIAL_EXP in `_ep_mul` relaxes only the resource cap on equal zero-divisor pairs; in Node.js (`Number` exponent addition `x1[i] + x2[i]`), dropping MAX_MONOMIAL_EXP in `epMul` permits >2^53 IEEE-754 precision loss on non-equal pairs 6_01..6_03.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 8,
+          "reject_to_accept_count": 8,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_2B_01",
+            "r2_2B_02",
+            "r2_2B_03",
+            "r2_2B_07",
+            "r2_2B_11",
+            "r2_2B_25",
+            "r2_F_pow_2x1024_4",
+            "r2_F_pow_4x1025_2"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      }
+    ]
+  },
+  "nodejs_checker": {
+    "summary": {
+      "elapsed_s": 146.63,
+      "total_mutations": 28,
+      "regression_cases_evaluated": 364,
+      "small_width_cases_evaluated": 105000,
+      "killed_by_regression_count": 25,
+      "killed_by_regression_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M08",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "killed_by_regression_nonequal_count": 13,
+      "killed_by_regression_nonequal_ids": [
+        "M08",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M17",
+        "M18",
+        "M19",
+        "M23",
+        "M26",
+        "M28"
+      ],
+      "killed_by_regression_equal_only_count": 12,
+      "killed_by_regression_equal_only_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M16",
+        "M20",
+        "M21",
+        "M22",
+        "M24",
+        "M25",
+        "M27"
+      ],
+      "killed_by_small_width_count": 8,
+      "killed_by_small_width_ids": [
+        "M01",
+        "M08",
+        "M11",
+        "M12",
+        "M18",
+        "M21",
+        "M23",
+        "M27"
+      ],
+      "killed_by_small_width_nonequal_count": 1,
+      "killed_by_small_width_nonequal_ids": [
+        "M23"
+      ],
+      "killed_union_count": 25,
+      "killed_union_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M08",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "unkilled_by_regression_ids": [
+        "M04",
+        "M07",
+        "M09"
+      ],
+      "unkilled_union_ids": [
+        "M04",
+        "M07",
+        "M09"
+      ],
+      "killed_by_regression_equal_only_proved_count": 3,
+      "killed_by_regression_equal_only_proved_ids": [
+        "M24",
+        "M25",
+        "M27"
+      ],
+      "killed_by_regression_equal_only_unclaimed_count": 9,
+      "killed_by_regression_equal_only_unclaimed_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M16",
+        "M20",
+        "M21",
+        "M22"
+      ]
+    },
+    "per_mutation": [
+      {
+        "id": "M01",
+        "family": "Common/Parser",
+        "description": "Skip validateShlShiftZ at expression parse time",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_F_pow0_bad_shl"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c4_s1_1635",
+            "c12_s1_2121"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M02",
+        "family": "Common/JSON",
+        "description": "Allow floating-point JSON tokens via integer truncation in raw scanner and reviver",
+        "structural_note": "Python checks float tokens via json.loads(..., parse_float=bad_float); Node.js enforces [JSON_FLOAT] in both scanRawJsonNumbers (pre-JSON.parse) and jsonLosslessReviver.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 12,
+          "reject_to_accept_count": 12,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "3_01",
+            "3_02",
+            "3_03",
+            "3_04",
+            "5_11",
+            "r2_2E_04",
+            "r2_F_2E_dup_15",
+            "r2_F_2E_dup_batch_cj"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M03",
+        "family": "Common/JSON",
+        "description": "Skip leading UTF-8 BOM check in decodeUtf8StrictNoBom",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_2E_21",
+            "r2_2E_22b"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M04",
+        "family": "Common/DAG",
+        "description": "Drop MAX_DAG_NODE_ID child bound for unary nodes",
+        "structural_note": "Python target adapted from {lhs} to {_fmt_int(lhs)} after R3 integer-formatting hardening; provably verdict-equivalent in both checkers because node_map/nodeMap only contains IDs in [0, MAX_DAG_NODE_ID] and the immediately following membership check rejects any out-of-range integer.",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M05",
+        "family": "Common/Atom",
+        "description": "Drop unverified orphan atom check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M05"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M06",
+        "family": "A6",
+        "description": "Drop atom layer-0 single initial state check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M06"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M07",
+        "family": "A6",
+        "description": "Drop BITWISE initial bisimulation R[0](0,0)==0 check",
+        "structural_note": "Provably verdict-equivalent in both checkers: layer 0 of every atom has length 1, state_map[0] is non-empty, and every triple [q1, q2, qo] in state_map[0] satisfies 0 <= q1, q2, qo < 1, forcing [0, 0, 0].",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M08",
+        "family": "A6",
+        "description": "Drop stateless BITWISE output equality check in unified BITWISE loop",
+        "structural_note": "Python separates stateless BITWISE mask checking from stateful per-signature checking; Node.js uses a unified loop, so the Node.js mutation disables output comparison specifically when all three atoms are stateless.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M08"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M08"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 21,
+          "reject_to_accept_count": 21,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_840",
+            "c0_s3_1970",
+            "c1_s3_528",
+            "c1_s3_604",
+            "c2_s3_364"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M09",
+        "family": "A6",
+        "description": "Drop TRUNC width upper bound dw <= sa.width",
+        "structural_note": "Provably verdict-equivalent in both checkers: when dw > sa.width, iterating i = 0..dw-1 with non-empty state_map[i] indexes sa.outs[sa.width], raising IndexError/TypeError caught by verify_certificate/verifyCertificate and returned as REJECT.",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M10",
+        "family": "A6",
+        "description": "Drop SHL_CONST output bit equality check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M10"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M10"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M11",
+        "family": "A6",
+        "description": "Drop SHL_CONST transition bisimulation check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M11_neq",
+            "r2_2C_01"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M11_neq"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 3,
+          "reject_to_accept_count": 3,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c3_s3_1900",
+            "c8_s3_110",
+            "c11_s3_1506"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M12",
+        "family": "A6",
+        "description": "Drop CARRY_DET transition bisimulation check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M12_neq",
+            "r2_2C_04"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M12_neq"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 5,
+          "reject_to_accept_count": 5,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c4_s3_1316",
+            "c6_s3_116",
+            "c9_s3_1524",
+            "c11_s3_120",
+            "c12_s3_382"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M13",
+        "family": "A6",
+        "description": "Drop lowering proof IDENTITY atom_id match check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M13"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M13"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M14",
+        "family": "A6",
+        "description": "Drop lowering proof CARRY_DET atom_id check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M14"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M14"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M15",
+        "family": "A6",
+        "description": "Drop FACTOR2 coefficient divisibility by 2^shift check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M15"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M15"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M16",
+        "family": "A6",
+        "description": "Drop SHL node_proof shift_z equality check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_2A_47"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M17",
+        "family": "A6",
+        "description": "Drop potential state closure check nqIdx === -1",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M17"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M17"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M18",
+        "family": "A6",
+        "description": "Drop potential recurrence equality uCur !== rhsVal",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M18"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M18"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 178,
+          "reject_to_accept_count": 178,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_1110",
+            "c0_s3_1198",
+            "c0_s3_1914",
+            "c0_s3_2098",
+            "c0_s3_2116"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M19",
+        "family": "A6",
+        "description": "Drop final potential identity (K + U[0][0]) mod 2^w == 0",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 1,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M19"
+          ],
+          "sample_nonequal_killing_cases": [
+            "mk_M19"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M20",
+        "family": "RULE1_SYN",
+        "description": "Drop MAX_MONOMIAL_EXP degree check in polyMul",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 3,
+          "reject_to_accept_count": 3,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "r2_2B_05b",
+            "r2_F_2B_r1s_zd",
+            "r2_F_2B_r1s_zd3"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M21",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn expanded_poly == [] check",
+        "structural_note": "Python target adapted from {width!r} to {_fmt_int(width)} after R3 integer-formatting hardening.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_03"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 1095,
+          "reject_to_accept_count": 1095,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_32",
+            "c0_s3_82",
+            "c0_s3_94",
+            "c0_s3_114",
+            "c0_s3_126"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M22",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn unused opaque_atoms check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_06"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M23",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn final diff == 0 check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 2,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_04",
+            "8_04"
+          ],
+          "sample_nonequal_killing_cases": [
+            "5_04",
+            "8_04"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 5490,
+          "reject_to_accept_count": 5490,
+          "nonequal_false_accept_count": 5490,
+          "sample_killing_ids": [
+            "c0_s2_12",
+            "c0_s2_13",
+            "c0_s2_14",
+            "c0_s2_19",
+            "c0_s2_28"
+          ],
+          "sample_nonequal_forgeries": [
+            {
+              "id": "c0_s2_12",
+              "width": 3,
+              "obf": "((x ** (1 + 1)) ** (3 - 1))",
+              "out": "(((x ** 2) * (x ** (1 + 1))) + 1)"
+            },
+            {
+              "id": "c0_s2_13",
+              "width": 2,
+              "obf": "(((x ** (1 + 1)) ** (3 - 1)) + 1)",
+              "out": "((x ** 2) * (x ** (1 + 1)))"
+            },
+            {
+              "id": "c0_s2_14",
+              "width": 4,
+              "obf": "((x ** (1 + 1)) ** (3 - 1))",
+              "out": "(((x ** 2) * (x ** (1 + 1))) + 1)"
+            }
+          ]
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M24",
+        "family": "RULE1_ATOM_SIMP",
+        "description": "Drop result_atom_id !== rootBitAtom check",
+        "structural_note": "After checking result_atom_id == root_ba, Python indexes atoms[res_aid] (allowing non-equal pair forgery mk_M24_py_neq when deleted), whereas Node.js indexes atoms[rootBitAtom] (rejecting non-equal pairs even when deleted, but accepting wrong-ID equal-pair 5_09 and mk_M24).",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "5_09",
+            "mk_M24"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M25",
+        "family": "RULE1_ATOM_SIMP",
+        "description": "Drop symbolic_atoms duplicate and wrong-width checks (combined)",
+        "structural_note": "Python combines duplicate atom_id and width != cert.width in one `or` condition; Node.js splits them into two consecutive `if` blocks. Measured both combined (`M25`) and split (`M25a`, `M25b`). Only equal pairs can kill M25 because every subtree root verified at certificate width w already has atom.width == w, and duplicate symbolic_atoms entries map an atom deterministically to one symbol ID.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M25",
+            "mk_M25_width"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M26",
+        "family": "RULE2",
+        "description": "Off-by-one 2-adic valuation lower bound: trueV2s < widthBig - 1n",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 2,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "6_08",
+            "6_10"
+          ],
+          "sample_nonequal_killing_cases": [
+            "6_08",
+            "6_10"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M27",
+        "family": "RULE2",
+        "description": "Drop monomial_poly equality check against trueMon",
+        "structural_note": "Python compares full dictionaries `decl_mon != true_mon`; Node.js checks per-entry membership/coefficient (`M27a`) plus term count (`M27b`). Measured both combined (`M27`) and split (`M27a`, `M27b`). Only equal pairs can kill M27 because both checkers compute the falling-factorial basis directly from the independently expanded `true_mon`/`trueMon`, so `monomial_poly` is purely a declared intermediate witness.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": true,
+          "sample_killing_cases": [
+            "mk_M27",
+            "mk_M27_len"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 134,
+          "reject_to_accept_count": 134,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_414",
+            "c0_s3_686",
+            "c0_s3_884",
+            "c0_s3_1232",
+            "c0_s3_1586"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M28",
+        "family": "RULE2",
+        "description": "Drop MAX_MONOMIAL_EXP check in epMul",
+        "structural_note": "In Python (`int` exponents), dropping MAX_MONOMIAL_EXP in `_ep_mul` relaxes only the resource cap on equal zero-divisor pairs; in Node.js (`Number` exponent addition `x1[i] + x2[i]`), dropping MAX_MONOMIAL_EXP in `epMul` permits >2^53 IEEE-754 precision loss on non-equal pairs 6_01..6_03.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 11,
+          "reject_to_accept_count": 11,
+          "nonequal_false_accept_count": 3,
+          "killed_by_orig_117": true,
+          "killed_by_r2": true,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "6_01",
+            "6_02",
+            "6_03",
+            "r2_2B_01",
+            "r2_2B_02",
+            "r2_2B_03",
+            "r2_2B_07",
+            "r2_2B_11"
+          ],
+          "sample_nonequal_killing_cases": [
+            "6_01",
+            "6_02",
+            "6_03"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      }
+    ],
+    "m25_split_submutations": {
+      "summary": {
+        "elapsed_s": 44.6,
+        "total_mutations": 2,
+        "regression_cases_evaluated": 364,
+        "small_width_cases_evaluated": 105000,
+        "killed_by_regression_count": 2,
+        "killed_by_regression_ids": [
+          "M25a",
+          "M25b"
+        ],
+        "killed_by_regression_nonequal_count": 0,
+        "killed_by_regression_nonequal_ids": [],
+        "killed_by_regression_equal_only_count": 2,
+        "killed_by_regression_equal_only_ids": [
+          "M25a",
+          "M25b"
+        ],
+        "killed_by_small_width_count": 0,
+        "killed_by_small_width_ids": [],
+        "killed_by_small_width_nonequal_count": 0,
+        "killed_by_small_width_nonequal_ids": [],
+        "killed_union_count": 2,
+        "killed_union_ids": [
+          "M25a",
+          "M25b"
+        ],
+        "unkilled_by_regression_ids": [],
+        "unkilled_union_ids": []
+      },
+      "per_mutation": [
+        {
+          "id": "M25a",
+          "family": "RULE1_ATOM_SIMP",
+          "description": "Drop only symbolic_atoms duplicate atom_id check in .mjs",
+          "structural_note": null,
+          "provably_verdict_equivalent": false,
+          "regression": {
+            "killed": true,
+            "verdict_changed_count": 1,
+            "reject_to_accept_count": 1,
+            "nonequal_false_accept_count": 0,
+            "killed_by_orig_117": false,
+            "killed_by_r2": false,
+            "killed_by_mk": true,
+            "sample_killing_cases": [
+              "mk_M25"
+            ],
+            "sample_nonequal_killing_cases": []
+          },
+          "small_width_105k": {
+            "killed": false,
+            "verdict_changed_count": 0,
+            "reject_to_accept_count": 0,
+            "nonequal_false_accept_count": 0,
+            "sample_killing_ids": [],
+            "sample_nonequal_forgeries": []
+          },
+          "killed_union": true
+        },
+        {
+          "id": "M25b",
+          "family": "RULE1_ATOM_SIMP",
+          "description": "Drop only symbolic_atoms wrong-width check in .mjs",
+          "structural_note": null,
+          "provably_verdict_equivalent": false,
+          "regression": {
+            "killed": true,
+            "verdict_changed_count": 1,
+            "reject_to_accept_count": 1,
+            "nonequal_false_accept_count": 0,
+            "killed_by_orig_117": false,
+            "killed_by_r2": false,
+            "killed_by_mk": true,
+            "sample_killing_cases": [
+              "mk_M25_width"
+            ],
+            "sample_nonequal_killing_cases": []
+          },
+          "small_width_105k": {
+            "killed": false,
+            "verdict_changed_count": 0,
+            "reject_to_accept_count": 0,
+            "nonequal_false_accept_count": 0,
+            "sample_killing_ids": [],
+            "sample_nonequal_forgeries": []
+          },
+          "killed_union": true
+        }
+      ]
+    },
+    "m27_split_submutations": {
+      "summary": {
+        "elapsed_s": 43.59,
+        "total_mutations": 2,
+        "regression_cases_evaluated": 364,
+        "small_width_cases_evaluated": 105000,
+        "killed_by_regression_count": 2,
+        "killed_by_regression_ids": [
+          "M27a",
+          "M27b"
+        ],
+        "killed_by_regression_nonequal_count": 0,
+        "killed_by_regression_nonequal_ids": [],
+        "killed_by_regression_equal_only_count": 2,
+        "killed_by_regression_equal_only_ids": [
+          "M27a",
+          "M27b"
+        ],
+        "killed_by_small_width_count": 1,
+        "killed_by_small_width_ids": [
+          "M27a"
+        ],
+        "killed_by_small_width_nonequal_count": 0,
+        "killed_by_small_width_nonequal_ids": [],
+        "killed_union_count": 2,
+        "killed_union_ids": [
+          "M27a",
+          "M27b"
+        ],
+        "unkilled_by_regression_ids": [],
+        "unkilled_union_ids": []
+      },
+      "per_mutation": [
+        {
+          "id": "M27a",
+          "family": "RULE2",
+          "description": "Drop only monomial_poly per-entry lookup and coefficient equality check in .mjs",
+          "structural_note": null,
+          "provably_verdict_equivalent": false,
+          "regression": {
+            "killed": true,
+            "verdict_changed_count": 1,
+            "reject_to_accept_count": 1,
+            "nonequal_false_accept_count": 0,
+            "killed_by_orig_117": false,
+            "killed_by_r2": false,
+            "killed_by_mk": true,
+            "sample_killing_cases": [
+              "mk_M27"
+            ],
+            "sample_nonequal_killing_cases": []
+          },
+          "small_width_105k": {
+            "killed": true,
+            "verdict_changed_count": 134,
+            "reject_to_accept_count": 134,
+            "nonequal_false_accept_count": 0,
+            "sample_killing_ids": [
+              "c0_s3_414",
+              "c0_s3_686",
+              "c0_s3_884",
+              "c0_s3_1232",
+              "c0_s3_1586"
+            ],
+            "sample_nonequal_forgeries": []
+          },
+          "killed_union": true
+        },
+        {
+          "id": "M27b",
+          "family": "RULE2",
+          "description": "Drop only monomial_poly term-count equality check against trueMon.size in .mjs",
+          "structural_note": null,
+          "provably_verdict_equivalent": false,
+          "regression": {
+            "killed": true,
+            "verdict_changed_count": 1,
+            "reject_to_accept_count": 1,
+            "nonequal_false_accept_count": 0,
+            "killed_by_orig_117": false,
+            "killed_by_r2": false,
+            "killed_by_mk": true,
+            "sample_killing_cases": [
+              "mk_M27_len"
+            ],
+            "sample_nonequal_killing_cases": []
+          },
+          "small_width_105k": {
+            "killed": false,
+            "verdict_changed_count": 0,
+            "reject_to_accept_count": 0,
+            "nonequal_false_accept_count": 0,
+            "sample_killing_ids": [],
+            "sample_nonequal_forgeries": []
+          },
+          "killed_union": true
+        }
+      ]
+    }
+  },
+  "acceptance_checks": {
+    "prev_16_preserved_py": true,
+    "prev_16_preserved_mjs": true,
+    "c2_seven_killed_py": true,
+    "c2_seven_killed_mjs": true,
+    "regression_killed_25_py": true,
+    "regression_killed_25_mjs": true,
+    "regression_killed_nonequal_13_py": true,
+    "regression_killed_nonequal_13_mjs": true,
+    "regression_killed_equal_only_12_py": true,
+    "regression_killed_equal_only_12_mjs": true,
+    "equal_only_proved_3_py": true,
+    "equal_only_proved_3_mjs": true,
+    "equal_only_unclaimed_9_py": true,
+    "equal_only_unclaimed_9_mjs": true,
+    "unkilled_strictly_M04_M07_M09_py": true,
+    "unkilled_strictly_M04_M07_M09_mjs": true,
+    "mjs_m25_both_split_branches_killed": true,
+    "mjs_m27_both_split_branches_killed": true,
+    "all_passed": true
+  },
+  "pre_addition_python_baseline": {
+    "git_ref": "rc-v1.4",
+    "git_commit": "6d028bdecff085f7181622018171171bb38f6a7a",
+    "py_sha256": "d387291bcafb6a82a53e12e60810be5adb84dce80d87501d404702cbdaf74f71",
+    "summary": {
+      "elapsed_s": 105.66,
+      "total_mutations": 28,
+      "regression_cases_evaluated": 117,
+      "small_width_cases_evaluated": 105000,
+      "killed_by_regression_count": 5,
+      "killed_by_regression_ids": [
+        "M02",
+        "M21",
+        "M22",
+        "M23",
+        "M26"
+      ],
+      "killed_by_regression_nonequal_count": 2,
+      "killed_by_regression_nonequal_ids": [
+        "M23",
+        "M26"
+      ],
+      "killed_by_regression_equal_only_count": 3,
+      "killed_by_regression_equal_only_ids": [
+        "M02",
+        "M21",
+        "M22"
+      ],
+      "killed_by_small_width_count": 8,
+      "killed_by_small_width_ids": [
+        "M01",
+        "M08",
+        "M11",
+        "M12",
+        "M18",
+        "M21",
+        "M23",
+        "M27"
+      ],
+      "killed_by_small_width_nonequal_count": 1,
+      "killed_by_small_width_nonequal_ids": [
+        "M23"
+      ],
+      "killed_union_count": 11,
+      "killed_union_ids": [
+        "M01",
+        "M02",
+        "M08",
+        "M11",
+        "M12",
+        "M18",
+        "M21",
+        "M22",
+        "M23",
+        "M26",
+        "M27"
+      ],
+      "unkilled_by_regression_ids": [
+        "M01",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M24",
+        "M25",
+        "M27",
+        "M28"
+      ],
+      "unkilled_union_ids": [
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M19",
+        "M20",
+        "M24",
+        "M25",
+        "M28"
+      ]
+    },
+    "raw_stdout_text_comparison_counts": {
+      "killed_by_regression_count": 6,
+      "killed_by_regression_ids": [
+        "M02",
+        "M21",
+        "M22",
+        "M23",
+        "M26",
+        "M27"
+      ],
+      "killed_by_small_width_count": 8,
+      "killed_union_count": 11,
+      "sole_difference_case": "6_06",
+      "explanation": "Under raw batch stdout text comparison (including error message strings), case 6_06 row 1 changes error text under M27 from monomial_poly mismatch to ff_terms mismatch while its verdict remains REJECT (ok=false)."
+    },
+    "per_mutation": [
+      {
+        "id": "M01",
+        "family": "Common/Parser",
+        "description": "Skip validate_shl_shift_z at expression parse time",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c4_s1_1635",
+            "c12_s1_2121"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M02",
+        "family": "Common/JSON",
+        "description": "Allow floating-point JSON tokens via int(float(tok))",
+        "structural_note": "Python checks float tokens via json.loads(..., parse_float=bad_float); Node.js enforces [JSON_FLOAT] in both scanRawJsonNumbers (pre-JSON.parse) and jsonLosslessReviver.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 5,
+          "reject_to_accept_count": 5,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "3_01",
+            "3_02",
+            "3_03",
+            "3_04",
+            "5_11"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M03",
+        "family": "Common/JSON",
+        "description": "Skip leading UTF-8 BOM check in _decode_utf8_no_bom",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M04",
+        "family": "Common/DAG",
+        "description": "Drop MAX_DAG_NODE_ID child bound for unary nodes",
+        "structural_note": "Python target adapted from {lhs} to {_fmt_int(lhs)} after R3 integer-formatting hardening; provably verdict-equivalent in both checkers because node_map/nodeMap only contains IDs in [0, MAX_DAG_NODE_ID] and the immediately following membership check rejects any out-of-range integer.",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M05",
+        "family": "Common/Atom",
+        "description": "Drop unverified orphan atom check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M06",
+        "family": "A6",
+        "description": "Drop atom layer-0 single initial state check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M07",
+        "family": "A6",
+        "description": "Drop BITWISE initial bisimulation R[0](0,0)==0 check",
+        "structural_note": "Provably verdict-equivalent in both checkers: layer 0 of every atom has length 1, state_map[0] is non-empty, and every triple [q1, q2, qo] in state_map[0] satisfies 0 <= q1, q2, qo < 1, forcing [0, 0, 0].",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M08",
+        "family": "A6",
+        "description": "Drop stateless BITWISE output mask equality check",
+        "structural_note": "Python separates stateless BITWISE mask checking from stateful per-signature checking; Node.js uses a unified loop, so the Node.js mutation disables output comparison specifically when all three atoms are stateless.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 21,
+          "reject_to_accept_count": 21,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_840",
+            "c0_s3_1970",
+            "c1_s3_528",
+            "c1_s3_604",
+            "c2_s3_364"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M09",
+        "family": "A6",
+        "description": "Drop TRUNC width upper bound dw <= sa.width",
+        "structural_note": "Provably verdict-equivalent in both checkers: when dw > sa.width, iterating i = 0..dw-1 with non-empty state_map[i] indexes sa.outs[sa.width], raising IndexError/TypeError caught by verify_certificate/verifyCertificate and returned as REJECT.",
+        "provably_verdict_equivalent": true,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M10",
+        "family": "A6",
+        "description": "Drop SHL_CONST output bit equality check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M11",
+        "family": "A6",
+        "description": "Drop SHL_CONST transition bisimulation check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 3,
+          "reject_to_accept_count": 3,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c3_s3_1900",
+            "c8_s3_110",
+            "c11_s3_1506"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M12",
+        "family": "A6",
+        "description": "Drop CARRY_DET transition bisimulation check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 5,
+          "reject_to_accept_count": 5,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c4_s3_1316",
+            "c6_s3_116",
+            "c9_s3_1524",
+            "c11_s3_120",
+            "c12_s3_382"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M13",
+        "family": "A6",
+        "description": "Drop lowering proof IDENTITY atom_id match check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M14",
+        "family": "A6",
+        "description": "Drop lowering proof CARRY_DET atom_id check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M15",
+        "family": "A6",
+        "description": "Drop FACTOR2 coefficient divisibility by 2^shift check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M16",
+        "family": "A6",
+        "description": "Drop SHL node_proof shift_z equality check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M17",
+        "family": "A6",
+        "description": "Drop potential state closure check nq_idx is None",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M18",
+        "family": "A6",
+        "description": "Drop potential recurrence equality u_cur != rhs_val",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 178,
+          "reject_to_accept_count": 178,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_1110",
+            "c0_s3_1198",
+            "c0_s3_1914",
+            "c0_s3_2098",
+            "c0_s3_2116"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M19",
+        "family": "A6",
+        "description": "Drop final potential identity (K + U[0][0]) mod 2^w == 0",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M20",
+        "family": "RULE1_SYN",
+        "description": "Drop MAX_MONOMIAL_EXP degree check in _poly_mul",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M21",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn expanded_poly == [] check",
+        "structural_note": "Python target adapted from {width!r} to {_fmt_int(width)} after R3 integer-formatting hardening.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_03"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 1095,
+          "reject_to_accept_count": 1095,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_32",
+            "c0_s3_82",
+            "c0_s3_94",
+            "c0_s3_114",
+            "c0_s3_126"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M22",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn unused opaque_atoms check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 1,
+          "reject_to_accept_count": 1,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_06"
+          ],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M23",
+        "family": "RULE1_SYN",
+        "description": "Drop Rule1_syn final diff == 0 check",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 2,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "5_04",
+            "8_04"
+          ],
+          "sample_nonequal_killing_cases": [
+            "5_04",
+            "8_04"
+          ]
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 5490,
+          "reject_to_accept_count": 5490,
+          "nonequal_false_accept_count": 5490,
+          "sample_killing_ids": [
+            "c0_s2_12",
+            "c0_s2_13",
+            "c0_s2_14",
+            "c0_s2_19",
+            "c0_s2_28"
+          ],
+          "sample_nonequal_forgeries": [
+            {
+              "id": "c0_s2_12",
+              "width": 3,
+              "obf": "((x ** (1 + 1)) ** (3 - 1))",
+              "out": "(((x ** 2) * (x ** (1 + 1))) + 1)"
+            },
+            {
+              "id": "c0_s2_13",
+              "width": 2,
+              "obf": "(((x ** (1 + 1)) ** (3 - 1)) + 1)",
+              "out": "((x ** 2) * (x ** (1 + 1)))"
+            },
+            {
+              "id": "c0_s2_14",
+              "width": 4,
+              "obf": "((x ** (1 + 1)) ** (3 - 1))",
+              "out": "(((x ** 2) * (x ** (1 + 1))) + 1)"
+            }
+          ]
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M24",
+        "family": "RULE1_ATOM_SIMP",
+        "description": "Drop result_atom_id != root_ba check",
+        "structural_note": "After checking result_atom_id == root_ba, Python indexes atoms[res_aid] (allowing non-equal pair forgery mk_M24_py_neq when deleted), whereas Node.js indexes atoms[rootBitAtom] (rejecting non-equal pairs even when deleted, but accepting wrong-ID equal-pair 5_09 and mk_M24).",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M25",
+        "family": "RULE1_ATOM_SIMP",
+        "description": "Drop symbolic_atoms duplicate/wrong-width check",
+        "structural_note": "Python combines duplicate atom_id and width != cert.width in one `or` condition; Node.js splits them into two consecutive `if` blocks. Measured both combined (`M25`) and split (`M25a`, `M25b`). Only equal pairs can kill M25 because every subtree root verified at certificate width w already has atom.width == w, and duplicate symbolic_atoms entries map an atom deterministically to one symbol ID.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      },
+      {
+        "id": "M26",
+        "family": "RULE2",
+        "description": "Off-by-one 2-adic valuation lower bound: true_v2s < width - 1",
+        "structural_note": null,
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": true,
+          "verdict_changed_count": 2,
+          "reject_to_accept_count": 2,
+          "nonequal_false_accept_count": 2,
+          "killed_by_orig_117": true,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [
+            "6_08",
+            "6_10"
+          ],
+          "sample_nonequal_killing_cases": [
+            "6_08",
+            "6_10"
+          ]
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M27",
+        "family": "RULE2",
+        "description": "Drop monomial_poly equality check decl_mon != true_mon",
+        "structural_note": "Python compares full dictionaries `decl_mon != true_mon`; Node.js checks per-entry membership/coefficient (`M27a`) plus term count (`M27b`). Measured both combined (`M27`) and split (`M27a`, `M27b`). Only equal pairs can kill M27 because both checkers compute the falling-factorial basis directly from the independently expanded `true_mon`/`trueMon`, so `monomial_poly` is purely a declared intermediate witness.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": true,
+          "verdict_changed_count": 134,
+          "reject_to_accept_count": 134,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [
+            "c0_s3_414",
+            "c0_s3_686",
+            "c0_s3_884",
+            "c0_s3_1232",
+            "c0_s3_1586"
+          ],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": true
+      },
+      {
+        "id": "M28",
+        "family": "RULE2",
+        "description": "Drop MAX_MONOMIAL_EXP check in _ep_mul",
+        "structural_note": "In Python (`int` exponents), dropping MAX_MONOMIAL_EXP in `_ep_mul` relaxes only the resource cap on equal zero-divisor pairs; in Node.js (`Number` exponent addition `x1[i] + x2[i]`), dropping MAX_MONOMIAL_EXP in `epMul` permits >2^53 IEEE-754 precision loss on non-equal pairs 6_01..6_03.",
+        "provably_verdict_equivalent": false,
+        "regression": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "killed_by_orig_117": false,
+          "killed_by_r2": false,
+          "killed_by_mk": false,
+          "sample_killing_cases": [],
+          "sample_nonequal_killing_cases": []
+        },
+        "small_width_105k": {
+          "killed": false,
+          "verdict_changed_count": 0,
+          "reject_to_accept_count": 0,
+          "nonequal_false_accept_count": 0,
+          "sample_killing_ids": [],
+          "sample_nonequal_forgeries": []
+        },
+        "killed_union": false
+      }
+    ]
+  }
+}

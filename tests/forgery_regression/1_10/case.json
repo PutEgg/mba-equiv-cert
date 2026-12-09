@@ -1,0 +1,11 @@
+{
+  "id": "1_10",
+  "category": "1-Binding",
+  "description": "cert.width=4 passed with --width 64.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

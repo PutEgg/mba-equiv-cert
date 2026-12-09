@@ -1,0 +1,24 @@
+{
+  "id": "r2_2E_38",
+  "category": "R2-2E-CLI",
+  "description": "CLI --obf --width (flag-like value)",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "REJECT",
+  "pre_fix_js": "REJECT",
+  "expected_post_fix": "REJECT",
+  "width": 4,
+  "obf": "x",
+  "out": "x",
+  "cli_args": [
+    "--obf",
+    "--width",
+    "--out",
+    "x",
+    "--width",
+    "4",
+    "--cert",
+    "<CERT>"
+  ]
+}

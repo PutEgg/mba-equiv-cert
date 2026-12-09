@@ -1,0 +1,57 @@
+{
+  "provenance": {
+    "git_head": "074bd0512bd31eb3c007635f843544346fd2382b",
+    "git_dirty": false,
+    "j1_frozen_diff_bytes": 0,
+    "generated_at_utc": "2026-12-06T21:14:54+00:00"
+  },
+  "section": "DIRECTIVE_06B_Section_1_7_Four_Simplifier_Invocation_Configs",
+  "source_files_inspected": [
+    "mba_neurosym_lab/src/eval_common.py",
+    "mba_neurosym_lab/src/task1_equal_matrix.py",
+    "mba_neurosym_lab/src/task3_hardsets_eval.py",
+    "mba_neurosym_lab/tools/cobra_batch.cpp"
+  ],
+  "simplifiers": [
+    {
+      "tool": "gamba",
+      "upstream_repo": "https://github.com/DenuvoSoftwareSolutions/GAMBA.git",
+      "commit_or_version": "96691c0f1c7fd1be66bd11a6f2b60ce6865ce68c",
+      "license": "GPL-3.0-only",
+      "entry_point": "Python import `simplify_general.GeneralSimplifier(64, False, None)` -> `._simplify(expr, d)` -> `d[0].to_string()` (`eval_common.py:446-454`)",
+      "flags_and_options": "`bitCount=64`, `modRed=False`, `verifBitCount=None`",
+      "timeout": "10.0s per expression (`signal.ITIMER_REAL` in worker; replaces upstream CLI's 30s `multiprocessing.Process.join(30)`)",
+      "builtin_verification": "OFF (`useZ3=False`, `verifBitCount=None`; same defaults as official `src/simplify_general.py` CLI)"
+    },
+    {
+      "tool": "simba",
+      "upstream_repo": "https://github.com/DenuvoSoftwareSolutions/SiMBA.git",
+      "commit_or_version": "228179970f5906ed763afb33fc8649de2846696e",
+      "license": "GPL-3.0-only",
+      "entry_point": "Python import `simplify.simplify_linear_mba(expr, 64, False, True)` (`eval_common.py:458-467`)",
+      "flags_and_options": "`bitCount=64`, `useZ3=False`, `checkLinear=True` (equivalent to CLI `-b 64 -l`)",
+      "timeout": "10.0s per expression (`signal.ITIMER_REAL`)",
+      "builtin_verification": "Input syntactic linearity pre-check ON (`checkLinear=True` / `-l`, rejecting nonlinear inputs before simplification); post-simplification Z3 check OFF (`useZ3=False`)"
+    },
+    {
+      "tool": "cobra",
+      "upstream_repo": "https://github.com/trailofbits/CoBRA.git",
+      "commit_or_version": "af44b8ad7c8ec548d431463475e93b0118e77a29",
+      "license": "Apache-2.0",
+      "entry_point": "Persistent C++ batch wrapper `tools/cobra_batch.cpp` (`cobra-batch-v2 --mode simplify --builtin-z3-ms 0`) linked against `libcobra-core.a`, reproducing `cobra-cli` (`ParseToAst -> FoldConstantBitwise -> EvaluateToSignature -> cobra::Simplify -> cobra::FullWidthCheck -> cobra::Render`)",
+      "flags_and_options": "`bitwidth=64`, `max_vars=16`, `spot_check=true` (`tools/cobra_batch.cpp:81-83, 189`)",
+      "timeout": "10.0s per expression (`simp_ms >= 10000ms` cutoff + 10.5s parent `select` hard-kill & process respawn)",
+      "builtin_verification": "Built-in random full-width check ON (`spot_check=true` + `cobra::FullWidthCheck`, matching `cobra-cli` default: rejects candidate with no output on mismatch); optional Z3 check (`--verify`, 500ms `cobra::Z3VerifyExprs`) run in a separate sidecar process for logging only and NOT used to filter `status=='ok'` outputs"
+    },
+    {
+      "tool": "symbolic_v3",
+      "upstream_repo": "Track-2 internal baseline (`mba_neurosym_lab/src/symbolic_v3_engine.py`)",
+      "commit_or_version": "sha256:c6ba88f4bfde16b6d62da71d75b9f4aed85e88decac83cf49240003405cb033e",
+      "license": "project",
+      "entry_point": "Python import `symbolic_v3_engine.run_symbolic_v3_simplify(obf_dag, probe_inputs, budget_ms=180.0)` (`eval_common.py:281-287`)",
+      "flags_and_options": "`width=64`, `budget_ms=180.0`, deterministic probe seed `2026`",
+      "timeout": "180.0ms internal search budget inside a 10.0s `signal.ITIMER_REAL` outer guard",
+      "builtin_verification": "Internal 64-bit random probe-table equivalence filter ON (`make_probe_inputs(nv, 64, seed=2026)`); no SMT verification"
+    }
+  ]
+}

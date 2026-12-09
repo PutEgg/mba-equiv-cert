@@ -1,0 +1,11 @@
+{
+  "id": "4_04",
+  "category": "4-A6",
+  "description": "Duplicate initial state in potential.layers[0].",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

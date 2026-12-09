@@ -1,0 +1,12 @@
+{
+  "id": "mk_M19",
+  "category": "MK-C2-PotentialFinalMod",
+  "target_mutation": "M19",
+  "description": "Non-equal pair x + 1 vs x at w=2 violating final (K + U[0][0]) mod 2^w == 0 check.",
+  "is_batch": false,
+  "width": 2,
+  "pair_equal": "no",
+  "expected_post_fix": "REJECT",
+  "obf": "x + 1",
+  "out": "x"
+}

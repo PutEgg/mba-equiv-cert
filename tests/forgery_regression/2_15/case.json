@@ -1,0 +1,12 @@
+{
+  "id": "2_15",
+  "category": "2-Parsing",
+  "description": "Whitespace divergence: Unicode NEL \\u0085 inside expr.",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "x+y",
+  "out": "x + y",
+  "rule_note": "Spec Section 3.1 [PARSE_ERROR]: only space, tab, LF, and CR are valid expression whitespace; Unicode NEL (U+0085) is rejected."
+}

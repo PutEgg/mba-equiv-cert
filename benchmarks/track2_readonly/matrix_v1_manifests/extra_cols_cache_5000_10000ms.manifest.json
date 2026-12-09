@@ -1,0 +1,11 @@
+{
+  "file": "results/matrix_v1/extra_cols_cache_5000_10000ms.jsonl",
+  "sha256": "a177859810fb6fedf33d333ff3cc376f5fd959896a7ecb06f4098006da74b5c3",
+  "n_rows": 11136,
+  "git_head": "d7b0084f3b0815aaa777a1f9a3f349311784ce66",
+  "git_dirty": false,
+  "verifiers": [
+    "z3_intblast",
+    "cvc5_iand"
+  ]
+}

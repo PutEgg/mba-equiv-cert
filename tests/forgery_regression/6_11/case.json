@@ -1,0 +1,11 @@
+{
+  "id": "6_11",
+  "category": "6-Rule2",
+  "description": "Omitted nonzero term in ff_terms.",
+  "is_batch": false,
+  "width": 64,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "9223372036854775808 * (x * x - x)",
+  "out": "0"
+}

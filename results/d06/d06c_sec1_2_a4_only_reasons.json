@@ -1,0 +1,224 @@
+{
+  "section": "Uncertified_A4_Only_Certified_Stage_Reasons",
+  "provenance": {
+    "git_head": "f0f2491fd3fe77667c3452e09869e81b267d33c4",
+    "git_dirty": false,
+    "generated_at_utc": "2026-12-07T02:01:06+00:00"
+  },
+  "slices": {
+    "suite_a_dedup": {
+      "a4_only_count": 84,
+      "by_dataset": {
+        "Official-SaMBA-ASIA26": 42,
+        "QSynth-TigressEA": 24,
+        "Syntia-USENIX": 18
+      },
+      "by_structural_bucket": {
+        "mul_inside_bitwise": 84
+      },
+      "certified_stage_outcomes": {
+        "A6_cert": {
+          "reasons": {
+            "out_of_class": 84
+          },
+          "max_ms": 24.134
+        },
+        "RULE1_SYNTACTIC": {
+          "reasons": {
+            "nonzero_poly": 84
+          },
+          "max_ms": 12.346
+        },
+        "RULE1_ATOM_SIMP": {
+          "reasons": {
+            "mul_nonconst": 84
+          },
+          "max_ms": 22.415
+        },
+        "RULE2_FF": {
+          "reasons": {
+            "non_poly_op": 84
+          },
+          "max_ms": 12.199
+        }
+      },
+      "a6_state_cap_qids": []
+    },
+    "suite_b1": {
+      "a4_only_count": 278,
+      "by_dataset": {
+        "greysynth_xyntia_b2_combined": 215,
+        "qsynth_ea_full": 30,
+        "cobra_oses_all": 25,
+        "real_cobra_obfuscatorx": 7,
+        "real_samba_tigress_c": 1
+      },
+      "by_structural_bucket": {
+        "mul_inside_bitwise": 258,
+        "mul_outside_bitwise": 8,
+        "has_rshift_or_rot": 7,
+        "in_class": 5
+      },
+      "certified_stage_outcomes": {
+        "A6_cert": {
+          "reasons": {
+            "out_of_class": 273,
+            "state_cap": 5
+          },
+          "max_ms": 32.93
+        },
+        "RULE1_SYNTACTIC": {
+          "reasons": {
+            "nonzero_poly": 270,
+            "alphabet_cap": 6,
+            "poly_term_cap": 1,
+            "unsupported_op": 1
+          },
+          "max_ms": 66.696
+        },
+        "RULE1_ATOM_SIMP": {
+          "reasons": {
+            "mul_nonconst": 258,
+            "nonzero_poly": 7,
+            "alphabet_cap": 6,
+            "cap": 5,
+            "out_of_class:LSHR": 1,
+            "poly_term_cap": 1
+          },
+          "max_ms": 59.94
+        },
+        "RULE2_FF": {
+          "reasons": {
+            "non_poly_op": 278
+          },
+          "max_ms": 10.358
+        }
+      },
+      "a6_state_cap_qids": [
+        "cobra_oses_all:290:symbolic_v3",
+        "cobra_oses_all:290:gamba",
+        "cobra_oses_all:291:symbolic_v3",
+        "cobra_oses_all:291:gamba",
+        "cobra_oses_all:472:cobra"
+      ]
+    },
+    "suite_b2": {
+      "a4_only_count": 277,
+      "by_dataset": {
+        "greysynth_xyntia_b2_combined": 215,
+        "qsynth_ea_full": 30,
+        "cobra_oses_all": 24,
+        "real_cobra_obfuscatorx": 7,
+        "real_samba_tigress_c": 1
+      },
+      "by_structural_bucket": {
+        "mul_inside_bitwise": 258,
+        "mul_outside_bitwise": 8,
+        "has_rshift_or_rot": 7,
+        "in_class": 4
+      },
+      "certified_stage_outcomes": {
+        "A6_cert": {
+          "reasons": {
+            "out_of_class": 273,
+            "state_cap": 4
+          },
+          "max_ms": 32.93
+        },
+        "RULE1_SYNTACTIC": {
+          "reasons": {
+            "nonzero_poly": 269,
+            "alphabet_cap": 6,
+            "poly_term_cap": 1,
+            "unsupported_op": 1
+          },
+          "max_ms": 66.696
+        },
+        "RULE1_ATOM_SIMP": {
+          "reasons": {
+            "mul_nonconst": 258,
+            "nonzero_poly": 7,
+            "alphabet_cap": 6,
+            "cap": 4,
+            "out_of_class:LSHR": 1,
+            "poly_term_cap": 1
+          },
+          "max_ms": 59.94
+        },
+        "RULE2_FF": {
+          "reasons": {
+            "non_poly_op": 277
+          },
+          "max_ms": 10.358
+        }
+      },
+      "a6_state_cap_qids": [
+        "cobra_oses_all:290:symbolic_v3",
+        "cobra_oses_all:290:gamba",
+        "cobra_oses_all:291:gamba",
+        "cobra_oses_all:472:cobra"
+      ]
+    },
+    "suite_c_in": {
+      "a4_only_count": 0,
+      "by_dataset": {},
+      "by_structural_bucket": {},
+      "certified_stage_outcomes": {
+        "A6_cert": {
+          "reasons": {},
+          "max_ms": 0.0
+        },
+        "RULE1_SYNTACTIC": {
+          "reasons": {},
+          "max_ms": 0.0
+        },
+        "RULE1_ATOM_SIMP": {
+          "reasons": {},
+          "max_ms": 0.0
+        },
+        "RULE2_FF": {
+          "reasons": {},
+          "max_ms": 0.0
+        }
+      },
+      "a6_state_cap_qids": []
+    },
+    "suite_c_out": {
+      "a4_only_count": 16,
+      "by_dataset": {
+        "gamba__qsynth_ea": 9,
+        "gamba__syntia": 7
+      },
+      "by_structural_bucket": {
+        "OUT_MUL_INSIDE": 16
+      },
+      "certified_stage_outcomes": {
+        "A6_cert": {
+          "reasons": {
+            "out_of_class": 16
+          },
+          "max_ms": 5.037
+        },
+        "RULE1_SYNTACTIC": {
+          "reasons": {
+            "nonzero_poly": 16
+          },
+          "max_ms": 4.195
+        },
+        "RULE1_ATOM_SIMP": {
+          "reasons": {
+            "mul_nonconst": 16
+          },
+          "max_ms": 5.407
+        },
+        "RULE2_FF": {
+          "reasons": {
+            "non_poly_op": 16
+          },
+          "max_ms": 3.825
+        }
+      },
+      "a6_state_cap_qids": []
+    }
+  }
+}

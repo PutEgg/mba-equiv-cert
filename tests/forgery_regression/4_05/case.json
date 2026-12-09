@@ -1,0 +1,11 @@
+{
+  "id": "4_05",
+  "category": "4-A6",
+  "description": "2 initial states at layer 0 of atom[0].",
+  "is_batch": false,
+  "width": 4,
+  "pair_equal": "yes",
+  "expected_post_fix": "REJECT",
+  "obf": "((x + y) & z) + ((x + y) & ~z)",
+  "out": "x + y"
+}

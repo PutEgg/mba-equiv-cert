@@ -1,0 +1,14 @@
+{
+  "id": "r2_2C_08",
+  "category": "R2-2C-JSNUM",
+  "description": "A6 constants 2^53 vs 2^53+1 valid pair",
+  "reconstructed": false,
+  "is_batch": false,
+  "pair_equal": "yes",
+  "pre_fix_py": "ACCEPT",
+  "pre_fix_js": "ACCEPT",
+  "expected_post_fix": "ACCEPT",
+  "width": 64,
+  "obf": "((x + 9007199254740992) ^ 1) - ((x + 9007199254740992) ^ 1)",
+  "out": "0"
+}

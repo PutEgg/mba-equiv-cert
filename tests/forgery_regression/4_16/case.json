@@ -1,0 +1,11 @@
+{
+  "id": "4_16",
+  "category": "4-A6",
+  "description": "Valid carry-automaton certificate containing unreachable state, unused verified atom, and duplicate state_map entry.",
+  "is_batch": false,
+  "width": 8,
+  "pair_equal": "yes",
+  "expected_post_fix": "ACCEPT",
+  "obf": "((2 * x + 2 * y) & z) + (((x + y) << 1) & ~z)",
+  "out": "(x + y) << 1"
+}

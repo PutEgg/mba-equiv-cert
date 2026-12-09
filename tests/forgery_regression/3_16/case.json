@@ -1,0 +1,10 @@
+{
+  "id": "3_16",
+  "category": "3-JSON",
+  "description": "Batch JSONL records supplying both cert and cert_json keys simultaneously.",
+  "is_batch": true,
+  "width": 64,
+  "pair_equal": "batch",
+  "expected_post_fix": "BATCH[REJECT,REJECT]",
+  "rule_note": "Spec Section 8 [BATCH_AMBIGUOUS_CERT]: batch JSONL records containing both cert and cert_json keys are rejected."
+}

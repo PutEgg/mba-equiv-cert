@@ -1,0 +1,15 @@
+{
+  "id": "r2_F_2E_dup_batch_cj",
+  "category": "R2-2E-JSON",
+  "description": "Batch JSONL cert_json shadowed duplicate float width:4.0 then width:4",
+  "reconstructed": true,
+  "reconstruction_note": "Reconstructed from recorded description",
+  "is_batch": true,
+  "width": 4,
+  "pair_equal": "yes",
+  "pre_fix_py": "BATCH[REJECT]",
+  "pre_fix_js": "BATCH[ACCEPT]",
+  "expected_post_fix": "BATCH[REJECT]",
+  "batch_file": "batch.jsonl",
+  "tightening_class": "R2-D2"
+}
