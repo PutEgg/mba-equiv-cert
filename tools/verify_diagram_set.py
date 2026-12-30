@@ -69,10 +69,15 @@ def reachable(d, roots):
     return sorted(seen)
 
 
+class LayerLimit(ValueError):
+    """A diagram layer exceeds the size permitted by this implementation."""
+
+
 def grow(d, roots, w):
     """Keep all later node coordinates and add only independent differences."""
     nodes = reachable(d, roots)
-    require(len(nodes) <= 30000)
+    if len(nodes) > 30000:
+        raise LayerLimit("reachable nodes")
     groups = {}
     for n in nodes:
         groups.setdefault(d.nodes[n][0], []).append(n)
@@ -82,7 +87,8 @@ def grow(d, roots, w):
     for i in sorted(groups, reverse=True):
         layer = groups[i]
         peak = max(peak, len(layer))
-        require(total*len(layer) <= 2_000_000)
+        if total*len(layer) > 2_000_000:
+            raise LayerLimit("node and suffix product")
         values = {0: 0, 1: (1 << total)-1}
         for t in nodes:
             j, lo, hi = d.nodes[t]

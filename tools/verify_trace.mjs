@@ -298,3 +298,5 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     } catch { console.log('REJECTED'); }
   }
 }
+
+export {bound};
