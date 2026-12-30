@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 /**
- * Standalone MBA Equivalence Certificate Checker (Node.js v22+, ES Module).
- * Zero external dependencies — built-in Node.js standard library modules only.
+ * Standalone Unified MBA Equivalence Certificate & Proof-Tree Checker
+ * (Node.js v20.12+ / v22+, ES Module, zero external dependencies).
  *
- * Implements the complete specification in CERTIFICATE_FORMAT.md:
- *   - Lossless BigInt JSON parsing via JSON.parse reviver context.source
- *   - Standalone iterative expression lexer, Pratt/shunting-yard parser, and exact Z evaluator
+ * Implements the consolidated Revision 4 specification in docs/CERTIFICATE_FORMAT.md (Sections 1-10):
+ *   - Strict UTF-8 (no BOM) & lossless BigInt JSON parsing with raw number lexical pre-scan
+ *   - Standalone iterative expression lexer, Pratt/shunting-yard parser, and exact-Z evaluator
  *   - Iterative DAG cycle/orphan checker and CanonicalAstInterner structural matcher
- *   - Family 1: A6_CARRY_AUTOMATON_POTENTIAL
- *   - Family 2: RULE1_SYNTACTIC_MINTERM_POLY & RULE1_ATOM_SIMP_MINTERM_POLY
- *   - Family 3: RULE2_FALLING_FACTORIAL
- *   - Single-certificate CLI mode & streaming line-by-line JSONL / JSONL.GZ batch CLI mode
+ *   - Family 1 (Section 5): A6_CARRY_AUTOMATON_POTENTIAL
+ *   - Family 2 (Section 6): RULE1_SYNTACTIC_MINTERM_POLY & RULE1_ATOM_SIMP_MINTERM_POLY
+ *   - Family 3 (Section 7): RULE2_FALLING_FACTORIAL
+ *   - Family 4 (Section 8): N1_LAYERED_SUBMODULE (version = 1, Howell-echelon invariant submodule)
+ *   - Family 5 (Section 9): EQUATIONAL_PROOF_TREE (version = 1, canonical hash-consed TreeDag)
+ *   - Public exports (Section 10.1):
+ *       parseJsonLossless, evalConstGraphZ, parseStandalone, verifyCertificate, verifyCertOrTree
+ *   - Single-certificate CLI (--obf --out --width --cert, all mandatory) & streaming --batch-jsonl
  */
 
 import * as fs from "node:fs";
@@ -21,6 +25,10 @@ import { fileURLToPath } from "node:url";
 import { once } from "node:events";
 import { TextDecoder } from "node:util";
 
+// ============================================================================
+// Resource Limits & Operator Sets (CERTIFICATE_FORMAT.md §1, §2.3, §4, §8, §9)
+// ============================================================================
+
 const MAX_WIDTH = 4096;
 const MAX_STREAM_VARS = 25;
 const MAX_INT_DIGITS = 4096;
@@ -29,6 +37,60 @@ const MAX_CONST_ABS_BIG = 1n << BigInt(MAX_CONST_BITS);
 const MAX_MONOMIAL_EXP = 2048;
 const POLY_CAP = 200_000;
 const MAX_DAG_NODE_ID = 1_000_000;
+
+const MAX_TREE_RAW_NODES = 100_000;
+const MAX_TREE_INTERNED_NODES = 200_000;
+const MAX_STEP_NEW_NODES = 50_000;
+const MAX_TOTAL_NEW_NODES = 150_000;
+const MAX_PROOF_STEPS = 20_000;
+const MAX_LEAF_EXPR_CHARS = 131_072;
+const MAX_N1_VARS = 8;
+const MAX_N1_LAYERS = 256;
+const MAX_LAYER_BASIS = 4096;
+const MAX_LAYER_GENS = 2048;
+const MAX_COORD_LEN = 64;
+const MAX_TRANS_TERMS = 8192;
+
+const DELEGATED_CERT_TYPES = new Set([
+  "A6_CARRY_AUTOMATON_POTENTIAL",
+  "RULE1_SYNTACTIC_MINTERM_POLY",
+  "RULE1_ATOM_SIMP_MINTERM_POLY",
+  "RULE2_FALLING_FACTORIAL",
+]);
+
+const CERT_DAG_UNARY_OPS = new Set(["NEG", "NOT"]);
+const CERT_DAG_BINARY_OPS = new Set([
+  "ADD",
+  "SUB",
+  "MUL",
+  "AND",
+  "OR",
+  "XOR",
+  "SHL",
+  "LSHR",
+  "ROTL",
+  "ROTR",
+  "UDIV",
+  "UREM",
+]);
+
+const PERMITTED_UNARY_OPS = new Set(["NEG", "NOT"]);
+const PERMITTED_BINARY_OPS = new Set(["ADD", "SUB", "MUL", "AND", "OR", "XOR", "SHL"]);
+const PERMITTED_11_OPS = new Set([
+  "VAR",
+  "CONST",
+  "NEG",
+  "NOT",
+  "ADD",
+  "SUB",
+  "MUL",
+  "AND",
+  "OR",
+  "XOR",
+  "SHL",
+]);
+
+const IDENT_EXACT_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
 // ============================================================================
 // Section 2: Strict UTF-8, JSON Types & Arbitrary-Precision Integer Helpers
@@ -42,7 +104,9 @@ function decodeUtf8StrictNoBom(buf) {
   try {
     return dec.decode(buf);
   } catch (err) {
-    throw new Error(`[UTF8_INVALID] Invalid UTF-8 byte sequence: ${err instanceof Error ? err.message : String(err)}`);
+    throw new Error(
+      `[UTF8_INVALID] Invalid UTF-8 byte sequence: ${err instanceof Error ? err.message : String(err)}`
+    );
   }
 }
 
@@ -150,7 +214,7 @@ export function parseJsonLossless(text) {
 }
 
 function isPlainObject(v) {
-  return v !== null && typeof v === "object" && !Array.isArray(v);
+  return v !== null && typeof v === "object" && !Array.isArray(v) && !ArrayBuffer.isView(v);
 }
 
 function isInt(v) {
@@ -172,6 +236,13 @@ function reqString(v, msg) {
   return v;
 }
 
+function reqIdent(v, msg) {
+  if (typeof v !== "string" || !IDENT_EXACT_RE.test(v)) {
+    throw new Error(`[PARSE_ERROR] ${msg}`);
+  }
+  return v;
+}
+
 function reqIntBig(v, msg) {
   if (!isInt(v)) throw new Error(msg);
   return typeof v === "bigint" ? v : BigInt(v);
@@ -187,6 +258,7 @@ function reqSafeInt(v, msg) {
 }
 
 function reqIntInRange(v, minNum, maxNum, msg) {
+  if (minNum > maxNum) throw new Error(msg);
   if (typeof v === "number" && Number.isSafeInteger(v)) {
     if (v < minNum || v > maxNum) throw new Error(msg);
     return v;
@@ -226,6 +298,51 @@ function numArraysEqual(a, b) {
     if (a[i] !== b[i]) return false;
   }
   return true;
+}
+
+function setsEqual(s1, s2) {
+  if (s1.size !== s2.size) return false;
+  for (const x of s1) {
+    if (!s2.has(x)) return false;
+  }
+  return true;
+}
+
+function checkVarSubset(varSet, varToIdx, label) {
+  for (const v of varSet) {
+    if (!varToIdx.has(v)) {
+      throw new Error(`${label} references undeclared variable '${v}'`);
+    }
+  }
+}
+
+function popcount32(x) {
+  let v = x >>> 0;
+  v = v - ((v >>> 1) & 0x55555555);
+  v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
+  return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+}
+
+function popcountBigInt(nBig) {
+  let x = nBig;
+  let cnt = 0n;
+  while (x > 0n) {
+    cnt += BigInt(popcount32(Number(x & 0xffffffffn)));
+    x >>= 32n;
+  }
+  return cnt;
+}
+
+function v2BigInt(cBig) {
+  let t = cBig;
+  let v = 0n;
+  while ((t & 0xffffffffn) === 0n) {
+    t >>= 32n;
+    v += 32n;
+  }
+  const low32 = Number(t & 0xffffffffn) | 0;
+  v += BigInt(31 - Math.clz32(low32 & -low32));
+  return v;
 }
 
 // ============================================================================
@@ -309,7 +426,7 @@ function evalShlConstBig(va, vb, width) {
     throw new Error(`[CONST_OVERFLOW] Constant SHL shift exceeds ${MAX_CONST_BITS} bits`);
   }
   const absA = va < 0n ? -va : va;
-  if (absA >= (MAX_CONST_ABS_BIG >> sb)) {
+  if (absA >= MAX_CONST_ABS_BIG >> sb) {
     throw new Error(`[CONST_OVERFLOW] Constant SHL result exceeds ${MAX_CONST_BITS} bits`);
   }
   return checkConstBig(va << sb);
@@ -335,6 +452,12 @@ function evalConstOpZ(op, va, vb) {
 }
 
 export function evalConstGraphZ(g, startNode, width = 64, memo = new Map()) {
+  const w = reqIntInRange(
+    width,
+    1,
+    MAX_WIDTH,
+    `[WIDTH_LIMIT] width out of range [1, ${MAX_WIDTH}]`
+  );
   if (memo.has(startNode)) return memo.get(startNode);
   const stack = [startNode];
   const state = new Map(); // 0/undef: enter, 1: post-children
@@ -369,15 +492,7 @@ export function evalConstGraphZ(g, startNode, width = 64, memo = new Map()) {
       }
       continue;
     }
-    if (
-      op === "ADD" ||
-      op === "SUB" ||
-      op === "MUL" ||
-      op === "AND" ||
-      op === "OR" ||
-      op === "XOR" ||
-      op === "SHL"
-    ) {
+    if (PERMITTED_BINARY_OPS.has(op)) {
       if (!state.has(u)) {
         state.set(u, 1);
         if (!memo.has(nd.rhs)) stack.push(nd.rhs);
@@ -387,7 +502,7 @@ export function evalConstGraphZ(g, startNode, width = 64, memo = new Map()) {
         const va = memo.get(nd.lhs);
         const vb = memo.get(nd.rhs);
         if (op === "SHL") {
-          memo.set(u, evalShlConstBig(va, vb, width));
+          memo.set(u, evalShlConstBig(va, vb, w));
         } else {
           memo.set(u, va === null || vb === null ? null : evalConstOpZ(op, va, vb));
         }
@@ -732,6 +847,17 @@ function reachablePostOrderGraph(g, root) {
   return topo;
 }
 
+function checkGraphPermitted11Ops(g) {
+  const topo = reachablePostOrderGraph(g, g.root);
+  for (let i = 0; i < topo.length; i++) {
+    const op = g.nodes[topo[i]].op;
+    if (!PERMITTED_11_OPS.has(op)) {
+      throw new Error(`[UNSUPPORTED_OP] Disallowed operator '${op}' in expression`);
+    }
+  }
+  return topo;
+}
+
 // ============================================================================
 // Section 4: Certificate DAG Validation & Canonical AST Matching
 // ============================================================================
@@ -797,23 +923,65 @@ function canonicalAstKeyGraph(g, root, interner, memo = new Map()) {
   return memo.get(root);
 }
 
-const CERT_DAG_UNARY_OPS = new Set(["NEG", "NOT"]);
-const CERT_DAG_BINARY_OPS = new Set([
-  "ADD",
-  "SUB",
-  "MUL",
-  "AND",
-  "OR",
-  "XOR",
-  "SHL",
-  "LSHR",
-  "ROTL",
-  "ROTR",
-  "UDIV",
-  "UREM",
-]);
+function evalCertDagConstZ(nodeMap, startNode, width, memo) {
+  if (memo.has(startNode)) return memo.get(startNode);
+  const stack = [startNode];
+  const state = new Map();
 
-function parseCertDagAndMatch(certDag, varNames, expectedGraph, width) {
+  while (stack.length > 0) {
+    const u = stack[stack.length - 1];
+    if (memo.has(u)) {
+      stack.pop();
+      continue;
+    }
+    const nd = nodeMap.get(u);
+    const op = nd.op;
+
+    if (op === "CONST") {
+      memo.set(u, checkConstBig(nd.val));
+      stack.pop();
+      continue;
+    }
+    if (op === "VAR") {
+      memo.set(u, null);
+      stack.pop();
+      continue;
+    }
+    if (op === "NEG" || op === "NOT") {
+      if (!state.has(u)) {
+        state.set(u, 1);
+        if (!memo.has(nd.lhs)) stack.push(nd.lhs);
+      } else {
+        stack.pop();
+        const va = memo.get(nd.lhs);
+        memo.set(u, va === null ? null : checkConstBig(op === "NEG" ? -va : ~va));
+      }
+      continue;
+    }
+    if (PERMITTED_BINARY_OPS.has(op)) {
+      if (!state.has(u)) {
+        state.set(u, 1);
+        if (!memo.has(nd.rhs)) stack.push(nd.rhs);
+        if (!memo.has(nd.lhs)) stack.push(nd.lhs);
+      } else {
+        stack.pop();
+        const va = memo.get(nd.lhs);
+        const vb = memo.get(nd.rhs);
+        if (op === "SHL") {
+          memo.set(u, evalShlConstBig(va, vb, width));
+        } else {
+          memo.set(u, va === null || vb === null ? null : evalConstOpZ(op, va, vb));
+        }
+      }
+      continue;
+    }
+    memo.set(u, null);
+    stack.pop();
+  }
+  return memo.get(startNode);
+}
+
+function parseCertDagAndMatch(certDag, varNames, expectedGraph, width, restrict11Ops = false) {
   reqPlainObject(certDag, "cert_dag must be an object");
   const root = reqIntInRange(
     certDag.root,
@@ -846,7 +1014,7 @@ function parseCertDagAndMatch(certDag, varNames, expectedGraph, width) {
     throw new Error("cert_dag.root not found in cert_dag.nodes");
   }
 
-  // Iterative DFS from root checking arity/fields, cycles, and reachability
+  const allowedBinaryOps = restrict11Ops ? PERMITTED_BINARY_OPS : CERT_DAG_BINARY_OPS;
   const visitState = new Map(); // id -> 1 (visiting) | 2 (visited)
   const stack = [root];
   const topo = [];
@@ -886,7 +1054,7 @@ function parseCertDagAndMatch(certDag, varNames, expectedGraph, width) {
         const cs = visitState.get(lhs) ?? 0;
         if (cs === 1) throw new Error("Cycle detected in cert_dag");
         if (cs === 0) stack.push(lhs);
-      } else if (CERT_DAG_BINARY_OPS.has(op)) {
+      } else if (allowedBinaryOps.has(op)) {
         const lhs = reqIntInRange(
           raw.lhs,
           0,
@@ -912,7 +1080,7 @@ function parseCertDagAndMatch(certDag, varNames, expectedGraph, width) {
         if (ls === 1) throw new Error("Cycle detected in cert_dag");
         if (ls === 0) stack.push(lhs);
       } else {
-        throw new Error(`Unsupported operator '${op}' in cert_dag`);
+        throw new Error(`[UNSUPPORTED_OP] Unsupported operator '${op}' in cert_dag`);
       }
     } else if (st === 1) {
       visitState.set(u, 2);
@@ -935,7 +1103,6 @@ function parseCertDagAndMatch(certDag, varNames, expectedGraph, width) {
     }
   }
 
-  // Canonical AST structural match
   const interner = new CanonicalAstInterner();
   const certKeys = new Map();
   for (let i = 0; i < topo.length; i++) {
@@ -962,74 +1129,8 @@ function parseCertDagAndMatch(certDag, varNames, expectedGraph, width) {
   return { nodeMap, topo };
 }
 
-function evalCertDagConstZ(nodeMap, startNode, width, memo) {
-  if (memo.has(startNode)) return memo.get(startNode);
-  const stack = [startNode];
-  const state = new Map();
-
-  while (stack.length > 0) {
-    const u = stack[stack.length - 1];
-    if (memo.has(u)) {
-      stack.pop();
-      continue;
-    }
-    const nd = nodeMap.get(u);
-    const op = nd.op;
-
-    if (op === "CONST") {
-      memo.set(u, checkConstBig(nd.val));
-      stack.pop();
-      continue;
-    }
-    if (op === "VAR") {
-      memo.set(u, null);
-      stack.pop();
-      continue;
-    }
-    if (op === "NEG" || op === "NOT") {
-      if (!state.has(u)) {
-        state.set(u, 1);
-        if (!memo.has(nd.lhs)) stack.push(nd.lhs);
-      } else {
-        stack.pop();
-        const va = memo.get(nd.lhs);
-        memo.set(u, va === null ? null : checkConstBig(op === "NEG" ? -va : ~va));
-      }
-      continue;
-    }
-    if (
-      op === "ADD" ||
-      op === "SUB" ||
-      op === "MUL" ||
-      op === "AND" ||
-      op === "OR" ||
-      op === "XOR" ||
-      op === "SHL"
-    ) {
-      if (!state.has(u)) {
-        state.set(u, 1);
-        if (!memo.has(nd.rhs)) stack.push(nd.rhs);
-        if (!memo.has(nd.lhs)) stack.push(nd.lhs);
-      } else {
-        stack.pop();
-        const va = memo.get(nd.lhs);
-        const vb = memo.get(nd.rhs);
-        if (op === "SHL") {
-          memo.set(u, evalShlConstBig(va, vb, width));
-        } else {
-          memo.set(u, va === null || vb === null ? null : evalConstOpZ(op, va, vb));
-        }
-      }
-      continue;
-    }
-    memo.set(u, null);
-    stack.pop();
-  }
-  return memo.get(startNode);
-}
-
 // ============================================================================
-// Section 5.3 & 5.4: Shared Carry-Automaton Atoms, Derivations & Node Proofs
+// Section 5: Family 1 — A6_CARRY_AUTOMATON_POTENTIAL & Shared Atom Helpers
 // ============================================================================
 
 function projTable(sub, sup) {
@@ -1042,12 +1143,10 @@ function projTable(sub, sup) {
   const kSub = sub.length;
   if (kSub === 0) return proj;
 
-  // Map each index b in sup to its bit contribution in sub (or 0 if absent)
   let subPtr = 0;
   for (let b = 0; b < kSup; b++) {
     let add = 0;
     const sv = sup[b];
-    // Both sub and sup are strictly increasing; if sub[subPtr] < sv, sub[subPtr] is missing from sup
     if (subPtr < kSub && sub[subPtr] < sv) {
       throw new Error("Stream projection failed: sub is not a subset of sup");
     }
@@ -1756,7 +1855,7 @@ function verifyAtomsAndDerivations(rawAtoms, rawDerivs, nVars, maxW) {
         for (let eIdx = 0; eIdx < smLayer.length; eIdx++) {
           const trip = reqArray(smLayer[eIdx], `CARRY_DET state_map[${i}] entry must be a triple`);
           if (trip.length !== 3) throw new Error(`CARRY_DET state_map[${i}] entry length !== 3`);
-          const qtRaw = reqArray(trip[0], `CARRY_DET qt_raw must be an array`);
+          const qtRaw = reqArray(trip[0], "CARRY_DET qt_raw must be an array");
           if (qtRaw.length !== nSf) {
             throw new Error(`CARRY_DET qt_raw length mismatch at layer ${i}`);
           }
@@ -1893,7 +1992,6 @@ function verifyAtomsAndDerivations(rawAtoms, rawDerivs, nVars, maxW) {
   return { atoms, derivs };
 }
 
-// Weighted forms: { K: BigInt, terms: Array<[aid: number, coeff: BigInt]> } with strictly increasing aid and 1 <= coeff <= mask
 function parseWeighted(rawW, nAtoms, mask) {
   reqPlainObject(rawW, "weighted must be an object");
   const K = reqIntBig(rawW.K, "weighted.K must be an integer");
@@ -2276,7 +2374,7 @@ function verifyDagNodeProofs(nodeMap, topo, nodeProofs, w, atoms, derivs) {
       if (!wEq(wu, exp)) throw new Error(`${op} node ${u} weighted mismatch`);
       bitMap.set(u, ba);
     } else {
-      throw new Error(`Unsupported operator '${op}' in DAG node proof`);
+      throw new Error(`[UNSUPPORTED_OP] Unsupported operator '${op}' in DAG node proof`);
     }
 
     wMap.set(u, wu);
@@ -2314,11 +2412,13 @@ function checkCommonHeader(cert, width, g1, g2) {
   return varNames;
 }
 
-// ============================================================================
-// Section 5.5: Family 1 — A6_CARRY_AUTOMATON_POTENTIAL Verifier
-// ============================================================================
-
 function verifyA6CarryAutomatonPotential(cert, width, g1, g2) {
+  reqPlainObject(cert, "A6_CARRY_AUTOMATON_POTENTIAL cert must be a plain JSON object");
+  if (cert.cert_type !== "A6_CARRY_AUTOMATON_POTENTIAL") {
+    throw new Error(
+      `Expected cert_type 'A6_CARRY_AUTOMATON_POTENTIAL', got '${String(cert.cert_type)}'`
+    );
+  }
   const varNames = checkCommonHeader(cert, width, g1, g2);
   const mask = (1n << BigInt(width)) - 1n;
 
@@ -2468,7 +2568,6 @@ function verifyA6CarryAutomatonPotential(cert, width, g1, g2) {
     layerMaps[i] = { useFlatArr, canPack, radices, map: lMap };
   }
 
-  // Require layer_maps[0] maps all-zeros tuple (0, ..., 0) to index 0
   const lm0 = layerMaps[0];
   const initIdx = lm0.useFlatArr
     ? lm0.map[0]
@@ -2557,7 +2656,6 @@ function verifyA6CarryAutomatonPotential(cert, width, g1, g2) {
     }
   }
 
-  // Final telescope check
   if (((diffW.K + UBig[0][0]) & mask) !== 0n) {
     throw new Error("Final telescope check failed: (diff_w.K + U[0][0]) mod 2^width !== 0");
   }
@@ -2715,7 +2813,7 @@ function parsePolyList(rawList, mask) {
     }
     const key = mon.join(",");
     if (out.has(key)) {
-      throw new Error(`Duplicate monomial in poly list`);
+      throw new Error("Duplicate monomial in poly list");
     }
     out.set(key, { mon, coeff });
   }
@@ -2910,30 +3008,35 @@ function expandRule1Graph(g, varToIdx, width, t, mask, usedSigsActual, onNonPure
         pmemo.set(u, onNonPureBitwise(g, u));
       }
     } else {
-      throw new Error(`Unsupported outer operator '${op}' in Rule 1`);
+      throw new Error(`[UNSUPPORTED_OP] Unsupported outer operator '${op}' in Rule 1`);
     }
   }
 
   return pmemo.get(g.root);
 }
 
-function setsEqual(s1, s2) {
-  if (s1.size !== s2.size) return false;
-  for (const x of s1) {
-    if (!s2.has(x)) return false;
+function atomFullTtIf1StateInv(at, width, t, allStreamsArr) {
+  if (at.width !== width || !at.is_stateless) return null;
+  const o0 = at.outs[0][0];
+  for (let i = 1; i < at.width; i++) {
+    if (at.outs[i][0] !== o0) return null;
   }
-  return true;
-}
-
-function checkVarSubset(varSet, varToIdx, label) {
-  for (const v of varSet) {
-    if (!varToIdx.has(v)) {
-      throw new Error(`${label} references undeclared variable '${v}'`);
-    }
+  const S = 1 << t;
+  const proj = projTable(at.streams, allStreamsArr);
+  const tt = new Uint8Array(S);
+  for (let sig = 0; sig < S; sig++) {
+    tt[sig] = atomBit(at, 0, 0, proj[sig]);
   }
+  return tt;
 }
 
 function verifyRule1Syntactic(cert, width, g1, g2) {
+  reqPlainObject(cert, "RULE1_SYNTACTIC_MINTERM_POLY cert must be a plain JSON object");
+  if (cert.cert_type !== "RULE1_SYNTACTIC_MINTERM_POLY") {
+    throw new Error(
+      `Expected cert_type 'RULE1_SYNTACTIC_MINTERM_POLY', got '${String(cert.cert_type)}'`
+    );
+  }
   const varNames = checkCommonHeader(cert, width, g1, g2);
   const t = varNames.length;
   if (t > MAX_STREAM_VARS) {
@@ -2952,7 +3055,6 @@ function verifyRule1Syntactic(cert, width, g1, g2) {
 
   const declaredSigs = verifyMintermBasis(cert.minterm_basis, varNames, S);
 
-  // Validate opaque_atoms
   const rawOpaque = reqArray(cert.opaque_atoms, "cert.opaque_atoms must be an array");
   const interner = new CanonicalAstInterner();
   const opaqueKeyToSid = new Map();
@@ -2973,7 +3075,6 @@ function verifyRule1Syntactic(cert, width, g1, g2) {
     opaqueKeyToSid.set(ck, symId);
   }
 
-  // Validate atom_expansions
   const rawExpansions = reqArray(cert.atom_expansions, "cert.atom_expansions must be an array");
   for (let idx = 0; idx < rawExpansions.length; idx++) {
     const ent = reqPlainObject(rawExpansions[idx], `atom_expansions[${idx}] must be an object`);
@@ -2991,7 +3092,6 @@ function verifyRule1Syntactic(cert, width, g1, g2) {
     }
   }
 
-  // Independently expand g1 and g2
   const usedSigsActual = new Set();
   const usedOpaqueSids = new Set();
   const g1InternMemo = new Map();
@@ -3029,22 +3129,13 @@ function verifyRule1Syntactic(cert, width, g1, g2) {
   }
 }
 
-function atomFullTtIf1StateInv(at, t, allStreamsArr) {
-  if (!at.is_stateless) return null;
-  const o0 = at.outs[0][0];
-  for (let i = 1; i < at.width; i++) {
-    if (at.outs[i][0] !== o0) return null;
-  }
-  const S = 1 << t;
-  const proj = projTable(at.streams, allStreamsArr);
-  const tt = new Uint8Array(S);
-  for (let sig = 0; sig < S; sig++) {
-    tt[sig] = atomBit(at, 0, 0, proj[sig]);
-  }
-  return tt;
-}
-
 function verifyRule1AtomSimp(cert, width, g1, g2) {
+  reqPlainObject(cert, "RULE1_ATOM_SIMP_MINTERM_POLY cert must be a plain JSON object");
+  if (cert.cert_type !== "RULE1_ATOM_SIMP_MINTERM_POLY") {
+    throw new Error(
+      `Expected cert_type 'RULE1_ATOM_SIMP_MINTERM_POLY', got '${String(cert.cert_type)}'`
+    );
+  }
   const varNames = checkCommonHeader(cert, width, g1, g2);
   const t = varNames.length;
   if (t > MAX_STREAM_VARS) {
@@ -3068,7 +3159,6 @@ function verifyRule1AtomSimp(cert, width, g1, g2) {
   const declaredSigs = verifyMintermBasis(cert.minterm_basis, varNames, S);
   const { atoms, derivs } = verifyAtomsAndDerivations(cert.atoms, cert.derivations, t, width);
 
-  // Validate symbolic_atoms
   const rawSymAtoms = reqArray(cert.symbolic_atoms, "cert.symbolic_atoms must be an array");
   const atomIdToSym = new Map();
   for (let idx = 0; idx < rawSymAtoms.length; idx++) {
@@ -3090,13 +3180,12 @@ function verifyRule1AtomSimp(cert, width, g1, g2) {
     if (at.width !== width) {
       throw new Error(`symbolic_atoms[${idx}] atom width !== ${width}`);
     }
-    if (at.is_const || atomFullTtIf1StateInv(at, t, allStreamsArr) !== null) {
+    if (at.is_const || atomFullTtIf1StateInv(at, width, t, allStreamsArr) !== null) {
       throw new Error(`symbolic_atoms[${idx}] must not be constant or 1-state layer-invariant`);
     }
     atomIdToSym.set(aid, symId);
   }
 
-  // Validate simplified_subtrees
   const rawSimp = reqArray(cert.simplified_subtrees, "cert.simplified_subtrees must be an array");
   const interner = new CanonicalAstInterner();
   const simpKeyToPoly = new Map();
@@ -3136,7 +3225,7 @@ function verifyRule1AtomSimp(cert, width, g1, g2) {
     if (at.is_const) {
       trueP = constPoly(at.const_val & mask);
     } else {
-      const tt = atomFullTtIf1StateInv(at, t, allStreamsArr);
+      const tt = atomFullTtIf1StateInv(at, width, t, allStreamsArr);
       if (tt !== null) {
         const res = ttToMintermPoly(tt, mask);
         trueP = res.poly;
@@ -3162,7 +3251,6 @@ function verifyRule1AtomSimp(cert, width, g1, g2) {
     simpKeyToPoly.set(ck, { poly: trueP, usedSigs: usedSub });
   }
 
-  // Independently expand g1 and g2
   const usedSigsActual = new Set();
   const usedSimpKeys = new Set();
   const g1InternMemo = new Map();
@@ -3307,7 +3395,7 @@ function graphToPowerPoly(g, varToIdx, width, nv, mask, zk, zkKey) {
         validateShlShiftZ(evalConstGraphZ(g, nd.rhs, width, constMemo), width);
         if (state[nd.lhs] === 0) stack.push(nd.lhs);
       } else {
-        throw new Error(`Non-polynomial operator '${op}' in Rule 2`);
+        throw new Error(`[UNSUPPORTED_OP] Non-polynomial operator '${op}' in Rule 2`);
       }
     } else {
       stack.pop();
@@ -3350,14 +3438,13 @@ function graphToPowerPoly(g, varToIdx, width, nv, mask, zk, zkKey) {
       const sv = validateShlShiftZ(evalConstGraphZ(g, nd.rhs, width, constMemo), width);
       memo.set(u, sv >= BigInt(width) ? new Map() : epScale(memo.get(nd.lhs), 1n << sv, mask));
     } else {
-      throw new Error(`Non-polynomial operator '${op}' in Rule 2`);
+      throw new Error(`[UNSUPPORTED_OP] Non-polynomial operator '${op}' in Rule 2`);
     }
   }
 
   return memo.get(g.root);
 }
 
-// Exact BigInt Stirling numbers of the second kind S(n, k) with bounded small-row cache
 const STIRLING_CACHE_LIMIT = 128;
 const STIRLING_ROWS = [[1n]];
 
@@ -3439,7 +3526,6 @@ function powerToFfExact(trueMon, nv, mask, zk, zkKey) {
     }
     if (dead) continue;
 
-    // Iterative DFS over active variables
     const curExps = zk.slice();
     const idxStack = new Int32Array(nAct);
     const accStack = new Array(nAct + 1);
@@ -3495,36 +3581,13 @@ function lexLess(a, b) {
   return false;
 }
 
-function popcount32(x) {
-  let v = x >>> 0;
-  v = v - ((v >>> 1) & 0x55555555);
-  v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
-  return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
-}
-
-function popcountBigInt(nBig) {
-  let x = nBig;
-  let cnt = 0n;
-  while (x > 0n) {
-    cnt += BigInt(popcount32(Number(x & 0xffffffffn)));
-    x >>= 32n;
-  }
-  return cnt;
-}
-
-function v2BigInt(cBig) {
-  let t = cBig;
-  let v = 0n;
-  while ((t & 0xffffffffn) === 0n) {
-    t >>= 32n;
-    v += 32n;
-  }
-  const low32 = Number(t & 0xffffffffn) | 0;
-  v += BigInt(31 - Math.clz32(low32 & -low32));
-  return v;
-}
-
 function verifyRule2FallingFactorial(cert, width, g1, g2) {
+  reqPlainObject(cert, "RULE2_FALLING_FACTORIAL cert must be a plain JSON object");
+  if (cert.cert_type !== "RULE2_FALLING_FACTORIAL") {
+    throw new Error(
+      `Expected cert_type 'RULE2_FALLING_FACTORIAL', got '${String(cert.cert_type)}'`
+    );
+  }
   const varNames = checkCommonHeader(cert, width, g1, g2);
   const nv = varNames.length;
   const mask = (1n << BigInt(width)) - 1n;
@@ -3534,12 +3597,10 @@ function verifyRule2FallingFactorial(cert, width, g1, g2) {
   const varToIdx = new Map();
   for (let i = 0; i < nv; i++) varToIdx.set(varNames[i], i);
 
-  // Step 2: Independent power-monomial expansion
   const p1 = graphToPowerPoly(g1, varToIdx, width, nv, mask, zk, zkKey);
   const p2 = graphToPowerPoly(g2, varToIdx, width, nv, mask, zk, zkKey);
   const trueMon = epAdd(p1, p2, mask, -1n);
 
-  // Step 3: Check cert.monomial_poly
   const rawMonPoly = reqArray(cert.monomial_poly, "cert.monomial_poly must be an array");
   let prevExps = null;
   for (let idx = 0; idx < rawMonPoly.length; idx++) {
@@ -3575,10 +3636,8 @@ function verifyRule2FallingFactorial(cert, width, g1, g2) {
     throw new Error("monomial_poly length does not match true power-monomial term count");
   }
 
-  // Step 4: Independent Stirling conversion to falling factorials
   const trueFf = powerToFfExact(trueMon, nv, mask, zk, zkKey);
 
-  // Step 5: Check cert.ff_terms & 2-adic valuations
   const rawFfTerms = reqArray(cert.ff_terms, "cert.ff_terms must be an array");
   const widthBig = BigInt(width);
   prevExps = null;
@@ -3651,14 +3710,1126 @@ function verifyRule2FallingFactorial(cert, width, g1, g2) {
 }
 
 // ============================================================================
-// Section 8: Unified Entry Point & Single / Streaming Batch CLI
+// Section 8: Family 4 — N1_LAYERED_SUBMODULE (version = 1, Option 乙)
+// ============================================================================
+
+function n1PolyMul(p1, p2, mask) {
+  if (p1.size === 0 || p2.size === 0) return new Map();
+  const out = new Map();
+  for (const [k1, e1] of p1.entries()) {
+    const c1 = e1.coeff;
+    const m1 = e1.mon;
+    const m1Empty = m1.length === 0;
+    for (const [k2, e2] of p2.entries()) {
+      if (m1.length + e2.mon.length > MAX_COORD_LEN) {
+        throw new Error(
+          `[N1_COORD_LEN_LIMIT] Outer polynomial monomial degree exceeds ${MAX_COORD_LEN}`
+        );
+      }
+      const prod = (c1 * e2.coeff) & mask;
+      if (prod === 0n) continue;
+      let m;
+      let key;
+      if (m1Empty) {
+        m = e2.mon;
+        key = k2;
+      } else if (e2.mon.length === 0) {
+        m = m1;
+        key = k1;
+      } else {
+        m = mergeSortedMonomials(m1, e2.mon);
+        key = m.join(",");
+      }
+      const prev = out.get(key);
+      if (prev !== undefined) {
+        const nc = (prev.coeff + prod) & mask;
+        if (nc === 0n) out.delete(key);
+        else prev.coeff = nc;
+      } else {
+        out.set(key, { mon: m, coeff: prod });
+        if (out.size > POLY_CAP) {
+          throw new Error(`[POLY_CAP] Polynomial term cap (${POLY_CAP}) exceeded in _n1_poly_mul`);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function expandN1Graph(
+  g,
+  varToIdx,
+  width,
+  t,
+  mask,
+  interner,
+  simpKeyToPoly,
+  usedSimpKeys,
+  usedSigsActual
+) {
+  const tts = pureBoolTts(g, varToIdx, width, t);
+  const constMemo = new Map();
+  const outerTopo = outerNodesTopo(g, width, constMemo);
+  const pmemo = new Map();
+  const internMemo = new Map();
+  const negOnePoly = constPoly(mask);
+
+  for (let i = 0; i < outerTopo.length; i++) {
+    const u = outerTopo[i];
+    const nd = g.nodes[u];
+    const op = nd.op;
+
+    if (op === "CONST") {
+      pmemo.set(u, constPoly(nd.val & mask));
+    } else if (op === "NEG") {
+      pmemo.set(u, polyScale(pmemo.get(nd.lhs), -1n, mask));
+    } else if (op === "NOT") {
+      pmemo.set(u, polyAdd(polyScale(pmemo.get(nd.lhs), -1n, mask), negOnePoly, mask, 1n));
+    } else if (op === "ADD") {
+      pmemo.set(u, polyAdd(pmemo.get(nd.lhs), pmemo.get(nd.rhs), mask, 1n));
+    } else if (op === "SUB") {
+      pmemo.set(u, polyAdd(pmemo.get(nd.lhs), pmemo.get(nd.rhs), mask, -1n));
+    } else if (op === "MUL") {
+      pmemo.set(u, n1PolyMul(pmemo.get(nd.lhs), pmemo.get(nd.rhs), mask));
+    } else if (op === "SHL") {
+      const sv = validateShlShiftZ(evalConstGraphZ(g, nd.rhs, width, constMemo), width);
+      pmemo.set(u, sv >= BigInt(width) ? emptyPoly() : polyScale(pmemo.get(nd.lhs), 1n << sv, mask));
+    } else if (op === "VAR" || op === "AND" || op === "OR" || op === "XOR") {
+      const ck = canonicalAstKeyGraph(g, u, interner, internMemo);
+      const hit = simpKeyToPoly.get(ck);
+      if (hit !== undefined) {
+        usedSimpKeys.add(ck);
+        for (let j = 0; j < hit.usedSigs.length; j++) usedSigsActual.add(hit.usedSigs[j]);
+        pmemo.set(u, hit.poly);
+      } else {
+        if (tts[u] === null) {
+          throw new Error("Non-pure-Boolean bitwise subtree missing from simplified_subtrees");
+        }
+        const { poly: pTt, usedSigs: usTt } = ttToMintermPoly(tts[u], mask);
+        for (let j = 0; j < usTt.length; j++) usedSigsActual.add(usTt[j]);
+        pmemo.set(u, pTt);
+      }
+    } else {
+      throw new Error(`[UNSUPPORTED_OP] Disallowed outer operator '${op}' in N1_LAYERED_SUBMODULE`);
+    }
+  }
+
+  return pmemo.get(g.root);
+}
+
+function stateMonKey(mon) {
+  const n = mon.length;
+  if (n === 0) return "";
+  if (n === 1) return `${mon[0][0]}:${mon[0][1]}`;
+  const parts = new Array(n);
+  for (let i = 0; i < n; i++) {
+    parts[i] = `${mon[i][0]}:${mon[i][1]}`;
+  }
+  return parts.join(",");
+}
+
+function insertStateFactor(mPrev, sid, nq) {
+  const n = mPrev.length;
+  if (n === 0) return [[sid, nq]];
+  const out = new Array(n + 1);
+  let ins = 0;
+  while (ins < n) {
+    const p = mPrev[ins];
+    if (p[0] < sid || (p[0] === sid && p[1] <= nq)) {
+      out[ins] = p;
+      ins++;
+    } else {
+      break;
+    }
+  }
+  out[ins] = [sid, nq];
+  for (let j = ins; j < n; j++) {
+    out[j + 1] = mPrev[j];
+  }
+  return out;
+}
+
+function inHowellEchelonSpan(target, bMap, gens, mask) {
+  if (target.size === 0) return true;
+  const work = new Map();
+  for (const [coordKey, { coeff }] of target.entries()) {
+    const col = bMap.get(coordKey);
+    if (col === undefined) return false;
+    work.set(col, coeff);
+  }
+
+  for (let gIdx = 0; gIdx < gens.length; gIdx++) {
+    if (work.size === 0) break;
+    const { pivCol, pivLowMask, pivExpBig, entries } = gens[gIdx];
+    const vPiv = work.get(pivCol);
+    if (vPiv === undefined || vPiv === 0n) continue;
+    if ((vPiv & pivLowMask) !== 0n) return false;
+    const qMult = vPiv >> pivExpBig;
+    for (let eIdx = 0; eIdx < entries.length; eIdx++) {
+      const [col, gC] = entries[eIdx];
+      const nv = ((work.get(col) ?? 0n) - qMult * gC) & mask;
+      if (nv === 0n) work.delete(col);
+      else work.set(col, nv);
+    }
+  }
+
+  return work.size === 0;
+}
+
+function verifyN1LayeredSubmodule(obf, outExpr, width, cert) {
+  // 1. Header, parsing, and var_names (CERTIFICATE_FORMAT.md §8.3 step 1)
+  reqPlainObject(cert, "N1_LAYERED_SUBMODULE cert must be a plain JSON object");
+  if (cert.cert_type !== "N1_LAYERED_SUBMODULE") {
+    throw new Error(
+      `Expected cert_type 'N1_LAYERED_SUBMODULE', got '${String(cert.cert_type)}'`
+    );
+  }
+  const ver = reqIntBig(cert.version, "N1_LAYERED_SUBMODULE cert.version must be an integer");
+  if (ver !== 1n) {
+    throw new Error(`Unsupported N1_LAYERED_SUBMODULE version: ${ver}`);
+  }
+  const w = reqIntInRange(
+    width,
+    1,
+    MAX_WIDTH,
+    `[WIDTH_LIMIT] width must be an integer in [1, ${MAX_WIDTH}]`
+  );
+  const declW = reqIntBig(cert.width, "N1_LAYERED_SUBMODULE cert.width must be an integer");
+  if (declW !== BigInt(w)) {
+    throw new Error(`cert.width (${declW}) does not match width (${w})`);
+  }
+  const mask = (1n << BigInt(w)) - 1n;
+
+  const g1 = parseStandalone(obf, w);
+  const g2 = parseStandalone(outExpr, w);
+  checkGraphPermitted11Ops(g1);
+  checkGraphPermitted11Ops(g2);
+
+  const unionSet = new Set(g1.var_set);
+  for (const v of g2.var_set) unionSet.add(v);
+  const expectedVars = asciiSortedUnique(unionSet);
+
+  const rawVars = reqArray(cert.var_names, "cert.var_names must be an array");
+  const varNames = new Array(rawVars.length);
+  for (let i = 0; i < rawVars.length; i++) {
+    varNames[i] = reqString(rawVars[i], `cert.var_names[${i}] must be a string`);
+  }
+  if (varNames.length !== expectedVars.length) {
+    throw new Error("cert.var_names does not match expression variables");
+  }
+  for (let i = 0; i < varNames.length; i++) {
+    if (varNames[i] !== expectedVars[i]) {
+      throw new Error("cert.var_names does not match expression variables");
+    }
+  }
+
+  const t = varNames.length;
+  if (t > MAX_N1_VARS) {
+    throw new Error(`[N1_VARS_LIMIT] var_names.length (${t}) exceeds ${MAX_N1_VARS}`);
+  }
+  const S = 1 << t;
+
+  const varToIdx = new Map();
+  const allStreamsArr = new Array(t);
+  for (let i = 0; i < t; i++) {
+    varToIdx.set(varNames[i], i);
+    allStreamsArr[i] = i;
+  }
+
+  // 2. minterm_basis
+  const declaredSigs = verifyMintermBasis(cert.minterm_basis, varNames, S);
+
+  // 3. atoms and derivations
+  const { atoms, derivs } = verifyAtomsAndDerivations(cert.atoms, cert.derivations, t, w);
+
+  // 4. symbolic_atoms
+  const rawSymAtoms = reqArray(cert.symbolic_atoms, "cert.symbolic_atoms must be an array");
+  const atomIdToSym = new Map();
+  const symIdToAtom = new Map();
+  for (let idx = 0; idx < rawSymAtoms.length; idx++) {
+    const ent = reqPlainObject(rawSymAtoms[idx], `symbolic_atoms[${idx}] must be an object`);
+    const symId = reqSafeInt(ent.sym_id, `symbolic_atoms[${idx}].sym_id must be an integer`);
+    if (symId !== S + idx) {
+      throw new Error(`symbolic_atoms[${idx}].sym_id must equal S + idx (${S + idx})`);
+    }
+    const aid = reqIntInRange(
+      ent.atom_id,
+      0,
+      atoms.length - 1,
+      `symbolic_atoms[${idx}].atom_id out of range`
+    );
+    if (atomIdToSym.has(aid)) {
+      throw new Error(`Duplicate atom_id ${aid} in symbolic_atoms`);
+    }
+    const at = atoms[aid];
+    if (at.width !== w || at.is_const) {
+      throw new Error(`symbolic_atoms[${idx}] atom must have width ${w} and not be constant`);
+    }
+    atomIdToSym.set(aid, symId);
+    symIdToAtom.set(symId, at);
+  }
+
+  // 5. simplified_subtrees
+  const rawSimp = reqArray(cert.simplified_subtrees, "cert.simplified_subtrees must be an array");
+  const interner = new CanonicalAstInterner();
+  const simpKeyToPoly = new Map();
+
+  for (let idx = 0; idx < rawSimp.length; idx++) {
+    const ent = reqPlainObject(
+      rawSimp[idx],
+      `simplified_subtrees[${idx}] must be an object`
+    );
+    const exprStr = reqString(ent.expr, `simplified_subtrees[${idx}].expr must be a string`);
+    const gs = parseStandalone(exprStr, w);
+    checkGraphPermitted11Ops(gs);
+    checkVarSubset(gs.var_set, varToIdx, `simplified_subtrees[${idx}]`);
+
+    const { nodeMap: nmS, topo: topoS } = parseCertDagAndMatch(
+      ent.subdag,
+      varNames,
+      gs,
+      w,
+      true
+    );
+    const { rootBitAtom } = verifyDagNodeProofs(
+      nmS,
+      topoS,
+      ent.node_proofs,
+      w,
+      atoms,
+      derivs
+    );
+    if (rootBitAtom === null) {
+      throw new Error(`simplified_subtrees[${idx}] root has no bit_atom`);
+    }
+    const declResAid = reqSafeInt(
+      ent.result_atom_id,
+      `simplified_subtrees[${idx}].result_atom_id must be an integer`
+    );
+    if (declResAid !== rootBitAtom) {
+      throw new Error(`simplified_subtrees[${idx}].result_atom_id mismatch`);
+    }
+
+    const at = atoms[rootBitAtom];
+    let trueP;
+    let usedSub = [];
+    if (at.is_const) {
+      trueP = constPoly(at.const_val & mask);
+    } else if (atomIdToSym.has(rootBitAtom)) {
+      trueP = singleSymPoly(atomIdToSym.get(rootBitAtom), 1n);
+    } else {
+      const tt = atomFullTtIf1StateInv(at, w, t, allStreamsArr);
+      if (tt === null) {
+        throw new Error(
+          `simplified_subtrees[${idx}] result atom is neither symbolic nor a 1-state layer-invariant atom of width ${w}`
+        );
+      }
+      const res = ttToMintermPoly(tt, mask);
+      trueP = res.poly;
+      usedSub = res.usedSigs;
+    }
+
+    const declP = parsePolyList(ent.poly, mask);
+    if (!polyEq(declP, trueP)) {
+      throw new Error(`simplified_subtrees[${idx}] poly mismatch`);
+    }
+
+    const ck = canonicalAstKeyGraph(gs, gs.root, interner);
+    if (simpKeyToPoly.has(ck)) {
+      throw new Error(`Duplicate canonical AST in simplified_subtrees[${idx}]`);
+    }
+    simpKeyToPoly.set(ck, { poly: trueP, usedSigs: usedSub });
+  }
+
+  // 6. Outer polynomial difference D = P_obf - P_out (mod 2^w)
+  const usedSigsActual = new Set();
+  const usedSimpKeys = new Set();
+
+  const p1 = expandN1Graph(
+    g1,
+    varToIdx,
+    w,
+    t,
+    mask,
+    interner,
+    simpKeyToPoly,
+    usedSimpKeys,
+    usedSigsActual
+  );
+  const p2 = expandN1Graph(
+    g2,
+    varToIdx,
+    w,
+    t,
+    mask,
+    interner,
+    simpKeyToPoly,
+    usedSimpKeys,
+    usedSigsActual
+  );
+
+  const diff = polyAdd(p1, p2, mask, -1n);
+  if (!setsEqual(usedSigsActual, declaredSigs)) {
+    throw new Error("used_sigs_actual does not match minterm_basis declared_sigs");
+  }
+  if (usedSimpKeys.size !== simpKeyToPoly.size) {
+    throw new Error("Unused entries present in simplified_subtrees");
+  }
+
+  const validMintermSids = new Set();
+  for (const sig of declaredSigs) {
+    validMintermSids.add(sig - 1);
+  }
+
+  // 7. Validate cert.layers (basis and reduced power-of-two echelon gens)
+  const rawLayers = reqArray(cert.layers, "cert.layers must be an array");
+  const nLayers = rawLayers.length;
+  if (nLayers > MAX_N1_LAYERS || nLayers > w) {
+    throw new Error(
+      `[N1_LAYERS_LIMIT] cert.layers.length (${nLayers}) exceeds min(${MAX_N1_LAYERS}, width=${w})`
+    );
+  }
+
+  const layerBasis = new Array(nLayers);
+  const layerBasisMaps = new Array(nLayers);
+  const layerGens = new Array(nLayers);
+
+  for (let i = 0; i < nLayers; i++) {
+    const lobj = reqPlainObject(rawLayers[i], `cert.layers[${i}] must be an object`);
+    const rawBasis = reqArray(lobj.basis, `cert.layers[${i}].basis must be an array`);
+    if (rawBasis.length > MAX_LAYER_BASIS) {
+      throw new Error(
+        `[N1_BASIS_LIMIT] cert.layers[${i}].basis.length (${rawBasis.length}) exceeds ${MAX_LAYER_BASIS}`
+      );
+    }
+
+    const nB = rawBasis.length;
+    const bList = new Array(nB);
+    const bMap = new Map();
+
+    for (let cIdx = 0; cIdx < nB; cIdx++) {
+      const rawCoord = reqArray(
+        rawBasis[cIdx],
+        `cert.layers[${i}].basis[${cIdx}] must be an array`
+      );
+      if (rawCoord.length > MAX_COORD_LEN) {
+        throw new Error(
+          `[N1_COORD_LEN_LIMIT] cert.layers[${i}].basis[${cIdx}].length exceeds ${MAX_COORD_LEN}`
+        );
+      }
+
+      const coord = new Array(rawCoord.length);
+      let prevSid = -1;
+      let prevQ = -1;
+      for (let pIdx = 0; pIdx < rawCoord.length; pIdx++) {
+        const pair = reqArray(
+          rawCoord[pIdx],
+          `cert.layers[${i}].basis[${cIdx}][${pIdx}] must be a [sid, q] pair`
+        );
+        if (pair.length !== 2) {
+          throw new Error(`cert.layers[${i}].basis[${cIdx}][${pIdx}] must have length 2`);
+        }
+        const sid = reqSafeInt(pair[0], `cert.layers[${i}].basis[${cIdx}] sid must be an integer`);
+        const q = reqSafeInt(pair[1], `cert.layers[${i}].basis[${cIdx}] q must be an integer`);
+
+        if (validMintermSids.has(sid)) {
+          if (q !== 0) {
+            throw new Error(`Minterm symbol ${sid} must have state q === 0 at layer ${i}`);
+          }
+        } else if (symIdToAtom.has(sid)) {
+          const nSt = symIdToAtom.get(sid).outs[i].length;
+          if (q < 0 || q >= nSt) {
+            throw new Error(
+              `Symbolic atom ${sid} state q=${q} out of range [0, ${nSt}) at layer ${i}`
+            );
+          }
+        } else {
+          throw new Error(`Undeclared or unused symbol ID ${sid} in layers[${i}].basis`);
+        }
+
+        if (pIdx > 0 && !(sid > prevSid || (sid === prevSid && q >= prevQ))) {
+          throw new Error(`cert.layers[${i}].basis[${cIdx}] must be sorted non-decreasingly`);
+        }
+        prevSid = sid;
+        prevQ = q;
+        coord[pIdx] = [sid, q];
+      }
+
+      const cKey = stateMonKey(coord);
+      if (bMap.has(cKey)) {
+        throw new Error(`Duplicate coordinate in cert.layers[${i}].basis`);
+      }
+      bMap.set(cKey, cIdx);
+      bList[cIdx] = coord;
+    }
+
+    const rawGens = reqArray(lobj.gens, `cert.layers[${i}].gens must be an array`);
+    if (rawGens.length > MAX_LAYER_GENS) {
+      throw new Error(
+        `[N1_GENS_LIMIT] cert.layers[${i}].gens.length (${rawGens.length}) exceeds ${MAX_LAYER_GENS}`
+      );
+    }
+
+    const gensTyped = new Array(rawGens.length);
+    let prevPivCol = -1;
+
+    for (let gIdx = 0; gIdx < rawGens.length; gIdx++) {
+      const rawG = reqArray(rawGens[gIdx], `cert.layers[${i}].gens[${gIdx}] must be an array`);
+      if (rawG.length < 1) {
+        throw new Error(`cert.layers[${i}].gens[${gIdx}] must be non-empty`);
+      }
+      const entries = new Array(rawG.length);
+      let prevCol = -1;
+      for (let eIdx = 0; eIdx < rawG.length; eIdx++) {
+        const ent = reqArray(
+          rawG[eIdx],
+          `cert.layers[${i}].gens[${gIdx}][${eIdx}] must be a [col, coeff] pair`
+        );
+        if (ent.length !== 2) {
+          throw new Error(`cert.layers[${i}].gens[${gIdx}][${eIdx}] must have length 2`);
+        }
+        const col = reqIntInRange(
+          ent[0],
+          0,
+          nB - 1,
+          `cert.layers[${i}].gens[${gIdx}][${eIdx}] col out of range`
+        );
+        if (col <= prevCol) {
+          throw new Error(
+            `cert.layers[${i}].gens[${gIdx}] column indices must be strictly increasing`
+          );
+        }
+        const coeff = reqIntBig(
+          ent[1],
+          `cert.layers[${i}].gens[${gIdx}][${eIdx}] coeff must be an integer`
+        );
+        if (coeff < 1n || coeff > mask) {
+          throw new Error(`cert.layers[${i}].gens[${gIdx}][${eIdx}] coeff must be in [1, mask]`);
+        }
+        entries[eIdx] = [col, coeff];
+        prevCol = col;
+      }
+
+      const [pivCol, pivCoeff] = entries[0];
+      if (pivCol <= prevPivCol) {
+        throw new Error(`cert.layers[${i}].gens pivot columns must be strictly increasing`);
+      }
+      if ((pivCoeff & (pivCoeff - 1n)) !== 0n) {
+        throw new Error(`cert.layers[${i}].gens[${gIdx}] pivot coeff must be a power of two`);
+      }
+      const pivExpBig = v2BigInt(pivCoeff);
+      const pivExp = Number(pivExpBig);
+      const pivLowMask = (1n << pivExpBig) - 1n;
+      prevPivCol = pivCol;
+      gensTyped[gIdx] = { pivCol, pivExp, pivExpBig, pivLowMask, entries };
+    }
+
+    layerBasis[i] = bList;
+    layerBasisMaps[i] = bMap;
+    layerGens[i] = gensTyped;
+  }
+
+  // 9. Check (a) — Initial vector containment
+  const vInit = new Map();
+  for (const { mon, coeff } of diff.values()) {
+    const stateMon = new Array(mon.length);
+    for (let j = 0; j < mon.length; j++) {
+      stateMon[j] = [mon[j], 0];
+    }
+    vInit.set(stateMonKey(stateMon), { mon: stateMon, coeff });
+  }
+
+  if (nLayers === 0) {
+    if (vInit.size !== 0) {
+      throw new Error("layers is empty but initial polynomial difference is nonzero");
+    }
+    return;
+  }
+
+  if (!inHowellEchelonSpan(vInit, layerBasisMaps[0], layerGens[0], mask)) {
+    throw new Error("Initial vector v_init is not in layer 0 Howell-echelon submodule span");
+  }
+
+  // 10. Check (b) — One-step unpruned transition invariance and termination
+  const projBySid = new Map();
+  for (const [sid, at] of symIdToAtom.entries()) {
+    projBySid.set(sid, projTable(at.streams, allStreamsArr));
+  }
+
+  for (let i = 0; i < nLayers; i++) {
+    const isLastBit = i === w - 1;
+    const hasNextLayer = i + 1 < nLayers;
+    const gensI = layerGens[i];
+    const basisI = layerBasis[i];
+
+    for (let gIdx = 0; gIdx < gensI.length; gIdx++) {
+      const { entries } = gensI[gIdx];
+
+      for (let sig = 0; sig < S; sig++) {
+        const acc = new Map();
+
+        for (let eIdx = 0; eIdx < entries.length; eIdx++) {
+          const [col, coeff] = entries[eIdx];
+          const mon = basisI[col];
+          let tp = new Map([["", { mon: EMPTY_MON, coeff }]]);
+
+          for (let fIdx = 0; fIdx < mon.length; fIdx++) {
+            const [sid, q] = mon[fIdx];
+            let outB;
+            let nq;
+            if (sid < S - 1) {
+              outB = sig === sid + 1 ? 1 : 0;
+              nq = 0;
+            } else {
+              const at = symIdToAtom.get(sid);
+              const subS = projBySid.get(sid)[sig];
+              outB = atomBit(at, i, q, subS);
+              nq = isLastBit ? 0 : at.nexts[i][q][subS];
+            }
+
+            const nxtTp = new Map();
+            for (const [kPrev, { mon: mPrev, coeff: cPrev }] of tp.entries()) {
+              if (outB === 1) {
+                const prev1 = nxtTp.get(kPrev);
+                if (prev1 === undefined) {
+                  nxtTp.set(kPrev, { mon: mPrev, coeff: cPrev });
+                } else {
+                  const nc = (prev1.coeff + cPrev) & mask;
+                  if (nc === 0n) nxtTp.delete(kPrev);
+                  else prev1.coeff = nc;
+                }
+              }
+
+              if (!isLastBit) {
+                const c2 = (cPrev << 1n) & mask;
+                if (c2 !== 0n) {
+                  const m2 = insertStateFactor(mPrev, sid, nq);
+                  const k2 = stateMonKey(m2);
+                  const prev2 = nxtTp.get(k2);
+                  if (prev2 === undefined) {
+                    nxtTp.set(k2, { mon: m2, coeff: c2 });
+                  } else {
+                    const nc = (prev2.coeff + c2) & mask;
+                    if (nc === 0n) nxtTp.delete(k2);
+                    else prev2.coeff = nc;
+                  }
+                }
+              }
+
+              if (nxtTp.size > MAX_TRANS_TERMS) {
+                throw new Error(
+                  `[N1_TRANS_TERMS_LIMIT] Factor transition product exceeds ${MAX_TRANS_TERMS} terms`
+                );
+              }
+            }
+
+            tp = nxtTp;
+            if (tp.size === 0) break;
+          }
+
+          for (const [kOut, eOut] of tp.entries()) {
+            const prev = acc.get(kOut);
+            if (prev === undefined) {
+              acc.set(kOut, { mon: eOut.mon, coeff: eOut.coeff });
+            } else {
+              const nc = (prev.coeff + eOut.coeff) & mask;
+              if (nc === 0n) acc.delete(kOut);
+              else prev.coeff = nc;
+            }
+          }
+
+          if (acc.size > MAX_TRANS_TERMS) {
+            throw new Error(
+              `[N1_TRANS_TERMS_LIMIT] Generator transition accumulator exceeds ${MAX_TRANS_TERMS} terms`
+            );
+          }
+        }
+
+        if (hasNextLayer) {
+          if (!inHowellEchelonSpan(acc, layerBasisMaps[i + 1], layerGens[i + 1], mask)) {
+            throw new Error(
+              `Transition invariance failed at layer ${i}, generator ${gIdx}, sig ${sig}`
+            );
+          }
+        } else {
+          if (acc.size !== 0) {
+            throw new Error(
+              `Terminal transition nonzero at layer ${i}, generator ${gIdx}, sig ${sig}`
+            );
+          }
+        }
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Section 9: Family 5 — EQUATIONAL_PROOF_TREE (version = 1)
+// ============================================================================
+
+class TreeDag {
+  constructor(width) {
+    this.width = width;
+    this.nodes = [];
+    this.internMap = new Map();
+  }
+
+  _alloc(key, nodeObj) {
+    const hit = this.internMap.get(key);
+    if (hit !== undefined) return hit;
+    if (this.nodes.length >= MAX_TREE_INTERNED_NODES) {
+      throw new Error(
+        `[TREE_INTERNED_NODES_LIMIT] Interned TreeDag nodes exceed ${MAX_TREE_INTERNED_NODES}`
+      );
+    }
+    const cid = this.nodes.length;
+    this.nodes.push(nodeObj);
+    this.internMap.set(key, cid);
+    return cid;
+  }
+
+  internVar(name) {
+    reqIdent(name, "Invalid VAR identifier in TreeDag");
+    return this._alloc(`V:${name}`, {
+      op: "VAR",
+      name,
+      val: 0n,
+      lhs: -1,
+      rhs: -1,
+      constZ: null,
+    });
+  }
+
+  internConst(val) {
+    const vBig = checkConstBig(reqIntBig(val, "CONST val must be an integer"));
+    return this._alloc(`C:${vBig.toString()}`, {
+      op: "CONST",
+      name: null,
+      val: vBig,
+      lhs: -1,
+      rhs: -1,
+      constZ: vBig,
+    });
+  }
+
+  internUnary(op, childCid) {
+    const ch = this.nodes[childCid];
+    // Sole canonicalization rule: NEG(CONST(v)) -> CONST(-v) only when child is literally CONST
+    if (op === "NEG" && ch.op === "CONST") {
+      return this.internConst(-ch.val);
+    }
+    const constZ =
+      ch.constZ === null
+        ? null
+        : checkConstBig(op === "NEG" ? -ch.constZ : ~ch.constZ);
+    return this._alloc(`U:${op}:${childCid}`, {
+      op,
+      name: null,
+      val: 0n,
+      lhs: childCid,
+      rhs: -1,
+      constZ,
+    });
+  }
+
+  internBinary(op, lhsCid, rhsCid) {
+    const a = this.nodes[lhsCid].constZ;
+    const b = this.nodes[rhsCid].constZ;
+    let constZ;
+    if (op === "SHL") {
+      constZ = evalShlConstBig(a, b, this.width);
+    } else {
+      constZ = a === null || b === null ? null : evalConstOpZ(op, a, b);
+    }
+    return this._alloc(`B:${op}:${lhsCid},${rhsCid}`, {
+      op,
+      name: null,
+      val: 0n,
+      lhs: lhsCid,
+      rhs: rhsCid,
+      constZ,
+    });
+  }
+
+  internParsedGraph(g) {
+    const topo = reachablePostOrderGraph(g, g.root);
+    const memo = new Int32Array(g.nodes.length).fill(-1);
+    for (let i = 0; i < topo.length; i++) {
+      const u = topo[i];
+      const nd = g.nodes[u];
+      const op = nd.op;
+      if (op === "VAR") {
+        memo[u] = this.internVar(nd.name);
+      } else if (op === "CONST") {
+        memo[u] = this.internConst(nd.val);
+      } else if (PERMITTED_UNARY_OPS.has(op)) {
+        memo[u] = this.internUnary(op, memo[nd.lhs]);
+      } else if (PERMITTED_BINARY_OPS.has(op)) {
+        memo[u] = this.internBinary(op, memo[nd.lhs], memo[nd.rhs]);
+      } else {
+        throw new Error(`[UNSUPPORTED_OP] Disallowed operator '${op}' in parsed expression`);
+      }
+    }
+    return memo[g.root];
+  }
+
+  applySubstMulti(roots, sigma, totalNewBefore) {
+    if (sigma.size === 0) {
+      return { mappedRoots: roots.slice(), totalNewAfter: totalNewBefore };
+    }
+    const beforeCount = this.nodes.length;
+    const memo = new Map();
+    const stackCid = [];
+    const stackDone = [];
+
+    for (let rIdx = 0; rIdx < roots.length; rIdx++) {
+      const r = roots[rIdx];
+      if (memo.has(r)) continue;
+      stackCid.push(r);
+      stackDone.push(0);
+
+      while (stackCid.length > 0) {
+        const cur = stackCid.pop();
+        const done = stackDone.pop();
+        if (memo.has(cur)) {
+          const stepAddedSkip = this.nodes.length - beforeCount;
+          if (stepAddedSkip > MAX_STEP_NEW_NODES) {
+            throw new Error(
+              `[STEP_NEW_NODES_LIMIT] Step allocated > ${MAX_STEP_NEW_NODES} new TreeDag nodes`
+            );
+          }
+          if (totalNewBefore + stepAddedSkip > MAX_TOTAL_NEW_NODES) {
+            throw new Error(
+              `[TOTAL_NEW_NODES_LIMIT] Proof allocated > ${MAX_TOTAL_NEW_NODES} total new TreeDag nodes`
+            );
+          }
+          continue;
+        }
+
+        const nd = this.nodes[cur];
+        const op = nd.op;
+        if (op === "VAR") {
+          memo.set(cur, sigma.has(nd.name) ? sigma.get(nd.name) : cur);
+        } else if (op === "CONST") {
+          memo.set(cur, cur);
+        } else if (nd.rhs === -1) {
+          const ch = nd.lhs;
+          if (done === 0) {
+            stackCid.push(cur, ch);
+            stackDone.push(1, 0);
+          } else {
+            const nch = memo.get(ch);
+            memo.set(cur, nch === ch ? cur : this.internUnary(op, nch));
+          }
+        } else {
+          const lc = nd.lhs;
+          const rc = nd.rhs;
+          if (done === 0) {
+            stackCid.push(cur, rc, lc);
+            stackDone.push(1, 0, 0);
+          } else {
+            const nlc = memo.get(lc);
+            const nrc = memo.get(rc);
+            memo.set(cur, nlc === lc && nrc === rc ? cur : this.internBinary(op, nlc, nrc));
+          }
+        }
+
+        const stepAdded = this.nodes.length - beforeCount;
+        if (stepAdded > MAX_STEP_NEW_NODES) {
+          throw new Error(
+            `[STEP_NEW_NODES_LIMIT] Step allocated > ${MAX_STEP_NEW_NODES} new TreeDag nodes`
+          );
+        }
+        if (totalNewBefore + stepAdded > MAX_TOTAL_NEW_NODES) {
+          throw new Error(
+            `[TOTAL_NEW_NODES_LIMIT] Proof allocated > ${MAX_TOTAL_NEW_NODES} total new TreeDag nodes`
+          );
+        }
+      }
+    }
+
+    const mappedRoots = new Array(roots.length);
+    for (let i = 0; i < roots.length; i++) {
+      mappedRoots[i] = memo.get(roots[i]);
+    }
+    return {
+      mappedRoots,
+      totalNewAfter: totalNewBefore + (this.nodes.length - beforeCount),
+    };
+  }
+}
+
+function verifyEquationalProofTree(obf, outExpr, width, cert) {
+  // 1. Header checks (CERTIFICATE_FORMAT.md §9.3 step 1)
+  reqPlainObject(cert, "EQUATIONAL_PROOF_TREE cert must be a plain JSON object");
+  if (cert.cert_type !== "EQUATIONAL_PROOF_TREE") {
+    throw new Error(
+      `Expected cert_type 'EQUATIONAL_PROOF_TREE', got '${String(cert.cert_type)}'`
+    );
+  }
+  const ver = reqIntBig(cert.version, "EQUATIONAL_PROOF_TREE cert.version must be an integer");
+  if (ver !== 1n) {
+    throw new Error(`Unsupported EQUATIONAL_PROOF_TREE version: ${ver}`);
+  }
+  const w = reqIntInRange(
+    width,
+    1,
+    MAX_WIDTH,
+    `[WIDTH_LIMIT] width must be an integer in [1, ${MAX_WIDTH}]`
+  );
+  const declW = reqIntBig(cert.width, "EQUATIONAL_PROOF_TREE cert.width must be an integer");
+  if (declW !== BigInt(w)) {
+    throw new Error(`cert.width (${declW}) does not match width (${w})`);
+  }
+
+  // 2. Parse and intern root expressions
+  const gObf = parseStandalone(obf, w);
+  const gOut = parseStandalone(outExpr, w);
+  const tdag = new TreeDag(w);
+  const obfCid = tdag.internParsedGraph(gObf);
+  const outCid = tdag.internParsedGraph(gOut);
+
+  // 3. Validate and intern cert.nodes
+  const rawNodes = reqArray(cert.nodes, "cert.nodes must be an array");
+  const nRaw = rawNodes.length;
+  if (nRaw > MAX_TREE_RAW_NODES) {
+    throw new Error(
+      `[TREE_RAW_NODES_LIMIT] cert.nodes.length (${nRaw}) exceeds ${MAX_TREE_RAW_NODES}`
+    );
+  }
+  const canonId = new Int32Array(nRaw);
+
+  for (let idx = 0; idx < nRaw; idx++) {
+    const nd = reqPlainObject(rawNodes[idx], `cert.nodes[${idx}] must be an object`);
+    const op = nd.op;
+    if (typeof op !== "string") {
+      throw new Error(`[UNSUPPORTED_OP] cert.nodes[${idx}].op must be a permitted operator string`);
+    }
+    if (op === "VAR") {
+      canonId[idx] = tdag.internVar(nd.name);
+    } else if (op === "CONST") {
+      canonId[idx] = tdag.internConst(nd.val);
+    } else if (PERMITTED_UNARY_OPS.has(op)) {
+      const lhs = reqIntInRange(
+        nd.lhs,
+        0,
+        idx - 1,
+        `cert.nodes[${idx}].lhs must be an integer in [0, ${idx})`
+      );
+      canonId[idx] = tdag.internUnary(op, canonId[lhs]);
+    } else if (PERMITTED_BINARY_OPS.has(op)) {
+      const lhs = reqIntInRange(
+        nd.lhs,
+        0,
+        idx - 1,
+        `cert.nodes[${idx}].lhs must be an integer in [0, ${idx})`
+      );
+      const rhs = reqIntInRange(
+        nd.rhs,
+        0,
+        idx - 1,
+        `cert.nodes[${idx}].rhs must be an integer in [0, ${idx})`
+      );
+      canonId[idx] = tdag.internBinary(op, canonId[lhs], canonId[rhs]);
+    } else {
+      throw new Error(`[UNSUPPORTED_OP] Disallowed operator '${op}' in cert.nodes[${idx}]`);
+    }
+  }
+
+  // 5. Validate cert.steps
+  const rawSteps = reqArray(cert.steps, "cert.steps must be an array");
+  const nSteps = rawSteps.length;
+  if (nSteps > MAX_PROOF_STEPS) {
+    throw new Error(`[PROOF_STEPS_LIMIT] cert.steps.length (${nSteps}) exceeds ${MAX_PROOF_STEPS}`);
+  }
+
+  const stepConclusions = new Array(nSteps);
+  let totalNewNodes = 0;
+
+  for (let sIdx = 0; sIdx < nSteps; sIdx++) {
+    const st = reqPlainObject(rawSteps[sIdx], `cert.steps[${sIdx}] must be an object`);
+    const lhsIdx = reqIntInRange(
+      st.lhs,
+      0,
+      nRaw - 1,
+      `cert.steps[${sIdx}].lhs out of range [0, ${nRaw})`
+    );
+    const rhsIdx = reqIntInRange(
+      st.rhs,
+      0,
+      nRaw - 1,
+      `cert.steps[${sIdx}].rhs out of range [0, ${nRaw})`
+    );
+    const expL = canonId[lhsIdx];
+    const expR = canonId[rhsIdx];
+    const rule = reqString(st.rule, `cert.steps[${sIdx}].rule must be a string`);
+
+    if (rule === "REFL") {
+      if (expL !== expR) {
+        throw new Error(`REFL step ${sIdx} conclusion mismatch (${expL} !== ${expR})`);
+      }
+    } else if (rule === "SYMM") {
+      const prem = reqIntInRange(
+        st.prem,
+        0,
+        sIdx - 1,
+        `SYMM step ${sIdx} prem must be in [0, ${sIdx})`
+      );
+      const [pl, pr] = stepConclusions[prem];
+      if (expL !== pr || expR !== pl) {
+        throw new Error(`SYMM step ${sIdx} conclusion does not match reversed premise ${prem}`);
+      }
+    } else if (rule === "TRANS") {
+      const prem1 = reqIntInRange(
+        st.prem1,
+        0,
+        sIdx - 1,
+        `TRANS step ${sIdx} prem1 must be in [0, ${sIdx})`
+      );
+      const prem2 = reqIntInRange(
+        st.prem2,
+        0,
+        sIdx - 1,
+        `TRANS step ${sIdx} prem2 must be in [0, ${sIdx})`
+      );
+      const [a, b1] = stepConclusions[prem1];
+      const [b2, c] = stepConclusions[prem2];
+      if (b1 !== b2 || expL !== a || expR !== c) {
+        throw new Error(`TRANS step ${sIdx} chain mismatch`);
+      }
+    } else if (rule === "SUBST") {
+      const prem = reqIntInRange(
+        st.prem,
+        0,
+        sIdx - 1,
+        `SUBST step ${sIdx} prem must be in [0, ${sIdx})`
+      );
+      const rawSubst = reqArray(st.subst, `SUBST step ${sIdx} subst must be an array`);
+      const sigma = new Map();
+      for (let j = 0; j < rawSubst.length; j++) {
+        const pair = reqArray(rawSubst[j], `SUBST step ${sIdx} subst[${j}] must be a pair`);
+        if (pair.length !== 2) {
+          throw new Error(`SUBST step ${sIdx} subst[${j}] must have length 2`);
+        }
+        const vName = reqIdent(pair[0], `SUBST step ${sIdx} invalid variable name`);
+        if (sigma.has(vName)) {
+          throw new Error(`SUBST step ${sIdx} duplicate variable '${vName}' in subst`);
+        }
+        const targetRaw = reqIntInRange(
+          pair[1],
+          0,
+          nRaw - 1,
+          `SUBST step ${sIdx} subst[${j}] target node out of range`
+        );
+        sigma.set(vName, canonId[targetRaw]);
+      }
+      const [pl, pr] = stepConclusions[prem];
+      const {
+        mappedRoots: [resL, resR],
+        totalNewAfter,
+      } = tdag.applySubstMulti([pl, pr], sigma, totalNewNodes);
+      totalNewNodes = totalNewAfter;
+      if (expL !== resL || expR !== resR) {
+        throw new Error(`SUBST step ${sIdx} substituted conclusion mismatch`);
+      }
+    } else if (rule === "CONG") {
+      const prem = reqIntInRange(
+        st.prem,
+        0,
+        sIdx - 1,
+        `CONG step ${sIdx} prem must be in [0, ${sIdx})`
+      );
+      const ctxRaw = reqIntInRange(
+        st.context,
+        0,
+        nRaw - 1,
+        `CONG step ${sIdx} context out of range`
+      );
+      const hole = reqIdent(st.hole, `CONG step ${sIdx} invalid hole identifier`);
+      const ctxCid = canonId[ctxRaw];
+      const [pl, pr] = stepConclusions[prem];
+
+      const subL = tdag.applySubstMulti([ctxCid], new Map([[hole, pl]]), totalNewNodes);
+      totalNewNodes = subL.totalNewAfter;
+      const subR = tdag.applySubstMulti([ctxCid], new Map([[hole, pr]]), totalNewNodes);
+      totalNewNodes = subR.totalNewAfter;
+
+      if (expL !== subL.mappedRoots[0] || expR !== subR.mappedRoots[0]) {
+        throw new Error(`CONG step ${sIdx} congruence conclusion mismatch`);
+      }
+    } else if (rule === "LEAF") {
+      const lhsExpr = reqString(st.lhs_expr, `LEAF step ${sIdx} lhs_expr must be a string`);
+      const rhsExpr = reqString(st.rhs_expr, `LEAF step ${sIdx} rhs_expr must be a string`);
+      if (lhsExpr.length > MAX_LEAF_EXPR_CHARS || rhsExpr.length > MAX_LEAF_EXPR_CHARS) {
+        throw new Error(
+          `[LEAF_EXPR_LEN_LIMIT] LEAF step ${sIdx} expression length exceeds ${MAX_LEAF_EXPR_CHARS}`
+        );
+      }
+      const gl = parseStandalone(lhsExpr, w);
+      const gr = parseStandalone(rhsExpr, w);
+      const cidL = tdag.internParsedGraph(gl);
+      const cidR = tdag.internParsedGraph(gr);
+      if (cidL !== expL || cidR !== expR) {
+        throw new Error(`LEAF step ${sIdx} parsed expressions do not match step lhs/rhs nodes`);
+      }
+      const leafCert = reqPlainObject(
+        st.leaf_cert,
+        `LEAF step ${sIdx} leaf_cert must be a JSON object`
+      );
+      const lct = reqString(
+        leafCert.cert_type,
+        `LEAF step ${sIdx} leaf_cert.cert_type must be a string`
+      );
+      let vr;
+      if (DELEGATED_CERT_TYPES.has(lct)) {
+        vr = verifyCertificate(lhsExpr, rhsExpr, w, leafCert);
+      } else if (lct === "N1_LAYERED_SUBMODULE") {
+        try {
+          verifyN1LayeredSubmodule(lhsExpr, rhsExpr, w, leafCert);
+          vr = { ok: true, error: null };
+        } catch (err) {
+          vr = { ok: false, error: err instanceof Error ? err.message : String(err) };
+        }
+      } else {
+        throw new Error(`LEAF step ${sIdx} unsupported or forbidden nested cert_type '${lct}'`);
+      }
+      if (!vr.ok) {
+        throw new Error(`LEAF step ${sIdx} certificate failed: ${vr.error}`);
+      }
+    } else {
+      throw new Error(`Unknown proof step rule '${rule}' at step ${sIdx}`);
+    }
+
+    stepConclusions[sIdx] = [expL, expR];
+  }
+
+  // 6. Validate cert.root_step
+  const rootStep = reqIntInRange(
+    cert.root_step,
+    0,
+    nSteps - 1,
+    `cert.root_step must be an integer in [0, ${nSteps})`
+  );
+  const [finalL, finalR] = stepConclusions[rootStep];
+  if (finalL !== obfCid || finalR !== outCid) {
+    throw new Error("root_step conclusion does not match (obf, out)");
+  }
+}
+
+// ============================================================================
+// Section 10: Public Library Entry Points & Standalone Verifier CLI
 // ============================================================================
 
 export function verifyCertificate(obf, out, width, cert) {
   try {
     if (typeof obf !== "string") throw new Error("obf must be a string");
     if (typeof out !== "string") throw new Error("out must be a string");
-    const w = reqIntInRange(width, 1, MAX_WIDTH, `[WIDTH_LIMIT] width must be an integer in [1, ${MAX_WIDTH}]`);
+    const w = reqIntInRange(
+      width,
+      1,
+      MAX_WIDTH,
+      `[WIDTH_LIMIT] width must be an integer in [1, ${MAX_WIDTH}]`
+    );
     reqPlainObject(cert, "cert must be a JSON object");
 
     const certType = reqString(cert.cert_type, "cert.cert_type must be a string");
@@ -3688,6 +4859,68 @@ export function verifyCertificate(obf, out, width, cert) {
   }
 }
 
+function verifyCertObject(obf, outExpr, width, cert) {
+  try {
+    if (typeof obf !== "string") throw new Error("obf must be a string");
+    if (typeof outExpr !== "string") throw new Error("out must be a string");
+    const w = reqIntInRange(
+      width,
+      1,
+      MAX_WIDTH,
+      `[WIDTH_LIMIT] width must be an integer in [1, ${MAX_WIDTH}]`
+    );
+    reqPlainObject(cert, "cert must be a plain JSON object");
+
+    const certType = reqString(cert.cert_type, "cert.cert_type must be a string");
+
+    if (certType === "EQUATIONAL_PROOF_TREE") {
+      verifyEquationalProofTree(obf, outExpr, w, cert);
+      return { ok: true, error: null };
+    }
+    if (certType === "N1_LAYERED_SUBMODULE") {
+      verifyN1LayeredSubmodule(obf, outExpr, w, cert);
+      return { ok: true, error: null };
+    }
+    if (DELEGATED_CERT_TYPES.has(certType)) {
+      return verifyCertificate(obf, outExpr, w, cert);
+    }
+
+    return { ok: false, error: `Unknown cert_type: '${certType}'` };
+  } catch (err) {
+    const msg = err instanceof Error && err.message ? err.message : String(err);
+    return { ok: false, error: msg.length > 0 ? msg : "Verification failed" };
+  }
+}
+
+export function verifyCertOrTree(obf, outExpr, width, certOrPath) {
+  try {
+    if (typeof obf !== "string") throw new Error("obf must be a string");
+    if (typeof outExpr !== "string") throw new Error("out must be a string");
+    const w = reqIntInRange(
+      width,
+      1,
+      MAX_WIDTH,
+      `[WIDTH_LIMIT] width must be an integer in [1, ${MAX_WIDTH}]`
+    );
+
+    let certObj;
+    if (typeof certOrPath === "string") {
+      const rawBuf = fs.readFileSync(certOrPath);
+      const jsonBuf = certOrPath.endsWith(".gz") ? zlib.gunzipSync(rawBuf) : rawBuf;
+      certObj = parseJsonLossless(decodeUtf8StrictNoBom(jsonBuf));
+    } else if (isPlainObject(certOrPath)) {
+      certObj = certOrPath;
+    } else {
+      throw new Error("certOrPath must be a file path string or plain JSON object");
+    }
+
+    return verifyCertObject(obf, outExpr, w, certObj);
+  } catch (err) {
+    const msg = err instanceof Error && err.message ? err.message : String(err);
+    return { ok: false, error: msg.length > 0 ? msg : "Verification failed" };
+  }
+}
+
 function formatSingleResult(res) {
   const errJson = res.error === null ? "null" : JSON.stringify(String(res.error));
   return `{"ok":${res.ok ? "true" : "false"},"error":${errJson}}\n`;
@@ -3697,7 +4930,11 @@ function formatBatchResult(id, ok, error) {
   let idJson;
   if (typeof id === "bigint") {
     idJson = id.toString();
-  } else if (typeof id === "string" || (typeof id === "number" && Number.isFinite(id)) || id === null) {
+  } else if (
+    typeof id === "string" ||
+    (typeof id === "number" && Number.isFinite(id)) ||
+    id === null
+  ) {
     idJson = JSON.stringify(id);
   } else {
     idJson = "null";
@@ -3711,7 +4948,7 @@ function parseCliArgs(argv) {
   let obf = null;
   let out = null;
   let certPath = null;
-  let width = 64;
+  let width = null;
   let hasWidth = false;
 
   for (let i = 0; i < argv.length; ) {
@@ -3753,7 +4990,8 @@ function parseCliArgs(argv) {
       certPath = val;
     } else if (flag === "--width") {
       if (hasWidth || !/^[+-]?[0-9]+$/.test(val)) return null;
-      const digits = val.charCodeAt(0) === 43 || val.charCodeAt(0) === 45 ? val.length - 1 : val.length;
+      const digits =
+        val.charCodeAt(0) === 43 || val.charCodeAt(0) === 45 ? val.length - 1 : val.length;
       if (digits > MAX_INT_DIGITS) return null;
       const wBig = BigInt(val);
       width = wBig >= 1n && wBig <= BigInt(MAX_WIDTH) ? Number(wBig) : wBig;
@@ -3768,7 +5006,7 @@ function parseCliArgs(argv) {
     return { mode: "batch", batchJsonl };
   }
 
-  if (obf !== null && out !== null && certPath !== null) {
+  if (obf !== null && out !== null && certPath !== null && hasWidth) {
     return { mode: "single", obf, out, width, certPath };
   }
 
@@ -3807,17 +5045,25 @@ function processBatchLineBytes(lineBuf) {
       }
       id = rid;
     }
-    const obf = reqString(row.obf, "Batch record missing string 'obf'");
-    const out = reqString(row.out, "Batch record missing string 'out'");
-    if (Object.hasOwn(row, "width") && !isInt(row.width)) {
-      throw new Error("Batch record 'width' must be an integer");
+    if (!Object.hasOwn(row, "obf") || typeof row.obf !== "string") {
+      throw new Error("Batch record missing string 'obf'");
     }
-    const width = !Object.hasOwn(row, "width") ? 64 : row.width;
+    if (!Object.hasOwn(row, "out") || typeof row.out !== "string") {
+      throw new Error("Batch record missing string 'out'");
+    }
+    if (!Object.hasOwn(row, "width") || !isInt(row.width)) {
+      throw new Error("Batch record missing strict integer 'width'");
+    }
+    const obf = row.obf;
+    const out = row.out;
+    const width = row.width;
 
     const hasCert = Object.hasOwn(row, "cert");
     const hasCertJson = Object.hasOwn(row, "cert_json");
     if (hasCert && hasCertJson) {
-      throw new Error("[BATCH_AMBIGUOUS_CERT] Batch record cannot contain both 'cert' and 'cert_json'");
+      throw new Error(
+        "[BATCH_AMBIGUOUS_CERT] Batch record cannot contain both 'cert' and 'cert_json'"
+      );
     }
     let cert;
     if (hasCert) {
@@ -3829,11 +5075,20 @@ function processBatchLineBytes(lineBuf) {
       throw new Error("Batch record must provide 'cert' or 'cert_json'");
     }
 
-    res = verifyCertificate(obf, out, width, cert);
+    res = verifyCertObject(obf, out, width, cert);
   } catch (err) {
     res = { ok: false, error: err instanceof Error ? err.message : String(err) };
   }
   return formatBatchResult(id, res.ok, res.error);
+}
+
+async function emitBatchLine(lineBuf) {
+  const outLine = processBatchLineBytes(lineBuf);
+  if (outLine !== null) {
+    if (!process.stdout.write(outLine)) {
+      await once(process.stdout, "drain");
+    }
+  }
 }
 
 async function runBatchMode(batchPath) {
@@ -3851,45 +5106,59 @@ async function runBatchMode(batchPath) {
     }
   }
 
-  let carry = Buffer.alloc(0);
+  let carryChunks = [];
+  let carryLen = 0;
+
   for await (const chunk of inputStream) {
     const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-    let data = carry.length === 0 ? buf : Buffer.concat([carry, buf]);
-    let start = 0;
-    let nlIdx = data.indexOf(0x0a, start);
-    while (nlIdx !== -1) {
-      const outLine = processBatchLineBytes(data.subarray(start, nlIdx));
-      if (outLine !== null) {
-        if (!process.stdout.write(outLine)) {
-          await once(process.stdout, "drain");
-        }
-      }
-      start = nlIdx + 1;
-      nlIdx = data.indexOf(0x0a, start);
+    if (buf.length === 0) continue;
+
+    let nlIdx = buf.indexOf(0x0a, 0);
+    if (nlIdx === -1) {
+      carryChunks.push(buf);
+      carryLen += buf.length;
+      continue;
     }
-    carry = start === 0 ? data : Buffer.from(data.subarray(start));
+
+    // Complete first line in this chunk (joining any accumulated carryChunks in O(N))
+    let firstLine;
+    if (carryLen === 0) {
+      firstLine = buf.subarray(0, nlIdx);
+    } else {
+      if (nlIdx > 0) {
+        carryChunks.push(buf.subarray(0, nlIdx));
+        carryLen += nlIdx;
+      }
+      firstLine = carryChunks.length === 1 ? carryChunks[0] : Buffer.concat(carryChunks, carryLen);
+      carryChunks = [];
+      carryLen = 0;
+    }
+    await emitBatchLine(firstLine);
+
+    let start = nlIdx + 1;
+    nlIdx = buf.indexOf(0x0a, start);
+    while (nlIdx !== -1) {
+      await emitBatchLine(buf.subarray(start, nlIdx));
+      start = nlIdx + 1;
+      nlIdx = buf.indexOf(0x0a, start);
+    }
+
+    if (start < buf.length) {
+      const rem = Buffer.from(buf.subarray(start));
+      carryChunks.push(rem);
+      carryLen = rem.length;
+    }
   }
 
-  if (carry.length > 0) {
-    const outLine = processBatchLineBytes(carry);
-    if (outLine !== null) {
-      if (!process.stdout.write(outLine)) {
-        await once(process.stdout, "drain");
-      }
-    }
+  if (carryLen > 0) {
+    const lastLine =
+      carryChunks.length === 1 ? carryChunks[0] : Buffer.concat(carryChunks, carryLen);
+    await emitBatchLine(lastLine);
   }
 }
 
 function runSingleMode(opts) {
-  let res;
-  try {
-    const rawBuf = fs.readFileSync(opts.certPath);
-    const jsonBuf = opts.certPath.endsWith(".gz") ? zlib.gunzipSync(rawBuf) : rawBuf;
-    const cert = parseJsonLossless(decodeUtf8StrictNoBom(jsonBuf));
-    res = verifyCertificate(opts.obf, opts.out, opts.width, cert);
-  } catch (err) {
-    res = { ok: false, error: err instanceof Error ? err.message : String(err) };
-  }
+  const res = verifyCertOrTree(opts.obf, opts.out, opts.width, opts.certPath);
   process.stdout.write(formatSingleResult(res));
   process.exitCode = res.ok ? 0 : 1;
 }
@@ -3899,8 +5168,8 @@ async function main() {
   if (parsed === null) {
     process.stderr.write(
       "Usage:\n" +
-        '  node verify_cert_standalone.mjs --obf "<expr1>" --out "<expr2>" [--width <int, default 64>] --cert <path>\n' +
-        "  node verify_cert_standalone.mjs --batch-jsonl <path_or_dash>\n"
+        '  node tools/verify_cert_standalone.mjs --obf "<expr1>" --out "<expr2>" --width <int> --cert <path>\n' +
+        "  node tools/verify_cert_standalone.mjs --batch-jsonl <path_or_dash>\n"
     );
     process.exitCode = 2;
     return;
@@ -3915,7 +5184,13 @@ async function main() {
     await runBatchMode(parsed.batchJsonl);
     process.exitCode = 0;
   } catch (err) {
-    process.stdout.write(formatBatchResult(null, false, `Batch stream error: ${err instanceof Error ? err.message : String(err)}`));
+    process.stdout.write(
+      formatBatchResult(
+        null,
+        false,
+        `Batch stream error: ${err instanceof Error ? err.message : String(err)}`
+      )
+    );
     process.exitCode = 1;
   }
 }

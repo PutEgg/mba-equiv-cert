@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage S2 frozen test evaluation script (BRIEF Sec. 5-6, DIRECTIVE_01 Rev. A-E, DIRECTIVE_02 Sec. 3-6).
+r"""Stage S2 frozen test evaluation script (BRIEF Sec. 5-6, DIRECTIVE_01 Rev. A-E, DIRECTIVE_02 Sec. 3-6).
 
 Stages:
   --stage full_test:

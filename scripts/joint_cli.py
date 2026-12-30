@@ -34,8 +34,8 @@ def process_stream(
 ) -> int:
     verifier_fn = None
     if verify_certs:
-        from src.cert_verify.verify_cert import verify_certificate
-        verifier_fn = verify_certificate
+        from tools.verify_cert_standalone import verify_cert_or_tree
+        verifier_fn = verify_cert_or_tree
 
     count = 0
     for line in fin:

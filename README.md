@@ -1,72 +1,83 @@
 # mba-equiv-cert
 
-Software, certificate format specification, and standalone certificate checkers accompanying the paper *"Certified Modular Equivalence Checking for Mixed Boolean-Arithmetic Simplifiers via Layered Carry Automata and Canonical Polynomials"*.
+**Certifying Mixed Boolean-Arithmetic Rewrites with Carry Potentials and Minimum Test Sets**
 
-- **Author**: He-Yu Zhang (Independent Researcher)
-- **Version**: `0.1.0`
-- **Repository**: `https://github.com/PutEgg/mba-equiv-cert`
-- **Origin-Licensed Benchmark Subset Repository**: `https://github.com/PutEgg/mba-equiv-cert-benchmarks`
-- **License**: MIT ([`LICENSE`](LICENSE); bundled data and prototype notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md))
+He-Yu Zhang · Independent Researcher
 
-## Overview
+[Paper](paper/main.pdf) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Certificate specification](docs/CERTIFICATE_FORMAT.md) · [Lean proofs](formal/) · [Numerical records](paper/data/)
 
-This repository provides a non-SMT modular equivalence checker and **two standalone zero-dependency certificate checkers** (one in Python using only the Python standard library, and one in Node.js using only built-in Node.js modules) for fixed-width $w$-bit Mixed Boolean-Arithmetic (MBA) expressions over $(\mathbb{Z}/2^w\mathbb{Z})^t$:
+This project checks a proposed replacement for a fixed-width mixed Boolean-arithmetic expression. Supply two expressions and a bit width. The default command returns a checked proof, a counterexample, or an unresolved result. It does not have to trust the method that proposed the replacement.
 
-1. **Carry Automaton + Backward Potential (`A6_CARRY_AUTOMATON_POTENTIAL`)**: Layered deterministic Mealy bit-automata verified via local bisimulation maps and a backward potential recurrence $U[i][q] \pmod{2^{w-i}}$.
-2. **Minterm-Polynomial Normal Form (`RULE1_SYNTACTIC_MINTERM_POLY` & `RULE1_ATOM_SIMP_MINTERM_POLY`)**: Outer polynomial expansion over 1-bit Boolean minterms, opaque bitwise subtrees, and carry-automaton-simplified bitwise sub-DAGs.
-3. **Falling-Factorial Normal Form (`RULE2_FALLING_FACTORIAL`)**: Exact Stirling conversion from power monomials to multivariate falling factorials verified via Singmaster / Hungerbühler–Specker 2-adic valuation bounds.
+## Verify an example without installing a prover
 
-Every query that the CLI answers receives one of three verdicts (the exit codes shown are those of the `prove` subcommand; `batch` writes one verdict per output row and has its own exit codes, and a run that ends in an error reports no verdict for the affected query; see [`docs/CLI.md`](docs/CLI.md), Section 1):
-- `PROVED_EQUAL` (exit `0`) — accompanied by a machine-checked proof certificate in certified mode,
-- `REFUTED` (exit `10`) — accompanied by a concrete counterexample confirmed on the original pair,
-- `UNKNOWN` (exit `20`) — accompanied by an explicit reason string.
+From the checkout root, use Python 3.11 or Node.js 22.22.2. Each checker uses only built-in modules. This example splits the bits of a sum by a mask and its complement.
 
-## Status and Scope
+```sh
+python3 -B tools/verify_cert_standalone.py --width 4 \
+  --obf '((x+y)&z)+((x+y)&~z)' --out 'x+y' \
+  --cert docs/examples/a6_w4_carry_split.cert.json
 
-- **Research prototype**: This package is version `0.1.0` of a research prototype accompanying the paper above; command-line options, Python interfaces, and internal modules may change in future revisions.
-- **Certified fragment**: Certificates cover the fixed-width operator fragment defined in Section 2 of the paper (`+`, `-`, unary `-`, `*`, `~`, `&`, `|`, `^`, constant left shifts `<<` whose constant shift subexpression evaluates in exact integers into $[0, 2^w - 1]$, and constant-exponent integer powers `**`), provided variable-by-variable products do not occur beneath bitwise operators.
-- **Out of scope**: Variable-by-variable products nested inside bitwise operators; logical or arithmetic right shifts (`>>`), bitwise rotations, and division or remainder (`//`, `%`); and mixed-bitwidth or memory-array formulas. Performance on real-program slices is reported in Limitation 1 (Section 7) of the paper.
-- **What counts as a certified verdict**: Certified equivalence is defined by the standalone certificate checkers—a result counts as certified only when **both** `tools/verify_cert_standalone.py` and `tools/verify_cert_standalone.mjs` accept the certificate (as a library module, only `verify_certificate`/`verifyCertificate`, `parse_standalone`/`parseStandalone`, and the CLI are public entry points). In default mode, the CLI (`scripts/mba_equiv_cli.py`) requires both expressions to be accepted by `parse_standalone(expr, w)` and verifies the emitted certificate with the standalone Python checker before reporting `PROVED_EQUAL` (`"certified": true`). Under `--no-verify-cert` / `--no-verify-certs` (which skip online certificate verification), `PROVED_EQUAL` always sets `"certified": false`; under `--allow-uncertified`, `PROVED_EQUAL` from an uncertified fallback stage carries no certificate and sets `"certified": false`, whereas `PROVED_EQUAL` from a certified stage is still verified as usual and sets `"certified": true` unless `--no-verify-cert(s)` is also passed (each output's `"certified"` field is authoritative); even under those flags, any `PROVED_EQUAL` on a pair rejected by `parse_standalone(expr, w)` is downgraded to `UNKNOWN` (`outside_certificate_language:...`), whereas `REFUTED` counterexamples are confirmed on the original pair by the reference modular evaluator modulo $2^w$ (see [`docs/CLI.md`](docs/CLI.md) for full details and worker error reasons `prover_internal_error:*` and `worker_died:*`). Calling `prove_joint_pair` in `src/` directly as a Python library bypasses the CLI language gate and certificate check and does not produce a certified verdict.
-- **Unmechanized checkers and adversarial review**: Neither standalone checker has been verified inside a proof-assistant kernel. Two rounds of pre-release adversarial review tested both standalone checkers and the CLI: the first round found and repaired two checker defects that allowed non-equivalent inputs to be accepted, and the second round found zero accepted non-equivalent pairs on either checker while identifying specification-consistency and polynomial-addition cap tightenings on the checkers plus non-default CLI flag bypasses on out-of-language inputs, all of which have been repaired (see Section 4 of the paper, [`docs/CLI.md`](docs/CLI.md), and [`docs/SOUNDNESS.md`](docs/SOUNDNESS.md)). Adversarial testing does not guarantee the absence of remaining bugs.
-
-## Quick Start
-
-```bash
-# 1. Create virtual environment and install pinned dependencies
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-lock.txt
-
-# 2. Prove a pair and write a JSON certificate
-.venv/bin/python scripts/mba_equiv_cli.py prove \
-  --obf "(x ^ y) + 2 * (x & y)" \
-  --out "x + y" \
-  --width 64 \
-  --cert-out example.cert.json
-
-# 3. Verify the certificate with both zero-dependency certificate checkers
-python3 tools/verify_cert_standalone.py \
-  --obf "(x ^ y) + 2 * (x & y)" --out "x + y" --width 64 --cert example.cert.json
-
-node tools/verify_cert_standalone.mjs \
-  --obf "(x ^ y) + 2 * (x & y)" --out "x + y" --width 64 --cert example.cert.json
-
-# 4. Run the out-of-the-box reproduction, unit tests, and paper claim check
-.venv/bin/python scripts/run_small_repro.py --workers 4
-.venv/bin/pytest -q
-.venv/bin/python paper/verify_claims.py
+node tools/verify_cert_standalone.mjs --width 4 \
+  --obf '((x+y)&z)+((x+y)&~z)' --out 'x+y' \
+  --cert docs/examples/a6_w4_carry_split.cert.json
 ```
 
-Note: `run_small_repro.py`, `pytest`, `verify_claims.py`, and the standalone certificate checkers run in any directory without `.git`, whereas scripts that regenerate summary JSON artifacts record commit provenance via `git rev-parse HEAD` and must be run inside a git clone.
+## Try the minimum test set
 
-## Documentation
+The following standard-library example displays four assignments, their evaluation matrix and the separating columns for the lower bound. Rechecking a file of points does not run the selection algorithm.
 
-- CLI commands & exit codes: [`docs/CLI.md`](docs/CLI.md)
-- Self-contained certificate format & verification algorithms: [`docs/CERTIFICATE_FORMAT.md`](docs/CERTIFICATE_FORMAT.md)
-- Carry-automaton & backward-potential mathematical theory and proofs: [`docs/THEORY.md`](docs/THEORY.md)
-- Checker-level soundness argument & lemma proof-status table: [`docs/SOUNDNESS.md`](docs/SOUNDNESS.md)
-- Worked 4-bit carry-automaton certificate example: [`docs/examples/a6_w4_carry_split.cert.json`](docs/examples/a6_w4_carry_split.cert.json)
-- Small-scale & benchmark-subset reproduction guide: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
-- Source code provenance & 8-line similarity scan: [`docs/CODE_PROVENANCE.md`](docs/CODE_PROVENANCE.md)
-- Glossary of internal stage, file, and JSON identifiers: [`docs/GLOSSARY.md`](docs/GLOSSARY.md)
-- Evaluation hardware & pinned package snapshot: [`docs/ENVIRONMENT.txt`](docs/ENVIRONMENT.txt)
-- Third-party notices & dataset provenance: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`data/third_party/MANIFEST.json`](data/third_party/MANIFEST.json)
+```sh
+run_dir=$(mktemp -d)
+python3 -B experiments/minimum.py --save "$run_dir/points.json"
+python3 -B experiments/minimum.py --points "$run_dir/points.json" \
+  --column 0 -1 -1 1 1 --column 0 -1 -1 1 0
+python3 -B experiments/local.py --delayed 63 --save "$run_dir/suffix.json"
+python3 -B experiments/local.py --delayed 63 --check "$run_dir/suffix.json"
+```
+
+The first column of coefficients expresses the identity above. The second omits one mask. It fails at `x=1, y=0, z=0` with residue 15 modulo 16. The delayed-bit example has 63 atoms and computes 64 points in 4,034 extensions without building the product graph.
+
+## Generate a certificate
+
+The batch harness targets Linux. The measured environment used WSL2, CPython 3.11.18 and Node.js 22.22.2. Run these commands in a fresh checkout with the pinned packages available.
+
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python scripts/mba_equiv_cli.py prove --width 64 \
+  --obf '(x ^ y) + 2 * (x & y)' --out 'x + y' --cert-out example.cert.json
+node tools/verify_cert_standalone.mjs --width 64 \
+  --obf '(x ^ y) + 2 * (x & y)' --out 'x + y' --cert example.cert.json
+python scripts/run_small_repro.py --workers 4
+```
+
+The standard positive path invokes the Python checker inline. Independently replay the certificate on the intended pair before relying on it. The development flags that permit unverified results are documented in [the CLI contract](docs/CLI.md). A refutation must be checked on the original pair. `UNKNOWN` carries no implication about equality.
+
+## What the method checks
+
+- **Scalar carry proofs** attach a residue to each reachable state at each bit position. Coefficients outside the atom machines contribute weights without introducing new state variables.
+- **Two minterm proofs and falling factorials** handle formal polynomial identities and null polynomials modulo powers of two.
+- **Layered submodules** check that polynomial residuals stay within explicit generator spans and terminate at zero.
+- **Equational trees** combine leaves, instantiation, context replacement, symmetry and transitivity on shared syntax.
+
+A separate [minimum test-set experiment](experiments/characteristic.py) returns actual assignments for a fixed atom list. The minimum accounts for nonunit pivots over the word ring. [A second check](experiments/check_sets.py) validates the selected rows against all reachable states. A [suffix construction](experiments/suffix.py) uses the sum of the local state counts to avoid enumerating joint states. Its [local checker](experiments/local_verify.py) needs only the original atom tables and a witness. An [application](experiments/synthesis.py) searches for affine rewrites using at most two terms from the source, with no supplied reference answer. The experiments leave the frozen prover unchanged.
+
+## Evidence and scope
+
+| Data | Query rows | Checked equalities | Interpretation |
+|---|---:|---:|---|
+| Held-out 64-bit pairs | 2,770 | 2,770 | Positive pairs from three sources, with repeated targets |
+| Previously seen regression | 93,809 | 93,731 | Also one exact refutation and 77 unresolved queries |
+| Public A and B subsets | 14,211 | 14,210 | Included in the regression above |
+| Generator subset | 770 | 770 | Included in the held-out set above |
+
+The held-out corpus is biased toward valid identities. On those same inputs, the enlarged Bitwright native comparison proves 2,717. The paper separates the two original SMT baselines from retrospective controls. In the program-derived slice, Z3 covered 127 of 136 queries and the current checker certified 123. Without using the reference answers, a separate restricted search found smaller rewrites for 211 of 330 recursive generator sources. The other 119 sources have no solution in that particular two-term grammar. These are query counts, not a guarantee on new programs.
+
+All held-out pairs can be reconstructed from the bundled generator subset and two local upstream sources. The full historical regression is only partially redistributable. The [separate benchmark repository](https://github.com/PutEgg/mba-equiv-cert-benchmarks/tree/b4e084b71c9af2e488ae4f595d09316cb6e36224) retains its original licensing and historical labels. Re-run the current checker to obtain current labels.
+
+## Version and provenance
+
+This public software revision is `0.2.0`. The research snapshot identifier is `v2.1-frozen`, internal revision `4c3004ac69f3`. [The file manifest](docs/FROZEN_FILES.sha256) identifies the exported producer, checkers, specification and generator input independently of the public Git commit. The Lean work, minimum-set construction, comparisons and reporting scripts are later additions. The [previous public revision](https://github.com/PutEgg/mba-equiv-cert/tree/7755260336ca51e5dbfed5c8b573271545dd1090) remains available for historical comparisons.
+
+See [the spec-level soundness discussion](docs/SOUNDNESS.md), [the theory notes](docs/THEORY.md) and [the glossary](docs/GLOSSARY.md). The author used AI-assisted development and writing as described in the paper. The project code is [MIT licensed](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for data and dependency terms.

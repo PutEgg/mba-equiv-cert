@@ -117,4 +117,5 @@
 {"qid":"syn:refuted_bool","suite":"Synthetic_Coverage","license":"FIRST_PARTY_SYNTHETIC","obf":"(x & (~y)) + y","out":"x & y","width":64,"expected_verdict":"REFUTED"}
 {"qid":"syn:unk_rshift","suite":"Synthetic_Coverage","license":"FIRST_PARTY_SYNTHETIC","obf":"(x >> 5) ^ y","out":"y ^ (x >> 5)","width":64,"expected_verdict":"UNKNOWN"}
 {"qid":"syn:unk_neg_shl","suite":"Synthetic_Coverage","license":"FIRST_PARTY_SYNTHETIC","obf":"x << (-2)","out":"0","width":64,"expected_verdict":"UNKNOWN"}
-{"qid":"syn:unk_mul_in_bw","suite":"Synthetic_Coverage","license":"FIRST_PARTY_SYNTHETIC","obf":"((x * y * z) & (x + y + 3)) ^ x","out":"((z * y * x) & (3 + y + x)) ^ x","width":64,"expected_verdict":"UNKNOWN"}
+{"qid":"syn:tree_mul_in_bw","suite":"Synthetic_Coverage","license":"FIRST_PARTY_SYNTHETIC","obf":"((x * y * z) & (x + y + 3)) ^ x","out":"((z * y * x) & (3 + y + x)) ^ x","width":64,"expected_verdict":"PROVED_EQUAL","expected_type":"EQUATIONAL_PROOF_TREE"}
+{"qid":"syn:n1_even_product","suite":"Synthetic_Coverage","license":"FIRST_PARTY_SYNTHETIC","obf":"8 * ((x - 1) & y) * (((x - 1) & y) - 1)","out":"0","width":4,"expected_verdict":"PROVED_EQUAL","expected_type":"N1_LAYERED_SUBMODULE"}

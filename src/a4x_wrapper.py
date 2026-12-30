@@ -129,7 +129,7 @@ def _get_probe(n_vars: int) -> np.ndarray:
     return arr
 
 
-def prove_a4x(d1: ExprDAG, d2: ExprDAG, timeout_s: float = 10.0) -> A4xResult:
+def prove_a4x(d1: ExprDAG, d2: ExprDAG, timeout_s: float = 10.0, skip_entry_probes: bool = False) -> A4xResult:
     """Run strictly non-SMT certificate rules from mba_neurosym_lab@7fcd258 proof_cert.py."""
     t0 = time.perf_counter()
     _load_snapshot()
@@ -154,10 +154,11 @@ def prove_a4x(d1: ExprDAG, d2: ExprDAG, timeout_s: float = 10.0) -> A4xResult:
 
     # Fast probe refutation (counterexample verified by snapshot evaluator!)
     X_probe = _get_probe(nv)
-    v1 = sd1.eval_root(X_probe)
-    v2 = sd2.eval_root(X_probe)
-    if not np.array_equal(v1, v2):
-        return A4xResult("REFUTED", None, "PROBE_COUNTEREXAMPLE", (time.perf_counter() - t0) * 1000.0)
+    if not skip_entry_probes:
+        v1 = sd1.eval_root(X_probe)
+        v2 = sd2.eval_root(X_probe)
+        if not np.array_equal(v1, v2):
+            return A4xResult("REFUTED", None, "PROBE_COUNTEREXAMPLE", (time.perf_counter() - t0) * 1000.0)
 
     # 2. Strict 2-Layer Zhou Linear-MBA Theorem (max_vars=10 in snapshot)
     if sym_v3.verify_linear_mba_exact_theorem(sd1, sd2):

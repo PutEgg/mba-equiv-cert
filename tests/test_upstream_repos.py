@@ -24,7 +24,10 @@ def _strip_git_suffix(url: str) -> str:
 
 
 def test_upstream_repos_match_manifest_json() -> None:
-    manifest = json.loads((ROOT / "data" / "third_party" / "MANIFEST.json").read_text(encoding="utf-8"))
+    manifest_path = ROOT / "data" / "third_party" / "MANIFEST.json"
+    if not manifest_path.exists():
+        pytest.skip("data/third_party/MANIFEST.json absent in export copy without data/")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     # 1. Verify third_party_clones URLs and commits match UPSTREAM_REPOS_ALL
     for name, info in manifest.get("third_party_clones", {}).items():
@@ -103,6 +106,8 @@ def test_populate_manifest_licenses_check_mode_zero_diff() -> None:
     import subprocess
 
     manifest_path = ROOT / "data" / "third_party" / "MANIFEST.json"
+    if not manifest_path.exists():
+        pytest.skip("data/third_party/MANIFEST.json absent in export copy without data/")
     before_bytes = manifest_path.read_bytes()
     proc = subprocess.run(
         [sys.executable, str(pop_script), "--check"],
@@ -112,4 +117,3 @@ def test_populate_manifest_licenses_check_mode_zero_diff() -> None:
     )
     assert proc.returncode == 0, f"populate_manifest_licenses.py --check failed: {proc.stderr}\n{proc.stdout}"
     assert manifest_path.read_bytes() == before_bytes
-

@@ -16,3 +16,16 @@ venv/
 
 # Optional upstream clones fetched locally by scripts/fetch_third_party_datasets.py
 /data/third_party/_clones/
+
+# Local builds
+/experiments/bitwright/target/
+/formal/*.olean*
+/formal/*.ilean
+/formal/*.ir
+/paper/main.aux
+/paper/main.bbl
+/paper/main.blg
+/paper/main.log
+/paper/main.out
+/paper/main.synctex.gz
+/example.cert.json

@@ -276,6 +276,28 @@ def find_counterexample_probes(
         if eval_dag_scalar(d1, [], w) != eval_dag_scalar(d2, [], w):
             return {}
         return None
+    if w > 64:
+        import random as _py_random
+
+        mask = (1 << w) - 1
+        msb = 1 << (w - 1)
+        corners = [0, 1, 2 & mask, mask, (mask - 1) & mask, msb, (msb - 1) & mask]
+        nv = len(names)
+        envs: List[List[int]] = [[c] * nv for c in corners]
+        for j in range(nv):
+            for c in (1, msb, mask):
+                row = [0] * nv
+                row[j] = c
+                envs.append(row)
+        rng_hi = _py_random.Random(seed + 31 * nv + 7 * w)
+        n_rand = max(0, min(max_probes, 1024) - len(envs))
+        for _ in range(n_rand):
+            envs.append([rng_hi.randrange(1 << w) for _ in range(nv)])
+        for env in envs[:max_probes]:
+            if eval_dag_scalar(d1, env, w) != eval_dag_scalar(d2, env, w):
+                cand = {nm: env[k] for k, nm in enumerate(names)}
+                return confirm_counterexample(d1, d2, names, cand, w)
+        return None
     X = make_probes_w(len(names), w, max_total=max_probes, seed=seed)
     y1 = eval_dag_batch_w(d1, X, w)
     y2 = eval_dag_batch_w(d2, X, w)

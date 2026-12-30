@@ -20,7 +20,14 @@ Changes in revision 3, following a second adversarial review of the standalone c
 
 - Required JavaScript / Node.js checkers to scan raw JSON text for number tokens before calling `JSON.parse`, because `JSON.parse` drops values under shadowed duplicate object keys prior to invoking the reviver callback (Section 2).
 - Stated explicitly that `MAX_MONOMIAL_EXP` is checked before zero-coefficient skipping in polynomial multiplication, and that `POLY_CAP` is checked on the post-cancellation result after each polynomial addition or subtraction (`poly_add` and `ep_add`, Sections 6 and 7).
-- Documented lexical permission of lone UTF-16 surrogate JSON escapes (`\uD800`–`\uDFFF`), corrupt batch byte-stream exit-code handling, and the public library/CLI entry-point boundary (Sections 2 and 8).
+- Documented lexical permission of lone UTF-16 surrogate JSON escapes (`\uD800`–`\uDFFF`), corrupt batch byte-stream exit-code handling, and the public library/CLI entry-point boundary (Sections 2 and 10).
+
+Changes in revision 4, consolidating the proof-tree and layered-submodule extensions into the unified standalone specification:
+
+- Merged Family 4 (`N1_LAYERED_SUBMODULE`, `version = 1`, Section 8) and Family 5 (`EQUATIONAL_PROOF_TREE`, `version = 1`, Section 9) into this document while leaving the original three leaf certificate families (Sections 5–7) byte-for-byte unchanged.
+- Added the twelve proof-tree and layered-submodule resource limits (`MAX_TREE_RAW_NODES` through `MAX_TRANS_TERMS`) to Section 2.3, and documented the restricted 11-operator language enforced by `N1_LAYERED_SUBMODULE` and `EQUATIONAL_PROOF_TREE` (Sections 1, 8, and 9).
+- Unified the standalone verifiers `tools/verify_cert_standalone.py` and `tools/verify_cert_standalone.mjs` so `verify_cert_or_tree` (`verifyCertOrTree` in Node.js) and both CLI modes (`--obf --out --width --cert` and `--batch-jsonl`) verify all six `cert_type` values with mandatory explicit integer `width` (`--width` required in single-certificate CLI mode; `"width"` required on every batch JSONL record), while keeping `verify_certificate` (`verifyCertificate` in Node.js) scoped to the four Family 1–3 leaf certificate types (Section 10).
+- Required explicit `cert.cert_type` checks at the entry of internal Family 4 and Family 5 verifiers, and prohibited `assert`-based validation checks in Python verifiers so `python -O` enforces identical checks.
 
 ---
 
@@ -52,16 +59,20 @@ where $\llbracket \cdot \rrbracket_w$ denotes standard $w$-bit two's-complement 
 
 Any input on which this specification, the reference modular evaluator, or standard fixed-width $\mathsf{QF\_BV}$ bit-vector semantics could disagree is excluded from the format and MUST be rejected by every conforming checker.
 
-There are three certificate families comprising four `cert_type` values:
-1. **Family 1 — Carry Automaton + Backward Potential (`A6_CARRY_AUTOMATON_POTENTIAL`)**: Certifies in-fragment expressions (linear and nested bitwise-shift-arithmetic expressions without variable-by-variable products) by constructively verifying layered deterministic Mealy bit-automata via local bisimulation maps (`state_map`) and verifying a backward telescoping potential table $U[i][q] \in [0, 2^{w-i})$.
-2. **Family 2 — Minterm-Polynomial Identity**:
+There are five certificate families comprising six `cert_type` values:
+1. **Family 1 — Carry Automaton + Backward Potential (`A6_CARRY_AUTOMATON_POTENTIAL`, Section 5)**: Certifies in-fragment expressions (linear and nested bitwise-shift-arithmetic expressions without variable-by-variable products) by constructively verifying layered deterministic Mealy bit-automata via local bisimulation maps (`state_map`) and verifying a backward telescoping potential table $U[i][q] \in [0, 2^{w-i})$.
+2. **Family 2 — Minterm-Polynomial Identity (Section 6)**:
    - `RULE1_SYNTACTIC_MINTERM_POLY`: Certifies outer polynomial combinations of pure-Boolean bitwise atoms (plus syntactically identical opaque bitwise subtrees) over $(\mathbb{Z}/2^w\mathbb{Z})[s_0, \dots, s_{2^t-2}, o_0, \dots]$.
    - `RULE1_ATOM_SIMP_MINTERM_POLY`: Extends `RULE1` by embedding Family-1 carry-automaton atoms, derivations, and sub-DAG node proofs to simplify inner bitwise subtrees before expanding the outer polynomial difference.
-3. **Family 3 — Multivariate Falling-Factorial Valuation (`RULE2_FALLING_FACTORIAL`)**: Certifies pure polynomial identities modulo $2^w$ via exact Stirling conversion from power monomials to the falling-factorial basis and checking the Hungerbühler–Specker 2-adic valuation bound $v_2(c_{\mathbf{d}}) + \sum_i v_2(d_i!) \ge w$ on every nonzero term.
+3. **Family 3 — Multivariate Falling-Factorial Valuation (`RULE2_FALLING_FACTORIAL`, Section 7)**: Certifies pure polynomial identities modulo $2^w$ via exact Stirling conversion from power monomials to the falling-factorial basis and checking the Hungerbühler–Specker 2-adic valuation bound $v_2(c_{\mathbf{d}}) + \sum_i v_2(d_i!) \ge w$ on every nonzero term.
+4. **Family 4 — Layered Invariant Submodule (`N1_LAYERED_SUBMODULE`, `version = 1`, Section 8)**: Certifies outer polynomial combinations of bitwise subtrees ($t \le 8$) by verifying per-bit layered invariant $(\mathbb{Z}/2^w\mathbb{Z})$-submodules in reduced power-of-two echelon (Howell-echelon) form.
+5. **Family 5 — Equational Proof Tree (`EQUATIONAL_PROOF_TREE`, `version = 1`, Section 9)**: Chains local sub-DAG rewrites, variable abstractions, and certified leaf lemmas (`A6_CARRY_AUTOMATON_POTENTIAL`, `RULE1_SYNTACTIC_MINTERM_POLY`, `RULE1_ATOM_SIMP_MINTERM_POLY`, `RULE2_FALLING_FACTORIAL`, or `N1_LAYERED_SUBMODULE`; nested `EQUATIONAL_PROOF_TREE` leaves are forbidden) over a canonical hash-consed expression DAG using six equational inference rules (`REFL`, `SYMM`, `TRANS`, `SUBST`, `CONG`, `LEAF`).
+
+For `N1_LAYERED_SUBMODULE` and `EQUATIONAL_PROOF_TREE`, every expression (`obf`, `out`, all `nodes[*]` entries, all `LEAF` `lhs_expr` / `rhs_expr` strings, and all `simplified_subtrees[*].expr` strings) is further restricted to the **11-operator certificate language**: `VAR`, `CONST`, `NEG` (`-a`), `NOT` (`~a`), `ADD` (`+`), `SUB` (`-`), `MUL` (`*`), `AND` (`&`), `OR` (`|`), `XOR` (`^`), and constant-RHS `SHL` (`<<` with exact-$\mathbb{Z}$ shift in $[0, 2^w - 1]$), plus syntactic `a ** r` ($0 \le r \le 1024$) expanded at parse time into `CONST(1)` or balanced `MUL` trees; `LSHR` (`>>`), arithmetic right shift, rotations, `UDIV` (`//`), and `UREM` (`%`) are rejected (`[UNSUPPORTED_OP]`).
 
 ### Standalone Checker Architecture
 
-Two standalone zero-dependency checkers implement this specification: `tools/verify_cert_standalone.py` (Python standard library only) and `tools/verify_cert_standalone.mjs` (Node.js built-in modules only). A certified equivalence verdict requires acceptance by both checkers, and both checkers MUST never terminate with an unhandled exception on any input.
+Two standalone zero-dependency checkers implement this unified specification: `tools/verify_cert_standalone.py` (Python standard library only, zero `assert`-based validation checks so `python -O` enforces identical rules) and `tools/verify_cert_standalone.mjs` (Node.js built-in modules only). A certified equivalence verdict requires acceptance by both checkers, and both checkers MUST never terminate with an unhandled exception on any input.
 
 ---
 
@@ -87,6 +98,18 @@ Two standalone zero-dependency checkers implement this specification: `tools/ver
    | `MAX_MONOMIAL_EXP` | `2048` | Per-variable exponent $e_i \in [0, 2048]$ in Rule 2 (`ep_mul`, `monomial_poly`, `ff_terms`) and multiset monomial degree `mon.length <= 2048` in Rule 1 (`poly_mul`, `parse_poly_list`) | `[EXP_LIMIT]` |
    | `POLY_CAP` | `200000` | Maximum nonzero terms in any intermediate or final polynomial (`poly_mul`, `ep_mul`, `power_to_ff_exact`) | `[POLY_CAP]` |
    | `MAX_DAG_NODE_ID` | `1000000` | Integer range $0 \le \text{id} \le 1000000$ for `cert_dag.root`, `node.id`, and child references `lhs`, `rhs` | `[NODE_ID_RANGE]` |
+   | `MAX_TREE_RAW_NODES` | `100000` | `cert.nodes.length` in `EQUATIONAL_PROOF_TREE` | `[TREE_RAW_NODES_LIMIT]` |
+   | `MAX_TREE_INTERNED_NODES` | `200000` | Total distinct canonical interned DAG nodes in `TreeDag` (across `obf`, `out`, `nodes`, all `SUBST`/`CONG` instantiations, and all `LEAF` expressions) | `[TREE_INTERNED_NODES_LIMIT]` |
+   | `MAX_STEP_NEW_NODES` | `50000` | Newly allocated canonical `TreeDag` nodes during a single `apply_subst_multi` call (one `SUBST` step, or one side of a `CONG` step) | `[STEP_NEW_NODES_LIMIT]` |
+   | `MAX_TOTAL_NEW_NODES` | `150000` | Cumulative newly allocated canonical `TreeDag` nodes across all `SUBST` and `CONG` steps in `EQUATIONAL_PROOF_TREE` | `[TOTAL_NEW_NODES_LIMIT]` |
+   | `MAX_PROOF_STEPS` | `20000` | `cert.steps.length` in `EQUATIONAL_PROOF_TREE` | `[PROOF_STEPS_LIMIT]` |
+   | `MAX_LEAF_EXPR_CHARS` | `131072` | UTF-16 code-unit / character length of `step.lhs_expr` and `step.rhs_expr` in `LEAF` (`<= 131072`) | `[LEAF_EXPR_LEN_LIMIT]` |
+   | `MAX_N1_VARS` | `8` | `var_names.length` ($t \le 8$) in `N1_LAYERED_SUBMODULE` | `[N1_VARS_LIMIT]` |
+   | `MAX_N1_LAYERS` | `256` | `cert.layers.length <= 256` (in addition to `cert.layers.length <= width`) in `N1_LAYERED_SUBMODULE` | `[N1_LAYERS_LIMIT]` |
+   | `MAX_LAYER_BASIS` | `4096` | `layers[i].basis.length <= 4096` in `N1_LAYERED_SUBMODULE` | `[N1_BASIS_LIMIT]` |
+   | `MAX_LAYER_GENS` | `2048` | `layers[i].gens.length <= 2048` in `N1_LAYERED_SUBMODULE` | `[N1_GENS_LIMIT]` |
+   | `MAX_COORD_LEN` | `64` | Multiset monomial degree in outer polynomial multiplication `_n1_poly_mul` (`len(m1) + len(m2) <= 64`) and `layers[i].basis[c].length <= 64` | `[N1_COORD_LEN_LIMIT]` |
+   | `MAX_TRANS_TERMS` | `8192` | Maximum nonzero terms in intermediate factor product `nxt_tp` or generator transition accumulator `acc` during `N1_LAYERED_SUBMODULE` transition checks | `[N1_TRANS_TERMS_LIMIT]` |
 
 4. **Arbitrary-precision integers (`BigInt` / Python `int`)**:
    - Bit-widths up to `4096`, 12-stream atom output masks up to $2^{4096} - 1$ ($\approx 1{,}234$ decimal digits), and Rule 2 Stirling numbers $S(e, k)$ up to $e = 2048$ exceed 64-bit and IEEE-754 double precision.
@@ -669,33 +692,351 @@ Require `1 <= width <= MAX_WIDTH` (`[WIDTH_LIMIT]`) and `t = var_names.length <=
 
 ---
 
-## 8. Standalone Verifier CLI Specification (Single and Streaming Batch Modes)
+## 8. Certificate Family 4: `N1_LAYERED_SUBMODULE` (`version = 1`, Option 乙)
 
-Any standalone verifier implementation (`verify_cert_standalone.py` and `verify_cert_standalone.mjs`) MUST support two command-line modes using zero third-party dependencies, and MUST catch all runtime errors so every invocation in single or batch mode writes well-formed JSON output rather than an uncaught traceback. When imported as a library module, only `verify_certificate` (`verifyCertificate` in JavaScript), `parse_standalone` (`parseStandalone` in JavaScript), and the CLI are public entry points; internal per-family helpers such as `verify_a6_certificate` are not public entry points and do not guarantee exception types when called directly.
+### 8.1 Top-Level Fields
 
-### CLI Option Parsing Rules
+```json
+{
+  "cert_type": "N1_LAYERED_SUBMODULE",
+  "version": 1,
+  "width": 64,
+  "var_names": ["x", "y"],
+  "minterm_basis": [
+    { "sym_id": 0, "sig": 1, "formula": "(x & (~y))" }
+  ],
+  "atoms": [ ... ],
+  "derivations": [ ... ],
+  "symbolic_atoms": [
+    { "sym_id": 4, "atom_id": 3 }
+  ],
+  "simplified_subtrees": [
+    {
+      "expr": "(x + y) & 7",
+      "subdag": { "nodes": [ ... ], "root": 4 },
+      "node_proofs": { ... },
+      "result_atom_id": 3,
+      "poly": [ [[4], 1] ]
+    }
+  ],
+  "layers": [
+    {
+      "basis": [
+        [],
+        [[0, 0]],
+        [[4, 0], [4, 0]]
+      ],
+      "gens": [
+        [[1, 4], [2, 12]]
+      ]
+    }
+  ]
+}
+```
+
+### 8.2 Reused Building Blocks from Sections 5 and 6
+
+`N1_LAYERED_SUBMODULE` reuses the exact data structures and validation rules of `RULE1_ATOM_SIMP_MINTERM_POLY` (Sections 5.3, 5.4, 6.1, and 6.3) for:
+- `minterm_basis` verification (Section 6.1),
+- `atoms` and `derivations` verification (Sections 5.3–5.4, including the requirement that every atom in `atoms` is verified by at least one derivation in `derivations`),
+- `symbolic_atoms` and `simplified_subtrees` verification (Section 6.3, including 1-state layer-invariant atom detection `atom_full_tt_if_1state_inv`, `subdag` AST matching via `CanonicalAstInterner`, `node_proofs` verification, and `poly` list verification), and
+- outer polynomial boundary traversal (`_outer_nodes`, `_pure_bool_tts`, `_tt_to_minterm_poly`), **with one tighter degree bound**: outer polynomial multiplication `_n1_poly_mul` enforces multiset degree `len(m1) + len(m2) <= MAX_COORD_LEN` (`64`, `[N1_COORD_LEN_LIMIT]`) alongside `POLY_CAP = 200000` (`[POLY_CAP]`).
+
+### 8.3 Exact Checking Order for `N1_LAYERED_SUBMODULE`
+
+Let `mask = (1n << BigInt(width)) - 1n`.
+
+1. **Header, parsing, and `var_names`**:
+   - Require `cert` is a plain JSON object and `cert.cert_type === "N1_LAYERED_SUBMODULE"`.
+   - Require `cert.version` is a strict integer equal to `1`.
+   - Require `width` is a strict integer with `1 <= width <= MAX_WIDTH` (`[WIDTH_LIMIT]`), and `cert.width` is a strict integer equal to `width`.
+   - Parse `g1 = parse_standalone(obf, width)` and `g2 = parse_standalone(out, width)`.
+   - Compute `expected_vars`: the strictly increasing ASCII code-point sorted array of distinct variable names in `g1.var_set ∪ g2.var_set` (per Section 5.2, any variable identifier lexed before `** 0` folding is in `g.var_set`).
+   - Require `cert.var_names` is an array of strings equal element-for-element to `expected_vars`.
+   - Let `t = cert.var_names.length`. Require `t <= MAX_N1_VARS` (`8`, `[N1_VARS_LIMIT]`). Let `S = 1 << t` ($2^t \le 256$).
+2. **`minterm_basis`**:
+   - Verify `cert.minterm_basis` per Section 6.1 against `(var_names, S)`, obtaining the set `declared_sigs` $\subseteq \{1, \dots, S - 1\}$ (each entry has `sig` in `[1, S - 1]`, `sym_id == sig - 1` in `[0, S - 2]`, strictly increasing `sig`, and exact `formula` string match).
+3. **`atoms` and `derivations`**:
+   - Verify `cert.atoms` and `cert.derivations` per Sections 5.3–5.4 with `(n_vars = t, max_w = width)`.
+4. **`symbolic_atoms`**:
+   - Require `cert.symbolic_atoms` is an array.
+   - Build bijective maps `atom_id_to_sym` and `sym_id_to_atom`: for `idx = 0 .. cert.symbolic_atoms.length - 1`, let `ent = cert.symbolic_atoms[idx]`:
+     - Require `ent` is a plain JSON object.
+     - Require `ent.sym_id` is a strict integer equal to `S + idx`. (Note: `sym_id` `S - 1` is intentionally unused, separating minterm symbols `0 .. S - 2` from symbolic atom IDs `>= S`.)
+     - Require `ent.atom_id` is a strict integer with `0 <= ent.atom_id < atoms.length`.
+     - Require `ent.atom_id` has not appeared earlier in `symbolic_atoms`.
+     - Let `at = atoms[ent.atom_id]`. Require `at.width === width` and `!at.is_const` (where `at.is_const` is `at.streams.length === 0 && at.outs.every(layer => layer.length === 1)` per Section 5.3).
+     - Record `atom_id_to_sym.set(ent.atom_id, ent.sym_id)` and `sym_id_to_atom.set(ent.sym_id, at)`.
+   - Note: Just as in `RULE1_ATOM_SIMP_MINTERM_POLY` (Section 6.3), unused entries in `symbolic_atoms` are permitted provided they satisfy the checks above.
+5. **`simplified_subtrees`**:
+   - Require `cert.simplified_subtrees` is an array.
+   - Instantiate a shared `CanonicalAstInterner` (`NEG(CONST(v)) -> CONST(-v)`).
+   - Map `simp_key_to_poly = new Map()`. For `idx = 0 .. cert.simplified_subtrees.length - 1`, let `ent = cert.simplified_subtrees[idx]`:
+     - Require `ent` is a plain JSON object and `ent.expr` is a string.
+     - Parse `gs = parse_standalone(ent.expr, width)`; require every variable in `gs.var_set` belongs to `cert.var_names`.
+     - Verify `ent.subdag` matches `gs` under `cert.var_names` and `width` (`parse_cert_dag_and_match`, Sections 4 and 6.3, which validates `MAX_DAG_NODE_ID`, topological acyclicity, `[UNSUPPORTED_OP]`, and `[SHIFT_RANGE]`).
+     - Verify `ent.node_proofs` over `ent.subdag` at `width` against `(atoms, derivations)` (`verify_dag_node_proofs`), obtaining `root_ba` (require `root_ba !== null`, i.e. the root node has a verified `bit_atom`).
+     - Require `ent.result_atom_id` is a strict integer equal to `root_ba`.
+     - Compute expected polynomial `true_p` and referenced minterm signature set `used_sub`:
+       - Let `at = atoms[ent.result_atom_id]`.
+       - If `at.is_const`: let `v = at.const_val & mask`; `true_p` is `{}` if `v == 0`, else `{ (): v }`; `used_sub = ∅`.
+       - Else if `atom_id_to_sym.has(ent.result_atom_id)`: `true_p = { (atom_id_to_sym.get(ent.result_atom_id),): 1 }`; `used_sub = ∅`.
+       - Else: `at` MUST be a 1-state layer-invariant atom of width `width` (`at.width === width`, every `at.outs[i].length === 1`, and all `at.outs[i][0]` identical across `i = 0 .. width - 1`); if not, reject. Lift `at.outs[0][0]` from `at.streams` to the full $S$-bit truth table `tt` and convert via `_tt_to_minterm_poly(tt, mask)` (Sections 6.1 / 6.3) to `(true_p, used_sub)`.
+     - Parse `decl_p` from `ent.poly` via `_parse_poly_list(ent.poly, mask)` (Section 6.2: array of `[mon_array, coeff]` pairs with `mon_array` sorted non-decreasingly, `mon_array.length <= MAX_MONOMIAL_EXP`, no duplicate monomials, `1 <= coeff <= mask`) and require `decl_p == true_p`.
+     - Compute canonical AST key `ck = canonical_ast_key(gs, gs.root, interner)`; require `!simp_key_to_poly.has(ck)` (no duplicate subtree ASTs), and store `simp_key_to_poly.set(ck, { poly: true_p, usedSigs: used_sub })`.
+6. **Outer polynomial difference $D = P_{\text{obf}} - P_{\text{out}} \pmod{2^w}$**:
+   - Initialize `used_sigs_actual = new Set()` and `used_simp_keys = new Set()`.
+   - For each of `g1` (`obf`) and `g2` (`out`) in order:
+     - Compute pure-Boolean truth tables `tts = _pure_bool_tts(g, var_to_idx, width, t)` and outer node set `outer = _outer_nodes(g, width)` (which traverses `ADD`, `SUB`, `MUL`, `NEG`, `NOT`, and validated-shift `SHL` from `g.root`, stopping at `CONST`, `VAR`, `AND`, `OR`, `XOR`, or any unsupported operator).
+     - Traverse `u` in `g.reachable()` when `u ∈ outer`:
+       - `"CONST"` $\rightarrow$ `v = nd.val & mask`; `{}` if `v == 0`, else `{ (): v }`.
+       - `"NEG"` $\rightarrow$ `_poly_scale(pmemo[nd.lhs], -1, mask)`.
+       - `"NOT"` $\rightarrow$ `_poly_add(_poly_scale(pmemo[nd.lhs], -1, mask), { (): mask }, mask, +1)` (checking `POLY_CAP = 200000`).
+       - `"ADD"` / `"SUB"` $\rightarrow$ `_poly_add(pmemo[nd.lhs], pmemo[nd.rhs], mask, ±1)` (checking `POLY_CAP = 200000`).
+       - `"MUL"` $\rightarrow$ `_n1_poly_mul(pmemo[nd.lhs], pmemo[nd.rhs], mask)`: for every pair of nonzero terms `(m1, c1)` and `(m2, c2)`, check `m1.length + m2.length <= MAX_COORD_LEN` (`64`, `[N1_COORD_LEN_LIMIT]`) **before** multiplying coefficients, merge `mon = sorted(m1 + m2)`, reduce `(acc + c1 * c2) & mask`, drop zero coefficients, and check `out.size <= POLY_CAP` (`200000`, `[POLY_CAP]`).
+       - `"SHL"` $\rightarrow$ `sv = validate_shl_shift_z(eval_const_graph_z(g, nd.rhs, width), width)`; `{}` if `sv >= width`, else `_poly_scale(pmemo[nd.lhs], 1n << BigInt(sv), mask)`.
+       - `"VAR"`, `"AND"`, `"OR"`, `"XOR"` $\rightarrow$ compute `ck = canonical_ast_key(g, u, interner)` using the same `interner`:
+         - If `simp_key_to_poly.has(ck)`: mark `ck` in `used_simp_keys`, add all `usedSigs` to `used_sigs_actual`, and use `poly`.
+         - Else: require `tts[u] !== null` (otherwise reject: non-pure-Boolean subtree missing from `simplified_subtrees`), compute `(p_tt, us_tt) = _tt_to_minterm_poly(tts[u], mask)`, add `us_tt` to `used_sigs_actual`, and use `p_tt`.
+       - Any other `op` (e.g. `"LSHR"`, `"UDIV"`, `"UREM"` at `g.root`) $\rightarrow$ reject (`[UNSUPPORTED_OP]`).
+   - Compute `diff = _poly_add(p1, p2, mask, -1)` (checking `POLY_CAP = 200000`).
+   - Require `used_sigs_actual` equals `declared_sigs` (`minterm_basis` exactness) and `used_simp_keys.size === simp_key_to_poly.size` (no unused `simplified_subtrees` entries).
+   - Define `valid_minterm_sids = { sig - 1 | sig ∈ declared_sigs }`.
+7. **Validate `cert.layers` (`basis` and reduced power-of-two echelon `gens`)**:
+   - Require `cert.layers` is an array. Let `n_layers = cert.layers.length`.
+   - Require `n_layers <= MAX_N1_LAYERS` (`256`, `[N1_LAYERS_LIMIT]`) AND `n_layers <= width` (`[N1_LAYERS_LIMIT]`).
+   - For each layer `i = 0 .. n_layers - 1`, let `lobj = cert.layers[i]`:
+     - Require `lobj` is a plain JSON object.
+     - **Coordinate table `lobj.basis`**:
+       - Require `lobj.basis` is an array with `lobj.basis.length <= MAX_LAYER_BASIS` (`4096`, `[N1_BASIS_LIMIT]`).
+       - Build `b_list` and `b_map` (mapping each coordinate multiset to its column index `c_idx`):
+       - For `c_idx = 0 .. lobj.basis.length - 1`, let `raw_coord = lobj.basis[c_idx]`:
+         - Require `raw_coord` is an array with `raw_coord.length <= MAX_COORD_LEN` (`64`, `[N1_COORD_LEN_LIMIT]`). (`[]` denotes the constant coordinate $1$.)
+         - For each `pair` in `raw_coord`:
+           - Require `pair` is an array of length `2`, and both `sid = pair[0]` and `q = pair[1]` are strict integers.
+           - Symbol & state validity at layer `i`:
+             - If `sid ∈ valid_minterm_sids`: require `q === 0`.
+             - Else if `sym_id_to_atom.has(sid)`: let `n_st = sym_id_to_atom.get(sid).outs[i].length`; require `0 <= q < n_st`.
+             - Else: reject (undeclared or unused minterm/atom symbol ID).
+           - Non-decreasing multiset order (**duplicate pairs are allowed and represent powers $(s, q)^2, \dots$!**): if `prev_pair` exists, require `(sid > prev_sid) || (sid === prev_sid && q >= prev_q)`.
+         - Require this coordinate tuple has not appeared earlier in `lobj.basis` (no duplicate coordinates in `basis`), and record `b_map[coord] = c_idx`.
+     - **Echelon generators `lobj.gens`**:
+       - Require `lobj.gens` is an array with `lobj.gens.length <= MAX_LAYER_GENS` (`2048`, `[N1_GENS_LIMIT]`).
+       - Let `n_b = b_list.length` and `prev_piv_col = -1`.
+       - For `g_idx = 0 .. lobj.gens.length - 1`, let `raw_g = lobj.gens[g_idx]`:
+         - Require `raw_g` is a **non-empty** array (`raw_g.length >= 1`).
+         - Let `prev_col = -1`. For each `ent` in `raw_g`:
+           - Require `ent` is an array of length `2`.
+           - Require `col = ent[0]` is a strict integer with `prev_col < col < n_b` (strictly increasing valid column indices within `raw_g`).
+           - Require `coeff = ent[1]` is a strict integer with `1 <= coeff <= mask`.
+           - Set `prev_col = col`.
+         - Let `(piv_col, piv_coeff) = raw_g[0]` (the first nonzero entry of `raw_g`):
+           - Require `piv_col > prev_piv_col` (pivot columns strictly increase across `lobj.gens`).
+           - Require `(piv_coeff & (piv_coeff - 1)) == 0` (`piv_coeff` is an exact power of two $2^e$ with $0 \le e < \text{width}$). Let `piv_exp = e`.
+           - Set `prev_piv_col = piv_col`.
+8. **Option 乙 fixed-step echelon elimination helper (`in_howell_echelon_span(target, b_map, gens, mask)`)**:
+   - Given sparse vector `target: Map<StateMon, BigInt>` (containing only nonzero coefficients in `[1, mask]`):
+   - Map every `(mon, coeff)` in `target` to `col = b_map.get(mon)`: if any `mon` is missing from `b_map`, return `false`; otherwise initialize `work.set(col, coeff)`.
+   - Iterate through `gens` in order `(piv_col, piv_exp, entries)`:
+     - Let `v_piv = work.get(piv_col) ?? 0n`. If `v_piv === 0n`, `continue`.
+     - Check $2^{\text{piv\_exp}} \mid v_{\text{piv}}$: if `(v_piv & ((1n << BigInt(piv_exp)) - 1n)) !== 0n`, return `false`.
+     - Let `q_mult = v_piv >> BigInt(piv_exp)`.
+     - For each `(col, g_c)` in `entries`:
+       - `nv = ((work.get(col) ?? 0n) - q_mult * g_c) & mask`;
+       - if `nv === 0n`, `work.delete(col)`; else `work.set(col, nv)`.
+   - Return `work.size === 0`.
+9. **Check (a) — Initial vector containment**:
+   - Lift `diff` to layer-0 state monomials `v_init` by pairing every symbol `sid` in every monomial of `diff` with initial state `0`: `mon -> [(sid, 0) for sid in mon]`.
+   - If `n_layers === 0`: require `v_init` is empty (`diff` is identically zero) and immediately return `{ ok: true, error: null }` (otherwise reject).
+   - Else (`n_layers >= 1`): require `in_howell_echelon_span(v_init, layer_basis_maps[0], layer_gens[0], mask) === true`.
+10. **Check (b) — One-step unpruned transition invariance and termination**:
+    - Precompute for each symbolic atom `(sid, at)` in `sym_id_to_atom` and each global input bit-slice `sig` in `0 .. S - 1` its projected local bit-slice `proj[sid][sig] = sum_{pos: (sig >> at.streams[pos]) & 1 == 1} (1 << pos)`.
+    - For `i = 0 .. n_layers - 1`:
+      - Let `is_last_bit = (i === width - 1)` and `has_next_layer = (i + 1 < n_layers)`.
+      - For each generator `g` (`entries`) in `layer_gens[i]`:
+        - For each `sig = 0 .. S - 1`:
+          - Initialize sparse accumulator `acc = new Map()` (`StateMon -> BigInt`).
+          - For each `(col, coeff)` in `entries`:
+            - Let `mon = layer_basis[i][col]` and initialize `tp = Map([[ (), coeff ]])`.
+            - For each factor `(sid, q)` in `mon`:
+              - Compute factor bit output `out_b ∈ {0, 1}` and next state `nq`:
+                - If `sid < S - 1` (minterm symbol for signature `sid + 1`): `out_b = (sig === sid + 1) ? 1 : 0`, `nq = 0`.
+                - Else (symbolic atom `at = sym_id_to_atom.get(sid)`): let `sub_s = proj[sid][sig]`; `out_b = Number((at.outs[i][q] >> BigInt(sub_s)) & 1n)`, and `nq = is_last_bit ? 0 : at.nexts[i][q][sub_s]`.
+              - Multiply `tp` by `(out_b + 2 * (sid, nq))` (or by `(out_b)` alone when `is_last_bit === true` because $2 \cdot \llbracket (s, q') \rrbracket_{w - (w - 1), 0} = 2 \cdot 0 = 0$):
+                - Initialize `nxt_tp = new Map()`.
+                - For each `(m_prev, c_prev)` in `tp`:
+                  - If `out_b === 1`: add `c_prev` to `nxt_tp[m_prev]` modulo $2^w$ (deleting key if `0`).
+                  - If `!is_last_bit`: let `c2 = (c_prev << 1n) & mask`; if `c2 !== 0n`, form `m2` by inserting `(sid, nq)` into `m_prev` in non-decreasing `(sid, state)` order, and add `c2` to `nxt_tp[m2]` modulo $2^w$ (deleting key if `0`).
+                  - If `nxt_tp.size > MAX_TRANS_TERMS` (`8192`), reject immediately with `[N1_TRANS_TERMS_LIMIT]`.
+                - Set `tp = nxt_tp`; if `tp.size === 0`, `break`.
+            - Add all `(m_out, c_out)` in `tp` into `acc` modulo $2^w$ (deleting keys that cancel to `0`), and after merging `tp`, if `acc.size > MAX_TRANS_TERMS` (`8192`), reject immediately with `[N1_TRANS_TERMS_LIMIT]`.
+          - After accumulating all terms of generator `g` at `(i, sig)`:
+            - If `has_next_layer`: require `in_howell_echelon_span(acc, layer_basis_maps[i + 1], layer_gens[i + 1], mask) === true`.
+            - Else (`i === n_layers - 1`): require `acc.size === 0`.
+    - Return `{ ok: true, error: null }`.
+
+---
+
+## 9. Certificate Family 5: `EQUATIONAL_PROOF_TREE` (`version = 1`)
+
+### 9.1 Top-Level Fields
+
+```json
+{
+  "cert_type": "EQUATIONAL_PROOF_TREE",
+  "version": 1,
+  "width": 64,
+  "nodes": [ ... ],
+  "steps": [ ... ],
+  "root_step": 12
+}
+```
+
+### 9.2 Canonical Hash-Consed Expression DAG (`TreeDag`)
+
+The proof-tree checker maintains a single hash-consed `TreeDag` parameterized by `width` ($w$).
+
+1. **Zero algebraic normalization (except negative integer literal canonicalization)**:
+   - `TreeDag` performs **no** commutativity (`x + y` and `y + x` are distinct canonical nodes), **no** associativity, **no** idempotence, and **no** arithmetic constant folding (`1 + 2` remains `("ADD", cid(1), cid(2))`, `--x` remains `("NEG", ("NEG", cid(x)))`, `+x` was already stripped by `parse_standalone`'s unary `+` no-op rule in Section 3.4).
+   - **Sole canonicalization rule**: When interning `intern_unary("NEG", child_cid)` where `child_cid` is a direct `("CONST", v)` node, `intern_unary` MUST fold directly to `intern_const(-v)` (i.e. `("CONST", -v)` with $|{-v}| < 2^{16384}$). Note: this applies **only** when `child_cid` is literally a `CONST` node `("CONST", v)` — `NEG(ADD(CONST(1), CONST(2)))` is NOT folded to `CONST(-3)`, whereas `NEG(NEG(CONST(5)))` folds inner `NEG(CONST(5))` to `CONST(-5)` and then outer `NEG(CONST(-5))` to `CONST(5)`. This matches `CanonicalAstInterner` in Section 4 so negative literals `-5` parsed by `parse_standalone` match `{"op": "CONST", "val": -5}` in `nodes`.
+2. **Canonical node keys and `MAX_TREE_INTERNED_NODES` (`200000`)**:
+   - Every distinct canonical node is assigned a consecutive integer ID `cid = 0, 1, ...`:
+     - `intern_var(name)`: requires `typeof name === "string"` matching `/^[A-Za-z_][A-Za-z0-9_]*$/` (`[PARSE_ERROR]` otherwise); canonical key `("VAR", name)`, exact-$\mathbb{Z}$ constant value `const_z = null`.
+     - `intern_const(val)`: requires integer `val` with $|val| < 2^{16384}$ (`[CONST_OVERFLOW]` otherwise); canonical key `("CONST", BigInt(val))`, `const_z = BigInt(val)`.
+     - `intern_unary(op, child_cid)` for `op` in `{"NEG", "NOT"}`: if `op === "NEG"` and node `child_cid` is `("CONST", v)`, return `intern_const(-v)`. Otherwise compute `const_z`: if `child` has `const_z == null`, `null`; else `-cz` (for `NEG`) or `~cz = -cz - 1` (for `NOT`), checking $|const\_z| < 2^{16384}$ (`[CONST_OVERFLOW]`). Canonical key `(op, child_cid)`.
+     - `intern_binary(op, lhs_cid, rhs_cid)` for `op` in `{"ADD", "SUB", "MUL", "AND", "OR", "XOR", "SHL"}`:
+       - Let `a = const_z[lhs_cid]` and `b = const_z[rhs_cid]`.
+       - If `op === "SHL"`: validate `b !== null` and $0 \le b \le 2^w - 1$ (`[SHIFT_RANGE]`). Compute `const_z`: if `a === null`, `null`; else if `a === 0n`, `0n`; else check $\text{bit\_length}(|a|) + b \le 16384$ (`[CONST_OVERFLOW]`) and set `a << b`.
+       - Else (`ADD`, `SUB`, `MUL`, `AND`, `OR`, `XOR`): if `a === null || b === null`, `const_z = null`; else compute exact-$\mathbb{Z}$ `a + b`, `a - b`, `a * b`, `a & b` (two's-complement infinite-precision bitwise AND on signed integers, matching Python `int & int` and JS `BigInt & BigInt`), `a | b`, or `a ^ b`, and check $|const\_z| < 2^{16384}$ (`[CONST_OVERFLOW]`).
+       - Canonical key `(op, lhs_cid, rhs_cid)`.
+   - Whenever a canonical key is not yet in the intern table and the current interned node count is already `>= MAX_TREE_INTERNED_NODES` (`200000`), reject immediately with `[TREE_INTERNED_NODES_LIMIT]`. (Lookup of an already-interned key does not allocate and never fails the cap.)
+3. **Interning a `ParsedGraph` (`intern_parsed_graph(g)`)**:
+   - Traverse `g` iteratively post-order from `g.root` (with memoization by `ParsedGraph` node index):
+     - `"VAR"` $\rightarrow$ `intern_var(nd.varName)`
+     - `"CONST"` $\rightarrow$ `intern_const(nd.val)`
+     - `"NEG"` or `"NOT"` $\rightarrow$ `intern_unary(nd.op, memo[nd.lhs])`
+     - `"ADD"`, `"SUB"`, `"MUL"`, `"AND"`, `"OR"`, `"XOR"`, `"SHL"` $\rightarrow$ `intern_binary(nd.op, memo[nd.lhs], memo[nd.rhs])`
+     - Any other `nd.op` (e.g. `"LSHR"`, `"UDIV"`, `"UREM"`) $\rightarrow$ reject immediately with `[UNSUPPORTED_OP]`.
+
+### 9.3 Exact Checking Order for `EQUATIONAL_PROOF_TREE`
+
+1. **Header checks**:
+   - Require `cert` is a plain JSON object and `cert.cert_type === "EQUATIONAL_PROOF_TREE"`.
+   - Require `cert.version` is a strict integer equal to `1`.
+   - Require `width` is a strict integer with `1 <= width <= MAX_WIDTH` (`[WIDTH_LIMIT]`), and `cert.width` is a strict integer equal to `width`.
+2. **Parse and intern root expressions**:
+   - Parse `g_obf = parse_standalone(obf, width)` and `g_out = parse_standalone(out, width)`.
+   - Intern `obf_cid = tdag.intern_parsed_graph(g_obf)` and `out_cid = tdag.intern_parsed_graph(g_out)`.
+3. **Validate and intern `cert.nodes`**:
+   - Require `cert.nodes` is an array (`list`) with `cert.nodes.length <= MAX_TREE_RAW_NODES` (`100000`, `[TREE_RAW_NODES_LIMIT]`). Let `n_raw = cert.nodes.length`.
+   - Initialize array `canon_id` of length `n_raw`. For `idx = 0 .. n_raw - 1`, let `nd = cert.nodes[idx]`:
+     - Require `nd` is a plain JSON object.
+     - Switch on `nd.op`:
+       - `"VAR"`: `canon_id[idx] = tdag.intern_var(nd.name)` (validates `nd.name` is a string matching `/^[A-Za-z_][A-Za-z0-9_]*$/`).
+       - `"CONST"`: require `nd.val` is a strict integer (`is_int`); `canon_id[idx] = tdag.intern_const(nd.val)` (validates $|nd.val| < 2^{16384}$).
+       - `"NEG"` or `"NOT"`: require `nd.lhs` is a strict integer with `0 <= nd.lhs < idx` (strictly acyclic DAG); `canon_id[idx] = tdag.intern_unary(nd.op, canon_id[nd.lhs])`.
+       - `"ADD"`, `"SUB"`, `"MUL"`, `"AND"`, `"OR"`, `"XOR"`, or `"SHL"`: require `nd.lhs` is a strict integer with `0 <= nd.lhs < idx` and `nd.rhs` is a strict integer with `0 <= nd.rhs < idx`; `canon_id[idx] = tdag.intern_binary(nd.op, canon_id[nd.lhs], canon_id[nd.rhs])` (validating `[SHIFT_RANGE]` / `[CONST_OVERFLOW]`).
+       - Anything else: reject (`[UNSUPPORTED_OP]`).
+4. **Simultaneous DAG substitution algorithm (`apply_subst_multi(roots, sigma, total_new_before)`)**:
+   - Given a sequence of canonical node IDs `roots`, a finite map `sigma: Map<string, cid>`, and integer `total_new_before`:
+   - If `sigma` is empty (`sigma.size === 0`), return `(roots, total_new_before)`.
+   - Otherwise record `before_count = tdag.nodes.length` and create a single `memo: Map<cid, cid>` shared across all `r` in `roots`.
+   - For each `r` in `roots` (in order): if `r` is not in `memo`, run an iterative post-order DFS with stack `[(r, false)]`:
+     - Pop `(cur, done)`. If `cur` is already in `memo`, `continue`.
+     - Inspect canonical node `nd = tdag.nodes[cur]`:
+       - `("VAR", name)`: `memo[cur] = sigma.has(name) ? sigma.get(name) : cur`.
+       - `("CONST", v)`: `memo[cur] = cur`.
+       - Unary `(op, ch)`: if `!done`, push `(cur, true)` then `(ch, false)`; else let `nch = memo.get(ch)`, and set `memo[cur] = (nch === ch) ? cur : tdag.intern_unary(op, nch)`.
+       - Binary `(op, lc, rc)`: if `!done`, push `(cur, true)`, then `(rc, false)`, then `(lc, false)` (so `lc` is processed before `rc`); else let `nlc = memo.get(lc)` and `nrc = memo.get(rc)`, and set `memo[cur] = (nlc === lc && nrc === rc) ? cur : tdag.intern_binary(op, nlc, nrc)`.
+     - Immediately after each stack pop step (whether pushing children or memoizing `cur`), compute `step_added = tdag.nodes.length - before_count`:
+       - If `step_added > MAX_STEP_NEW_NODES` (`50000`), reject with `[STEP_NEW_NODES_LIMIT]`.
+       - If `total_new_before + step_added > MAX_TOTAL_NEW_NODES` (`150000`), reject with `[TOTAL_NEW_NODES_LIMIT]`.
+   - Return `([memo.get(r) for r in roots], total_new_before + (tdag.nodes.length - before_count))`.
+   - *Important*: Any `SHL` node whose right-hand side is altered by substitution is interned via `tdag.intern_binary("SHL", nlc, nrc)`, which automatically enforces `[SHIFT_RANGE]` and `[CONST_OVERFLOW]`.
+5. **Validate `cert.steps`**:
+   - Require `cert.steps` is an array with `cert.steps.length <= MAX_PROOF_STEPS` (`20000`, `[PROOF_STEPS_LIMIT]`).
+   - Initialize `step_conclusions = []` and `total_new_nodes = 0`.
+   - For `s_idx = 0 .. cert.steps.length - 1`, let `st = cert.steps[s_idx]`:
+     - Require `st` is a plain JSON object.
+     - Require `st.lhs` is a strict integer in `[0, n_raw)` and `st.rhs` is a strict integer in `[0, n_raw)`. Let `exp_l = canon_id[st.lhs]` and `exp_r = canon_id[st.rhs]`.
+     - Switch on `st.rule`:
+       - `"REFL"`: require `exp_l === exp_r`.
+       - `"SYMM"`: require `st.prem` is a strict integer in `[0, s_idx)`. Let `(pl, pr) = step_conclusions[st.prem]`; require `exp_l === pr` and `exp_r === pl`.
+       - `"TRANS"`: require `st.prem1` is a strict integer in `[0, s_idx)` and `st.prem2` is a strict integer in `[0, s_idx)`. Let `(a, b1) = step_conclusions[st.prem1]` and `(b2, c) = step_conclusions[st.prem2]`; require `b1 === b2`, `exp_l === a`, and `exp_r === c`.
+       - `"SUBST"`:
+         - Require `st.prem` is a strict integer in `[0, s_idx)`.
+         - Require `st.subst` is an array. Build `sigma = new Map()`: for each `pair` in `st.subst`, require `pair` is an array of length `2`, `pair[0]` is a string matching `/^[A-Za-z_][A-Za-z0-9_]*$/`, `!sigma.has(pair[0])` (no duplicate variable names in `st.subst`), and `pair[1]` is a strict integer in `[0, n_raw)`; set `sigma.set(pair[0], canon_id[pair[1]])`.
+         - Let `(pl, pr) = step_conclusions[st.prem]`.
+         - Run `([res_l, res_r], total_new_nodes) = tdag.apply_subst_multi([pl, pr], sigma, total_new_nodes)`.
+         - Require `exp_l === res_l` and `exp_r === res_r`.
+       - `"CONG"`:
+         - Require `st.prem` is a strict integer in `[0, s_idx)`.
+         - Require `st.context` is a strict integer in `[0, n_raw)`.
+         - Require `st.hole` is a string matching `/^[A-Za-z_][A-Za-z0-9_]*$/`.
+         - Let `ctx_cid = canon_id[st.context]` and `(pl, pr) = step_conclusions[st.prem]`.
+         - Run `([res_l], total_new_nodes) = tdag.apply_subst_multi([ctx_cid], Map([[st.hole, pl]]), total_new_nodes)`, then `([res_r], total_new_nodes) = tdag.apply_subst_multi([ctx_cid], Map([[st.hole, pr]]), total_new_nodes)`.
+         - Require `exp_l === res_l` and `exp_r === res_r`.
+       - `"LEAF"`:
+         - Require `st.lhs_expr` and `st.rhs_expr` are strings, each of length `<= MAX_LEAF_EXPR_CHARS` (`131072`, `[LEAF_EXPR_LEN_LIMIT]`).
+         - Parse `gl = parse_standalone(st.lhs_expr, width)` and `gr = parse_standalone(st.rhs_expr, width)`.
+         - Intern `cid_l = tdag.intern_parsed_graph(gl)` and `cid_r = tdag.intern_parsed_graph(gr)` (which enforces the 11-operator language and `[SHIFT_RANGE]` on `gl` and `gr`).
+         - Require `cid_l === exp_l` and `cid_r === exp_r`.
+         - Require `st.leaf_cert` is a plain JSON object. Inspect `lct = st.leaf_cert.cert_type`:
+           - If `lct` is in `{"A6_CARRY_AUTOMATON_POTENTIAL", "RULE1_SYNTACTIC_MINTERM_POLY", "RULE1_ATOM_SIMP_MINTERM_POLY", "RULE2_FALLING_FACTORIAL"}`, call `vr = verify_certificate(st.lhs_expr, st.rhs_expr, width, st.leaf_cert)`.
+           - Else if `lct === "N1_LAYERED_SUBMODULE"`, verify `st.leaf_cert` against `(st.lhs_expr, st.rhs_expr, width)` per Section 8.
+           - Else reject (nested `EQUATIONAL_PROOF_TREE` inside `LEAF` is forbidden).
+         - Require `vr.ok === true`.
+       - Any other `st.rule`: reject.
+     - Append `(exp_l, exp_r)` to `step_conclusions`.
+6. **Validate `cert.root_step`**:
+   - Require `cert.root_step` is a strict integer with `0 <= cert.root_step < cert.steps.length`. (In particular, an empty `steps: []` array always fails here.)
+   - Let `(final_l, final_r) = step_conclusions[cert.root_step]`.
+   - Require `final_l === obf_cid` and `final_r === out_cid`.
+   - Return `{ ok: true, error: null }`.
+
+---
+
+## 10. Public Library Interface and Standalone Verifier CLI Specification
+
+Any standalone verifier implementation (`tools/verify_cert_standalone.py` and `tools/verify_cert_standalone.mjs`) MUST use zero third-party dependencies, MUST catch all runtime errors so every invocation writes well-formed JSON / return objects rather than an uncaught traceback, and MUST NOT rely on `assert` statements for any validation check.
+
+### 10.1 Public Library Entry Points
+
+1. **Unified 6-type entry point (`verify_cert_or_tree` in Python, `verifyCertOrTree` in JavaScript)**:
+   - Signature: `verify_cert_or_tree(obf, out_expr, width, cert_or_path)` / `verifyCertOrTree(obf, outExpr, width, certOrPath)`.
+   - Validates `obf` and `out` are strings, validates `width` is an explicit strict integer (`1 <= width <= MAX_WIDTH`, `[WIDTH_LIMIT]`; omitted/`undefined`/`null`/boolean/non-integer `width` MUST be rejected), loads and parses `cert_or_path` if given as a `.json` / `.json.gz` file path (strict UTF-8 without BOM + lossless JSON integer parsing), verifies `cert` is a plain JSON object, and dispatches on `cert.cert_type` across all six certificate types:
+     - `"EQUATIONAL_PROOF_TREE"` $\rightarrow$ Section 9;
+     - `"N1_LAYERED_SUBMODULE"` $\rightarrow$ Section 8;
+     - `"A6_CARRY_AUTOMATON_POTENTIAL"`, `"RULE1_SYNTACTIC_MINTERM_POLY"`, `"RULE1_ATOM_SIMP_MINTERM_POLY"`, `"RULE2_FALLING_FACTORIAL"` $\rightarrow$ Sections 5–7 (`verify_certificate` / `verifyCertificate`);
+     - Any other value (or missing `cert_type`) $\rightarrow$ reject (`ok = false`).
+2. **Leaf-only 4-type entry point (`verify_certificate` in Python, `verifyCertificate` in JavaScript)** and **standalone parser helpers**:
+   - `verify_certificate(obf, out_expr, width, cert_or_path)` / `verifyCertificate(obf, out, width, cert)` verifies only the four Family 1–3 leaf certificate types (Sections 5–7) and rejects `EQUATIONAL_PROOF_TREE` and `N1_LAYERED_SUBMODULE`.
+   - `parse_standalone` / `parseStandalone` (plus `evalConstGraphZ` and `parseJsonLossless` in JavaScript) remain exported public helpers; internal per-family helpers such as `verify_a6_certificate` are not public entry points and do not guarantee exception types when called directly.
+
+### 10.2 CLI Option Parsing Rules
 
 - Supported options: `--obf`, `--out`, `--width`, `--cert`, and `--batch-jsonl`.
 - Every option MUST accept both `--flag <value>` (two argv tokens) and `--flag=<value>` (single argv token).
 - In `--flag <value>`, `<value>` MUST be consumed unconditionally as the option's argument even when `<value>` starts with `"-"` (for example, `--obf "-x"` or `--batch-jsonl -`).
-- Duplicate options, unknown options, missing required options, non-integer `--width`, or combining `--batch-jsonl` with `--obf`/`--out`/`--width`/`--cert` are CLI usage errors and exit with code **`2`**.
+- Duplicate options, unknown options, missing required options (including omitted `--width` in single-certificate mode), non-integer `--width` (matching `/^[+-]?[0-9]+$/` with digit count `<= MAX_INT_DIGITS`), or combining `--batch-jsonl` with `--obf`/`--out`/`--width`/`--cert` are CLI usage errors and exit with code **`2`**.
 
-### Mode 1: Single-Certificate Mode
+### 10.3 Mode 1: Single-Certificate Mode
 
 ```bash
-node verify_cert_standalone.mjs --obf "<expr1>" --out "<expr2>" [--width <int, default 64>] --cert <path>
+node tools/verify_cert_standalone.mjs --obf "<expr1>" --out "<expr2>" --width <int> --cert <path>
 ```
 
-- `<path>` may be plain UTF-8 JSON (`.json`) or gzip-compressed JSON (`.gz`), decoded strictly as UTF-8 without BOM.
-- Prints a single JSON line to `stdout`:
+- `--obf`, `--out`, `--width`, and `--cert` are **all mandatory**.
+- `<path>` may be plain UTF-8 JSON (`.json`) or gzip-compressed JSON (`.gz`), decoded strictly as UTF-8 without BOM, and verified via `verify_cert_or_tree` / `verifyCertOrTree` (accepting all six `cert_type` values).
+- Prints a single compact JSON line to `stdout`:
   - Valid: `{"ok":true,"error":null}` and exits with code **`0`**.
   - Rejected: `{"ok":false,"error":"<descriptive reason>"}` and exits with code **`1`**.
 - Invalid or missing CLI arguments exit with code **`2`**.
 
-### Mode 2: Streaming Batch Mode (`--batch-jsonl`)
+### 10.4 Mode 2: Streaming Batch Mode (`--batch-jsonl`)
 
 ```bash
-node verify_cert_standalone.mjs --batch-jsonl <path_or_dash>
+node tools/verify_cert_standalone.mjs --batch-jsonl <path_or_dash>
 ```
 
 - `<path_or_dash>` is `-` (`stdin`), a `.jsonl` path, or a `.jsonl.gz` path.
@@ -706,9 +1047,9 @@ node verify_cert_standalone.mjs --batch-jsonl <path_or_dash>
   - `"id"`: optional identifier (string, integer, or `null`; defaults to `null` if omitted, rejected if any other type; echoed back in output),
   - `"obf"`: LHS expression string,
   - `"out"`: RHS expression string,
-  - `"width"`: integer bit-width (defaults to `64` if omitted or `undefined`),
+  - `"width"`: **mandatory** explicit strict integer bit-width (records omitting `"width"` or providing non-integer `"width"` MUST be rejected for that record),
   - Exactly one of `"cert"` (embedded certificate JSON object) or `"cert_json"` (string containing the serialized certificate JSON, decoded without BOM and parsed with the strict lossless JSON parser). If a batch record contains BOTH `"cert"` and `"cert_json"` as own keys, MUST reject the record with `[BATCH_AMBIGUOUS_CERT]`.
-- For each non-empty input line, write one compact JSON line to `stdout`:
+- Verify via `verify_cert_or_tree` / `verifyCertOrTree` (accepting all six `cert_type` values) and write one compact JSON line to `stdout`:
   `{"id":<id>,"ok":<true|false>,"error":<null|string>}`
 - Exits with code **`0`** when the stream finishes cleanly; an individual rejected or malformed record reports `"ok": false` on its output line without aborting the stream.
 - If the batch byte stream itself is corrupt or unreadable (for example, a gzip decompression failure or trailing non-gzip garbage bytes), the checker MUST exit with a non-zero exit code; which JSONL lines were already emitted prior to detecting the stream error is unspecified, and callers observing a non-zero exit code MUST treat the entire batch invocation as failed.

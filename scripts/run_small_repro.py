@@ -7,16 +7,18 @@ AND optionally (`--include-external-if-present`) on stratified samples of Suites
 when upstream datasets are locally present.
 
 Verifies:
-  1. Unified CLI `batch` proving across all 4 certified `cert_type` values:
+  1. Unified CLI `batch` proving across all 6 certified `cert_type` values:
        - `A6_CARRY_AUTOMATON_POTENTIAL`
        - `RULE1_SYNTACTIC_MINTERM_POLY`
        - `RULE1_ATOM_SIMP_MINTERM_POLY`
        - `RULE2_FALLING_FACTORIAL`
+       - `N1_LAYERED_SUBMODULE`
+       - `EQUATIONAL_PROOF_TREE`
      plus `REFUTED` counterexample confirmation and `UNKNOWN` handling.
   2. 100% acceptance & 0 disagreements between BOTH standalone zero-dependency verifiers:
        - `tools/verify_cert_standalone.py` (Python stdlib TCB)
        - `node tools/verify_cert_standalone.mjs` (Node.js zero-npm TCB)
-  3. 100% rejection & 0 disagreements on tampered certificates across all 4 certificate types.
+  3. 100% rejection & 0 disagreements on tampered certificates across all 6 certificate types.
 """
 
 from __future__ import annotations
@@ -46,6 +48,8 @@ REQUIRED_CERT_TYPES = {
     "RULE1_SYNTACTIC_MINTERM_POLY",
     "RULE1_ATOM_SIMP_MINTERM_POLY",
     "RULE2_FALLING_FACTORIAL",
+    "N1_LAYERED_SUBMODULE",
+    "EQUATIONAL_PROOF_TREE",
 }
 
 
@@ -64,6 +68,14 @@ def _tamper_cert_minimal(cert: Dict[str, Any]) -> Dict[str, Any]:
             c["ff_terms"][0]["v2_sum"] = int(c["ff_terms"][0]["v2_sum"]) + 1
         else:
             c["width"] = int(c["width"]) + 1
+    elif ct == "N1_LAYERED_SUBMODULE":
+        c["layers"][0]["gens"] = []
+        if c == cert:
+            c["layers"] = []
+    elif ct == "EQUATIONAL_PROOF_TREE":
+        c["root_step"] = len(c["steps"])
+    else:
+        raise ValueError("Untested certificate family: " + ct)
     return c
 
 
@@ -198,13 +210,18 @@ def main() -> int:
             return 1
 
         out_rows = [json.loads(ln) for ln in out_jsonl.read_text(encoding="utf-8").splitlines() if ln.strip()]
-        assert len(out_rows) == len(queries)
+        if [q["qid"] for q in queries] != [r["qid"] for r in out_rows]:
+            raise ValueError("Mismatched output order or count")
 
         by_verdict = Counter(r["verdict"] for r in out_rows)
         by_cert_type = Counter(r["cert_type"] for r in out_rows if r.get("cert_type"))
         by_suite = Counter(f"{q['suite']}:{r['verdict']}" for q, r in zip(queries, out_rows))
 
         for q, r in zip(queries, out_rows):
+            if "expected_type" in q and r.get("cert_type") != q["expected_type"]:
+                raise ValueError("Wrong certificate family on " + q["qid"])
+            if r["verdict"] == "PROVED_EQUAL" and (not r.get("cert_path") or not r.get("certified")):
+                raise ValueError("Missing certificate for " + q["qid"])
             exp_v = q.get("expected_verdict")
             if exp_v is not None and r["verdict"] != exp_v:
                 sys.stderr.write(f"Unexpected verdict on {q['qid']}: expected {exp_v}, got {r}\n")

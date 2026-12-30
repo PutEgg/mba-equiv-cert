@@ -1,0 +1,13 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Family & Pairs & Targets & Ours & Bitwuzla & Z3 & Either & cvc5 & Native \\
+\midrule
+LOKI & 1,000 & 5 & 1,000 & 991 & 983 & 995 & 911 & 947 \\
+Polynomial & 330 & 328 & 330 & 0 & 0 & 0 & 0 & 330 \\
+Recursive & 330 & 324 & 330 & 12 & 1 & 12 & 1 & 330 \\
+Substitution & 110 & 104 & 110 & 0 & 0 & 0 & 0 & 110 \\
+NeuReduce & 1,000 & 708 & 1,000 & 362 & 61 & 363 & 60 & 1,000 \\
+\midrule
+All & 2,770 & 1,431 & 2,770 & 1,365 & 1,045 & 1,370 & 972 & 2,717 \\
+\bottomrule
+\end{tabular*}

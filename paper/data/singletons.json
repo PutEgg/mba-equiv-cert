@@ -1,0 +1,16 @@
+{
+  "off": {
+    "checked": 64,
+    "outcomes": {
+      "equal/PROVED_EQUAL/A6": 64,
+      "one_error/REFUTED/A6": 64
+    }
+  },
+  "on": {
+    "checked": 64,
+    "outcomes": {
+      "equal/PROVED_EQUAL/A6": 64,
+      "one_error/REFUTED/A6": 64
+    }
+  }
+}

@@ -1,0 +1,89 @@
+\section{From expressions to certificates}\label{sec:system}
+
+\subsection{Binding the claim}
+
+An analyst supplies a word width and two expressions. We allow the simplifier and the proof producer to be wrong, including the case in which a producer supplies a valid proof for a different pair. The analyst must trust the intended meaning of the inputs, the chosen checker's parser and rule implementations, and its execution environment. The contract concerns correctness of accepted rewrites. It gives no guarantee about availability under resource exhaustion or about the safety of executing any program from which an expression was taken.
+
+The public interface represents expressions as strings. A positive verdict means that a certificate for those strings and that width has passed an inline Python check. A refutation supplies a concrete assignment. An unresolved query, including an equality found by an uncertified fallback, receives \unk{}. Malformed invocations and infrastructure failures can produce errors instead of verdicts. Entry probes can find a refutation, but passing them cannot prove equality.
+
+The certified language has variables and integer constants, arithmetic $+,-,\times$ with unary negation, bitwise complement, AND, OR, XOR and constant left shift. Arithmetic is modulo $2^w$. A shift count is evaluated as an exact integer in $[0,2^w-1]$. Counts at least $w$ produce zero. Exponentiation with a supported exact constant exponent in $[0,1024]$ expands at parse time. These semantics exclude division, right shifts, rotations and variable shifts. They also exclude source-language overflow assumptions and machine flags. The outer format permits $1\le w\le4096$, with tighter limits on specific proof rules.
+
+The producer may dispatch before the final syntax check. For a positive claim, each standalone checker parses the caller's expressions independently of the producer, checks the variable set, and matches the certificate's directed acyclic graphs (DAGs) or reconstructed conclusions against the parsed roots. It checks the proof at that width. Matching is structural. For example, a negated literal is normalized, but binary arguments retain their order. A producer can exploit commutativity during search. The tree checker grants neither commutativity nor associativity for free. This prevents a proof for a nearby but different parsed expression from establishing the requested equality.
+
+\subsection{Compiling a carry proof}\label{sec:lowering}
+
+The compiler keeps a weighted form at each arithmetic node. Addition combines maps, negation changes signs, and complement uses $\bnot v=-v-1$. Multiplication by a constant scales a form. Left shift by $h$ scales it by $2^h$. Variable atoms emit the selected input bit. Constant atoms emit the corresponding bit of the constant.
+
+A bitwise parent needs actual output bits. For a child with form $K+\sum_j a_j A_j$, let $k_i$ be bit $i$ of $K$ and start with $c_0=0$. On a letter, form the integer $s=c_i+k_i+\sum_j a_j b_{i,j}$, emit $s\bmod 2$ and continue with $c_{i+1}=\lfloor s/2\rfloor$. A signed representative of a coefficient is valid. Summing $b_i^{\rm out}+2c_{i+1}=c_i+k_i+\sum_j a_j b_{i,j}$ with weights $2^i$ cancels the internal carries. The final carry contributes a multiple of $2^w$. By the same argument, reducing a carry modulo $2^{w-i}$ preserves the remaining word. Bitwise Boolean operations now act on synchronized streams.
+
+The proof records atom tables and constructive derivations. Each derivation checks output bits and successor correspondence, including any maps into reduced state sets. The argument for a state map is induction on the remaining width. Equal output bits and corresponding next states imply equality of all suffix outputs. The checker also validates each node's weighted form, any lowering used to obtain a bit stream, and the difference of the two roots. A forward-closed table containing the initial tuple suffices for checking~\eqref{eq:local}. Extra listed tuples impose extra equations.
+
+Some multiplications have two nonconstant operands. They need not be compiled into the above machine class. The following alternative rules act on the word expressions or combine already checked subclaims.
+
+\subsection{Polynomial certificates}
+
+\topic{Boolean minterms}
+For each signature $\sigma\in\B^t$, the word $M_\sigma$ has a one in precisely the columns with that input signature. These masks are disjoint, with sum $-1$ in $\R$. A position-independent Boolean function $h$ of the inputs therefore has word value
+\[
+ -h(0)+\sum_{\sigma\ne0}\bigl(h(\sigma)-h(0)\bigr)M_\sigma .
+\]
+Expand an outer arithmetic expression as a formal polynomial in the nonzero-signature masks and shared symbols for opaque subexpressions. One certificate type identifies opaque subexpressions syntactically. Another can use checked atom derivations, for example to establish that a reduced atom implements the same truth table in every column. Matching formal polynomials imply equality after substitution of the actual words. Failure to match is inconclusive because the symbols are not independent word variables.
+
+\topic{Falling factorials}
+For a pure arithmetic difference, write $P=\sum_\alpha d_\alpha\prod_j (X_j)_{\alpha_j}$, with $(X)_r=\prod_{h=0}^{r-1}(X-h)$ and $(X)_0=1$. It vanishes on all inputs precisely when each
+\begin{equation}
+ d_\alpha\prod_j\alpha_j! = 0 \pmod {2^w}.
+ \label{eq:fall}
+\end{equation}
+Indeed, $(x)_r=r!\binom xr$ on nonnegative integers. For necessity, extend by periodicity of the integer polynomial to all nonnegative tuples and take the mixed forward difference of order $\alpha$ at zero. Only the corresponding binomial coefficient survives. This standard null-polynomial criterion~\cite{singmaster1974poly,shekhar2005iccad} can be checked by adding the powers of two dividing the factors. For instance $2^{w-1}X(X-1)$ is a zero function with a nonzero formal quadratic coefficient. The criterion is complete for the arithmetic polynomial once expanded. The implementation limits expansion size.
+
+\subsection{An invariant for polynomial residuals}\label{sec:span}
+
+A polynomial in word-valued atoms can vanish even when its formal coefficients do not. To retain dependencies among its variables, consider formal symbols $X_{j,q}$ for the suffix output of atom $j$ in state $q$. Include the bitwise minterms as one-state atoms. At column $i$ and letter $\sigma$, make the simultaneous substitution
+\begin{equation}
+ X_{j,q}\longmapsto b_{i,j}(q,\sigma)+
+                    2X_{j,\delta_{i,j}(q,\sigma)} .
+ \label{eq:sub}
+\end{equation}
+On the last column the second term is zero. Keep coefficients in $\R$ at every layer. Substitution extends to products by distribution. The resulting map $T_{i,\sigma}$ on coefficient vectors is $\R$-linear, even for a monomial containing repeated factors. A monomial degree bound is preserved. Applying the maps for a complete word yields the value of the original polynomial as a constant.
+
+A certificate provides finite lists $G_i$ of polynomial vectors. Write $G_w=\varnothing$, with span $\{0\}$. Given an initial difference vector $p$ with initial atom states, the checks are
+\begin{equation}
+ p\in\spn_{\R}G_0,\qquad
+ T_{i,\sigma}g\in\spn_{\R}G_{i+1}
+    \quad (g\in G_i,\ \sigma\in\Sigma).
+ \label{eq:span}
+\end{equation}
+The certificate can terminate early if every image in its last layer is formally zero. It can be empty if the initial vector is zero.
+
+\begin{theorem}[Residual invariant]\label{thm:span}
+The conditions in~\eqref{eq:span} imply that $p$ evaluates to zero on every word. Conversely, if it does, finite generating lists satisfying~\eqref{eq:span} exist when the representation and resource bounds are unrestricted.
+\end{theorem}
+\begin{proof}
+A linear map taking each generator to the next span takes the entire span there. Starting from $p$, induction on the processed prefix places every residual in its layer's span. At the terminal layer this is zero. Conversely, take as $G_i$ for $i<w$ all residuals obtained on length-$i$ prefixes. These sets are finite. Every image belongs to the next set until the last step, where all the resulting constants vanish by hypothesis.
+\end{proof}
+
+\topic{Why ring arithmetic matters}
+The producer uses modular echelon reduction related to Howell forms~\cite{howell,mullero2005modular,elder}. The checker needs only a witness of membership. It checks sparse rows with increasing pivot positions and power-of-two pivots. At a pivot $2^e$, the current coordinate must be divisible by $2^e$. Subtract an indicated multiple of the generator and require an exact zero residual at the end. Each successful elimination gives a genuine linear combination. Failure to eliminate need not imply nonmembership for an arbitrary supplied generating list. The checker never infers inequivalence from failure.
+
+The implementation bounds the invariant producer at $w\le64$ and at most eight input variables. The format limits each layer to 4,096 monomial coordinates and 2,048 generators, with at most 8,192 nonzero terms in a transition accumulator. These limits can exclude valid equalities. The existence statement supplies no small-certificate guarantee.
+
+\subsection{Composition and the trusted boundary}\label{sec:trust}
+
+The sixth certificate type is a sequence of equalities over a shared DAG. A leaf invokes one of the preceding five types at the same width. Reflexivity, symmetry and transitivity have the usual premises. Simultaneous substitution instantiates both sides of a previous equality. Congruence replaces the designated variable of a context with either side of a previous equality. Subterms can be shared and each reference must point backward.
+
+\begin{lemma}[Composition]\label{lem:composition}
+If every accepted leaf establishes its stated equality and the matching of DAGs preserves semantics, a successful sequence proves the caller's pair.
+\end{lemma}
+\begin{proof}
+Induct on the step index. The equivalence rules preserve equality pointwise. A simultaneous substitution under an assignment is evaluation under the assignment mapping each substituted variable to the value of its replacement. The induction hypothesis holds for this assignment as well. A context is a composition of total functions, so equal arguments yield equal values in all occurrences. The checker compares the last ordered pair with the caller's two roots.
+\end{proof}
+
+For example a prover may name a repeated nonlinear subterm, prove a simpler identity for every value of the fresh variable, and substitute the subterm back. If abstraction instead yields a separating assignment, the fresh variable may take an unrealizable value. Such an assignment alone cannot refute the original pair.
+
+\topic{Formal and software checks}
+The Lean~4.29.0 development uses the standard library. It proves Theorem~\ref{thm:potential} for layered machines on streams truncated to a finite horizon, uniqueness on a reachable cone, and soundness of a Boolean table checker given an exhaustive alphabet. For the arithmetic step of Section~\ref{sec:lowering} we formalized the conversion of an affine sum of digit streams to a single word, with arbitrary signed integer coefficients. Either retaining the full carry or reducing it modulo the remaining word size yields the canonical residue. Lean also proves the scalar completeness assertion of Lemma~\ref{lem:prefix} and a general invariant principle for linear maps. The invariant existence proof in Lean uses the set of residuals vanishing on all suffixes. The finite construction is the mathematical argument above. An executable example replays a four-bit table extracted from the public split-mask proof.
+
+Lean proves Lemma~\ref{lem:sep} from completeness and separating evaluations, and the abstract sufficiency of local suffix-span checks. For Example~\ref{ex:split}, a separate proof uses the actual bitvector operations to establish sufficiency of the four inputs and the lower bound for every positive width. The extraction, matrix reduction in Theorem~\ref{thm:min}, parser, links from syntax to streams, state minimizer and proof-tree implementations remain outside these proofs.
+
+The standalone Python and JavaScript implementations check the six certificate types without importing the producer. They implement the same specification and may share misunderstandings. Repeating Python with optimization enabled checks for reliance on assertions. It does not add a third implementation.

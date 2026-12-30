@@ -1,0 +1,136 @@
+\section{Evaluation on held-out pairs}\label{sec:eval}
+
+How often can a proposed rewrite be certified? How does the answer change with the comparator and budget? How small are the minimum sets, and when does their construction pay for itself? All measured expression pairs in this section and Section~\ref{sec:regression} use $w=64$. A pair counts once, even when a proof contains many leaves. The experimental unit is a query. Sources, targets and templates can repeat.
+
+\subsection{Inputs and protocol}
+
+The original evaluation used a frozen prover and an isolated checkout. It selected inputs without consulting that prover or the comparison solvers. A separate evaluator screened candidate equalities on 4,096 assignments. Filtering compared left sides against historical whitespace-normalized strings and structural syntax keys, then removed duplicate left sides within the new pools. The selection order was determined by hashes of source locations. These steps reduce exact reuse. They select likely positives and do not ensure independence of templates, generators or targets.
+
+\begin{itemize}
+\item \textbf{LOKI.} The sample contains eight expressions for each combination of five target operators and depths 6 through 30 in the LOKI formula corpus~\cite{schloegel2022loki}. This gives 1,000 inputs but only five target strings.
+\item \textbf{Generator.} We used MBA-Obfuscator~\cite{mbaobf} to produce polynomial, recursive and variable-substitution families. The sampling design used two, three and four variables. Before solver evaluation, we corrected an argument-passing error for seeds beginning with a minus sign. The 843 unaffected tasks were byte-identical. The repaired wrapper ran 1,735 tasks. Upstream generation failed for 38 of 174 and 153 of 172 substitution tasks with three and four variables respectively. Both cells exceeded the specified 15\% failure threshold and were excluded before sampling. Each of the seven retained cells contributes 110 pairs. The substitution results apply only to two variables.
+\item \textbf{NeuReduce.} We selected 1,000 rows from the linear training corpus~\cite{feng2020neureduce} mirrored by gMBA~\cite{gmba2025}. Its templates overlap in origin with previously seen data. These are held-out rows from a familiar source.
+\end{itemize}
+
+\topic{Counting a proof}
+The original run used eight workers on an Intel Core i7-14700KF under Linux on WSL2. The worker limit was 4\,GiB of virtual address space. For each positive, proof generation plus inline checking had to finish in at most ten seconds. In addition, we required external acceptance of the serialized certificate on the original pair by Python 3.11.18, the same Python checker with \texttt{-O}, and Node.js 22.22.2. We report serialization and replay separately from the worker budget. The original capture allowed logging unverified fallback claims. None contributed to the positives. A separate rerun in the default certificate-required mode, using six workers and inputs reconstructed from source locations, reproduced all 2,770 acceptances.
+
+\topic{Comparators}
+The original comparison used default Bitwuzla~0.11.0 and Z3~5.4.1~\cite{bitwuzla,z3}. Each checked satisfiability of the disequality under the same word semantics. We count a proof only on an in-budget unsatisfiable result. Each solver had a nominal ten-second limit with a parent deadline allowing 150\,ms for termination. The solver's elapsed time includes translation from parsed expressions. The pairwise union gives credit if either succeeds and can consume two budgets.
+
+After examining the original results we added cvc5~1.4.2~\cite{cvc} through the same harness, and Bitwright~0.64.0~\cite{bitwright}, a specialized comparator. The Rust adapter calls \texttt{NativeProver::prove\_equal} directly on the supplied pair. It checks the translation on sixteen assignments per pair against a separate evaluator. These checks catch translation mistakes but are not proofs. We use both the default $2^{20}$ steps and an enlarged $2^{30}$ steps, with a ten-second call cutoff and a 10.15-second process limit. We count only \texttt{Proved}. The comparison is with the complete native procedure, which includes several proof techniques. The adapter does not invoke its simplifier or an external solver. Resource accounting and implementation languages differ, so we compare coverage and do not infer a speed ratio.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/coverage}
+\caption{Accepted proofs or positive solver verdicts on held-out pairs. Targets count distinct right sides after stripping whitespace. Either is the union of Bitwuzla and Z3. The last two columns are retrospective. Native uses the enlarged Bitwright budget.}
+\label{tab:coverage}
+\end{table}
+
+\subsection{What changes with the comparator?}
+
+Table~\ref{tab:coverage} gives the central comparison. The original two solvers both succeeded on 1,040 pairs. Of the 1,400 pairs neither proved, 758 come from the generator and 637 from NeuReduce. Only five are from LOKI. Repeated targets and the uneven distribution of misses make the aggregate fraction a poor predictor for a new source.
+
+The picture changes with a specialized method. Bitwright proves 2,527 pairs with its default step budget and 2,717 when enlarged. All 53 remaining misses are LOKI expressions. Bitwuzla or Z3 proves 51 of those at ten seconds. The other two are among the five LOKI pairs that both solvers resolve when given more time. Hence the data do not establish a family beyond the combined reach of those tools. Our uniform result is a checked certificate for each pair in one format with six proof types.
+
+The separate cvc5 run proved 972 pairs, all already covered by the original two-solver union. Its parent process terminated 614 calls and another 1,184 remained unresolved. We treat termination as absence of a proof under this protocol. It does not establish that a solver would fail with a different resource policy.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/review}
+\caption{Sensitivity of the original two-solver comparison. Miss counts pairs unsolved by both at ten seconds. Kills count solver calls terminated by the parent, Affected counts distinct pairs, and Clean miss excludes every affected pair. The last three columns refer only to a selected subset of misses retested at 300 seconds, new proofs in their union, and parent terminations in those calls.}
+\label{tab:review}
+\end{table}
+
+\topic{Timeouts and selection}
+Table~\ref{tab:review} separates parent terminations from ordinary unresolved calls. Excluding all 435 affected pairs leaves 965 misses among 2,335 pairs. This sensitivity check changes the mixture considerably. The longer review selected 221 pairs requiring 393 calls, rerunning only solvers that had failed. The pools comprised all pairs missed by at least one solver. We used all 21 from LOKI and sampled 100 of 769 generator pairs and 100 of 940 NeuReduce pairs without replacement. The artifact reconstructs these draws from the original order and seed. We show the 172 pairs missed by both separately by source. Among the other 49, one original solver had already succeeded. The sample is stratified and was never a full 300-second run. Extrapolating a single longer-budget rate from it would conflate different selection probabilities.
+
+\subsection{Which mechanism accounts for the result?}
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/controls}
+\caption{Formal and Atom are separate runs of the two minterm rules. Carry and Trees count top-level certificates in the full run. Multi counts direct carry proofs with two or more distinct residues in at least one layer. Native$^-$ uses $2^{20}$ steps. Joint miss counts pairs proved by none of enlarged Native, Z3 and Bitwuzla at ten seconds.}
+\label{tab:controls}
+\end{table}
+
+Table~\ref{tab:controls} separates the first successful rule from the capabilities of individual rules. In two additional runs we invoked the formal minterm rule and its atom-simplifying variant separately, with no dispatcher fallbacks. Each accepted result passed the same three external configurations. Every one of the 1,331 formal successes was also an atom-rule success. The latter accounts for 741 additional pairs, leaving 698 that neither rule proves. These runs are diagnostics of sufficiency. They do not measure the marginal effect of deleting one stage from the full dispatcher.
+
+NeuReduce illustrates the difference. All 1,000 full-run proofs use direct carry certificates, yet the formal minterm rule alone also solves all 1,000. On the recursive family, only eight pairs are proved by either isolated rule, and 316 of 330 direct proofs use more than one potential residue in some layer. Across the 1,400 original two-solver misses, only 311 have that property. The polynomial family uses formal minterm certificates. The 110 substitution pairs use proof trees. No top-level submodule certificate was needed on these held-out pairs. Thus the perfect score gives limited evidence about the usefulness of the submodule rule.
+
+\subsection{Size of the minimum sets}
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/sets}
+\caption{Direct carry proofs with nonempty support. Medians are given for active atoms $m$, reachable edges, distinct prefix-candidate rows, suffix extensions (Ext.) and minimum set size $k$. Nonunit counts pairs with at least one nonzero even pivot.}
+\label{tab:sets}
+\end{table}
+
+For each newly reconstructed direct carry proof we fixed the ordered atom list in its root difference after merging equal terms and removing zero coefficients. We then allowed every coefficient on that list, including the offset, to vary freely. We chose one reaching prefix per state in forward traversal order and padded with zeros. The selection algorithm retained a realizing input for each distinct evaluation row, then applied Theorem~\ref{thm:min}. A second implementation received only the selected points and the verified atoms. It re-evaluated the points, checked a diagonal decomposition and verified~\eqref{eq:dual} over independently enumerated product states. We also computed and checked the separating columns in~\eqref{eq:sep}.
+
+All checks succeeded on all 2,330 direct proofs. Of these, 467 LOKI differences had empty support. The sole coordinate in that case is the constant, and one test suffices. We exclude these from Table~\ref{tab:sets}. On the remaining 1,863 lists, 4,442,730 reachable edges yield 11,096 selected inputs in total. In 339 cases a nonunit pivot contributes to the minimum. This occurs in 319 of the 330 recursive cases.
+
+\topic{Product versus local states}
+We ran Theorem~\ref{thm:suffix} on the same direct proofs. For this experiment the selection uses individual states, while a subsequent audit checks the selected points against the reachable product. The two constructions agreed on the minimum and number of nonunit pivots in all 2,330 cases. We separately serialized and replayed the local suffix witnesses without a product traversal in the test-set checker. All 2,330 passed. For nonempty lists the median witness occupied 2,307 bytes and the largest occupied 74,832 bytes, excluding the original atom tables and line endings. For the nonempty lists the suffix method considered 10,459,920 extensions. Only 43 lists, all recursive, had fewer extensions than reachable edges. The maximum local vector dimension was 1,047 and the maximum number of retained generators was 184. An extension and a graph edge have different costs. These counts illustrate why the exponential separation in Example~\ref{ex:delayed} need not translate into savings on small reachable products.
+
+\subsection{When does reuse pay for construction?}\label{sec:reuse}
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/reuse}
+\caption{CPU time including preparation on 330 fixed recursive atom lists. Each method uses the median of three runs per list. Columns two and three are medians over lists. Column four is the median of the paired time ratios. The final column counts lists on which the test set wins.}
+\label{tab:reuse}
+\end{table}
+
+Starting from the same checked atom tables, we compared two Python implementations. The direct method builds a reachable graph once, merges duplicate edges, caches bit patterns and computes a weight only when a query needs it. It stops at the first discrepancy. The other constructs a minimum set, checks the diagonal witness and~\eqref{eq:dual}, and stores the selected evaluations. It stops at the first failed test. We measured per-process CPU time with six workers, alternating method order. Both costs include fresh preparation for each repetition. We exclude compilation, file access, coefficient generation and the additional lower-bound audit.
+
+For each of the 330 recursive pairs we generated 4,096 distinct coefficient columns. To sample a valid column, write $c=Qy$ and independently choose $y_j$ uniformly among multiples of $2^{w-e_j}$ in $\R$. For the next query, increment a randomly chosen atom coefficient whose evaluation column is nonzero on the selected inputs. This makes at least one test fail. We alternate the two cases, starting with a valid column, and time prefixes of this stream. Both methods returned all expected verdicts.
+
+Table~\ref{tab:reuse} shows the cost of preparing the tests. At 64 queries the direct method wins on all lists. At 1,024 queries the tests win on 218 lists, and at 4,096 they win on all 330 with a median paired ratio of 4.19. The crossover depends on the workload, particularly the frequency of early failure. These timings describe synthetic batches with a stable representation.
+
+\topic{How much reuse occurred in the original queries?}
+We grouped the 1,863 nonempty lists by ordered transition and output tables, retaining input indices but ignoring variable names and atom identifiers. This gave 1,393 groups. Only 59 contained multiple distinct coefficient columns, including the offset. No group contained more than three. All 330 recursive lists were distinct. Thus the original workload offers little opportunity for this form of amortization. We next use one fixed dictionary for a bounded search on each source. This search solves feasibility systems, so its query counts cannot be read as timings from Table~\ref{tab:reuse}.
+
+\subsection{Searching from the source alone}\label{sec:synthesis}
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/synthesis}
+\caption{A restricted search on the recursive sources. Vars gives the generator's nominal variable count. The medians $m'$ and $k'$ refer to the source dictionary size and its minimum test count. Uniform and Exact count feasible supports under two different test sets. The last four columns count sources by minimum number of nonconstant terms allowed, or no solution with at most two.}
+\label{tab:synthesis}
+\end{table}
+
+Can a small complete set help find a replacement from the source alone? We withheld the reference expression from the search for each of the 330 recursive sources. We had already seen this family and its answers in the validation study. This is a retrospective application to a specified grammar, with no claim of blind evaluation.
+
+For each source we compiled a self-pair. We used its variables and proper AND, OR and XOR subexpressions, keeping the first occurrence of each compiled atom identifier in DAG order. The source itself has a checked affine representation on this dictionary. The dictionaries differ from the root differences used in Table~\ref{tab:sets}. For each we computed a minimum complete set using representative prefixes and checked it independently.
+
+We tried the empty support, every singleton and every pair, in that order. Coefficients and the intercept range over all 64-bit words. For each support we checked one of the witnesses in Corollary~\ref{cor:small}. For the first success per source we rendered an expression, parsed it again and required a fresh proof against the original source, including the three external checks. The objective is the number of chosen terms. The first solution need not minimize the size of the resulting expression.
+
+Table~\ref{tab:synthesis} gives 3,451 feasible supports out of 259,684. We found replacements for 211 sources and excluded this grammar for 119. Every chosen replacement had fewer reachable DAG nodes than its source. Among those successes, median node counts were 51 before and 10 after rewriting. Node counts are a syntactic measure and do not predict execution time.
+
+\topic{What would uniform inputs miss?}
+We also solved the same systems using only assignments in which each variable independently takes the all-zero or all-one word. These assignments expose every per-bit signature. They cannot in general expose the effect of changing that signature between columns. The restricted systems admitted 427 additional supports across 95 sources. This changed the existence of a solution for only one source. A support can be spurious even if a different support succeeds for that source.
+
+For each excess support we rendered one solution of the restricted system. We found a separating input among our tests, re-evaluated both expressions there and ran the default checker on the pair. It refuted all 427 proposals, which correspond to 243 distinct ordered pairs. If the uniform search stops at its first solution per source instead, three of its 212 proposed rewrites fail. These counts depend on support order and the choice of a solution when coefficients are nonunique. This comparison tests a relaxation of our own search. It is not an evaluation of a linear MBA simplifier outside its stated domain.
+
+\subsection{Cost and negative controls}\label{sec:negative}
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/cost}
+\caption{Time for proving and inline checking, and uncompressed bytes per serialized proof excluding its line delimiter. All listed mutants were refuted with probes enabled. Off and Miss count refutations and unresolved queries with entry probes disabled.}
+\label{tab:cost}
+\end{table}
+
+The worker-time distribution in Table~\ref{tab:cost} excludes transport, JSON serialization, compression and separate replay. The seven production batches used 24.425\,s of wall time in aggregate on eight workers. The certificates occupy 307,428,463 bytes uncompressed and 12,283,852 bytes in shared gzip streams. The original held-out run did not isolate the wall time of the external checkers. The larger regression below does report that cost.
+
+\topic{Mutants with known witnesses}
+We changed constants, coefficients, variables or operators, or introduced a high-bit perturbation. A mutation counted only with a concrete assignment separating the two sides. There was one mutant per pair except in the substitution family, which supplied five per pair. Across 3,210 negatives, normal probing refuted all. Without entry probes, the 550 substitution mutants and twelve recursive mutants were unresolved. Neither setting accepted a false equality. Conditioning on a found witness can favor errors that probes detect easily.
+
+\topic{A single bad word}
+As a separate retrospective control we constructed errors that occur at a single point. Put $H=2^{63}$ and
+\[
+ D_a(x)=\bnot{(x-a)\bor(a-x)}\band H .
+\]
+If $x\ne a$, then $x-a$ and its modular negative cannot both have their top bit clear. Hence $D_a(x)=H$ exactly when $x=a$, and it is zero elsewhere. For 64 deterministic pairs of distinct constants $a,b$, the identity $D_a(x)\band D_b(x)=0$ holds, while replacing $b$ by $a$ makes it fail on exactly one input out of $2^{64}$. In each probe setting, the carry procedure certified all 64 true identities and returned the unique witness on all 64 false ones. This small structured family tests witness recovery independently of random detection. It cannot estimate a false-positive rate on arbitrary rewrites.

@@ -1,0 +1,111 @@
+{
+  "holdout": [
+    {
+      "rows": 200,
+      "run1_batch_wall_s": 2.502,
+      "sum_uncompressed_cert_bytes": 8884281,
+      "shard_certs_gz_bytes": 439675,
+      "ext_py_accepted": 200,
+      "ext_py_opt_accepted": 200,
+      "ext_mjs_accepted": 200
+    },
+    {
+      "rows": 200,
+      "run1_batch_wall_s": 2.513,
+      "sum_uncompressed_cert_bytes": 13572802,
+      "shard_certs_gz_bytes": 678640,
+      "ext_py_accepted": 200,
+      "ext_py_opt_accepted": 200,
+      "ext_mjs_accepted": 200
+    },
+    {
+      "rows": 200,
+      "run1_batch_wall_s": 2.712,
+      "sum_uncompressed_cert_bytes": 18350977,
+      "shard_certs_gz_bytes": 916377,
+      "ext_py_accepted": 200,
+      "ext_py_opt_accepted": 200,
+      "ext_mjs_accepted": 200
+    },
+    {
+      "rows": 200,
+      "run1_batch_wall_s": 2.97,
+      "sum_uncompressed_cert_bytes": 23657857,
+      "shard_certs_gz_bytes": 1176830,
+      "ext_py_accepted": 200,
+      "ext_py_opt_accepted": 200,
+      "ext_mjs_accepted": 200
+    },
+    {
+      "rows": 200,
+      "run1_batch_wall_s": 3.111,
+      "sum_uncompressed_cert_bytes": 28081716,
+      "shard_certs_gz_bytes": 1392482,
+      "ext_py_accepted": 200,
+      "ext_py_opt_accepted": 200,
+      "ext_mjs_accepted": 200
+    },
+    {
+      "rows": 770,
+      "run1_batch_wall_s": 7.321,
+      "sum_uncompressed_cert_bytes": 175812477,
+      "shard_certs_gz_bytes": 5995831,
+      "ext_py_accepted": 770,
+      "ext_py_opt_accepted": 770,
+      "ext_mjs_accepted": 770
+    },
+    {
+      "rows": 1000,
+      "run1_batch_wall_s": 3.296,
+      "sum_uncompressed_cert_bytes": 39068353,
+      "shard_certs_gz_bytes": 1684017,
+      "ext_py_accepted": 1000,
+      "ext_py_opt_accepted": 1000,
+      "ext_mjs_accepted": 1000
+    }
+  ],
+  "regression": {
+    "total_driver_wall_s": 7258.015,
+    "cli_batch_8workers_wall_s": 591.655,
+    "ext_py_default_wall_s": 1745.391,
+    "ext_py_opt_wall_s": 1759.064,
+    "ext_node_mjs_wall_s": 1731.357
+  },
+  "generator": {
+    "step7_unaffected_rows_byte_identical": 843,
+    "v2_run1_equals_v2_run2": true,
+    "cell_totals": {
+      "poly_n2": 232,
+      "poly_n3": 175,
+      "poly_n4": 173,
+      "rec_n2": 231,
+      "rec_n3": 175,
+      "rec_n4": 172,
+      "rov_n2": 231,
+      "rov_n3": 174,
+      "rov_n4": 172
+    },
+    "cell_non_ok": {
+      "poly_n3": 1,
+      "poly_n4": 2,
+      "rov_n3": 38,
+      "rov_n4": 153
+    },
+    "abandoned_cells_gt_15pct": {
+      "rov_n3": {
+        "non_ok": 38,
+        "total": 174,
+        "pct": 21.84
+      },
+      "rov_n4": {
+        "non_ok": 153,
+        "total": 172,
+        "pct": 88.95
+      }
+    }
+  },
+  "replay_each": [
+    2770,
+    93731
+  ]
+}

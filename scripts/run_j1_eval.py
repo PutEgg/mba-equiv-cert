@@ -46,16 +46,201 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from explore.n1b.run_n1b_mut64 import MUT_KINDS, _find_concrete_witness, _mutate_expr_kind
-from explore.n1d.run_n1d_all import _find_witness_any_class
 from scripts.run_s1_dev_audit import _load_dev_rows_with_exprs, _pct
 from scripts.run_s1g_mutated_64bit import _get_probes_1k, mutate_dag
 from src.cert_verify.verify_cert import verify_certificate
-from src.eval_ref import eval_dag_batch64, eval_dag_scalar, exhaustive_check_small_width
+from src.eval_ref import (
+    eval_dag_batch64,
+    eval_dag_scalar,
+    exhaustive_check_small_width,
+    make_structured_and_random_probes64,
+)
 from src.ir import ExprDAG, classify_pair, compute_tags
-from src.joint.common import confirm_counterexample
+from src.joint.common import analyze_mul_structure, confirm_counterexample
 from src.joint.dispatcher import prove_joint_pair
 from src.parser import parse_pair
+
+_MASK64 = (1 << 64) - 1
+_MUT_PROBE_CACHE_N1B: Dict[int, np.ndarray] = {}
+_MUT_PROBE_CACHE_N1D: Dict[int, np.ndarray] = {}
+MUT_KINDS = ("const_bitflip", "op_swap", "coeff_delta", "var_or_not_mut", "highbit_poly_perturb")
+
+
+def _get_probes_mut(nv: int) -> np.ndarray:
+    k = max(nv, 1)
+    arr = _MUT_PROBE_CACHE_N1B.get(k)
+    if arr is None:
+        arr = make_structured_and_random_probes64(k, n_random=512, seed=20261207 + k)
+        _MUT_PROBE_CACHE_N1B[k] = arr
+    return arr
+
+
+def _get_probes_mut_n1d(nv: int) -> np.ndarray:
+    k = max(nv, 1)
+    arr = _MUT_PROBE_CACHE_N1D.get(k)
+    if arr is None:
+        arr = make_structured_and_random_probes64(k, n_random=512, seed=20261213 + k)
+        _MUT_PROBE_CACHE_N1D[k] = arr
+    return arr
+
+
+def _find_concrete_witness(e1: str, e2: str) -> Optional[Tuple[Dict[str, int], int, int]]:
+    try:
+        d1, d2, names = parse_pair(e1, e2)
+    except Exception:
+        return None
+    _m1, in1, _ = analyze_mul_structure(d1)
+    _m2, in2, _ = analyze_mul_structure(d2)
+    if in1 or in2:
+        return None
+    X = _get_probes_mut(len(names))
+    y1 = eval_dag_batch64(d1, X)
+    y2 = eval_dag_batch64(d2, X)
+    diff = np.flatnonzero(y1 != y2)
+    if diff.size == 0:
+        return None
+    idx = int(diff[0])
+    witness = {nm: int(X[j, idx]) for j, nm in enumerate(names)}
+    return witness, int(y1[idx]), int(y2[idx])
+
+
+def _find_witness_any_class(e1: str, e2: str) -> Optional[Tuple[Dict[str, int], int, int]]:
+    try:
+        d1, d2, names = parse_pair(e1, e2)
+    except Exception:
+        return None
+    X = _get_probes_mut_n1d(len(names))
+    y1 = eval_dag_batch64(d1, X)
+    y2 = eval_dag_batch64(d2, X)
+    diff = np.flatnonzero(y1 != y2)
+    if diff.size == 0:
+        return None
+    idx = int(diff[0])
+    witness = {nm: int(X[j, idx]) for j, nm in enumerate(names)}
+    return witness, int(y1[idx]), int(y2[idx])
+
+
+def _collect_mutable_sites(tree: ast.AST) -> Tuple[List[ast.Constant], List[ast.BinOp], List[ast.Name]]:
+    consts: List[ast.Constant] = []
+    binops: List[ast.BinOp] = []
+    names: List[ast.Name] = []
+
+    def walk(node: ast.AST, in_exp_or_shift_rhs: bool = False) -> None:
+        if isinstance(node, ast.Constant) and isinstance(node.value, int) and not in_exp_or_shift_rhs:
+            consts.append(node)
+            return
+        if isinstance(node, ast.Name) and not in_exp_or_shift_rhs:
+            names.append(node)
+            return
+        if isinstance(node, ast.BinOp):
+            if isinstance(node.op, (ast.Add, ast.Sub, ast.BitAnd, ast.BitOr, ast.BitXor)):
+                binops.append(node)
+            walk(node.left, in_exp_or_shift_rhs)
+            rhs_locked = in_exp_or_shift_rhs or isinstance(node.op, (ast.Pow, ast.LShift))
+            walk(node.right, rhs_locked)
+            return
+        for ch in ast.iter_child_nodes(node):
+            walk(ch, in_exp_or_shift_rhs)
+
+    walk(tree)
+    return consts, binops, names
+
+
+_LAST_AST_CACHE: Tuple[Optional[str], Optional[ast.Expression], List[ast.Constant], List[ast.BinOp], List[ast.Name]] = (
+    None,
+    None,
+    [],
+    [],
+    [],
+)
+
+
+def _mutate_expr_kind(expr: str, var_names: List[str], kind: str, rng: random.Random) -> Optional[str]:
+    global _LAST_AST_CACHE
+    v0 = var_names[0] if var_names else "x"
+    if kind == "highbit_poly_perturb":
+        return rng.choice(
+            [
+                f"({expr}) + (4611686018427387904 * {v0} * ({v0} - 1))",
+                f"({expr}) + (9223372036854775808 * {v0})",
+                f"({expr}) + 9223372036854775808",
+            ]
+        )
+    if _LAST_AST_CACHE[0] == expr:
+        _, tree, consts, binops, names = _LAST_AST_CACHE
+    else:
+        try:
+            tree = ast.parse(expr, mode="eval")
+        except (SyntaxError, RecursionError):
+            _LAST_AST_CACHE = (expr, None, [], [], [])
+            return None
+        consts, binops, names = _collect_mutable_sites(tree)
+        _LAST_AST_CACHE = (expr, tree, consts, binops, names)
+    if tree is None:
+        return None
+    if kind == "const_bitflip":
+        if consts:
+            node = rng.choice(consts)
+            bit = rng.choice([0, 1, 2, 7, 15, 31, 62, 63])
+            old_v = node.value
+            try:
+                node.value = (int(old_v) ^ (1 << bit)) & _MASK64
+                return ast.unparse(tree)
+            finally:
+                node.value = old_v
+        bit = rng.choice([0, 1, 31, 63])
+        return f"({expr}) + {1 << bit}"
+    if kind == "op_swap":
+        if binops:
+            node = rng.choice(binops)
+            old_op = node.op
+            try:
+                if isinstance(old_op, ast.Add):
+                    node.op = ast.Sub()
+                elif isinstance(old_op, ast.Sub):
+                    node.op = ast.Add()
+                elif isinstance(old_op, ast.BitAnd):
+                    node.op = rng.choice([ast.BitOr(), ast.BitXor()])
+                elif isinstance(old_op, ast.BitOr):
+                    node.op = rng.choice([ast.BitAnd(), ast.BitXor()])
+                elif isinstance(old_op, ast.BitXor):
+                    node.op = rng.choice([ast.BitAnd(), ast.BitOr()])
+                return ast.unparse(tree)
+            finally:
+                node.op = old_op
+        return f"({expr}) + ({v0} * {v0}) + 1"
+    if kind == "coeff_delta":
+        if consts:
+            node = rng.choice(consts)
+            delta = rng.choice([1, 2, 3, 1 << 32, 1 << 63])
+            sign = rng.choice([1, -1])
+            old_v = node.value
+            try:
+                node.value = (int(old_v) + sign * delta) & _MASK64
+                return ast.unparse(tree)
+            finally:
+                node.value = old_v
+        return f"({expr}) + {rng.choice([1, 3, 5])}"
+    if kind == "var_or_not_mut":
+        if names and len(var_names) >= 2:
+            node = rng.choice(names)
+            others = [nm for nm in var_names if nm != node.id]
+            old_id = node.id
+            try:
+                node.id = rng.choice(others)
+                return ast.unparse(tree)
+            finally:
+                node.id = old_id
+        if names:
+            target = rng.choice(names)
+            old_id = target.id
+            try:
+                target.id = f"(~{old_id})"
+                return ast.unparse(tree)
+            finally:
+                target.id = old_id
+        return f"({expr}) + {v0}"
+    return None
 
 _TRACK2_BASE = Path(os.environ.get("MBA_TRACK2_ROOT", str(ROOT.parent / "mba_neurosym_lab")))
 TRACK2_DEV_RAW = _TRACK2_BASE / "results" / "deploy_queries_v1_split_global.jsonl"

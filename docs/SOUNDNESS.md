@@ -1,6 +1,12 @@
 # Checker-Level Soundness Argument for `docs/CERTIFICATE_FORMAT.md`
 
-This document states and proves the specification-level soundness argument for the four certificate schemas defined in `docs/CERTIFICATE_FORMAT.md` (revision 3) and checked by `tools/verify_cert_standalone.py` and `tools/verify_cert_standalone.mjs`.
+The [current specification](CERTIFICATE_FORMAT.md) has six certificate types in five families. The numbered arguments below detail the four original types retained from revision 3. Revision 4 adds the following two arguments. The complete mathematical statements are in the [manuscript](../paper/main.pdf) and [source](../paper/systems.tex). The code implementations have not been verified end to end.
+
+**Layered submodule.** The verifier reconstructs the outer difference and reads each monomial as a product of residual outputs. Given the current input bits, each residual atom is its emitted bit plus twice the successor atom, with a zero successor in the last column. Simultaneous substitution preserves the value on that suffix and acts linearly on polynomial coefficient vectors. Successful reduction of a vector to zero by subtracting generator multiples witnesses membership over the word ring, including at nonunit pivots. The initial difference belongs to the first span. Every letter maps every generator to the next span. By induction every residual is in its prescribed span and the terminal span is zero. Resource or membership failures give no contrary conclusion.
+
+**Equational tree.** Each leaf certifies its own ordered roots at the common width. The DAG and backward-reference checks give a valid induction order. Reflexivity, symmetry and transitivity preserve equality. Substituting expressions into a universally valid equation evaluates it under the corresponding assignment. Replacing equal expressions in a context preserves the result because the operators are total on the checked language. Thus every accepted step is sound given the leaves, and the last ordered pair must match the two caller-supplied roots. Fresh variables are universally quantified. A separating assignment to a fresh variable is not automatically a witness on the original expressions.
+
+The [Lean proofs](../formal/) cover abstract rules. They do not implement the concrete parsers, DAG checks or sparse reductions. The existing deletion experiments in section 8 concern the earlier checker.
 
 For each certificate schema, the goal is the implication:
 

@@ -1,6 +1,6 @@
 # Mathematical Theory: Layered Carry Mealy Automata and Modulo-$2^{w-i}$ Potential Equivalence
 
-This document gives the mathematical definitions, theorem statements, proofs, and completeness boundaries of the layered carry-automaton equivalence decision procedure (Stage 1 of the equivalence prover). Completeness is stated over the semantic class with arbitrary top-level ring coefficients and bounded inner carries inside bitwise operators, rather than a purely syntactic linear grammar.
+These notes concern scalar carry proofs. See [the manuscript](../paper/main.pdf) for minimum sets, separating columns and the remaining proof types. The [Lean proofs](../formal/) state the precisely mechanized claims. Section 3.3 below distinguishes single-stream and multiple-stream prefix counts.
 
 ---
 
@@ -74,17 +74,17 @@ $$\lfloor (C_2 + s)/2 \rfloor = \lfloor (C_1 + s)/2 \rfloor + r \cdot 2^{w-i-1} 
 
 Induction on $i$ up to $w - 1$ shows that all remaining output bits at layers $i, \dots, w - 1$ coincide. Reducing the carry modulo $2^{w-i}$ therefore preserves exact $w$-bit modular semantics at every layer. $\square$
 
-### 3.3 Exact Upper Bound on Inner Carry States and Large Inner Multipliers
+### 3.3 Bounds on inner carry values
 
-Set $L = \sum_{\tilde{c}_j < 0} \tilde{c}_j \le 0$ and $U = 1 + \sum_{\tilde{c}_j > 0} \tilde{c}_j \ge 1$ (or $U = \sum_{\tilde{c}_j > 0} \tilde{c}_j$ when $K = 0$).
+Set $L=\sum_{\tilde c_j<0}\tilde c_j$ and $U=1+\sum_{\tilde c_j>0}\tilde c_j$. If $K=0$, the smaller choice $U=\max(1,\sum_{\tilde c_j>0}\tilde c_j)$ is valid.
 
-**Proposition 2 (Inner carry state bound).** *On unreduced integer carries, every layer $i \in \{0, \dots, w-1\}$ satisfies $L \le C_i^{\mathrm{int}} \le U - 1$. After reduction modulo $2^{w-i}$, the number of distinct reachable carry values at layer $i$ satisfies*
+**Proposition 2.** With $t$ independent input streams and integer carries starting at zero, $L\le C_i^{\rm int}<U$. The set of possible carry residues at layer $i$ satisfies
 
-$$|\mathcal{C}_i| \le \min\big(2^i,\; 2^{w-i},\; U - L\big) \le \min\Big(2^i,\; 2^{w-i},\; 1 + \sum_{j=1}^m |\tilde{c}_j|\Big).$$
+$$|\mathcal C_i| \le \min(2^{it},2^{w-i},U-L).$$
 
-*Proof.* By induction on $i$: $C_0^{\mathrm{int}} = 0 \in [L, U-1]$; if $C_i^{\mathrm{int}} \in [L, U-1]$, then $k_i + \sum_j \tilde{c}_j b_{j,i} \in [L, U]$ gives $2L \le \mathrm{total}_i \le 2U - 1$, whence $\lfloor \mathrm{total}_i / 2 \rfloor \in [L, U-1]$. Furthermore, only $i$ weighted bit steps precede layer $i$, while the residue ring $\mathbb{Z}/2^{w-i}\mathbb{Z}$ has $2^{w-i}$ elements; for a single 1-bit input stream, layer $i$ reaches at most $\min(2^i, 2^{w-i}, U - L)$ carry values. $\square$
+**Proof.** The interval contains zero. Adding the constant bit and the signed weighted bits to an integer carry in the interval gives a total between $2L$ and $2U-1$. Taking the floor after division by two preserves the interval. There are $2^{it}$ length-$i$ prefixes, and at most $2^{w-i}$ residues. For a single input stream the prefix count becomes $2^i$. These bounds concern only the carry coordinate of the product.
 
-**Corollary (Boundary for large inner odd multipliers).** For small negative multipliers such as $\tilde{c} \in \{-1, -2\}$, signed representatives keep $U - L \le 3$, well below any state cap. Conversely, if an uncanceled large odd 64-bit multiplier occurs *inside* a bitwise operator (for example `(c * x) & y` for a large odd $c$), then $U - L = c + 1$ and the reachable carry count at layer $i = 32$ can reach $\min(2^{32}, c)$, exceeding practical per-layer state caps (such as $4096$). Carry determinization is therefore complete for *bounded inner carries* rather than arbitrary large inner odd multipliers.
+**Example.** For $w=64$, $c=2^{32}-1$ and $K=0$, consider the inner term $cx$ under a bitwise mask. Writing $u$ for the low 32 bits of $x$, its carry after 32 steps is $\lfloor cu/2^{32}\rfloor$. It is zero at $u=0$ and $u-1$ at every nonzero $u$. All $2^{32}-1$ different values fit the remaining width. This can exceed practical state limits. The same multiplier used only as an outer weight introduces no additional carry state.
 
 ---
 
@@ -157,4 +157,4 @@ Applying $\mathcal{P}(0)$ to $q_0 \in R_0$: since $R_i$ is the set of states rea
 
 1. **Stateless 1-bit linear MBA (Zhou et al., 2007; SiMBA, 2022):** When every atom $B_j$ is a pure bitwise Boolean function without constant masks or inner arithmetic, $|R_i| = 1$ and $g_i(q_0, \sigma) = g(\sigma)$ is independent of $i$. Recurrence (2) holds if and only if $g(\sigma)$ takes a single constant value $c$ across all $\sigma \in \{0,1\}^t$ and $K + (2^w - 1)c \equiv 0 \pmod{2^w}$, recovering the classical 1-bit truth-table criterion.
 2. **Stateless semi-linear MBA (MSiMBA, 2024):** When atoms include constant bitmasks without inner carries, $|R_i| = 1$ while $g_i(q_0, \sigma)$ varies with $i$. Recurrence (2) requires each layer $g_i(q_0, \sigma)$ to be independent of $\sigma$ modulo $2^{w-i}$ (say $u_i$) with $K + \sum_{i=0}^{w-1} 2^i u_i \equiv 0 \pmod{2^w}$, matching per-bit $\{0, 2^i\}^t$ evaluation.
-3. **Shared ROBDD bit-blasting:** Each minimized layered Mealy atom $B$ corresponds to a $w$-output shared ROBDD under an LSB-ascending interleaved variable order. Both representations decide the bounded-inner-carry class when top-level coefficients are small, whereas the weighted outer form and Theorem 4's modulo-$2^{w-i}$ potential recurrence absorb arbitrary 64-bit top-level coefficients $|c_j| > 2^{16}$ into scalar transition weights without bit-blasting the outer sum.
+3. **Decision diagrams.** For a fixed width each output bit can also be represented by a decision diagram over all input bits. The two representations can have very different costs. The scalar criterion stores outer coefficients as weights, independently of their magnitudes. This observation supplies no general size lower bound on decision diagrams.

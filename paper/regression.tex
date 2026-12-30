@@ -1,0 +1,44 @@
+\section{What changes on previously seen inputs?}\label{sec:regression}
+
+The four batches in Table~\ref{tab:regression} were used in earlier development. We retain them to study changes in proof coverage and failure modes. A and B contain saved candidate outputs of SiMBA, GAMBA, CoBRA and an internal symbolic simplifier. A uses a deduplicated selection of successful runs from a benchmark matrix. B keeps 12,011 returned candidates from ten challenge sets, including four unparseable results. Of 4,667 source problems in B, 4,666 have at least one such candidate. Runs that failed before producing an output do not become equivalence queries. These counts do not measure end-to-end simplification.
+
+The C batches compare expressions to supplied references across 55 datasets. C-in denotes the syntactic class for direct carry compilation, which excludes products of two nonconstant operands, variable shifts, right shifts, rotations, division and remainder. C-out is the complement in this split. The query sets overlap. Stripping whitespace gives 68,179 distinct left sides and 85,767 distinct ordered pairs overall, including 94 queries with identical sides. Repeated occurrences count in the timing and verdict totals.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/regression}
+\caption{Regression only. Pairs counts distinct ordered pairs after whitespace removal, recomputed globally in the last row. Old and Now count certificates. From U counts new proofs previously accepted without certificates. From N counts new proofs previously unresolved. Open counts current unresolved queries.}
+\label{tab:regression}
+\end{table}
+
+\topic{Two different gains}
+The six-type system retains all 89,784 previously checked results and adds 3,947. Of these, 2,398 were previously called equal without a certificate and 1,549 were previously unresolved. Three other previously uncertified positives now receive \unk{} because a fallback result lacks a checkable proof. The regression also includes one forced worker termination and one refuted candidate from GAMBA on QSynth. We independently evaluated its separating assignment on the original words. A refutation is a successful diagnosis of an invalid candidate, though it earns no positive proof credit. Of the additions, 461 use a top-level submodule proof. Many more are compositions, so the gain cannot be attributed to a single algebraic rule.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/program}
+\caption{Fresh runs on queries from two program-derived collections in B. Pairs counts distinct ordered pairs. Native uses the enlarged step budget. Symbolic only is an overlapping subset with one returned candidate per source problem.}
+\label{tab:program}
+\end{table}
+
+\topic{Program-derived cases}
+An exploratory slice of B consists of 50 source problems labelled as derived from Tigress C code in SaMBA~\cite{koenig2026samba} or from ObfuscatorX in CoBRA~\cite{cobra}. They yield 136 returned candidates but only 115 distinct pairs. We repeated the comparison with four workers per method and the same per-query budgets (Table~\ref{tab:program}). For our checker and Z3 the positive sets match the historical results row by row. All 123 current successes are among the 127 Z3 successes. The earlier symbolic tool returned one candidate per source, with 44 current proofs and 48 Z3 successes.
+
+The source split explains the aggregate gap. On Tigress C, our system proves all 121 queries. On ObfuscatorX, it proves two of fifteen. Twelve queries contain a logical right shift, outside the certificate language. The parent terminated one more query. Enlarged Native proves all fifteen, including all thirteen we miss. The program labels describe the provenance of extracted expressions. We did not verify the compiled programs.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/public}
+\caption{Fresh runs on the public subsets of A and B. Native$^-$ and Native use the two Bitwright budgets. Neither means unresolved by both the current checker and enlarged Native. The public subsets are selected by availability and overlap with the preceding regression.}
+\label{tab:public}
+\end{table}
+
+\topic{One unresolved public identity}
+The lone unresolved query in public A (Table~\ref{tab:public}) illustrates information lost by abstraction. In the PLDI polynomial case with source index 206 and a CoBRA candidate, write $A=x\band y$, $B=x\band\bnot y$ and $C=\bnot x\band y$. The nonconstant products on the source side combine as
+\[
+ A(A+B+C)+BC=(A+B)(A+C)=xy.
+\]
+The remaining terms simplify to $1+A$ using $x\bor\bnot y=\bnot C$. The proposed right side parses as $1\bxor(A+xy)$. Since $A$ and $xy$ have the same low bit, their sum is even. Flipping its low bit adds one. We proved this mathematical identity in Lean for every positive width, transcribing the parsed expression by hand. Treating $xy$ as an unconstrained input loses its parity relation with $A$. The later proof does not change the automated score.
+
+\topic{Cost of replay}
+The regression produced 14,165,068,284 uncompressed certificate bytes. Its eight-worker batches took 591.7\,s in total. Summing sequential external batch times gives 1,745.4\,s for Python, 1,759.1\,s for optimized Python and 1,731.4\,s for Node.js. These are separate single-process passes over the proofs. Verification can dominate production when all three configurations are required. In an additional audit we recovered the original input bindings, checked the stored certificate digests, and replayed the 2,770 held-out and 93,731 regression certificates in each configuration. The audit checks acceptance of the archived bytes. It does not remove selection bias or remeasure the original timings.

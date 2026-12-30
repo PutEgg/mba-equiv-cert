@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.cert_verify.verify_cert import verify_certificate
+from tools.verify_cert_standalone import verify_cert_or_tree
 from src.eval_ref import eval_dag_scalar, exhaustive_check_small_width
 from src.ir import ExprDAG
 from src.joint.a6_cert import prove_a6_certified
@@ -128,7 +129,8 @@ def test_n1d_temp_var_collision_avoidance_and_dag_memoization_and_width() -> Non
     for w in (8, 16, 64):
         rj = prove_joint_pair(e1, e2, w=w)
         assert rj.verdict == "PROVED_EQUAL", f"Failed N1d collision test at w={w}: {rj}"
-        assert rj.stage == "N1D_A6" and rj.cert_type == "N1D_uncertified"
+        assert rj.stage in ("N1D_REFL", "N1D_A6") and rj.cert_type == "EQUATIONAL_PROOF_TREE"
+        assert rj.cert_obj is not None and verify_cert_or_tree(e1, e2, w, rj.cert_obj).ok
 
     # 2. Width-parametric ** inside N1d
     ep1 = "((x & y) * (x | y) + (x & ~y) * (~x & y)) + (z**2 - z**2)"
@@ -215,7 +217,8 @@ def test_dispatcher_all_branches_and_certs() -> None:
     e_n1_2 = "0"
     rj_n1 = prove_joint_pair(e_n1_1, e_n1_2, w=4, emit_cert=True)
     assert rj_n1.verdict == "PROVED_EQUAL" and rj_n1.stage == "N1", f"Got {rj_n1}"
-    assert rj_n1.cert_type == "N1_uncertified" and rj_n1.cert_obj is None
+    assert rj_n1.cert_type == "N1_LAYERED_SUBMODULE" and rj_n1.cert_obj is not None
+    assert verify_cert_or_tree(e_n1_1, e_n1_2, 4, rj_n1.cert_obj).ok
 
     # Non-zero Tier 4 at w=4: 2 * u * (u - 1) != 0 (mod 16) -> N1 MUST return REFUTED with confirmed CEX!
     e_n1_bad = "2 * ((x - 1) & y) * (((x - 1) & y) - 1)"
@@ -224,12 +227,13 @@ def test_dispatcher_all_branches_and_certs() -> None:
     dn1, dn2, nms = parse_pair(e_n1_bad, "0")
     assert eval_dag_scalar(dn1, [rj_n1_bad.counterexample[nm] for nm in nms], 4) != 0
 
-    # Branch 3: OUT mul-inside -> N1d -> A6 (N1D_uncertified)
+    # Branch 3: OUT mul-inside -> N1d -> EQUATIONAL_PROOF_TREE
     e_n1d_1 = "(((5 & x) * (5 | x) + (5 & ~x) * (~5 & x)) & y)"
     e_n1d_2 = "(5 * x) & y"
     rj_n1d = prove_joint_pair(e_n1d_1, e_n1d_2, w=16, emit_cert=True)
-    assert rj_n1d.verdict == "PROVED_EQUAL" and rj_n1d.stage == "N1D_A6", f"Got {rj_n1d}"
-    assert rj_n1d.cert_type == "N1D_uncertified" and rj_n1d.cert_obj is None
+    assert rj_n1d.verdict == "PROVED_EQUAL" and rj_n1d.stage in ("N1D_REFL", "N1D_A6"), f"Got {rj_n1d}"
+    assert rj_n1d.cert_type == "EQUATIONAL_PROOF_TREE" and rj_n1d.cert_obj is not None
+    assert verify_cert_or_tree(e_n1d_1, e_n1d_2, 16, rj_n1d.cert_obj).ok
 
     # Branch 5: S-tag -> A4x ONLY
     rj_s = prove_joint_pair("(x >> 2) + y", "y + (x >> 2)", w=64)
@@ -364,7 +368,7 @@ def test_small_width_exhaustive_mini_smoke() -> None:
             if rj.verdict == "PROVED_EQUAL":
                 assert truth_eq, f"SOUNDNESS BUG at w={w}: {mut} vs {tgt}"
                 if rj.cert_obj is not None:
-                    vr = verify_certificate(mut, tgt, w, rj.cert_obj)
+                    vr = verify_cert_or_tree(mut, tgt, w, rj.cert_obj)
                     assert vr.ok, f"Cert verification failed: {vr.error}"
             elif rj.verdict == "REFUTED":
                 assert not truth_eq and rj.counterexample is not None
@@ -466,7 +470,7 @@ def test_real_dev_sample_all_stages_and_certs() -> None:
         assert rj.verdict == "PROVED_EQUAL", f"Real dev row {r['dataset_id']}#{r['row_idx']} got {rj}"
         stages_seen.add(rj.stage)
         if rj.cert_obj is not None:
-            vr = verify_certificate(r["obf"], r["gt"], 64, rj.cert_obj)
+            vr = verify_cert_or_tree(r["obf"], r["gt"], 64, rj.cert_obj)
             assert vr.ok, f"Real dev cert rejected on {r['dataset_id']}#{r['row_idx']}: {vr.error}"
             certs_verified += 1
     assert certs_verified >= 4, f"Expected >=4 verified real dev certs, got {certs_verified} ({stages_seen})"
@@ -796,5 +800,3 @@ def test_semantic_tamper_controls_all_three_classes() -> None:
 
     assert saw_smap_swap >= 3 and saw_nexts_swap >= 3
     assert saw_paired_direct >= 2 and saw_paired_consistent >= 2
-
-

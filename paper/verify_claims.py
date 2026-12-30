@@ -1,305 +1,257 @@
 #!/usr/bin/env python3
-"""Verify `paper/claims.json`, generated tables, `paper/OUTLINE.md`, and `paper/main.tex`.
+"""Fail on changed inputs, stale generated tables or selected stale prose.
 
-Checks performed:
-1. `paper/generate_tables.py --check` passes (zero drift between result JSONs, `.tex` tables, and `claims.json`).
-2. Every entry in `paper/claims.json` resolves against its on-disk JSON file(s) to the exact recorded `value` and `git_commit`.
-3. Every `[claim: <id>]` annotation in `paper/main.tex` and `paper/OUTLINE.md`:
-   - references a valid `claim_id` in `paper/claims.json`;
-   - has its `formatted` value appearing verbatim on the same line;
-   - has a `generating_command` referencing an on-disk Python script that ships in the exported package
-     (never a development-only script excluded from export).
-4. Structural LaTeX & BibTeX lint on `paper/main.tex` and `paper/tables/*.tex`:
-   - Pure ASCII characters only;
-   - Zero `\\resizebox` commands;
-   - Balanced `\\begin{...}` / `\\end{...}` environments and balanced `{` / `}`;
-   - Every `\\input{...}` file exists;
-   - Every `\\cite{...}` key exists in `paper/references.bib`;
-   - Every `\\ref{...}` matches a `\\label{...}` across `main.tex` + `tables/*.tex`.
-5. Title consistency and disclosure lint:
-   - Single-source paper title consistency across `paper/main.tex`, `README.md`, and `CITATION.cff`;
-   - Exact verbatim three-sentence `Use of AI tools.` disclosure present in `paper/main.tex`.
+This is a consistency check on numerical observations and on named claims,
+not a natural-language proof checker or an endorsement of withheld inputs.
 """
-from __future__ import annotations
-
+from collections import Counter
+import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
-import sys
-from typing import Any, Dict, List, Set, Tuple
+from random import Random
+from statistics import median
 
-ROOT = Path(__file__).resolve().parent.parent
-PAPER_DIR = ROOT / "paper"
+from generate_tables import HERE, DATA, check_inputs, generate, require, solved
 
-sys.path.insert(0, str(PAPER_DIR))
-from generate_tables import _doc_git_commit, generate_all, resolve_pointer  # noqa: E402
-
-REPO_ONLY_SCRIPTS: Set[str] = {
-    "scripts/export_cleanroom_log.py",
-    "scripts/export_release_candidate.py",
-    "scripts/generate_d06b_details.py",
-    "scripts/make_arxiv_source.py",
-    "scripts/make_report.py",
-    "scripts/make_s0_handoff_table.py",
-    "scripts/make_s1_handoff_table.py",
-    "scripts/populate_manifest_licenses.py",
-    "scripts/prepare_third_party.py",
-    "scripts/run_exploratory_s2.py",
-    "scripts/run_holte_carry_diag.py",
-    "scripts/run_s1_dev_calibration.py",
-    "scripts/run_s1_small_width.py",
-    "scripts/run_s1_w64_and_smt_diff.py",
-}
-
-EXPECTED_AI_DISCLOSURE = (
-    "\\paragraph{Use of AI tools.}\n"
-    "The author conceived and directed this project, made the decisions on its scope, evaluation and release, "
-    "and takes full responsibility for the content. AI coding and writing assistants were used to implement "
-    "and test the software, run the experiments and draft the text. All numbers in this paper are generated from "
-    "logged results by scripts in the accompanying repository."
-)
+ROOT = HERE.parent
 
 
-def verify_claims_ledger(claims_doc: Dict[str, Any]) -> List[str]:
-    errors: List[str] = []
-    claims = claims_doc.get("claims", {})
-    if not claims:
-        return ["paper/claims.json contains 0 claims"]
-
-    cache: Dict[str, Any] = {}
-
-    def get_doc(rel: str) -> Any:
-        if rel not in cache:
-            p = ROOT / rel
-            if not p.exists():
-                raise FileNotFoundError(f"Missing result_file: {rel}")
-            cache[rel] = json.loads(p.read_text(encoding="utf-8"))
-        return cache[rel]
-
-    for cid, entry in claims.items():
-        deriv = entry.get("derivation")
-        if deriv == "direct_pointer":
-            rf = entry["result_file"]
-            ptr = entry["json_pointer"]
-            d = get_doc(rf)
-            actual = resolve_pointer(d, ptr)
-            if actual != entry["value"]:
-                errors.append(f"Claim {cid}: value mismatch ({actual!r} != {entry['value']!r})")
-            actual_commit = _doc_git_commit(d, rf)
-            if actual_commit != entry["git_commit"]:
-                errors.append(f"Claim {cid}: git_commit mismatch ({actual_commit} != {entry['git_commit']})")
-        elif deriv == "sum_of_pointers":
-            total = 0
-            commits: List[str] = []
-            for src in entry.get("source_pointers", []):
-                d = get_doc(src["result_file"])
-                v = resolve_pointer(d["provenance"] if False else d, src["json_pointer"])
-                if v != src["value"]:
-                    errors.append(f"Claim {cid} sub-pointer {src['json_pointer']}: {v!r} != {src['value']!r}")
-                total += v
-                c = _doc_git_commit(d, src["result_file"])
-                if c not in commits:
-                    commits.append(c)
-            if total != entry["value"]:
-                errors.append(f"Claim {cid}: sum mismatch ({total!r} != {entry['value']!r})")
-            if ",".join(commits) != entry["git_commit"]:
-                errors.append(f"Claim {cid}: sum git_commit mismatch")
-        else:
-            errors.append(f"Claim {cid}: unknown derivation {deriv!r}")
-    return errors
+def frozen():
+    seen = set()
+    for line in (ROOT / "docs/FROZEN_FILES.sha256").read_text(encoding="ascii").splitlines():
+        digest, name = line.split("  ")
+        f = ROOT / name
+        require(f.resolve().is_relative_to(ROOT) and name not in seen, "Invalid frozen file list")
+        require(sha256(f.read_bytes()).hexdigest() == digest, "Frozen file changed " + name)
+        seen.add(name)
+    require(len(seen) == 37 and sum(s.startswith("src/") for s in seen) == 31,
+            "Unexpected frozen source inventory")
+    require({"scripts/mba_equiv_cli.py", "scripts/joint_cli.py", "docs/CERTIFICATE_FORMAT.md",
+             "tools/verify_cert_standalone.py", "tools/verify_cert_standalone.mjs",
+             "data/third_party/mba_obfuscator/e2_64.jsonl"} <= seen, "Frozen dependencies")
+    with (DATA / "locations.csv").open(encoding="ascii", newline="") as f:
+        loc = [tuple(map(int, row)) for row in list(csv.reader(f))[1:]]
+    require(len(loc) == len(set(loc)) == 2000 and all(i > 0 for _, _, i in loc), "Locations")
+    require(Counter((op, d) for op, d, _ in loc[:1000]) ==
+            {(op, d): 8 for op in range(5) for d in range(6, 31)}, "LOKI design")
+    require(all((op, d) == (5, 0) for op, d, _ in loc[1000:]), "Training rows")
+    return len(seen)
 
 
-def _check_exported_generator_script(cid: str, entry: Dict[str, Any], doc_name: str, lineno: int) -> List[str]:
-    errs: List[str] = []
-    if entry.get("repo_only_generator"):
-        errs.append(f"{doc_name}:{lineno}: cited claim {cid!r} is marked repo_only_generator")
-        return errs
-    cmd = str(entry.get("generating_command", ""))
-    scripts_found = re.findall(r"\b((?:scripts|paper|tools)/[A-Za-z0-9_./-]+\.py)\b", cmd)
-    if not scripts_found:
-        errs.append(
-            f"{doc_name}:{lineno}: cited claim {cid!r} generating_command {cmd!r} does not name an exported .py script"
-        )
-        return errs
-    for rel_s in scripts_found:
-        if rel_s in REPO_ONLY_SCRIPTS:
-            errs.append(
-                f"{doc_name}:{lineno}: cited claim {cid!r} uses development-only script {rel_s!r} excluded from export"
-            )
-        elif not (ROOT / rel_s).exists():
-            errs.append(
-                f"{doc_name}:{lineno}: cited claim {cid!r} references missing script {rel_s!r} in generating_command"
-            )
-    return errs
+def sources():
+    main = (HERE / "main.tex").read_text(encoding="utf8")
+    fragments = re.findall(r"\\input\{([^}]+)\}", main)
+    require(fragments == ["potential", "systems", "evaluation", "regression", "discussion"],
+            "Manuscript structure")
+    docs = {s: (HERE / (s+".tex")).read_text(encoding="utf8") for s in fragments}
+    docs["main"] = main
+    tex = "\n".join(docs.values())
+    labels = re.findall(r"\\label\{([^}]+)\}", tex)
+    require(len(set(labels)) == len(labels), "Repeated label")
+    uses = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", tex))
+    require(uses <= set(labels), "Unresolved references " + str(uses-set(labels)))
+    tables = re.findall(r"\\input\{tables/([^}]+)\}", tex)
+    require(sorted(tables) == sorted(p.stem for p in (HERE / "tables").glob("*.tex")),
+            "Unlinked table")
+    cited = {key for group in re.findall(r"\\cite\{([^}]+)\}", tex) for key in group.split(",")}
+    entries = re.findall(r"(?m)^@\w+\{([^,]+),", (HERE / "references.bib").read_text(encoding="utf8"))
+    require(len(entries) == len(set(entries)) and cited == set(entries), "Check bibliography and citations")
+    title = re.search(r"pdftitle=\{([^}]+)\}", main).group(1)
+    require(all(title in (ROOT / name).read_text(encoding="utf8")
+                for name in ["README.md", "CITATION.cff"]), "Artifact title disagreement")
+    abstract = main.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].strip()
+    require(abstract.isascii() and len(abstract) <= 1920, "arXiv abstract requirements")
+    require(not re.search(r"TODO|FIXME|PLACEHOLDER|CVC5_DETAIL|\\citation\{", tex), "Draft marker")
+    print(f"{len(tables)} tables, {len(entries)} references, {len(labels)} unique labels")
+    return docs
 
 
-def verify_inline_claim_annotations(
-    claims: Dict[str, Dict[str, Any]], doc_path: Path, *, require_nonzero: bool = True
-) -> Tuple[int, List[str]]:
-    errors: List[str] = []
-    tag_count = 0
-    lines = doc_path.read_text(encoding="utf-8").splitlines()
-    for lineno, line in enumerate(lines, 1):
-        for m in re.finditer(r"\[claim:\s*([A-Za-z0-9_]+)\]", line):
-            tag_count += 1
-            cid = m.group(1)
-            if cid not in claims:
-                errors.append(f"{doc_path.name}:{lineno}: unknown claim_id {cid!r}")
-                continue
-            fmt = str(claims[cid]["formatted"])
-            if fmt not in line:
-                errors.append(
-                    f"{doc_path.name}:{lineno}: claim {cid!r} formatted value {fmt!r} not found on line:\n    {line}"
-                )
-            errors.extend(_check_exported_generator_script(cid, claims[cid], doc_path.name, lineno))
-    if require_nonzero and tag_count == 0:
-        errors.append(f"{doc_path.name}: zero [claim: ...] annotations found")
-    return tag_count, errors
+def counts(docs, h, r, p, batches, manifest):
+    checked = 0
+
+    def anchor(section, value, template, fmt=","):
+        nonlocal checked
+        expected = template.replace("#", format(value, fmt))
+        require(expected in docs[section], f"Check {section}: {expected}")
+        checked += 1
+
+    def ev(value, template):
+        anchor("evaluation", value, template)
+
+    def reg(value, template):
+        anchor("regression", value, template)
+
+    def ab(value, template):
+        anchor("main", value, template)
+
+    require(Counter(x.family for x in h) == {0: 1000, 1: 330, 2: 330, 3: 110, 4: 1000},
+            "Composition")
+    selection = batches["generator"]
+    totals, failures = selection["cell_totals"], selection["cell_non_ok"]
+    ev(selection["step7_unaffected_rows_byte_identical"], "The # unaffected tasks")
+    ev(sum(totals.values()), "wrapper ran # tasks")
+    excluded = {k for k in totals if 100*failures.get(k, 0) > 15*totals[k]}
+    require(excluded == {"rov_n3", "rov_n4"} == set(selection["abandoned_cells_gt_15pct"]),
+            "Generator exclusions")
+    require(len(totals) == 9 and all(n-failures.get(k, 0) >= 110 for k, n in totals.items()
+                                    if k not in excluded), "Generator quotas")
+    ev(failures["rov_n3"], "failed for # of")
+    ev(totals["rov_n3"], "38 of # and")
+    ev(failures["rov_n4"], "and # of 172 substitution")
+    ev(totals["rov_n4"], "153 of # substitution")
+    pools = []
+    for group in ((0,), (1, 2, 3), (4,)):
+        pool = [i for i, x in enumerate(h) if x.family in group and not x.bw == x.z3 == 1]
+        pools.append(len(pool))
+        selected = {i for i, x in enumerate(h) if x.family in group and x.review}
+        require(selected == set(Random(20261214+300).sample(pool, min(100, len(pool)))),
+                "300-second sampling")
+        for i in selected:
+            x = h[i]
+            require((x.bw != 1) == (x.bw300 >= 0) and (x.z3 != 1) == (x.z3300 >= 0),
+                    "Extended solver selection")
+    ev(pools[0], "all # from LOKI")
+    ev(pools[1], "100 of # generator pairs")
+    ev(pools[2], "100 of # NeuReduce pairs")
+    for b in batches["holdout"]:
+        require(b["run1_batch_wall_s"] > 0 and b["shard_certs_gz_bytes"] > 0, "Production cost")
+    original = [x for x in h if not x.union]
+    native = [x for x in h if not x.n30]
+    active = [x for x in h if x.terms > 0]
+    review = [x for x in original if x.review]
+    cpu = manifest["reuse"]
+    ab(len(h), "On # held-out")
+    ab(solved(h, "n30"), "step budget proves #")
+    ab(sum(x.union for x in h), "Z3 proves #")
+    ab(len(active), "Among # nonempty")
+    require(median(x.minimum for x in active) == 4 and max(x.minimum for x in active) == 17 and
+            "four inputs and the largest has seventeen" in docs["main"], "Minimum in abstract")
+    syn = manifest["synthesis"]
+    ab(syn["found"], "fixed source dictionary for # sources")
+    ab(syn["no_solution"], "for the remaining #")
+    ev(syn["feasible"], "gives # feasible supports")
+    ev(syn["supports"], "feasible supports out of #")
+    ev(syn["found"], "replacements for # sources")
+    ev(syn["no_solution"], "excluded this grammar for #")
+    ev(syn["median_before"], "node counts were # before")
+    ev(syn["median_after"], "before and # after rewriting")
+    ev(syn["false_supports"], "admitted # additional supports")
+    ev(syn["affected"], "additional supports across # sources")
+    ev(syn["error_refuted"], "refuted all # proposals")
+    ev(syn["distinct_negative"], "correspond to # distinct ordered pairs")
+    ev(syn["uniform_found"], "three of its # proposed rewrites fail")
+    require(syn["false_source"] == 1 and syn["first_wrong"] == 3 and
+            syn["distinct_positive"] == syn["found"], "Uniform false source and first choices")
+    ev(sum(x.bw == x.z3 == 1 for x in h), "both succeeded on # pairs")
+    ev(len(original), "Of the # pairs neither proved")
+    ev(sum(x.family in (1, 2, 3) for x in original), "# come from the generator")
+    ev(sum(x.family == 4 for x in original), "# from NeuReduce")
+    ev(solved(h, "n20"), "Bitwright proves # pairs")
+    ev(solved(h, "n30"), "and # when enlarged")
+    ev(len(native), "All # remaining misses")
+    ev(sum(x.union for x in native), "Z3 proves # of those")
+    require(all(x.family == 0 and (x.union or x.bw300 == x.z3300 == 1) for x in native),
+            "Recovery of residual LOKI cases")
+    ev(solved(h, "cvc5"), "cvc5 run proved # pairs")
+    require(all(x.cvc5 != 1 or x.union for x in h), "Extra cvc5 proof")
+    ev(sum(x.cvc5 == 2 for x in h), "terminated # calls")
+    ev(sum(x.cvc5 == 0 for x in h), "another # remained unresolved")
+    ev(sum(x.kill for x in h), "all # affected pairs")
+    ev(sum(not x.kill and not x.union for x in h), "leaves # misses")
+    ev(sum(not x.kill for x in h), "misses among # pairs")
+    ev(sum(x.review for x in h), "selected # pairs")
+    ev(sum((x.bw300 >= 0)+(x.z3300 >= 0) for x in h), "requiring # calls")
+    ev(len(review), "the # pairs missed")
+    ev(sum(x.review and x.union for x in h), "the other #,")
+    ev(solved(h, "syntactic"), "the # formal successes")
+    ev(solved(h, "atom")-solved(h, "syntactic"), "for # additional pairs")
+    ev(sum(not x.atom for x in h), "leaving # that neither")
+    ev(sum(x.family == 2 and x.residues > 1 for x in h), "# of 330 direct proofs")
+    ev(sum(x.residues > 1 for x in original), "only # have that property")
+    ev(sum(x.stage == 1 for x in h), "all # direct proofs")
+    ev(sum(x.terms == 0 and x.family == 0 for x in h), "# LOKI differences")
+    ev(sum(x.edges for x in active), "# reachable edges")
+    ev(sum(x.minimum for x in active), "yield # selected")
+    ev(sum(x.nonunits > 0 for x in active), "In # cases a nonunit")
+    ev(sum(x.nonunits > 0 and x.family == 2 for x in active), "occurs in # of the 330")
+    ev(manifest["holdout"]["local_accepted"], "All # passed. For nonempty lists")
+    ev(manifest["holdout"]["local_median"], "median witness occupied # bytes")
+    ev(manifest["holdout"]["local_max"], "largest occupied # bytes")
+    ev(sum(x.extensions for x in active), "considered # extensions")
+    ev(sum(x.extensions < x.edges for x in active), "Only # lists, all recursive")
+    require(all(x.family == 2 for x in active if x.extensions < x.edges), "Extension winners")
+    ev(max(x.max_dim for x in active), "dimension was #")
+    ev(max(x.max_generators for x in active), "retained generators was #")
+    ev(manifest["observed"]["supports"], "gave # groups")
+    ev(manifest["observed"]["multiple"], "Only # contained multiple")
+    require(manifest["observed"]["max_columns"] == 3 and manifest["observed"]["recursive"] == 330,
+            "Observed reuse ceiling")
+    ev(cpu["1024"]["wins"], "tests win on # lists")
+    anchor("evaluation", cpu["4096"]["ratio"], "paired ratio of #", ".2f")
+    require(cpu["64"]["wins"] == 0 and cpu["4096"]["wins"] == 330, "Synthetic reuse")
+    anchor("evaluation", sum(x["run1_batch_wall_s"] for x in batches["holdout"]), r"#\,s of wall", ".3f")
+    ev(sum(x.bytes for x in h), "# bytes uncompressed")
+    ev(sum(x["shard_certs_gz_bytes"] for x in batches["holdout"]), "# bytes in shared gzip")
+    ev(sum(x.mutants for x in h), "Across # negatives")
+    ev(sum(x.mutants-x.off_refuted for x in h if x.family == 3), "the # substitution mutants")
+    require(sum(x.mutants-x.off_refuted for x in h if x.family == 2) == 12, "Recursive control")
+    reg(len({x.left for x in r}), "# distinct left sides")
+    reg(len({x.pair for x in r}), "and # distinct ordered pairs")
+    reg(sum(not x.changed for x in r), "including # queries")
+    reg(sum(x.suite == 1 for x in r), "keeps # returned")
+    reg(len({x.source for x in r if x.source}), "# have at least one")
+    reg(solved(r, "old"), "all # previously checked")
+    reg(solved(r, "result")-solved(r, "old"), "adds #")
+    reg(sum(x.old == 2 and x.result == 1 for x in r), "# were previously called")
+    reg(sum(x.old == 0 and x.result == 1 for x in r), "# were previously unresolved")
+    reg(sum(x.old != 1 and x.stage == 5 and x.result == 1 for x in r), "# use a top-level")
+    require(Counter(x.stage for x in r if not x.result) == {0: 69, 18: 4, 15: 3, 16: 1},
+            "Unknown reasons")
+    require([(x.suite, x.tool, x.stage) for x in r if x.result < 0] == [(1, 3, 17)], "Refutations")
+    real = [x for x in r if x.slice]
+    reg(len({x.source for x in real}), "# source problems labelled")
+    reg(len(real), "yield # returned candidates")
+    reg(solved(real, "result"), "All # current successes")
+    reg(solved(real, "z3"), "the # Z3 successes")
+    require(all(x.result != 1 or x.z3 == 1 for x in real), "Historical Z3 intersection")
+    symbolic = [x for x in real if x.tool == 1]
+    require(len(symbolic) == len({x.source for x in symbolic}) == 50, "One symbolic candidate per source")
+    reg(solved(symbolic, "result"), "with # current proofs")
+    reg(solved(symbolic, "z3"), "and # Z3 successes")
+    for key, triple in [(1, (121, 121, 121)), (2, (15, 2, 6))]:
+        rows = [x for x in real if x.slice == key]
+        require((len(rows), solved(rows, "result"), solved(rows, "z3")) == triple, "Program origin")
+    reg(len({x.pair for x in real}), "but only # distinct pairs")
+    require(sum(x.lshr for x in real) == 12 and
+            all(x.lshr == (x.slice == 2 and x.current == 0) for x in real), "Logical shift")
+    require(sum(x.current == 2 for x in real) == 1 and
+            all(x.current == 1 or x.n30 == 1 for x in real), "Native complementarity")
+    require(solved([x for x in real if x.slice == 2], "n30") == 15, "ObfuscatorX native")
+    reg(sum(x.bytes for x in r), "# uncompressed certificate bytes")
+    for key, suffix in [("cli_batch_8workers", "in total"), ("ext_py_default", "for Python"),
+                        ("ext_py_opt", "for optimized Python"), ("ext_node_mjs", "for Node.js")]:
+        anchor("regression", batches["regression"][key+"_wall_s"], r"#\,s "+suffix, ",.1f")
+    reg(len(h), "the # held-out")
+    reg(solved(r, "result"), "# regression certificates")
+    anchor("discussion", sum(x.extensions < x.edges for x in active), "only # of the")
+    anchor("discussion", len(active), "of the # nonempty lists")
+    anchor("discussion", len(p), "contain # further queries")
+    require(len(p) == 14211 and sum(x.result == 1 for x in p) == 14210, "Public comparison")
+    require(sum(batches["replay_each"]) == manifest["rechecked_each"] == 96501, "Archive replay")
+    return checked
 
 
-def lint_latex_and_hygiene() -> List[str]:
-    errors: List[str] = []
-    main_tex = PAPER_DIR / "main.tex"
-    bib_path = PAPER_DIR / "references.bib"
-    tex_files = [main_tex] + sorted((PAPER_DIR / "tables").glob("*.tex"))
-
-    # 1. Pure ASCII check and no \resizebox on all `.tex` files
-    for tf in tex_files:
-        txt = tf.read_text(encoding="utf-8")
-        for lineno, ln in enumerate(txt.splitlines(), 1):
-            check_ln = "" if ln.lstrip().startswith("%") else ln
-            if "\\resizebox" in check_ln:
-                errors.append(f"{tf.name}:{lineno}: forbidden \\resizebox in single-column layout")
-            for ch in check_ln:
-                if ord(ch) > 127:
-                    errors.append(f"{tf.name}:{lineno}: non-ASCII char {ch!r} (U+{ord(ch):04X}) in LaTeX body")
-                    break
-
-    # 2. Balanced environments & braces, labels, refs, inputs, and cites
-    bib_txt = bib_path.read_text(encoding="utf-8")
-    bib_keys: Set[str] = set(re.findall(r"@\w+\{\s*([^,\s]+)\s*,", bib_txt))
-    labels: Set[str] = set()
-    refs: List[Tuple[str, int, str]] = []
-
-    for tf in tex_files:
-        raw_lines = tf.read_text(encoding="utf-8").splitlines()
-        stripped_lines: List[str] = []
-        for ln in raw_lines:
-            m = re.search(r"(?<!\\)%", ln)
-            stripped_lines.append(ln[: m.start()] if m else ln)
-        body = "\n".join(stripped_lines)
-
-        clean_braces = body.replace("\\{", "").replace("\\}", "")
-        depth = 0
-        for ch in clean_braces:
-            if ch == "{":
-                depth += 1
-            elif ch == "}":
-                depth -= 1
-                if depth < 0:
-                    errors.append(f"{tf.name}: unmatched closing brace `}}`")
-                    break
-        if depth != 0:
-            errors.append(f"{tf.name}: unbalanced braces (net depth={depth})")
-
-        env_stack: List[Tuple[str, int]] = []
-        for lineno, ln in enumerate(stripped_lines, 1):
-            for em in re.finditer(r"\\(begin|end)\{([^}]+)\}", ln):
-                kind, ename = em.group(1), em.group(2)
-                if kind == "begin":
-                    env_stack.append((ename, lineno))
-                else:
-                    if not env_stack or env_stack[-1][0] != ename:
-                        errors.append(f"{tf.name}:{lineno}: unmatched \\end{{{ename}}}")
-                    else:
-                        env_stack.pop()
-            for lm in re.finditer(r"\\label\{([^}]+)\}", ln):
-                labels.add(lm.group(1))
-            for rm in re.finditer(r"\\ref\{([^}]+)\}", ln):
-                refs.append((tf.name, lineno, rm.group(1)))
-            for im in re.finditer(r"\\input\{([^}]+)\}", ln):
-                inc = im.group(1)
-                if not inc.endswith(".tex"):
-                    inc += ".tex"
-                if not (PAPER_DIR / inc).exists():
-                    errors.append(f"{tf.name}:{lineno}: missing \\input{{{im.group(1)}}}")
-            for cm in re.finditer(r"\\cite\{([^}]+)\}", ln):
-                for key in cm.group(1).split(","):
-                    k = key.strip()
-                    if k and k not in bib_keys:
-                        errors.append(f"{tf.name}:{lineno}: missing BibTeX key {k!r} in references.bib")
-        if env_stack:
-            errors.append(f"{tf.name}: unclosed environments {env_stack}")
-
-    for fname, lineno, rkey in refs:
-        if rkey not in labels:
-            errors.append(f"{fname}:{lineno}: unresolved \\ref{{{rkey}}}")
-
-    # Check exact verbatim 3-sentence AI disclosure in main.tex
-    main_txt = main_tex.read_text(encoding="utf-8")
-    norm_main = re.sub(r"\s+", " ", main_txt)
-    norm_disc = re.sub(r"\s+", " ", EXPECTED_AI_DISCLOSURE)
-    if norm_disc not in norm_main:
-        errors.append("main.tex: verbatim three-sentence `Use of AI tools.` paragraph missing or altered")
-
-    # Check single-source paper title consistency across main.tex, README.md, and CITATION.cff (§1.1)
-    m_title = re.search(r"\\newcommand\{\\papertitle\}\{([^}]+)\}", main_txt)
-    if not m_title:
-        errors.append("main.tex: missing \\newcommand{\\papertitle}{...}")
-    else:
-        paper_title = m_title.group(1).strip()
-        readme_p = ROOT / "README.md"
-        if readme_p.exists() and paper_title not in readme_p.read_text(encoding="utf-8"):
-            errors.append(f"README.md: does not contain exact \\papertitle {paper_title!r}")
-        cff_p = ROOT / "CITATION.cff"
-        if cff_p.exists() and f'title: "{paper_title}"' not in cff_p.read_text(encoding="utf-8"):
-            errors.append(f"CITATION.cff: preferred-citation title does not match \\papertitle {paper_title!r}")
-
-    ph_token = "USER_" + "TO"
-    for root_doc in ("README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CITATION.cff", "pyproject.toml"):
-        rp = ROOT / root_doc
-        if rp.exists() and ph_token in rp.read_text(encoding="utf-8"):
-            errors.append(f"{root_doc}: contains unfilled placeholder token")
-
-    return errors
-
-
-def main() -> int:
-    if generate_all(check_only=True) != 0:
-        return 1
-
-    claims_doc = json.loads((PAPER_DIR / "claims.json").read_text(encoding="utf-8"))
-    errors: List[str] = []
-    errors.extend(verify_claims_ledger(claims_doc))
-
-    claims_map = claims_doc["claims"]
-    tex_tags, tex_errs = verify_inline_claim_annotations(claims_map, PAPER_DIR / "main.tex")
-    out_tags, out_errs = verify_inline_claim_annotations(claims_map, PAPER_DIR / "OUTLINE.md")
-    readme_tags = 0
-    if (ROOT / "README.md").exists():
-        readme_tags, rm_errs = verify_inline_claim_annotations(
-            claims_map, ROOT / "README.md", require_nonzero=False
-        )
-        errors.extend(rm_errs)
-    errors.extend(tex_errs)
-    errors.extend(out_errs)
-    errors.extend(lint_latex_and_hygiene())
-
-    if errors:
-        print(f"[FAIL] {len(errors)} verification error(s):", file=sys.stderr)
-        for e in errors:
-            print(f"  - {e}", file=sys.stderr)
-        return 1
-
-    n_tables = len(list((PAPER_DIR / "tables").glob("*.tex")))
-    print(
-        f"[PASS] Verified {len(claims_map)} JSON-pointer claims in paper/claims.json, "
-        f"{tex_tags} inline claim tags in paper/main.tex, {out_tags} inline claim tags in paper/OUTLINE.md, "
-        f"{readme_tags} inline claim tags in README.md, "
-        f"all {n_tables} generated LaTeX tables, exported generator scripts, BibTeX citations, cross-references, and hygiene."
-    )
-    return 0
+def main():
+    files = frozen()
+    generate(check=True)
+    docs = sources()
+    data = check_inputs()
+    manifest = json.loads((HERE / "counts.json").read_bytes())
+    n = counts(docs, *data, manifest)
+    print(f"{files} frozen files, {n} numeric prose anchors and supporting checks passed.")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

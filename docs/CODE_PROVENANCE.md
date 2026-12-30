@@ -1,3 +1,9 @@
+# Scope of the archived comparison
+
+The scan below was reported for the [previous public tree](https://github.com/PutEgg/mba-equiv-cert/tree/7755260336ca51e5dbfed5c8b573271545dd1090). Its file counts and findings apply only to that snapshot. It does not cover the subsequent software additions or the current manuscript. Current snapshot hashes are in [FROZEN_FILES.sha256](FROZEN_FILES.sha256).
+
+---
+
 **Scan result: Across all exported code files (`102` files), mechanical comparison against eight upstream MBA repositories (`98,897` indexed 8-line windows) found `0` contiguous 8-line verbatim matches, `0` fuzzy (`>= 0.85`) matches, and `2` token-skeleton 8-line matches (`2` against GPL-3.0 repositories, `0` against other upstream repositories); every token-skeleton match was inspected line-by-line by human review and confirmed to be an incidental idiom coincidence (listed below), and this package is distributed under the MIT License.**
 
 # Source Code Provenance and Mechanical Similarity Scan

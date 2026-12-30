@@ -1,0 +1,243 @@
+\section{A scalar certificate for a fixed rewrite}
+\label{sec:potential}
+
+\subsection{The representation}
+
+Write $\R=\Z/2^w\Z$ for $w\ge 1$ and put $R_0=\{0\}$. Each of $t$ input words supplies one bit to each letter of a word $\sigma_0\cdots\sigma_{w-1}$ over $\Sigma=\B^t$, least significant bit first. Every length-$w$ sequence is feasible. There are no path conditions or undefined operations in this model.
+
+An \emph{atom} $A_j$ is a deterministic layered machine with an initial state. At layer $i$ it reads $\sigma_i$, emits one bit and advances one layer. A synchronous product maintains the tuple $q_i$ of states, with start $q_0$, successor $\delta_i(q,\sigma)$ and output vector $b_i(q,\sigma)\in\B^m$. The machines can depend on $i$. In particular, a mask need not repeat the same bit at every layer. We identify an output stream with its word
+\[
+ A_j(x)=\sum_{i=0}^{w-1}2^i b_{i,j}(q_i,\sigma_i).
+\]
+The compiler's obligation for a pair $(L,R)$ is to justify the identity
+\begin{equation}
+ L(x)-R(x)=K+\sum_{j=1}^m a_j A_j(x)
+ = K+\sum_{i=0}^{w-1}2^i g_i(q_i,\sigma_i)\quad\text{in }\R,
+ \qquad g_i=b_i a .
+ \label{eq:repr}
+\end{equation}
+Here $b_i$ is a row, $a$ is a column, and the $a_j$ and $K$ are words. The bit outputs do not include the carries from summing this \emph{outer} weighted expression. Carries needed to implement a particular atom are part of its state.
+
+For a state $q$ at layer $i$, let $F_i(q,s)\in R_{w-i}$ be the remaining value of the sum, with its lowest bit given weight one. For an empty suffix put $F_w=0$. Then
+\[
+ F_i(q,\sigma s)=g_i(q,\sigma)+2F_{i+1}(\delta_i(q,\sigma),s)
+                  \pmod{2^{w-i}} .
+\]
+Here and below, doubling maps $R_{n-1}$ injectively into the additive group of $R_n$. This follows from $2x\equiv 2y\bmod 2^n$ if and only if $x\equiv y\bmod 2^{n-1}$. It does not require a multiplicative inverse of two.
+
+\begin{theorem}[Carry potential]\label{thm:potential}
+For a valid representation~\eqref{eq:repr}, $L=R$ on all inputs if and only if there are residues $U_i(q)\in R_{w-i}$ on the reachable states such that $U_w=0$,
+\begin{equation}
+ U_i(q)= g_i(q,\sigma)+2U_{i+1}(\delta_i(q,\sigma))
+                \pmod{2^{w-i}}\quad\text{for every }\sigma\in\Sigma ,
+ \label{eq:local}
+\end{equation}
+and $K+U_0(q_0)=0$ in $\R$. The table on reachable states is unique.
+\end{theorem}
+\begin{proof}
+Fix any prefix of length $i$ reaching $q$. It contributes a fixed offset $P$ including $K$. If all full words give zero, then
+$P+2^iF_i(q,s)=P+2^iF_i(q,s')$ in $\R$ for any two suffixes $s,s'$. Cancelling the common offset and the power of two gives equality in $R_{w-i}$. Thus the suffix value has a single residue, independent of the continuation. Define $U_i(q)$ to be that value. The suffix recurrence and the empty prefix give the required equations.
+
+Conversely, backward induction starting at $i=w$ shows that any table satisfying~\eqref{eq:local} equals $F_i(q,s)$ for every suffix $s$. This gives uniqueness on the reachable graph. The root test now implies the claimed identity.
+\end{proof}
+
+\topic{Construction and failure}
+Enumerate reachable tuples forward. For each tuple in reverse layer order, compute the right-hand side of~\eqref{eq:local} on one letter and compare it with every other letter. A discrepancy supplies two suffixes with different values. Prepending one path to the tuple preserves the discrepancy in $\R$, so at least one of the two full inputs is a counterexample. If only the root test fails, every input is a counterexample. This argument assumes a valid compilation and an exhaustive transition check. A resource limit or failed compilation yields no such witness.
+
+\topic{Cost}
+Let $s_i$ count reachable tuples at layer $i$ and $E=2^t\sum_{i<w}s_i$. With constant-time local table access, evaluating a product transition and its weight takes $O(m+1)$ word operations. The two sweeps take $O((m+1)E)$ operations with constant expected dictionary access. A table stores $\sum_{i<w}s_i$ residues, plus state identifiers and the atom derivations. The size of the product can be exponential in the number of atoms. The alphabet is exponential in $t$. For \emph{fixed} atoms, changing the outer coefficients changes no transition. If a coefficient occurs inside an atom, or compilation selects a new decomposition, this bound says nothing about the change in its state count.
+
+\begin{example}[The split mask]\label{ex:split}
+In~\eqref{eq:split} the two masked outputs add up, bit by bit, to the sum bit $b$. If $u,v$ are the current addend bits, then $u+v+c_i=b+2c_{i+1}$. The weighted difference at this column is $a(b-u-v)=a(c_i-2c_{i+1})$. Equation~\eqref{eq:local} follows with $U_i(c)=ac\bmod 2^{w-i}$ and $K=0$. Both incoming carries are reachable after the first letter. For even $a$ their potentials may coincide near the end. At $w=4$, $a=2$ gives $\{0,2\}$ at layer one and $\{0\}$ at layer three. Thus counting different residues measures a particular proof representation. It gives no general lower bound on the size of another machine for the same function.
+\end{example}
+
+\section{Minimum test sets for all outer coefficients}
+\label{sec:sets}
+
+Now fix the atom list and let \emph{all} outer coefficients vary. Set $d=m+1$ and
+\[
+ v(x)=(1,A_1(x),\ldots,A_m(x))\in \R^{1\times d},\qquad
+ M=\spn_{\R}\{v(x):x\in\Sigma^w\}.
+\]
+For a column $c=(K,a_1,\ldots,a_m)^\mathsf{T}$, the identity is $v(x)c=0$ for all $x$. A set $T$ is \emph{complete} if, for every $c$, passing on $T$ implies passing on all inputs. The quantifier over $c$ is essential. For a single already established equality, an empty test conveys no information.
+
+\begin{lemma}[One prefix per state]\label{lem:prefix}
+Choose a padding letter $z$ and one reaching prefix $p_{i,q}$ per reachable state. The words
+\begin{equation}
+ z^w,\qquad p_{i,q}\,\sigma\,z^{w-i-1}
+ \quad (i<w,\ q\text{ reachable},\ \sigma\in\Sigma)
+ \label{eq:tests}
+\end{equation}
+form a complete set. Their evaluation rows generate $M$.
+\end{lemma}
+\begin{proof}
+Write $f_i(q)$ for the vector of residual word outputs on $z^{w-i}$, with bit weights starting at one. Let $q'=\delta_i(q,\sigma)$. Subtract the row for $p_{i,q}z^{w-i}$ from the row for $p_{i,q}\sigma z^{w-i-1}$. The first coordinate cancels. The remaining coordinates give the row vector
+\[
+ D_i(q,\sigma)=2^i\bigl(b_i(q,\sigma)+2 f_{i+1}(q')-f_i(q)\bigr)
+                       \pmod {2^w}.
+\]
+Both rows in the subtraction occur in~\eqref{eq:tests} (Figure~\ref{fig:edge}). On any actual path, summing these differences cancels all internal $f_i$ terms, leaving
+\[
+ v(x)=v(z^w)+\sum_{i=0}^{w-1}(0,D_i(q_i,\sigma_i)).
+\]
+Thus the listed rows generate all evaluations. Conversely each listed word is an actual input, so the spans coincide. Any column vanishing on the listed rows vanishes on their span.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+ \draw[rulegray,very thin] (0,-1.12)--(0,1.15) (4.0,-1.12)--(4.0,1.15)
+     (6.5,-1.12)--(6.5,1.15) (11.1,-1.12)--(11.1,1.15);
+ \node[above,rulegray] at (0,1.17) {$0$};
+ \node[above,rulegray] at (4,1.17) {$i$};
+ \node[above,rulegray] at (6.5,1.17) {$i+1$};
+ \node[above,rulegray] at (11.1,1.17) {$w$};
+ \draw[ink,very thick,->] (.1,0) -- (3.69,0) node[midway,above=3pt] {$p_{i,q}$};
+ \fill[ink] (0,0) circle (2.1pt);
+ \node[left=2pt] at (0,0) {$q_0$};
+ \node[circle,draw=ink,fill=soft,inner sep=3.8pt] at (4,0) {$q$};
+ \draw[accent,very thick,->] (4.27,.1) -- (6.41,.74)
+    node[midway,above=2pt] {$\sigma$};
+ \draw[ink,densely dashed,thick,->] (4.27,-.1) -- (6.41,-.74)
+    node[midway,below=2pt] {$z$};
+ \fill[accent] (6.5,.765) circle (2.1pt);
+ \fill[ink] (6.5,-.765) circle (2.1pt);
+ \draw[accent,very thick,->] (6.57,.765) -- (11.1,.765)
+    node[midway,below=2pt] {$z^{w-i-1}$};
+ \draw[ink,densely dashed,thick,->] (6.57,-.765) -- (11.1,-.765)
+    node[midway,above=2pt] {$z^{w-i-1}$};
+\end{tikzpicture}
+\caption{Two realizable inputs for one local difference. They share the representative prefix and use identical padding after the selected letter. The suffix outputs can differ because the next states can differ.}
+\label{fig:edge}
+\end{figure}
+
+\subsection{Sharp compression over a ring}
+
+Reducing entries modulo two before computing rank can discard an entire test. For example, at width $w\ge2$, the rows $(1,0)$ and $(1,2)$ for $A(x)=2x$ are identical modulo two. Yet $A$ vanishes at $0$ and takes the value $2$ at $1$. The relevant quotient is $M/2M$, which need not be the image of $M$ in $\mathbb F_2^d$. The generator count below is the familiar local-ring consequence of Nakayama's lemma~\cite{nakayama}. We include the reduction to track actual inputs and show why the generator count is also a lower bound on tests.
+
+\begin{theorem}[Minimum number of inputs]\label{thm:min}
+For the fixed atom list, a minimum complete test set consists of
+\[
+ k=\dim_{\mathbb F_2}(M/2M)\le d=m+1
+\]
+actual inputs. One can select them from~\eqref{eq:tests}. The lower bound applies to arbitrary choices of test inputs, including those outside that list.
+\end{theorem}
+\begin{proof}
+First consider an arbitrary row matrix $B$ over $\R$. Each nonzero entry has the form $2^e u$ with $u$ odd and $0\le e<w$. Pick an entry of smallest $e$ in the active block, exchange rows and columns to move it to the top left, and multiply its row by $u^{-1}$. Every other entry in the block is divisible by $2^e$. Row subtractions clear its column, and column subtractions then clear its row. The latter do not alter the remaining block. Iteration gives invertible $P,Q$ with
+\[
+ PBQ=D,\qquad D_{jj}=2^{e_j}\quad(1\le j\le r)
+\]
+and all other entries zero. All steps are over $\R$. In particular a quotient used in a row subtraction only has to solve $2^e y=x$ and need not be unique.
+
+The $r$ original pivot rows generate the row module. To see this, track the original label of each unselected row. Up to the common change of columns, it equals its original row plus a combination of previously selected rows. Selecting and scaling a pivot multiplies its own coefficient by a unit. Every unselected row reduces to zero. This triangular argument is what allows us to return input assignments instead of arbitrary linear combinations.
+
+We next show why a proper submodule cannot impose all the same tests. Suppose $N=\rowspan(B)$ is properly contained in $M$ and $y\in M\setminus N$. In the coordinates given by $Q$, row $yQ$ has an entry $j$ not divisible by $2^{e_j}$, where we set $e_j=w$ beyond the $r$ pivots. Let $u_j$ be the $j$th standard column. The column $c=Q u_j 2^{w-e_j}$ annihilates $B$ and satisfies $yc\ne0$. Some actual evaluation must therefore fail. Consequently a test set is complete exactly when its rows generate $M$.
+
+Apply the reduction to the matrix of~\eqref{eq:tests}. By Lemma~\ref{lem:prefix}, $M$ is isomorphic to the direct sum of the $r$ nonzero ideals $2^{e_j}\R$. Each contributes one binary dimension to $M/2M$. Any generating rows must span that quotient and so must number at least $r$. The selected $r$ rows suffice and $r\le d$.
+\end{proof}
+
+The bound is attained by $m$ independent input words as atoms. The zero assignment and the $m$ unit vectors give an invertible evaluation matrix. In contrast, the four outputs $(x,y,(x+y)\band z,(x+y)\band\bnot z)$ of Example~\ref{ex:split} satisfy one relation with a unit coefficient. Hence the last output can be eliminated, so $k\le4$. For inputs $(x,y,z)$ equal to $(0,0,0)$, $(1,0,0)$, $(0,1,0)$ and $(1,0,1)$ the columns for the intercept and the first three outputs have determinant one. Thus $k=4$.
+
+\topic{Computation}
+There are at most $E+1$ candidate words before deduplication. Cache one prefix and its partial outputs per reachable tuple and precompute each atom's output on the padding suffix. Concatenating an edge and a suffix then costs $O(m+t+1)$ word operations per candidate including its input. For $N$ distinct evaluation rows the dense reduction costs $O(Nd^2)$ ring operations and $O(Nd)$ residues, apart from storing the realizing assignments and graph. Odd-unit inversions occur at most $d$ times. After construction, each new coefficient column costs $O(kd)$ ring operations to test. A failed test immediately supplies a concrete input. The construction can be more expensive than checking a single rewrite.
+
+\subsection{Checking the selected inputs without trusting the selection}
+
+The verifier need not trust the pivot order, the chosen prefixes or even the reported candidate list. Re-evaluate the proposed $k$ points on the given atoms to obtain $B$. Require $PBQ=D$ with invertible square $P,Q$ and \emph{exactly} $k$ nonzero diagonal entries, each a power of two. Invertibility can be checked modulo two, since a determinant is a unit in $\R$ precisely when it is odd. Extend the exponent list by $e_j=w$ for $k<j\le d$.
+
+\begin{corollary}[Independent test-set check]\label{cor:dual}
+Under these matrix checks, the proposed points form a minimum complete set if and only if
+\begin{equation}
+             v(x)Q u_j=0\bmod 2^{e_j}
+       \quad\text{for all inputs }x\text{ and }1\le j\le d .
+       \label{eq:dual}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Membership of $v(x)Q$ in $\rowspan(D)$ is exactly the coordinatewise divisibility in~\eqref{eq:dual}. Since the proposed points are actual inputs, inclusion in the other direction is automatic. Theorem~\ref{thm:min} gives completeness and minimality.
+\end{proof}
+
+Each nonvacuous condition in~\eqref{eq:dual} is another scalar carry check. Only the low $e_j$ bits matter, and each is determined by the first $e_j$ input letters. The verifier can thus use the original atoms truncated after $e_j$ layers, with the intercept as offset. It reconstructs the reachable states and local residues afresh. This requires at most $d$ scalar passes. Equivalently, the columns $2^{w-e_j}Q u_j$ generate all valid coefficient columns, including torsion relations. This gives a description of the whole solution module in addition to a minimum input set.
+
+\subsection{A short witness for the lower bound}\label{sec:sep}
+
+It is useful to separate the lower bound from the correctness of the reduction algorithm. Write $H=2^{w-1}$. If $B$ consists of the $k$ proposed rows, a witness is a $d\times k$ matrix $C$ satisfying
+\begin{equation}
+                         B C=H I_k\quad\text{in }\R .
+                         \label{eq:sep}
+\end{equation}
+Given the diagonalization above, take the first $k$ columns of $Q$, multiply column $j$ by $2^{w-1-e_j}$ and multiply the resulting matrix on the right by $P$. Indeed, $PBQ=D$ gives $PBC=H P$. A checker can simply evaluate~\eqref{eq:sep}.
+
+\begin{lemma}[Separation]\label{lem:sep}
+If the $k$ proposed tests are complete and~\eqref{eq:sep} holds, any complete set has at least $k$ inputs.
+\end{lemma}
+\begin{proof}
+Each column of $2C$ vanishes on the proposed tests, hence everywhere by completeness. Each column of $C$ therefore evaluates to either $0$ or $H$ on any input. All $2^k$ subset sums of columns yield different functions, as one sees by evaluating them on $B$. They remain binary-valued. A complete set of $s$ other tests must distinguish all these functions, since equality on the set makes the difference vanish everywhere. Consequently $2^s\ge2^k$.
+\end{proof}
+
+For the four split-mask inputs above, in their stated order, a witness is
+\[
+ B=\begin{pmatrix}
+ 1&0&0&0&0\\
+ 1&1&0&0&1\\
+ 1&0&1&0&1\\
+ 1&1&0&1&0
+ \end{pmatrix},
+ \qquad
+ C=H\begin{pmatrix}
+ 1&0&0&0\\
+ 1&1&0&0\\
+ 1&0&1&0\\
+ 0&1&0&1\\
+ 0&0&0&0
+ \end{pmatrix}.
+\]
+Indeed $2H=0$ in $\R$. The column $(0,-1,-1,1,1)^\mathsf{T}$ passes. Setting its last entry to zero makes it fail at $(1,0,0)$ with residue $-1$.
+
+The Lean proof uses elimination. Each alternative test can eliminate at most one column. If a column evaluates to $H$ there, add it to every other column evaluating to $H$, then discard it and its distinguished point. The remaining columns still separate the remaining points and all vanish on the consumed test. If all columns already vanish, discard any one.
+
+\subsection{A construction without the product graph}\label{sec:suffix}
+
+The preceding algorithm can reuse a product graph already built for a scalar proof. Its dependence on the size of that graph is avoidable if only the minimum set is needed. The alternative is a backward-space construction in the sense of weighted automata~\cite{kiefer2020wfa}, with generators over $\R$ and an actual suffix for every retained vector.
+
+At layer $i<w$ form a column $u_i(s)$ containing a leading one and the suffix output of every \emph{individual} atom state on the same suffix $s$, with bit weights starting at one. Put $u_w(\epsilon)=(1)$. All coordinates are in $\R$. The dimension is
+\[
+       n_i=1+\sum_{j=1}^m |Q_{i,j}|,\qquad n_w=1 ,
+\]
+where $Q_{i,j}$ is the local state set of atom $j$. For a fixed letter $\sigma$ the update $u_i(\sigma s)=T_{i,\sigma}u_{i+1}(s)$ is linear. Its intercept row copies the one. Each other row adds the emitted bit times the intercept to twice the successor coordinate, omitting the latter at the last layer. Projection onto the intercept and the initial states gives $v(x)^\mathsf{T}$.
+
+\begin{theorem}[Suffix construction]\label{thm:suffix}
+Starting with $S_w=\{\epsilon\}$, take all words $\sigma s$ with $s\in S_{i+1}$ and $\sigma\in\Sigma$. Keep a minimum subfamily $S_i$ generating their $u_i$ columns. At the root, project and reduce once more. The resulting inputs form a minimum complete set. The construction considers at most $|\Sigma|\sum_{i<w} n_{i+1}$ extensions.
+\end{theorem}
+\begin{proof}
+The terminal claim holds for the empty suffix. Suppose the retained columns span every suffix vector one layer later. Each $T_{i,\sigma}$ takes that span into the span of the extensions, including the vector for every possible continuation of $\sigma$. The reduction in Theorem~\ref{thm:min}, applied to transposed columns, preserves that span with at most $n_i$ actual suffixes. Induction and the linear root projection give all evaluation rows. The final reduction is therefore optimal by Theorem~\ref{thm:min}. Counting the extensions before each reduction gives the bound.
+\end{proof}
+
+With $n=\max_i n_i$, dense reduction takes $O(w|\Sigma|n^3)$ ring operations. This can be more costly than a small reachable product. To check coverage without that product, require the base column to be in the terminal span, every one-letter extension of a retained column to be in the preceding span, and the projected root columns to lie in the span of the proposed evaluations. Each membership admits an explicit linear combination. The separating columns in~\eqref{eq:sep} certify the matching lower bound.
+
+\topic{A replayable suffix witness}
+For each retained suffix store only its first letter and an index into the next list. The checker starts with $(1)$ at the terminal layer. It reconstructs the retained columns, then checks each omitted extension by reducing it to zero with linear combinations of the retained columns. At the root the witness gives the indices of the proposed tests. The checker projects the root columns, checks membership in the span of the proposed rows, and multiplies $B$ by the supplied $C$. This works even if intermediate lists are redundant. With $r_i$ retained suffixes at cut $i$ and $r_w=1$, the payload is $\sum_{i<w}r_i$ letter-index pairs, $k$ root indices and $dk$ ring elements. The atom tables are a separate input. Neither construction nor replay of this witness requires product states.
+
+\begin{example}[Delayed bits]\label{ex:delayed}
+Use one input word, $w=m+1$, and $m$ atoms indexed by $0\le j<m$. Atom $j$ stores bit $j$ and emits it only at the final column, representing $2^m x_j$. Just before the last letter every binary tuple of stored bits is reachable. The explicit product has $2^m$ states in that layer. The suffix algorithm sees one vector at the terminal layer and one after processing the last letter. After including $r$ stored positions it needs $r+1$ generators, one for the intercept and one for each independent variation by $2^m$. Hence it considers $2+m(m+1)$ extensions and returns $m+1$ points. For $m=63$ these counts are 4,034 and 64. The serialized suffix witness for this instance is 23,828 bytes in compact JSON, excluding the line ending. We checked it against the local tables. This compares two constructions on the stated representation. The masks in this example also admit direct bitwise reasoning.
+\end{example}
+
+\topic{Scope}
+The guarantee concerns affine relations on a fixed list at one width. The row-module argument applies to any finite list of word functions. The suffix construction extends to a fixed family of monomials by retaining all monomials up to their maximum degree in the local state outputs. Substitution of a bit plus twice a successor preserves that degree bound and is linear on the enlarged coordinate vector. The dimension can grow combinatorially. We implemented the degree-one construction. A changed list of features requires a new coverage argument.
+
+\subsection{An application to small supports}\label{sec:small}
+
+Suppose the source $f$ is itself affine on the chosen atom list. We want to know whether $f$ can be written using just the atoms in $J\subseteq\{1,\ldots,m\}$ and an arbitrary intercept. Let $x_1,\ldots,x_k$ be a complete set. Put $y_i=f(x_i)-f(x_1)$ and $D_{ij}=A_j(x_i)-A_j(x_1)$ for $j\in J$. The following alternative reduces the search to small systems.
+
+\begin{corollary}[Fixed support]\label{cor:small}
+Exactly one of the following certificates exists over $\R$.
+\begin{enumerate}[label=(\roman*)]
+\item A column $a$ with $Da=y$. The intercept $f(x_1)-\sum_{j\in J}a_j A_j(x_1)$ makes the representation correct everywhere.
+\item A row $h$ with $hD=0$ and $hy\ne0$. No choice of coefficients and intercept on $J$ represents $f$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The centering eliminates the intercept. Equality on the selected points suffices because the difference of the source and the proposed expression is affine on the same list. If $y$ is outside the column span of $D$, the separating argument in Theorem~\ref{thm:min} applied to $D^\mathsf{T}$ supplies $h$. The two identities cannot hold simultaneously since $hDa=0$.
+\end{proof}
+
+An unsuccessful support can thus be excluded by checking a short row, even when a coefficient would be a nonunit. A successful support can be checked again by a separate proof of the resulting rewrite. The set $J$ permits zero coefficients. Searching all $J$ of size at most two takes $1+m+\binom{m}{2}$ systems. This is a bound on the number of systems for that dictionary. It says nothing about the shortest equivalent expression in another grammar.

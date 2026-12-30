@@ -29,7 +29,13 @@ class A4xStageResult:
     elapsed_ms: float = 0.0
 
 
-def prove_a4x_stage(d1: ExprDAG, d2: ExprDAG, w: int = 64, timeout_s: float = 10.0) -> A4xStageResult:
+def prove_a4x_stage(
+    d1: ExprDAG,
+    d2: ExprDAG,
+    w: int = 64,
+    timeout_s: float = 10.0,
+    skip_entry_probes: bool = False,
+) -> A4xStageResult:
     t0 = time.perf_counter()
     if w != 64:
         return A4xStageResult("UNKNOWN", "a4x_width_not_64", elapsed_ms=(time.perf_counter() - t0) * 1000.0)
@@ -37,7 +43,7 @@ def prove_a4x_stage(d1: ExprDAG, d2: ExprDAG, w: int = 64, timeout_s: float = 10
         return A4xStageResult("UNKNOWN", "negative_shift", elapsed_ms=(time.perf_counter() - t0) * 1000.0)
 
     d1, d2, names = align_var_names(d1, d2)
-    res = prove_a4x(d1, d2, timeout_s=timeout_s)
+    res = prove_a4x(d1, d2, timeout_s=timeout_s, skip_entry_probes=skip_entry_probes)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
     if res.verdict == "PROVED_EQUAL":

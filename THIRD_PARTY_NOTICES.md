@@ -9,6 +9,10 @@
   The full upstream MIT license text is preserved verbatim at
   `data/third_party/mba_obfuscator/LICENSE`.
 
+- `data/third_party/mba_obfuscator/e2_64.jsonl` contains 770 selected 64-bit
+  pairs generated with the same pinned MBA-Obfuscator revision. The same
+  upstream notice accompanies them.
+
 ## 2. Non-Permissive Upstream Benchmark Datasets (Not Bundled in Raw Form)
 
 - All 53 non-permissive benchmark datasets listed in `data/third_party/MANIFEST.json`
@@ -20,6 +24,11 @@
   chain (`mit/`, `lgpl-2.1/`, `gpl-3.0/`, `agpl-3.0/`) are distributed separately in the
   data-only repository `https://github.com/PutEgg/mba-equiv-cert-benchmarks`, where each
   subdirectory retains its verbatim upstream license.
+
+- The numerical records in `paper/data/` include counts, group codes and
+  source locations. Original LOKI and NeuReduce/gMBA strings and proof
+  shards are excluded. See [the reconstruction guide](docs/REPRODUCIBILITY.md)
+  for source locations. Consult the upstream terms before using the data.
 
 ## 3. Bundled Earlier Prototype Snapshot (`third_party/mba_neurosym_snapshot/`)
 
@@ -37,3 +46,6 @@
   and `dd` / CUDD (BSD-3-Clause).
 - Both standalone certificate checkers (`tools/verify_cert_standalone.py` and
   `tools/verify_cert_standalone.mjs`) use zero third-party packages.
+- The optional comparison uses Bitwright 0.64.0 and hashbrown 0.17.1
+  through Cargo. Their sources and compiled binaries are not included.
+  The Lean proofs use the standard library distributed with Lean 4.29.0.

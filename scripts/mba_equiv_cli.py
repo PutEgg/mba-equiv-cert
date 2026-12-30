@@ -52,13 +52,32 @@ PROVE_HARDKILL_GRACE_S = 0.15
 CERT_VERIFY_SAFETY_CAP_S = 30.0
 WORKER_REAP_WAIT_TIMEOUT_S = 5.0
 
-CERTIFIED_STAGES = frozenset({"A6", "RULE1_SYNTACTIC", "RULE1_ATOM_SIMP", "RULE2_FF"})
+CERTIFIED_STAGES = frozenset(
+    {
+        "REFL",
+        "A6",
+        "RULE1_SYNTACTIC",
+        "RULE1_ATOM_SIMP",
+        "RULE2_FF",
+        "N1",
+        "N1D_REFL",
+        "N1D_A6",
+        "N1D_RULE1_SYNTACTIC",
+        "N1D_RULE1_ATOM_SIMP",
+        "N1D_RULE2_FF",
+        "N1D_N1",
+        "N1F_CERT",
+        "N1F_N1",
+    }
+)
 CERTIFIED_TYPES = frozenset(
     {
         "A6_CARRY_AUTOMATON_POTENTIAL",
         "RULE1_SYNTACTIC_MINTERM_POLY",
         "RULE1_ATOM_SIMP_MINTERM_POLY",
         "RULE2_FALLING_FACTORIAL",
+        "N1_LAYERED_SUBMODULE",
+        "EQUATIONAL_PROOF_TREE",
     }
 )
 
@@ -105,7 +124,7 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
     from src.joint.common import confirm_counterexample
     from src.joint.dispatcher import prove_joint_pair
     from src.parser import ParseError, parse_pair
-    from tools.verify_cert_standalone import parse_standalone, verify_certificate
+    from tools.verify_cert_standalone import parse_standalone, verify_cert_or_tree
 
     _load_snapshot()
 
@@ -134,14 +153,25 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
             timeout_s = float(req["timeout_s"])
             allow_uncertified = bool(req.get("allow_uncertified", False))
             check_cert = bool(req.get("verify_cert", True))
+            skip_entry_probes = bool(req.get("skip_entry_probes", False))
 
-            r = prove_joint_pair(obf, out_e, w=w, timeout_s=timeout_s, qid=qid, emit_cert=True)
+            r = prove_joint_pair(
+                obf,
+                out_e,
+                w=w,
+                timeout_s=timeout_s,
+                qid=qid,
+                emit_cert=True,
+                skip_entry_probes=skip_entry_probes,
+            )
 
-            is_cert_stage = (r.stage in CERTIFIED_STAGES) and (r.cert_type in CERTIFIED_TYPES)
+            is_cert_stage = r.stage in CERTIFIED_STAGES
             has_cert_file = False
             cert_sha256: Optional[str] = None
             cert_verified: Optional[bool] = None
             cert_err: Optional[str] = None
+            prove_ms = round(r.elapsed_ms, 3)
+            verify_ms = 0.0
 
             if r.verdict == "PROVED_EQUAL":
                 lang_err: Optional[str] = None
@@ -159,14 +189,16 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                         "reason": f"outside_certificate_language:{lang_err}",
                         "stage": r.stage,
                         "cert_verified": None,
-                        "ms": round(r.elapsed_ms, 3),
+                        "ms": prove_ms,
+                        "verify_ms": 0.0,
+                        "total_wall_ms": prove_ms,
                         "_has_cert_file": False,
                     }
                 elif is_cert_stage:
                     _write_stdout_line({"id": req_id, "phase": "VERIFYING"})
-                    if r.cert_obj is None:
+                    if r.cert_obj is None or r.cert_type not in CERTIFIED_TYPES:
                         cert_verified = False
-                        cert_err = f"Missing certificate object for certified stage {r.stage}"
+                        cert_err = f"Missing or unexpected certificate object/type ({r.cert_type}) for certified stage {r.stage}"
                         out_rec = {
                             "qid": qid,
                             "verdict": "UNKNOWN",
@@ -175,7 +207,9 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                             "stage": r.stage,
                             "cert_verified": False,
                             "cert_error": cert_err,
-                            "ms": round(r.elapsed_ms, 3),
+                            "ms": prove_ms,
+                            "verify_ms": 0.0,
+                            "total_wall_ms": prove_ms,
                             "_has_cert_file": False,
                         }
                     else:
@@ -184,11 +218,14 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                         has_cert_file = True
                         cert_sha256 = hashlib.sha256(cert_json.encode("utf-8")).hexdigest()
                         if check_cert:
-                            vr = verify_certificate(obf, out_e, w, r.cert_obj)
+                            t_ver0 = time.perf_counter()
+                            vr = verify_cert_or_tree(obf, out_e, w, r.cert_obj)
+                            verify_ms = round((time.perf_counter() - t_ver0) * 1000.0, 3)
                             cert_verified = vr.ok
                             cert_err = vr.error
                         else:
                             cert_verified = None
+                        total_wall_ms = round(prove_ms + verify_ms, 3)
                         if cert_verified is False:
                             out_rec = {
                                 "qid": qid,
@@ -199,7 +236,9 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                                 "cert_type": r.cert_type,
                                 "cert_verified": False,
                                 "cert_error": cert_err,
-                                "ms": round(r.elapsed_ms, 3),
+                                "ms": prove_ms,
+                                "verify_ms": verify_ms,
+                                "total_wall_ms": total_wall_ms,
                                 "_has_cert_file": False,
                             }
                         else:
@@ -212,7 +251,9 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                                 "cert_sha256": cert_sha256,
                                 "cert_verified": cert_verified,
                                 "certified": bool(cert_verified is True),
-                                "ms": round(r.elapsed_ms, 3),
+                                "ms": prove_ms,
+                                "verify_ms": verify_ms,
+                                "total_wall_ms": total_wall_ms,
                                 "_has_cert_file": has_cert_file,
                             }
                 else:
@@ -226,7 +267,9 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                             "cert_sha256": None,
                             "cert_verified": False,
                             "certified": False,
-                            "ms": round(r.elapsed_ms, 3),
+                            "ms": prove_ms,
+                            "verify_ms": 0.0,
+                            "total_wall_ms": prove_ms,
                             "_has_cert_file": False,
                         }
                     else:
@@ -236,7 +279,9 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                             "width": w,
                             "reason": f"uncertified_stage:{r.stage}",
                             "stage": r.stage,
-                            "ms": round(r.elapsed_ms, 3),
+                            "ms": prove_ms,
+                            "verify_ms": 0.0,
+                            "total_wall_ms": prove_ms,
                             "_has_cert_file": False,
                         }
 
@@ -254,7 +299,9 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                         "width": w,
                         "reason": "unconfirmed_cex_guard",
                         "stage": r.stage,
-                        "ms": round(r.elapsed_ms, 3),
+                        "ms": prove_ms,
+                        "verify_ms": 0.0,
+                        "total_wall_ms": prove_ms,
                         "_has_cert_file": False,
                     }
                 else:
@@ -264,20 +311,27 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                         "width": w,
                         "stage": r.stage,
                         "counterexample": cex_confirmed,
-                        "ms": round(r.elapsed_ms, 3),
+                        "ms": prove_ms,
+                        "verify_ms": 0.0,
+                        "total_wall_ms": prove_ms,
                         "_has_cert_file": False,
                     }
 
             else:
+                unk_reason = r.reason or "unproved"
                 out_rec = {
                     "qid": qid,
                     "verdict": "UNKNOWN",
                     "width": w,
-                    "reason": r.reason or "unproved",
+                    "reason": unk_reason,
                     "stage": r.stage,
-                    "ms": round(r.elapsed_ms, 3),
+                    "ms": prove_ms,
+                    "verify_ms": 0.0,
+                    "total_wall_ms": prove_ms,
                     "_has_cert_file": False,
                 }
+                if unk_reason.startswith("outside_certificate_language:"):
+                    out_rec["cert_verified"] = None
 
             tasks_done += 1
             rss_b = _current_rss_bytes()
@@ -299,6 +353,8 @@ def _run_worker_loop(slot_id: int, ipc_dir: Path) -> int:
                 "reason": f"prover_internal_error:{type(exc).__name__}",
                 "stage": "INTERNAL_ERROR",
                 "ms": wall_ms,
+                "verify_ms": 0.0,
+                "total_wall_ms": wall_ms,
                 "_has_cert_file": False,
             }
             tasks_done += 1
@@ -470,6 +526,8 @@ class _CliWorkerSlot:
                     "reason": reason,
                     "stage": stage,
                     "ms": wall_ms,
+                    "verify_ms": 0.0,
+                    "total_wall_ms": wall_ms,
                 },
                 None,
             )
@@ -533,6 +591,7 @@ def cmd_prove(args: argparse.Namespace) -> int:
                 "timeout_s": args.timeout_s,
                 "allow_uncertified": args.allow_uncertified,
                 "verify_cert": not args.no_verify_cert,
+                "skip_entry_probes": bool(args.disable_entry_probes),
             }
         )
     finally:
@@ -547,7 +606,9 @@ def cmd_prove(args: argparse.Namespace) -> int:
             try:
                 out_p.parent.mkdir(parents=True, exist_ok=True)
                 if out_p.name.endswith(".gz"):
-                    with gzip.open(out_p, "wb", compresslevel=6) as gf:
+                    with out_p.open("wb") as raw_f, gzip.GzipFile(
+                        filename="", mode="wb", fileobj=raw_f, compresslevel=6, mtime=0
+                    ) as gf:
                         gf.write((cert_json + "\n").encode("utf-8"))
                 else:
                     out_p.write_text(cert_json + "\n", encoding="utf-8")
@@ -569,12 +630,12 @@ def cmd_prove(args: argparse.Namespace) -> int:
 
 
 def cmd_verify_cert(args: argparse.Namespace) -> int:
-    from tools.verify_cert_standalone import verify_certificate
+    from tools.verify_cert_standalone import verify_cert_or_tree
 
     if args.width < 1:
         sys.stderr.write("Error: --width must be >= 1\n")
         return EXIT_CLI_ERROR
-    vr = verify_certificate(args.obf, args.out, args.width, args.cert)
+    vr = verify_cert_or_tree(args.obf, args.out, args.width, args.cert)
     print(json.dumps({"ok": vr.ok, "error": vr.error}, separators=(",", ":"), ensure_ascii=False))
     return EXIT_CERT_VALID if vr.ok else EXIT_CERT_REJECTED
 
@@ -630,6 +691,7 @@ def cmd_batch(args: argparse.Namespace) -> int:
                     "timeout_s": args.timeout_s,
                     "allow_uncertified": args.allow_uncertified,
                     "verify_cert": not args.no_verify_certs,
+                    "skip_entry_probes": bool(args.disable_entry_probes),
                 }
             )
     finally:
@@ -739,6 +801,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Skip online self-check via tools/verify_cert_standalone.py",
     )
+    p_prove.add_argument(
+        "--disable-entry-probes",
+        action="store_true",
+        help="Disable entry counterexample probe shortcuts (negative-control evaluation mode)",
+    )
 
     p_ver = sub.add_parser(
         "verify-cert",
@@ -762,6 +829,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("--cert-jsonl-gz", default=None, help="Optional .jsonl.gz file to stream emitted certificates")
     p_batch.add_argument("--allow-uncertified", action="store_true", help="Also allow uncertified fallback stages")
     p_batch.add_argument("--no-verify-certs", action="store_true", help="Skip online standalone certificate verification")
+    p_batch.add_argument(
+        "--disable-entry-probes",
+        action="store_true",
+        help="Disable entry counterexample probe shortcuts (negative-control evaluation mode)",
+    )
 
     return ap
 

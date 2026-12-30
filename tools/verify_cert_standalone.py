@@ -5,11 +5,13 @@ Trusted Computing Base (TCB) properties:
   - Imports ONLY Python standard library modules (ZERO third-party packages, ZERO prover imports).
   - Independently parses raw `(obf, out)` expression strings and checks structural AST identity,
     automaton derivations, sub-DAG proofs, minterm/polynomial expansions, and 2-adic valuations.
-  - Supports all four certified proof formats across the three proof families:
+  - Supports all six certified proof formats across the five proof families:
       1. `A6_CARRY_AUTOMATON_POTENTIAL`
       2. `RULE1_SYNTACTIC_MINTERM_POLY`
       3. `RULE1_ATOM_SIMP_MINTERM_POLY`
       4. `RULE2_FALLING_FACTORIAL`
+      5. `N1_LAYERED_SUBMODULE`
+      6. `EQUATIONAL_PROOF_TREE`
 
 CLI modes:
   - Single certificate:
@@ -374,7 +376,8 @@ def parse_standalone(expr: str, width: int = 64) -> ParsedGraph:
             raise StandaloneParseError(f"[PARSE_ERROR] Lexer failed at {pos}")
         pos = m.end()
         grp = m.lastgroup
-        assert grp is not None
+        if grp is None:
+            raise StandaloneParseError(f"[PARSE_ERROR] Lexer group missing at {pos}")
         tok = m.group(grp)
         if grp == "BAD":
             raise StandaloneParseError(f"[PARSE_ERROR] Unexpected char {tok!r}")
@@ -1917,7 +1920,8 @@ def _verify_rule1_syntactic(obf: str, out_expr: str, width: int, cert: Dict[str,
                 pmemo[u] = {} if v == 0 else {(): v}
             elif op == "VAR":
                 tt = tts[u]
-                assert tt is not None
+                if tt is None:
+                    return None, "VAR missing truth table"
                 p, us = _tt_to_minterm_poly(tt, mask)
                 used_sigs_actual.update(us)
                 pmemo[u] = p
@@ -2103,7 +2107,8 @@ def _verify_rule1_atom_simp(obf: str, out_expr: str, width: int, cert: Dict[str,
                 pmemo[u] = {} if v == 0 else {(): v}
             elif op == "VAR":
                 tt = tts[u]
-                assert tt is not None
+                if tt is None:
+                    return None, "VAR missing truth table"
                 p, us = _tt_to_minterm_poly(tt, mask)
                 used_sigs_actual.update(us)
                 pmemo[u] = p
@@ -2181,12 +2186,14 @@ _STIRLING_SMALL: List[Tuple[int, ...]] = [(1,)]
 
 
 def _v2_int(n: int) -> int:
-    assert n > 0
+    if n <= 0:
+        raise ValueError("v2 requires positive integer")
     return (n & -n).bit_length() - 1
 
 
 def _v2_fact(k: int) -> int:
-    assert k >= 0
+    if k < 0:
+        raise ValueError("v2_fact requires non-negative integer")
     return k - k.bit_count()
 
 
@@ -2550,6 +2557,869 @@ def verify_certificate(
         return VerifyResult(False, f"Verifier exception: {exc}")
 
 
+# ---------------------------------------------------------------------------
+# Section 5: Proof-Tree & Layered Submodule Resource Limits and Verifiers
+# ---------------------------------------------------------------------------
+
+MAX_TREE_RAW_NODES = 100_000
+MAX_TREE_INTERNED_NODES = 200_000
+MAX_STEP_NEW_NODES = 50_000
+MAX_TOTAL_NEW_NODES = 150_000
+MAX_PROOF_STEPS = 20_000
+MAX_LEAF_EXPR_CHARS = 131_072
+
+MAX_N1_VARS = 8
+MAX_N1_LAYERS = 256
+MAX_LAYER_BASIS = 4096
+MAX_LAYER_GENS = 2048
+MAX_COORD_LEN = 64
+MAX_TRANS_TERMS = 8192
+
+ALLOWED_TREE_UNARY_OPS = frozenset({"NEG", "NOT"})
+ALLOWED_TREE_BINARY_OPS = frozenset({"ADD", "SUB", "MUL", "AND", "OR", "XOR", "SHL"})
+_TREE_IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+EXISTING_LEAF_CERT_TYPES = frozenset(
+    {
+        "A6_CARRY_AUTOMATON_POTENTIAL",
+        "RULE1_SYNTACTIC_MINTERM_POLY",
+        "RULE1_ATOM_SIMP_MINTERM_POLY",
+        "RULE2_FALLING_FACTORIAL",
+    }
+)
+
+
+def _is_valid_ident(s: Any) -> bool:
+    return isinstance(s, str) and (_TREE_IDENT_RE.match(s) is not None)
+
+
+class TreeDag:
+    """Hash-consed DAG over the restricted 11-operator certificate language at fixed `width`."""
+
+    def __init__(self, width: int) -> None:
+        self.width = width
+        self.nodes: List[tuple] = []
+        self._intern: Dict[tuple, int] = {}
+        self._const_z: List[Optional[int]] = []
+
+    def _alloc(self, key: tuple, cz: Optional[int]) -> int:
+        cid = self._intern.get(key)
+        if cid is not None:
+            return cid
+        if len(self.nodes) >= MAX_TREE_INTERNED_NODES:
+            raise VerifierLimitError(
+                f"[TREE_INTERNED_NODES_LIMIT] Interned DAG node count exceeds {MAX_TREE_INTERNED_NODES}"
+            )
+        cid = len(self.nodes)
+        self.nodes.append(key)
+        self._intern[key] = cid
+        self._const_z.append(cz)
+        return cid
+
+    def intern_var(self, name: str) -> int:
+        if not _is_valid_ident(name):
+            raise StandaloneParseError(f"[PARSE_ERROR] Invalid variable identifier {_fmt_int(name)}")
+        return self._alloc(("VAR", name), None)
+
+    def intern_const(self, val: int) -> int:
+        v = _check_const_z_bound(int(val))
+        return self._alloc(("CONST", v), v)
+
+    def intern_unary(self, op: str, child_cid: int) -> int:
+        child_nd = self.nodes[child_cid]
+        if op == "NEG" and child_nd[0] == "CONST":
+            return self.intern_const(-child_nd[1])
+        cz_child = self._const_z[child_cid]
+        if cz_child is None:
+            cz: Optional[int] = None
+        elif op == "NEG":
+            cz = _check_const_z_bound(-cz_child)
+        else:
+            cz = _check_const_z_bound(~cz_child)
+        return self._alloc((op, child_cid), cz)
+
+    def intern_binary(self, op: str, lhs_cid: int, rhs_cid: int) -> int:
+        a = self._const_z[lhs_cid]
+        b = self._const_z[rhs_cid]
+        if op == "SHL":
+            vb = validate_shl_shift_z(b, self.width)
+            if a is None:
+                cz: Optional[int] = None
+            elif a == 0:
+                cz = 0
+            else:
+                if abs(a).bit_length() + vb > MAX_CONST_BITS:
+                    raise VerifierLimitError(f"[CONST_OVERFLOW] Constant SHL exceeds {MAX_CONST_BITS} bits")
+                cz = a << vb
+        elif a is None or b is None:
+            cz = None
+        elif op == "ADD":
+            cz = _check_const_z_bound(a + b)
+        elif op == "SUB":
+            cz = _check_const_z_bound(a - b)
+        elif op == "MUL":
+            cz = _check_const_z_bound(a * b)
+        elif op == "AND":
+            cz = _check_const_z_bound(a & b)
+        elif op == "OR":
+            cz = _check_const_z_bound(a | b)
+        else:
+            cz = _check_const_z_bound(a ^ b)
+        return self._alloc((op, lhs_cid, rhs_cid), cz)
+
+    def intern_parsed_graph(self, g: ParsedGraph) -> int:
+        memo: Dict[int, int] = {}
+        stk: List[Tuple[int, bool]] = [(g.root, False)]
+        while stk:
+            u, done = stk.pop()
+            if u in memo:
+                continue
+            nd = g.nodes[u]
+            op = nd.op
+            if op == "VAR":
+                memo[u] = self.intern_var(nd.var_name)
+            elif op == "CONST":
+                memo[u] = self.intern_const(nd.val)
+            elif op in ALLOWED_TREE_UNARY_OPS:
+                if not done:
+                    stk.append((u, True))
+                    stk.append((nd.lhs, False))
+                else:
+                    memo[u] = self.intern_unary(op, memo[nd.lhs])
+            elif op in ALLOWED_TREE_BINARY_OPS:
+                if not done:
+                    stk.append((u, True))
+                    stk.append((nd.rhs, False))
+                    stk.append((nd.lhs, False))
+                else:
+                    memo[u] = self.intern_binary(op, memo[nd.lhs], memo[nd.rhs])
+            else:
+                raise StandaloneParseError(f"[UNSUPPORTED_OP] Operator {op!r} is outside certificate language")
+        return memo[g.root]
+
+    def apply_subst_multi(
+        self,
+        roots: Sequence[int],
+        sigma: Dict[str, int],
+        total_new_before: int,
+    ) -> Tuple[List[int], int]:
+        if not sigma:
+            return list(roots), total_new_before
+        before_count = len(self.nodes)
+        memo: Dict[int, int] = {}
+        for r in roots:
+            if r in memo:
+                continue
+            stk: List[Tuple[int, bool]] = [(r, False)]
+            while stk:
+                cur, done = stk.pop()
+                if cur in memo:
+                    continue
+                nd = self.nodes[cur]
+                op = nd[0]
+                if op == "VAR":
+                    repl = sigma.get(nd[1])
+                    memo[cur] = cur if repl is None else repl
+                elif op == "CONST":
+                    memo[cur] = cur
+                elif op in ALLOWED_TREE_UNARY_OPS:
+                    ch = nd[1]
+                    if not done:
+                        stk.append((cur, True))
+                        stk.append((ch, False))
+                    else:
+                        nch = memo[ch]
+                        memo[cur] = cur if nch == ch else self.intern_unary(op, nch)
+                else:
+                    lc, rc = nd[1], nd[2]
+                    if not done:
+                        stk.append((cur, True))
+                        stk.append((rc, False))
+                        stk.append((lc, False))
+                    else:
+                        nlc, nrc = memo[lc], memo[rc]
+                        memo[cur] = cur if (nlc == lc and nrc == rc) else self.intern_binary(op, nlc, nrc)
+                step_added = len(self.nodes) - before_count
+                if step_added > MAX_STEP_NEW_NODES:
+                    raise VerifierLimitError(
+                        f"[STEP_NEW_NODES_LIMIT] Single substitution allocated > {MAX_STEP_NEW_NODES} new nodes"
+                    )
+                if total_new_before + step_added > MAX_TOTAL_NEW_NODES:
+                    raise VerifierLimitError(
+                        f"[TOTAL_NEW_NODES_LIMIT] Cumulative substitution new nodes exceed {MAX_TOTAL_NEW_NODES}"
+                    )
+        step_added_final = len(self.nodes) - before_count
+        return [memo[r] for r in roots], total_new_before + step_added_final
+
+
+StatePair = Tuple[int, int]
+StateMon = Tuple[StatePair, ...]
+SymPoly = Dict[Tuple[int, ...], int]
+
+
+def _n1_poly_mul(p1: SymPoly, p2: SymPoly, mask: int) -> SymPoly:
+    """Multiset polynomial product mod `2^w` enforcing `MAX_COORD_LEN` and `POLY_CAP`."""
+    if not p1 or not p2:
+        return {}
+    out: SymPoly = {}
+    for m1, c1 in p1.items():
+        for m2, c2 in p2.items():
+            if len(m1) + len(m2) > MAX_COORD_LEN:
+                raise VerifierLimitError(
+                    f"[N1_COORD_LEN_LIMIT] Outer polynomial degree exceeds {MAX_COORD_LEN}"
+                )
+            mon = tuple(sorted(m1 + m2))
+            nv = (out.get(mon, 0) + c1 * c2) & mask
+            if nv == 0:
+                out.pop(mon, None)
+            else:
+                out[mon] = nv
+                if len(out) > POLY_CAP:
+                    raise VerifierLimitError(f"[POLY_CAP] Outer polynomial term cap ({POLY_CAP}) exceeded")
+    return out
+
+
+def _in_howell_echelon_span(
+    target: Dict[StateMon, int],
+    basis_to_col: Dict[StateMon, int],
+    gens: Sequence[Tuple[int, int, List[Tuple[int, int]]]],
+    mask: int,
+) -> bool:
+    """Option 乙 fixed-step elimination test `target in Span(gens)` over `Z / 2^w Z`."""
+    work: Dict[int, int] = {}
+    for mon, coeff in target.items():
+        col = basis_to_col.get(mon)
+        if col is None:
+            return False
+        work[col] = coeff
+
+    for piv_col, piv_exp, entries in gens:
+        v_piv = work.get(piv_col, 0)
+        if v_piv == 0:
+            continue
+        if (v_piv & ((1 << piv_exp) - 1)) != 0:
+            return False
+        q_mult = v_piv >> piv_exp
+        for col, g_c in entries:
+            nv = (work.get(col, 0) - q_mult * g_c) & mask
+            if nv == 0:
+                work.pop(col, None)
+            else:
+                work[col] = nv
+
+    return len(work) == 0
+
+
+def verify_n1_submodule_certificate(obf: str, out_expr: str, width: int, cert: Dict[str, Any]) -> VerifyResult:
+    """Verify a Stage 6 layered invariant submodule certificate (`N1_LAYERED_SUBMODULE`)."""
+    if not isinstance(cert, dict):
+        return VerifyResult(False, "Certificate must be a JSON object")
+    if cert.get("cert_type") != "N1_LAYERED_SUBMODULE":
+        return VerifyResult(False, f"Unexpected N1 cert_type: {_fmt_int(cert.get('cert_type'))}")
+    if not _is_int(width) or not (1 <= width <= MAX_WIDTH):
+        return VerifyResult(False, f"[WIDTH_LIMIT] Invalid width: {_fmt_int(width)}")
+    ver = cert.get("version")
+    if not _is_int(ver) or ver != 1:
+        return VerifyResult(False, f"Unsupported N1 certificate version: {_fmt_int(ver)}")
+    if not _is_int(cert.get("width")) or cert.get("width") != width:
+        return VerifyResult(False, f"Width mismatch: cert={_fmt_int(cert.get('width'))} expected={width}")
+
+    g1 = parse_standalone(obf, width)
+    g2 = parse_standalone(out_expr, width)
+
+    expected_vars = sorted(g1.var_set | g2.var_set)
+    var_names = cert.get("var_names")
+    if var_names != expected_vars:
+        return VerifyResult(False, "var_names != sorted(vars(obf) | vars(out))")
+
+    t = len(var_names)
+    if t > MAX_N1_VARS:
+        return VerifyResult(False, f"[N1_VARS_LIMIT] Variable count {t} exceeds {MAX_N1_VARS}")
+    S = 1 << t
+    mask = (1 << width) - 1
+    var_set = set(var_names)
+    var_to_idx = {nm: i for i, nm in enumerate(var_names)}
+
+    declared_sigs, err = _verify_minterm_basis(cert.get("minterm_basis"), var_names, S)
+    if err is not None or declared_sigs is None:
+        return VerifyResult(False, f"minterm_basis invalid: {err}")
+
+    atoms, derivs, err = verify_atoms_and_derivations(cert.get("atoms"), cert.get("derivations"), t, width)
+    if err is not None or atoms is None or derivs is None:
+        return VerifyResult(False, f"Embedded atom/derivation verification failed: {err}")
+
+    sym_raw = cert.get("symbolic_atoms")
+    if not isinstance(sym_raw, list):
+        return VerifyResult(False, "symbolic_atoms must be a list")
+    atom_id_to_sym: Dict[int, int] = {}
+    sym_id_to_atom: Dict[int, VerifiedAtom] = {}
+    for idx, ent in enumerate(sym_raw):
+        if not isinstance(ent, dict):
+            return VerifyResult(False, f"symbolic_atoms[{idx}] must be an object")
+        sid = ent.get("sym_id")
+        aid = ent.get("atom_id")
+        if not _is_int(sid) or sid != S + idx:
+            return VerifyResult(False, f"symbolic_atoms[{idx}] invalid sym_id {_fmt_int(sid)}")
+        if not _is_int(aid) or not (0 <= aid < len(atoms)):
+            return VerifyResult(False, f"symbolic_atoms[{idx}] invalid atom_id {_fmt_int(aid)}")
+        if aid in atom_id_to_sym:
+            return VerifyResult(False, f"symbolic_atoms[{idx}] duplicate atom_id {aid}")
+        at_sym = atoms[aid]
+        if at_sym.width != width:
+            return VerifyResult(False, f"symbolic_atoms[{idx}] atom width {at_sym.width} != {width}")
+        if at_sym.is_const:
+            return VerifyResult(False, f"symbolic_atoms[{idx}] constant atom forbidden in symbolic_atoms")
+        atom_id_to_sym[aid] = sid
+        sym_id_to_atom[sid] = at_sym
+
+    simp_raw = cert.get("simplified_subtrees")
+    if not isinstance(simp_raw, list):
+        return VerifyResult(False, "simplified_subtrees must be a list")
+    interner = CanonicalAstInterner()
+    simp_key_to_poly: Dict[int, Tuple[SymPoly, Set[int]]] = {}
+    for idx, ent in enumerate(simp_raw):
+        if not isinstance(ent, dict):
+            return VerifyResult(False, f"simplified_subtrees[{idx}] must be an object")
+        gs = parse_standalone(ent.get("expr"), width)  # type: ignore[arg-type]
+        if not gs.var_set.issubset(var_set):
+            return VerifyResult(False, f"simplified_subtrees[{idx}] references undeclared variable")
+        nm_s, topo_s, err = parse_cert_dag_and_match(ent.get("subdag"), var_names, gs, width)  # type: ignore[arg-type]
+        if err is not None or nm_s is None or topo_s is None:
+            return VerifyResult(False, f"simplified_subtrees[{idx}] subdag mismatch: {err}")
+        _, root_ba, err = verify_dag_node_proofs(nm_s, topo_s, ent.get("node_proofs"), width, atoms, derivs)
+        if err is not None or root_ba is None:
+            return VerifyResult(False, f"simplified_subtrees[{idx}] node_proofs failed: {err}")
+        res_aid = ent.get("result_atom_id")
+        if not _is_int(res_aid) or res_aid != root_ba:
+            return VerifyResult(False, f"simplified_subtrees[{idx}] result_atom_id != verified root bit_atom")
+        at = atoms[res_aid]
+        used_sub: Set[int] = set()
+        if at.is_const:
+            v = at.const_val & mask
+            true_p: SymPoly = {} if v == 0 else {(): v}
+        elif res_aid in atom_id_to_sym:
+            true_p = {(atom_id_to_sym[res_aid],): 1}
+        else:
+            tt = _atom_full_tt_if_1state_inv(at, t)
+            if tt is None:
+                return VerifyResult(
+                    False,
+                    f"simplified_subtrees[{idx}] non-1state-invariant atom missing from symbolic_atoms",
+                )
+            true_p, used_sub = _tt_to_minterm_poly(tt, mask)
+        decl_p, err = _parse_poly_list(ent.get("poly"), mask)
+        if err is not None or decl_p != true_p:
+            return VerifyResult(False, f"simplified_subtrees[{idx}] poly mismatch: {err}")
+        ck = canonical_ast_key(gs, gs.root, interner=interner)
+        if ck in simp_key_to_poly:
+            return VerifyResult(False, f"simplified_subtrees[{idx}] duplicate subtree AST")
+        simp_key_to_poly[ck] = (true_p, used_sub)
+
+    used_sigs_actual: Set[int] = set()
+    used_simp_keys: Set[int] = set()
+
+    def expand_outer(g: ParsedGraph) -> Tuple[Optional[SymPoly], Optional[str]]:
+        tts = _pure_bool_tts(g, var_to_idx, width, t)
+        outer = _outer_nodes(g, width)
+        ast_cache: Dict[int, int] = {}
+        pmemo: Dict[int, SymPoly] = {}
+        for u in g.reachable():
+            if u not in outer:
+                continue
+            nd = g.nodes[u]
+            op = nd.op
+            if op == "CONST":
+                v = nd.val & mask
+                pmemo[u] = {} if v == 0 else {(): v}
+            elif op == "NEG":
+                pmemo[u] = _poly_scale(pmemo[nd.lhs], -1, mask)
+            elif op == "NOT":
+                pmemo[u] = _poly_add(_poly_scale(pmemo[nd.lhs], -1, mask), {(): mask}, mask, 1)
+            elif op == "ADD":
+                pmemo[u] = _poly_add(pmemo[nd.lhs], pmemo[nd.rhs], mask, 1)
+            elif op == "SUB":
+                pmemo[u] = _poly_add(pmemo[nd.lhs], pmemo[nd.rhs], mask, -1)
+            elif op == "MUL":
+                pmemo[u] = _n1_poly_mul(pmemo[nd.lhs], pmemo[nd.rhs], mask)
+            elif op == "SHL":
+                sv = validate_shl_shift_z(eval_const_graph_z(g, nd.rhs, width), width)
+                pmemo[u] = {} if sv >= width else _poly_scale(pmemo[nd.lhs], 1 << sv, mask)
+            elif op in ("VAR", "AND", "OR", "XOR"):
+                ck = canonical_ast_key(g, u, ast_cache, interner)
+                found = simp_key_to_poly.get(ck)
+                if found is not None:
+                    p_sub, us_sub = found
+                    used_simp_keys.add(ck)
+                    used_sigs_actual.update(us_sub)
+                    pmemo[u] = p_sub
+                else:
+                    tt = tts[u]
+                    if tt is None:
+                        return None, f"Non-pure-Boolean subtree ({op}) missing from simplified_subtrees"
+                    p_tt, us_tt = _tt_to_minterm_poly(tt, mask)
+                    used_sigs_actual.update(us_tt)
+                    pmemo[u] = p_tt
+            else:
+                return None, f"[UNSUPPORTED_OP] Unsupported outer op {op!r}"
+        return pmemo[g.root], None
+
+    p1, err = expand_outer(g1)
+    if err is not None or p1 is None:
+        return VerifyResult(False, f"obf outer expansion failed: {err}")
+    p2, err = expand_outer(g2)
+    if err is not None or p2 is None:
+        return VerifyResult(False, f"out outer expansion failed: {err}")
+    diff = _poly_add(p1, p2, mask, -1)
+
+    if used_sigs_actual != declared_sigs:
+        return VerifyResult(False, "minterm_basis does not match actual referenced minterms")
+    if used_simp_keys != set(simp_key_to_poly.keys()):
+        return VerifyResult(False, "simplified_subtrees contains unused entries")
+
+    valid_minterm_sids = {sig - 1 for sig in declared_sigs}
+
+    raw_layers = cert.get("layers")
+    if not isinstance(raw_layers, list):
+        return VerifyResult(False, "layers must be a list")
+    n_layers = len(raw_layers)
+    if n_layers > MAX_N1_LAYERS:
+        return VerifyResult(False, f"[N1_LAYERS_LIMIT] Layer count {n_layers} exceeds {MAX_N1_LAYERS}")
+    if n_layers > width:
+        return VerifyResult(False, f"[N1_LAYERS_LIMIT] Layer count {n_layers} exceeds width {width}")
+
+    layer_basis_lists: List[List[StateMon]] = []
+    layer_basis_maps: List[Dict[StateMon, int]] = []
+    layer_gens_list: List[List[Tuple[int, int, List[Tuple[int, int]]]]] = []
+
+    for i, lobj in enumerate(raw_layers):
+        if not isinstance(lobj, dict):
+            return VerifyResult(False, f"layers[{i}] must be an object")
+        raw_basis = lobj.get("basis")
+        if not isinstance(raw_basis, list):
+            return VerifyResult(False, f"layers[{i}].basis must be a list")
+        if len(raw_basis) > MAX_LAYER_BASIS:
+            return VerifyResult(
+                False,
+                f"[N1_BASIS_LIMIT] layers[{i}].basis length {len(raw_basis)} exceeds {MAX_LAYER_BASIS}",
+            )
+
+        b_list: List[StateMon] = []
+        b_map: Dict[StateMon, int] = {}
+        for c_idx, raw_coord in enumerate(raw_basis):
+            if not isinstance(raw_coord, list):
+                return VerifyResult(False, f"layers[{i}].basis[{c_idx}] must be a list")
+            if len(raw_coord) > MAX_COORD_LEN:
+                return VerifyResult(
+                    False,
+                    f"[N1_COORD_LEN_LIMIT] Coordinate length {len(raw_coord)} exceeds {MAX_COORD_LEN}",
+                )
+            parsed_pairs: List[StatePair] = []
+            prev_pair: Optional[StatePair] = None
+            for pair in raw_coord:
+                if not isinstance(pair, list) or len(pair) != 2:
+                    return VerifyResult(False, f"layers[{i}].basis[{c_idx}] entry must be [sym_id, state]")
+                sid, q = pair[0], pair[1]
+                if not _is_int(sid) or not _is_int(q):
+                    return VerifyResult(False, f"layers[{i}].basis[{c_idx}] non-integer (sym_id, state)")
+                if sid in valid_minterm_sids:
+                    if q != 0:
+                        return VerifyResult(False, f"layers[{i}] minterm symbol {sid} must have state 0")
+                elif sid in sym_id_to_atom:
+                    n_st = len(sym_id_to_atom[sid].outs[i])
+                    if not (0 <= q < n_st):
+                        return VerifyResult(False, f"layers[{i}] atom symbol {sid} state {q} out of [0, {n_st})")
+                else:
+                    return VerifyResult(False, f"layers[{i}] invalid or undeclared symbol id {sid}")
+                cur_pair = (sid, q)
+                if prev_pair is not None and cur_pair < prev_pair:
+                    return VerifyResult(False, f"layers[{i}].basis[{c_idx}] pairs not sorted")
+                parsed_pairs.append(cur_pair)
+                prev_pair = cur_pair
+
+            coord_tup = tuple(parsed_pairs)
+            if coord_tup in b_map:
+                return VerifyResult(False, f"layers[{i}].basis duplicate coordinate at {c_idx}")
+            b_map[coord_tup] = c_idx
+            b_list.append(coord_tup)
+
+        raw_gens = lobj.get("gens")
+        if not isinstance(raw_gens, list):
+            return VerifyResult(False, f"layers[{i}].gens must be a list")
+        if len(raw_gens) > MAX_LAYER_GENS:
+            return VerifyResult(
+                False,
+                f"[N1_GENS_LIMIT] layers[{i}].gens count {len(raw_gens)} exceeds {MAX_LAYER_GENS}",
+            )
+
+        n_b = len(b_list)
+        p_gens: List[Tuple[int, int, List[Tuple[int, int]]]] = []
+        prev_piv_col = -1
+        for g_idx, raw_g in enumerate(raw_gens):
+            if not isinstance(raw_g, list) or len(raw_g) == 0:
+                return VerifyResult(False, f"layers[{i}].gens[{g_idx}] must be a non-empty list")
+            entries: List[Tuple[int, int]] = []
+            prev_col = -1
+            for ent in raw_g:
+                if not isinstance(ent, list) or len(ent) != 2:
+                    return VerifyResult(False, f"layers[{i}].gens[{g_idx}] entry must be [col, coeff]")
+                col, coeff = ent[0], ent[1]
+                if not _is_int(col) or not (prev_col < col < n_b):
+                    return VerifyResult(False, f"layers[{i}].gens[{g_idx}] invalid or unsorted column {_fmt_int(col)}")
+                if not _is_int(coeff) or not (1 <= coeff <= mask):
+                    return VerifyResult(False, f"layers[{i}].gens[{g_idx}] invalid coefficient {_fmt_int(coeff)}")
+                entries.append((col, coeff))
+                prev_col = col
+
+            piv_col, piv_coeff = entries[0]
+            if piv_col <= prev_piv_col:
+                return VerifyResult(False, f"layers[{i}].gens[{g_idx}] pivot column {piv_col} not strictly increasing")
+            if (piv_coeff & (piv_coeff - 1)) != 0:
+                return VerifyResult(False, f"layers[{i}].gens[{g_idx}] pivot coeff {_fmt_int(piv_coeff)} not 2^e")
+            piv_exp = piv_coeff.bit_length() - 1
+            p_gens.append((piv_col, piv_exp, entries))
+            prev_piv_col = piv_col
+
+        layer_basis_lists.append(b_list)
+        layer_basis_maps.append(b_map)
+        layer_gens_list.append(p_gens)
+
+    v_init: Dict[StateMon, int] = {tuple((sid, 0) for sid in mon): c for mon, c in diff.items()}
+    if n_layers == 0:
+        if v_init:
+            return VerifyResult(False, "Empty layers requires zero initial difference polynomial")
+        return VerifyResult(True, None)
+
+    if not _in_howell_echelon_span(v_init, layer_basis_maps[0], layer_gens_list[0], mask):
+        return VerifyResult(False, "Initial difference vector does not lie in layers[0] submodule")
+
+    proj_maps: Dict[int, List[int]] = {}
+    for sid, at in sym_id_to_atom.items():
+        pm = [0] * S
+        for sig in range(S):
+            ss = 0
+            for pos, vid in enumerate(at.streams):
+                if (sig >> vid) & 1:
+                    ss |= 1 << pos
+            pm[sig] = ss
+        proj_maps[sid] = pm
+
+    for i in range(n_layers):
+        is_last_bit = i == width - 1
+        b_list_i = layer_basis_lists[i]
+        has_next_layer = (i + 1) < n_layers
+        for g_idx, (_pcol, _pexp, entries) in enumerate(layer_gens_list[i]):
+            for sig in range(S):
+                acc: Dict[StateMon, int] = {}
+                for col, coeff in entries:
+                    mon = b_list_i[col]
+                    tp: Dict[StateMon, int] = {(): coeff}
+                    for sid, q in mon:
+                        if sid < S - 1:
+                            out_b = 1 if sig == (sid + 1) else 0
+                            nq = 0
+                        else:
+                            at = sym_id_to_atom[sid]
+                            sub_s = proj_maps[sid][sig]
+                            out_b = (at.outs[i][q] >> sub_s) & 1
+                            nq = 0 if is_last_bit else at.nexts[i][q][sub_s]
+
+                        nxt_tp: Dict[StateMon, int] = {}
+                        for m_prev, c_prev in tp.items():
+                            if out_b:
+                                nv1 = (nxt_tp.get(m_prev, 0) + c_prev) & mask
+                                if nv1 == 0:
+                                    nxt_tp.pop(m_prev, None)
+                                else:
+                                    nxt_tp[m_prev] = nv1
+                            if not is_last_bit:
+                                c2 = (c_prev << 1) & mask
+                                if c2 != 0:
+                                    m2 = tuple(sorted(m_prev + ((sid, nq),)))
+                                    nv2 = (nxt_tp.get(m2, 0) + c2) & mask
+                                    if nv2 == 0:
+                                        nxt_tp.pop(m2, None)
+                                    else:
+                                        nxt_tp[m2] = nv2
+                            if len(nxt_tp) > MAX_TRANS_TERMS:
+                                raise VerifierLimitError(
+                                    f"[N1_TRANS_TERMS_LIMIT] Transition intermediate terms exceed {MAX_TRANS_TERMS}"
+                                )
+                        tp = nxt_tp
+                        if not tp:
+                            break
+
+                    for m_out, c_out in tp.items():
+                        nv = (acc.get(m_out, 0) + c_out) & mask
+                        if nv == 0:
+                            acc.pop(m_out, None)
+                        else:
+                            acc[m_out] = nv
+                    if len(acc) > MAX_TRANS_TERMS:
+                        raise VerifierLimitError(
+                            f"[N1_TRANS_TERMS_LIMIT] Transition accumulated terms exceed {MAX_TRANS_TERMS}"
+                        )
+
+                if has_next_layer:
+                    if not _in_howell_echelon_span(acc, layer_basis_maps[i + 1], layer_gens_list[i + 1], mask):
+                        return VerifyResult(
+                            False,
+                            f"Transition tau({i}, {sig}) of gen {g_idx} not in layers[{i + 1}] submodule",
+                        )
+                else:
+                    if acc:
+                        return VerifyResult(
+                            False,
+                            f"Terminal transition tau({i}, {sig}) of gen {g_idx} is nonzero ({len(acc)} terms)",
+                        )
+
+    return VerifyResult(True, None)
+
+
+def _verify_proof_tree_obj(obf: str, out_expr: str, width: int, cert: Dict[str, Any]) -> VerifyResult:
+    """Verify an equational proof tree (`EQUATIONAL_PROOF_TREE` v1)."""
+    if not isinstance(cert, dict):
+        return VerifyResult(False, "Certificate must be a JSON object")
+    if cert.get("cert_type") != "EQUATIONAL_PROOF_TREE":
+        return VerifyResult(False, f"Unexpected proof-tree cert_type: {_fmt_int(cert.get('cert_type'))}")
+    if not _is_int(width) or not (1 <= width <= MAX_WIDTH):
+        return VerifyResult(False, f"[WIDTH_LIMIT] Invalid width: {_fmt_int(width)}")
+    ver = cert.get("version")
+    if not _is_int(ver) or ver != 1:
+        return VerifyResult(False, f"Unsupported proof-tree version: {_fmt_int(ver)}")
+    if not _is_int(cert.get("width")) or cert.get("width") != width:
+        return VerifyResult(False, f"Width mismatch: cert={_fmt_int(cert.get('width'))} expected={width}")
+
+    tdag = TreeDag(width)
+    g_obf = parse_standalone(obf, width)
+    g_out = parse_standalone(out_expr, width)
+    obf_cid = tdag.intern_parsed_graph(g_obf)
+    out_cid = tdag.intern_parsed_graph(g_out)
+
+    raw_nodes = cert.get("nodes")
+    if not isinstance(raw_nodes, list):
+        return VerifyResult(False, "nodes must be a list")
+    if len(raw_nodes) > MAX_TREE_RAW_NODES:
+        return VerifyResult(
+            False,
+            f"[TREE_RAW_NODES_LIMIT] Raw node count {len(raw_nodes)} exceeds {MAX_TREE_RAW_NODES}",
+        )
+
+    canon_id: List[int] = []
+    for idx, nd in enumerate(raw_nodes):
+        if not isinstance(nd, dict):
+            return VerifyResult(False, f"nodes[{idx}] must be an object")
+        op = nd.get("op")
+        if op == "VAR":
+            nm = nd.get("name")
+            cid = tdag.intern_var(nm)  # type: ignore[arg-type]
+        elif op == "CONST":
+            val = nd.get("val")
+            if not _is_int(val):
+                return VerifyResult(False, f"nodes[{idx}] CONST val must be an integer")
+            cid = tdag.intern_const(val)
+        elif op in ("NEG", "NOT"):
+            lhs = nd.get("lhs")
+            if not _is_int(lhs) or not (0 <= lhs < idx):
+                return VerifyResult(False, f"nodes[{idx}] unary lhs must be an integer in [0, {idx})")
+            cid = tdag.intern_unary(op, canon_id[lhs])
+        elif op in ("ADD", "SUB", "MUL", "AND", "OR", "XOR", "SHL"):
+            lhs = nd.get("lhs")
+            rhs = nd.get("rhs")
+            if not _is_int(lhs) or not (0 <= lhs < idx):
+                return VerifyResult(False, f"nodes[{idx}] binary lhs must be an integer in [0, {idx})")
+            if not _is_int(rhs) or not (0 <= rhs < idx):
+                return VerifyResult(False, f"nodes[{idx}] binary rhs must be an integer in [0, {idx})")
+            cid = tdag.intern_binary(op, canon_id[lhs], canon_id[rhs])
+        else:
+            return VerifyResult(False, f"[UNSUPPORTED_OP] Disallowed node op {_fmt_int(op)} at nodes[{idx}]")
+        canon_id.append(cid)
+
+    n_raw = len(raw_nodes)
+    raw_steps = cert.get("steps")
+    if not isinstance(raw_steps, list):
+        return VerifyResult(False, "steps must be a list")
+    if len(raw_steps) > MAX_PROOF_STEPS:
+        return VerifyResult(
+            False,
+            f"[PROOF_STEPS_LIMIT] Step count {len(raw_steps)} exceeds {MAX_PROOF_STEPS}",
+        )
+
+    step_conclusions: List[Tuple[int, int]] = []
+    total_new_nodes = 0
+
+    for s_idx, st in enumerate(raw_steps):
+        if not isinstance(st, dict):
+            return VerifyResult(False, f"steps[{s_idx}] must be an object")
+        rule = st.get("rule")
+        raw_l = st.get("lhs")
+        raw_r = st.get("rhs")
+        if not _is_int(raw_l) or not (0 <= raw_l < n_raw):
+            return VerifyResult(False, f"steps[{s_idx}].lhs out of range")
+        if not _is_int(raw_r) or not (0 <= raw_r < n_raw):
+            return VerifyResult(False, f"steps[{s_idx}].rhs out of range")
+        exp_l = canon_id[raw_l]
+        exp_r = canon_id[raw_r]
+
+        if rule == "REFL":
+            if exp_l != exp_r:
+                return VerifyResult(False, f"steps[{s_idx}] REFL lhs != rhs")
+
+        elif rule == "SYMM":
+            prem = st.get("prem")
+            if not _is_int(prem) or not (0 <= prem < s_idx):
+                return VerifyResult(False, f"steps[{s_idx}] SYMM invalid prem {_fmt_int(prem)}")
+            pl, pr = step_conclusions[prem]
+            if exp_l != pr or exp_r != pl:
+                return VerifyResult(False, f"steps[{s_idx}] SYMM conclusion mismatch")
+
+        elif rule == "TRANS":
+            p1 = st.get("prem1")
+            p2 = st.get("prem2")
+            if not _is_int(p1) or not (0 <= p1 < s_idx):
+                return VerifyResult(False, f"steps[{s_idx}] TRANS invalid prem1 {_fmt_int(p1)}")
+            if not _is_int(p2) or not (0 <= p2 < s_idx):
+                return VerifyResult(False, f"steps[{s_idx}] TRANS invalid prem2 {_fmt_int(p2)}")
+            a, b1 = step_conclusions[p1]
+            b2, c = step_conclusions[p2]
+            if b1 != b2 or exp_l != a or exp_r != c:
+                return VerifyResult(False, f"steps[{s_idx}] TRANS chain mismatch")
+
+        elif rule == "SUBST":
+            prem = st.get("prem")
+            if not _is_int(prem) or not (0 <= prem < s_idx):
+                return VerifyResult(False, f"steps[{s_idx}] SUBST invalid prem {_fmt_int(prem)}")
+            raw_map = st.get("subst")
+            if not isinstance(raw_map, list):
+                return VerifyResult(False, f"steps[{s_idx}] SUBST subst must be a list")
+            sigma: Dict[str, int] = {}
+            for pair in raw_map:
+                if not isinstance(pair, list) or len(pair) != 2:
+                    return VerifyResult(False, f"steps[{s_idx}] SUBST entry must be [var_name, node_idx]")
+                vnm, tgt = pair[0], pair[1]
+                if not _is_valid_ident(vnm):
+                    return VerifyResult(False, f"steps[{s_idx}] SUBST invalid variable name {_fmt_int(vnm)}")
+                if vnm in sigma:
+                    return VerifyResult(False, f"steps[{s_idx}] SUBST duplicate variable {vnm!r}")
+                if not _is_int(tgt) or not (0 <= tgt < n_raw):
+                    return VerifyResult(False, f"steps[{s_idx}] SUBST target node out of range")
+                sigma[vnm] = canon_id[tgt]
+            pl, pr = step_conclusions[prem]
+            (res_l, res_r), total_new_nodes = tdag.apply_subst_multi((pl, pr), sigma, total_new_nodes)
+            if exp_l != res_l or exp_r != res_r:
+                return VerifyResult(False, f"steps[{s_idx}] SUBST conclusion mismatch")
+
+        elif rule == "CONG":
+            prem = st.get("prem")
+            if not _is_int(prem) or not (0 <= prem < s_idx):
+                return VerifyResult(False, f"steps[{s_idx}] CONG invalid prem {_fmt_int(prem)}")
+            ctx_raw = st.get("context")
+            if not _is_int(ctx_raw) or not (0 <= ctx_raw < n_raw):
+                return VerifyResult(False, f"steps[{s_idx}] CONG invalid context {_fmt_int(ctx_raw)}")
+            hole = st.get("hole")
+            if not _is_valid_ident(hole):
+                return VerifyResult(False, f"steps[{s_idx}] CONG invalid hole identifier {_fmt_int(hole)}")
+            ctx_cid = canon_id[ctx_raw]
+            pl, pr = step_conclusions[prem]
+            (res_l,), total_new_nodes = tdag.apply_subst_multi((ctx_cid,), {hole: pl}, total_new_nodes)
+            (res_r,), total_new_nodes = tdag.apply_subst_multi((ctx_cid,), {hole: pr}, total_new_nodes)
+            if exp_l != res_l or exp_r != res_r:
+                return VerifyResult(False, f"steps[{s_idx}] CONG conclusion mismatch")
+
+        elif rule == "LEAF":
+            le = st.get("lhs_expr")
+            re_s = st.get("rhs_expr")
+            if not isinstance(le, str) or not isinstance(re_s, str):
+                return VerifyResult(False, f"steps[{s_idx}] LEAF lhs_expr and rhs_expr must be strings")
+            if len(le) > MAX_LEAF_EXPR_CHARS or len(re_s) > MAX_LEAF_EXPR_CHARS:
+                return VerifyResult(
+                    False,
+                    f"[LEAF_EXPR_LEN_LIMIT] steps[{s_idx}] LEAF expression exceeds {MAX_LEAF_EXPR_CHARS} chars",
+                )
+            gl = parse_standalone(le, width)
+            gr = parse_standalone(re_s, width)
+            cid_l = tdag.intern_parsed_graph(gl)
+            cid_r = tdag.intern_parsed_graph(gr)
+            if cid_l != exp_l or cid_r != exp_r:
+                return VerifyResult(False, f"steps[{s_idx}] LEAF parsed expressions do not match declared nodes")
+
+            lcert = st.get("leaf_cert")
+            if not isinstance(lcert, dict):
+                return VerifyResult(False, f"steps[{s_idx}] LEAF leaf_cert must be an object")
+            lct = lcert.get("cert_type")
+            if lct in EXISTING_LEAF_CERT_TYPES:
+                vr = verify_certificate(le, re_s, width, lcert)
+            elif lct == "N1_LAYERED_SUBMODULE":
+                vr = verify_n1_submodule_certificate(le, re_s, width, lcert)
+            else:
+                return VerifyResult(False, f"steps[{s_idx}] LEAF unsupported leaf cert_type {_fmt_int(lct)}")
+            if not vr.ok:
+                return VerifyResult(False, f"steps[{s_idx}] LEAF rejected: {vr.error}")
+
+        else:
+            return VerifyResult(False, f"steps[{s_idx}] unknown proof rule {_fmt_int(rule)}")
+
+        step_conclusions.append((exp_l, exp_r))
+
+    root_step = cert.get("root_step")
+    if not _is_int(root_step) or not (0 <= root_step < len(raw_steps)):
+        return VerifyResult(False, f"Invalid root_step {_fmt_int(root_step)}")
+    final_l, final_r = step_conclusions[root_step]
+    if final_l != obf_cid or final_r != out_cid:
+        return VerifyResult(False, "Root step conclusion does not match (obf, out)")
+
+    return VerifyResult(True, None)
+
+
+def verify_cert_or_tree(
+    obf: str,
+    out_expr: str,
+    width: int,
+    cert_or_path: Union[Dict[str, Any], str, Path],
+) -> VerifyResult:
+    """Unified standalone verifier accepting all six `cert_type` values (`EQUATIONAL_PROOF_TREE`,
+    `N1_LAYERED_SUBMODULE`, `A6_CARRY_AUTOMATON_POTENTIAL`, `RULE1_SYNTACTIC_MINTERM_POLY`,
+    `RULE1_ATOM_SIMP_MINTERM_POLY`, `RULE2_FALLING_FACTORIAL`).
+    """
+    try:
+        if not isinstance(obf, str) or not isinstance(out_expr, str):
+            return VerifyResult(False, "obf and out_expr must be strings")
+        if not _is_int(width) or not (1 <= width <= MAX_WIDTH):
+            return VerifyResult(False, f"[WIDTH_LIMIT] Invalid width: {_fmt_int(width)}")
+
+        if isinstance(cert_or_path, (str, Path)):
+            p = Path(cert_or_path)
+            if not p.exists():
+                return VerifyResult(False, f"Certificate file does not exist: {p}")
+            try:
+                raw_bytes = p.read_bytes()
+                if p.name.endswith(".gz"):
+                    raw_bytes = gzip.decompress(raw_bytes)
+                raw_text = _decode_utf8_no_bom(raw_bytes)
+                cert = _parse_json_strict(raw_text)
+            except Exception as exc:
+                return VerifyResult(False, f"Failed to parse JSON certificate: {exc}")
+        elif isinstance(cert_or_path, dict):
+            cert = cert_or_path
+        else:
+            return VerifyResult(False, "cert_or_path must be a dict or path")
+
+        if not isinstance(cert, dict):
+            return VerifyResult(False, "Certificate payload must be a JSON object")
+
+        ct = cert.get("cert_type")
+        if ct == "EQUATIONAL_PROOF_TREE":
+            return _verify_proof_tree_obj(obf, out_expr, width, cert)
+        if ct == "N1_LAYERED_SUBMODULE":
+            return verify_n1_submodule_certificate(obf, out_expr, width, cert)
+        if ct in EXISTING_LEAF_CERT_TYPES:
+            return verify_certificate(obf, out_expr, width, cert)
+        return VerifyResult(False, f"Unsupported or uncertified cert_type: {_fmt_int(ct)}")
+    except (StandaloneParseError, VerifierLimitError, ValueError) as exc:
+        return VerifyResult(False, str(exc))
+    except Exception as exc:
+        return VerifyResult(False, f"Verifier exception: {exc}")
+
+
 def _open_binary_or_gz(path_str: str) -> BinaryIO:
     if path_str == "-":
         return sys.stdin.buffer
@@ -2597,9 +3467,9 @@ def _run_batch_stream(batch_path: str) -> int:
                 out_e = rec.get("out")
                 if not isinstance(obf, str) or not isinstance(out_e, str):
                     raise ValueError("Batch record missing string 'obf' or 'out'")
-                w = 64 if "width" not in rec else rec["width"]
-                if not _is_int(w):
-                    raise ValueError("Batch record 'width' must be an integer")
+                if "width" not in rec or not _is_int(rec["width"]):
+                    raise ValueError("Batch record must provide explicit integer 'width'")
+                w = rec["width"]
 
                 has_cert = "cert" in rec
                 has_cert_json = "cert_json" in rec
@@ -2615,7 +3485,7 @@ def _run_batch_stream(batch_path: str) -> int:
                 else:
                     raise ValueError("Batch record must provide 'cert' or 'cert_json'")
 
-                vr = verify_certificate(obf, out_e, w, cert_obj)
+                vr = verify_cert_or_tree(obf, out_e, w, cert_obj)
             except Exception as exc:
                 vr = VerifyResult(False, str(exc))
 
@@ -2683,7 +3553,7 @@ def _parse_cli_args(argv: Sequence[str]) -> Optional[Dict[str, Any]]:
             return None
         return {"mode": "batch", "batch_jsonl": batch_jsonl}
 
-    if obf is not None and out_expr is not None and cert_path is not None:
+    if obf is not None and out_expr is not None and cert_path is not None and has_width:
         return {"mode": "single", "obf": obf, "out": out_expr, "width": width, "cert": cert_path}
 
     return None
@@ -2695,7 +3565,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if parsed is None:
         sys.stderr.write(
             "Usage:\n"
-            '  python3 verify_cert_standalone.py --obf "<expr1>" --out "<expr2>" [--width <int, default 64>] --cert <path>\n'
+            '  python3 verify_cert_standalone.py --obf "<expr1>" --out "<expr2>" --width <int> --cert <path>\n'
             "  python3 verify_cert_standalone.py --batch-jsonl <path_or_dash>\n"
         )
         return 2
@@ -2703,8 +3573,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if parsed["mode"] == "batch":
         return _run_batch_stream(parsed["batch_jsonl"])
 
-    res = verify_certificate(parsed["obf"], parsed["out"], parsed["width"], parsed["cert"])
-    print(json.dumps({"ok": res.ok, "error": res.error}))
+    res = verify_cert_or_tree(parsed["obf"], parsed["out"], parsed["width"], parsed["cert"])
+    print(json.dumps({"ok": res.ok, "error": res.error}, separators=(",", ":")))
     return 0 if res.ok else 1
 
 

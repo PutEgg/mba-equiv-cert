@@ -102,9 +102,9 @@ MATRIX_SPECS: List[Dict[str, Any]] = [
         "obf": N1D_CRASH_W4_OBF,
         "out": N1D_CRASH_W4_OUT,
         "expect": {
-            "default": ("UNKNOWN", 20, "prover_internal_error:", None),
-            "no_verify": ("UNKNOWN", 20, "prover_internal_error:", None),
-            "allow_uncertified": ("UNKNOWN", 20, "prover_internal_error:", None),
+            "default": ("UNKNOWN", 20, "outside_certificate_language:", None),
+            "no_verify": ("UNKNOWN", 20, "outside_certificate_language:", None),
+            "allow_uncertified": ("UNKNOWN", 20, "outside_certificate_language:", None),
         },
     },
     {
@@ -371,4 +371,3 @@ def test_worker_reap_status_unavailable_when_proc_none(tmp_path: Path) -> None:
     slot.close()
     assert slot.proc is None
     assert slot._reap_dead_worker_reason() == "worker_died:status_unavailable"
-
