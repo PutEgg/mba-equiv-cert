@@ -61,7 +61,7 @@ class Inst:
         return (1, self.w, self.w) if self.op == "select" else (self.w,)*len(self.args)
 
 
-def parse_op(text, simple=False):
+def parse_op(text, simple=False, *, runtime=False):
     match = BIN.fullmatch(text)
     if match:
         op, flags, size, x, y = match.groups()
@@ -69,8 +69,10 @@ def parse_op(text, simple=False):
         flags = tuple(flags.split())
         need(set(flags) <= ALLOWED.get(op, set()), "unknown_flags")
         if op in ("shl", "lshr", "ashr"):
-            need(not y.startswith("%"), "variable_shift")
-            need(lit(y, w) < w, "overshift")
+            if y.startswith("%"):
+                need(runtime, "variable_shift")
+            else:
+                need(lit(y, w) < w, "overshift")
         return Inst(op, w, (x, y), flags)
     need(not simple, "outside")
     if (match := CAST.fullmatch(text)):
@@ -93,7 +95,7 @@ def parse_op(text, simple=False):
         need(len(args) == (3 if op.startswith("fsh") else
                            1 if op in ("bswap", "bitreverse") else 2), "intrinsic_arity")
         if op.startswith("fsh"):
-            need(not args[-1].startswith("%"), "variable_funnel")
+            need(runtime or not args[-1].startswith("%"), "variable_funnel")
         return Inst(op, width(n), tuple(args))
     raise Skip("unsupported_op")
 
@@ -156,7 +158,7 @@ class Body:
         return repr((self.signature(), value(self.ret[1], self.ret[0])))
 
 
-def complete(f):
+def complete(f, *, runtime=False):
     _, header, instructions = f
     sig = re.search(rf" i{BITS} @[-A-Za-z_.$0-9]+\(([^()]*)\)", header)
     need(sig, "signature")
@@ -177,7 +179,7 @@ def complete(f):
         match = ASSIGN.fullmatch(line)
         need(match, "effect_or_control")
         name, rhs = match.groups()
-        ops.append((name, parse_op(rhs)))
+        ops.append((name, parse_op(rhs, runtime=runtime)))
     need(len(ops) <= 80, "size")
     return Body(params, ops, (width(ret), end[2]))
 

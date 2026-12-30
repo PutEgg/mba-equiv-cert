@@ -1,3 +1,4 @@
+import Difference
 import Window
 import Range
 import Shift
@@ -42,3 +43,5 @@ import Lowering
 #print axioms MBA.Window.carryBound
 #print axioms MBA.Window.projection
 #print axioms MBA.Window.projectSame
+#print axioms MBA.Range.signedProduct
+#print axioms MBA.Range.productDifference

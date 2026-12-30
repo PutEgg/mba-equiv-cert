@@ -1,0 +1,250 @@
+[
+  {
+    "id": "builtins",
+    "repo": "llvm-mirror/compiler-rt",
+    "rev": "69445f095c22aac2388f939bedebf224a6efcdaf",
+    "files": [
+      "lib/builtins/*.c"
+    ],
+    "args": [
+      "-Ilib/builtins",
+      "-Iinclude"
+    ]
+  },
+  {
+    "id": "softfloat",
+    "repo": "ucb-bar/berkeley-softfloat-3",
+    "rev": "c7108fe3ed4138751b141840b1cc359af0f1d445",
+    "files": [
+      "source/*.c",
+      "source/8086-SSE/*.c"
+    ],
+    "args": [
+      "-Ibuild/Linux-x86_64-GCC",
+      "-Isource/8086-SSE",
+      "-Isource/include",
+      "-DSOFTFLOAT_FAST_INT64",
+      "-DINLINE_LEVEL=5"
+    ]
+  },
+  {
+    "id": "fp16",
+    "repo": "Maratyszcza/FP16",
+    "rev": "782eea126dc5c755827be751a099eb01826175cf",
+    "files": [
+      "include/fp16.h"
+    ],
+    "args": [
+      "-Iinclude"
+    ]
+  },
+  {
+    "id": "ogg",
+    "repo": "xiph/ogg",
+    "rev": "06a5e0262cdc28aa4ae6797627a783b5010440f0",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-I../config",
+      "-I../ogg/include",
+      "-Iinclude",
+      "-Ilib"
+    ]
+  },
+  {
+    "id": "vorbis",
+    "repo": "xiph/vorbis",
+    "rev": "1b75110b5a2754ba1931d82dd83cb822b266a21d",
+    "files": [
+      "lib/*.c"
+    ],
+    "args": [
+      "-I../config",
+      "-I../ogg/include",
+      "-Iinclude",
+      "-Ilib"
+    ]
+  },
+  {
+    "id": "theora",
+    "repo": "xiph/theora",
+    "rev": "28fd5ec77f0ad0e07a371cef1047828116f6bd8a",
+    "files": [
+      "lib/*.c"
+    ],
+    "args": [
+      "-I../config",
+      "-I../ogg/include",
+      "-Iinclude",
+      "-Ilib"
+    ]
+  },
+  {
+    "id": "miniaudio",
+    "repo": "mackron/miniaudio",
+    "rev": "877ea4a7c2601c7b0f2a44e83dfac42e6470fea6",
+    "files": [
+      "miniaudio.c"
+    ],
+    "args": [
+      "-DMA_NO_DEVICE_IO",
+      "-DMA_NO_ENCODING",
+      "-DMA_NO_DECODING",
+      "-DMA_NO_ENGINE",
+      "-DMA_NO_RESOURCE_MANAGER",
+      "-DMA_NO_NODE_GRAPH"
+    ]
+  },
+  {
+    "id": "minimp4",
+    "repo": "lieff/minimp4",
+    "rev": "8396b5b8128284fe1c6068a2028e3e42005aa03b",
+    "files": [
+      "minimp4.h"
+    ],
+    "args": [
+      "-include",
+      "stdint.h",
+      "-include",
+      "stdlib.h",
+      "-include",
+      "string.h",
+      "-DMINIMP4_IMPLEMENTATION"
+    ]
+  },
+  {
+    "id": "openjpeg",
+    "repo": "uclouvain/openjpeg",
+    "rev": "8314119b067c0fc77834731168daaebd379fdb12",
+    "files": [
+      "src/lib/openjp2/*.c"
+    ],
+    "args": [
+      "-I../config",
+      "-Isrc/lib/openjp2",
+      "-DOPJ_STATIC"
+    ]
+  },
+  {
+    "id": "binjgb",
+    "repo": "binji/binjgb",
+    "rev": "666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447",
+    "files": [
+      "src/common.c",
+      "src/emulator.c",
+      "src/joypad.c",
+      "src/memory.c",
+      "src/rewind.c"
+    ],
+    "args": [
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "retro",
+    "repo": "libretro/libretro-common",
+    "rev": "0dba3604873f41c37cd166dfb700a335743cc343",
+    "files": [
+      "audio/conversion/*.c",
+      "gfx/scaler/*.c",
+      "include/retro_endianness.h",
+      "include/retro_math.h",
+      "include/gfx/scaler/pixconv.h"
+    ],
+    "args": [
+      "-Iinclude"
+    ]
+  },
+  {
+    "id": "roaring",
+    "repo": "roaringbitmap/CRoaring",
+    "rev": "1ef0d7f47da0191692b35eb3fa9fdb08e0d621a6",
+    "files": [
+      "src/*.c",
+      "src/containers/*.c",
+      "src/art/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-DROARING_DISABLE_X64",
+      "-DROARING_DISABLE_AVX"
+    ]
+  },
+  {
+    "id": "cmsisnn",
+    "repo": "ARM-software/CMSIS-NN",
+    "rev": "8101bfde2fe575a45ace782150fa98930239de0b",
+    "files": [
+      "Source/*/*.c"
+    ],
+    "args": [
+      "-IInclude",
+      "-IInclude/Internal"
+    ]
+  },
+  {
+    "id": "speexdsp",
+    "repo": "xiph/speexdsp",
+    "rev": "47354aa4ad3d67602f04d2e5d41d0b789dd49a97",
+    "files": [
+      "libspeexdsp/*.c"
+    ],
+    "args": [
+      "-I../config",
+      "-Iinclude",
+      "-Ilibspeexdsp",
+      "-DFIXED_POINT",
+      "-DUSE_KISS_FFT",
+      "-DEXPORT="
+    ]
+  },
+  {
+    "id": "heatshrink",
+    "repo": "atomicobject/heatshrink",
+    "rev": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+    "files": [
+      "heatshrink_decoder.c",
+      "heatshrink_encoder.c"
+    ],
+    "args": []
+  },
+  {
+    "id": "ffmpeg",
+    "repo": "FFmpeg/FFmpeg",
+    "rev": "4bd80eb7c749504d6a3715ba95464ef4e2c7b055",
+    "files": [
+      "libavutil/bswap.h",
+      "libavutil/common.h",
+      "libavutil/fixed_dsp.c",
+      "libavutil/fixed_dsp.h",
+      "libavutil/float2half.c",
+      "libavutil/float2half.h",
+      "libavutil/int128.h",
+      "libavutil/integer.c",
+      "libavutil/intfloat.h",
+      "libavutil/intmath.c",
+      "libavutil/intmath.h",
+      "libavutil/intreadwrite.h",
+      "libavutil/mathematics.c",
+      "libavutil/pixdesc.c",
+      "libavutil/pixelutils.c",
+      "libavutil/rational.c",
+      "libavutil/softfloat.h",
+      "libavutil/softfloat_ieee754.h",
+      "libavcodec/bitstream.c",
+      "libavcodec/get_bits.h",
+      "libavcodec/golomb.h",
+      "libavcodec/mathops.h",
+      "libavcodec/put_bits.h",
+      "libavcodec/jpeg2000.c",
+      "libavcodec/vlc.c"
+    ],
+    "args": [
+      "-I../config",
+      "-I.",
+      "-Ilibavutil"
+    ]
+  }
+]

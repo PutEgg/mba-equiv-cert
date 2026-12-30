@@ -26,14 +26,27 @@ def prepare(words, width):
     return trees, names
 
 
-def obtain(words, width):
+def obtain(words, width, *, negative=False):
+    """Use zero-origin supports, or flip all input bits before expansion.
+
+    The latter keeps OR reductions sparse. Flip the candidate points back
+    before evaluating the caller's original words and selecting rows.
+    """
     trees, names = prepare(words, width)
     proj = Projection(width, Ring(width), set())
     for s in names:
         proj.wire(("v", s))
-    supports = proj.rows(trees)
+    def change(t):
+        if t[0] == "v":
+            return ("~", t)
+        if t[0] == "n":
+            return t
+        return (t[0], *(change(z) for z in t[1:]))
+
+    supports = proj.rows([change(t) for t in trees] if negative else trees)
     mask = (1 << width)-1
-    assignments = [[(key >> (j*width)) & mask for j in range(len(names))]
+    origin = mask if negative else 0
+    assignments = [[((key >> (j*width)) & mask) ^ origin for j in range(len(names))]
                    for key in sorted(supports, key=lambda k: (k.bit_count(), k))]
     rows = [[1]+[evaluate(t, dict(zip(names, x, strict=True)), width) for t in trees]
             for x in assignments]
@@ -83,9 +96,10 @@ if __name__ == "__main__":
     parser.add_argument("--width", type=int, default=64)
     parser.add_argument("words", nargs="*", default=["x>>13", "(x>>13)&y", "(x>>13)&~y",
                                                      "(x&536870912)>>13"])
+    parser.add_argument("--negative", action="store_true", help="expand about all ones")
     parser.add_argument("--proofs", action="store_true")
     args = parser.parse_args()
-    info = obtain(args.words, args.width)
+    info = obtain(args.words, args.width, negative=args.negative)
     checks = validate(args.words, args.width, info["points"], info["separators"])
     info["annihilator_checks"] = checks if args.proofs else len(checks)
     print(json.dumps(info, indent=2))

@@ -15,6 +15,7 @@ lean -o Suffix.olean Suffix.lean
 lean -o Parity.olean Parity.lean
 lean -o Shift.olean Shift.lean
 lean -o Range.olean Range.lean
+lean -o Difference.olean Difference.lean
 lean -o Window.olean Window.lean
 lean -o Example.olean Example.lean
 lean Audit.lean
@@ -32,6 +33,7 @@ lean Audit.lean
 | `Suffix.lean` | `MBA.LinearSteps.suffixSpan`, `Projection.liftSpan`, `sufficient`, `optimal` | Local coverage checks followed by inclusion of the linear root projection in the chosen span imply sufficiency. The upper and lower bounds combine when given separating columns. |
 | `Window.lean` | `MBA.Window.quotient`, `extract`, `reuse`, `withCarry`, `carryBound`, `projection`, `projectSame` | Decomposition of an unrestricted quotient into termwise quotients and one bounded carry. Carry-free truncation and reuse of a bit at distinct source positions under explicit residue and modular equality hypotheses. |
 | `Range.lean` | `MBA.Range.product`, `signBytes`, `highHalves` | An absolute bound excludes signed multiplication overflow. Instances cover sign-extended bytes and arithmetic high halves in 32-bit products. |
+| `Difference.lean` | `MBA.Range.signedProduct`, `productDifference` | Tight signed endpoints prove that subtracting two products of arithmetic high halves fits in 32 bits. |
 | `Shift.lean` | `MBA.Shift.padding`, `noncausal`, `window`, `highPart`, `recover`, `complete` | Bit access and padding, impossibility of first-bit online output for an in-range positive shift, a prefix bound, high-mask subtraction and sparse indicator tests over arbitrary listed monomials. |
 | `Parity.lean` | `MBA.Parity.identity` | Manual proof of the mathematical identity corresponding to the unresolved public polynomial candidate, at every positive width. The automated pipeline still reports unknown. |
 | `Example.lean` | `MBA.Demo.certified` | The explicitly listed four-bit transition table extracted from the example JSON satisfies the scalar zero identity on all streams. |
