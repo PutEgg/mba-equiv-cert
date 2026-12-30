@@ -1,0 +1,40 @@
+\subsection{One certificate for a trace and a changed shift}\label{sec:tracecheck}
+
+A reader should be able to check the three optima and the hit interval without repeating the search for the points. We give a certificate for a common case of the preceding results. The reader receives a typed source computation, the index of a logical shift and a list of inputs and sparse congruences. Both consumers construct the target by changing only that instruction. They reconstruct every sampled row, the new word and the failure bit. The following test avoids trusting any change of coordinates made by the producer.
+
+\begin{lemma}[Checking by cardinality]\label{lem:volume}
+Let $B$ consist of sampled rows in $\R^d$. Let $L$ be their span and $Q$ the span of a supplied list of columns. Suppose every actual row annihilates every column and
+\[
+                 \log_2 |L|+\log_2 |Q|=wd.
+\]
+Then $L$ is the full row module. The list of samples is a minimum if and only if its length is $\log_2 |L|-\log_2|2L|$.
+\end{lemma}
+\begin{proof}
+Diagonalize the column matrix as in Theorem~\ref{thm:min}. An invertible change of basis induces an invertible dual change on rows. A pivot $2^e$ contributes $w-e$ to $\log_2 |Q|$ and imposes $w-e$ binary digits of constraint on the corresponding row coordinate. Thus the annihilator has size $2^{wd}/|Q|$. It contains the true row module, which contains $L$. Equality of sizes forces both inclusions to be equalities. The last assertion follows by counting the elements of $L/2L$.
+\end{proof}
+
+For the new word, extend the old columns by zeros and supply at most one additional column as in~\eqref{eq:fiber}. Apply Lemma~\ref{lem:volume} a second time. For the failure bit the original procedure accepts either a proof of absence or sampled rows attaining the full product size. These two tests leave a gap. The extended procedure allows a general last column in~\eqref{eq:fiber}. On each class $D_i$ it checks $r(x)q=2^{h_T}i$ and applies the same size test. Since the classes cover the domain, together the two checks prove the required equation. The distinction matters even when the added bit is affine in the source values, as in Theorem~\ref{thm:step}. To verify a color dimension, the consumers compute the increase in log size from $2L$ to the span of $2L$ and the proposed color samples. They check the complementary dimension by the vanishing columns of Section~\ref{sec:hits}.
+
+\topic{Checking the scalar equations}
+Write a column evaluation as a sum of Boolean diagram roots with weights in $\R$. Bit $i$ of word $j$ contributes $2^i q_j$. Add coefficients of identical roots, and remove zeros. To prove that this sum $F$ vanishes on a guard $g$, take cofactors at the first variable present in either. Check both $F_b$ under $g_b$ for $b=0,1$. When $g_0=g_1$ one can instead check $F_0$ and $F_1-F_0$ on that guard. Terms independent of the variable cancel in the difference. The second consumer reverses the branches. A false guard or an empty sum succeeds. A nonzero constant on a nonempty guard fails. Induction on the remaining variables proves the test, which memoizes repeated sums. The difference step is related to moment decompositions~\cite{bryant1995bmd}. Here the keys are weighted sums of existing Boolean roots modulo $2^w$. The checker need not construct a circuit for the outer sum.
+
+\topic{Checking only selected instructions}
+Even a short equation can be expensive if the checker first builds the entire program. For example, the lowest bits of the two shifts agree regardless of how the shifted word was computed. One can check this equation with a fresh word in place of a large multiplication. We use cuts, as in combinational equivalence checking~\cite{goldberg2001sat}, with an explicit rule for partial computations and two possible classes of input.
+
+Retain a subset of the instructions, including the changed site whenever the target matters. Replace each omitted result by a fresh, universally quantified word of the right width. Use the same word on both sides. Enforce the selected source conditions $G$. Let $E$ assert equality of corresponding operands at \emph{every omitted instruction}. Let $P$ assert the selected target conditions and equality of the final returns. In this relaxed computation use the guards
+\[
+             G_0=G\land(\neg E\lor P), \qquad
+             G_1=G\land(\neg E\lor\neg P).
+\]
+The guards can overlap. A source or extra-word equation uses $G$ alone.
+
+\begin{lemma}[Local checks]\label{lem:local}
+An equation valid under $G_i$ holds for every concrete source trace of color $i$. If $G_1$ is empty, every legal source input passes.
+\end{lemma}
+\begin{proof}
+Fix a legal source input. Instantiate each omitted word by its true source value. The retained source values and conditions are then correct, and $G$ holds. If $E$ fails, both guards include the input. Otherwise, at an omitted instruction both sides apply the same operation to equal arguments. Its source condition holds, so its target condition holds too. Induction through the instructions gives the true target values and the correct conjunction of target conditions. Hence $P$ classifies this input correctly. The extra word at the changed site also has its true value under $G$ alone since the computations preceding that site coincide.
+\end{proof}
+
+The local checker can first substitute affine definitions at sufficient precision. In particular it may substitute an $n$-bit wrapping addition into a term of weight $a$ if $2^na=0$ in $\R$ or if it proves that the unsigned sum fits. It can also retain a full count check $c<n$ while using only $\lceil\log_2 n\rceil$ low bits for the barrel result. Alternatively it checks each $c=0,\ldots,n-1$ separately at the changed site, guarding each part by equality to the original count expression. This works for computed counts as well as parameters.
+
+Lean checks the simulation and class transfer in Lemma~\ref{lem:local} for deterministic instructions with side conditions, the guarded count reduction and the difference step. The conversion of a program into instructions, diagram operations, elimination, interval arithmetic and proof search are implemented outside Lean. Every local proof is sufficient. Failure to find one, or exhaustion of a resource limit, leaves the question open.

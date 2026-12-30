@@ -1,0 +1,24 @@
+\section{Standalone replay of the trace claims}\label{sec:traceexp}
+
+Can a reader recover all the trace results from a single certificate per case? We ran the checks of Section~\ref{sec:tracecheck} after scoring. We used the original points for all 288 controls from VI, VII and the suite, including the repaired case in VII, and all 19 from the confirmation sample, including its five larger bodies. Across these 307 cases the replacement fails in 110 and the extra word requires a new point in 162. Most are slices. We keep these interventions separate from compiler comparisons.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/bundles}
+\caption{Matched replay of source minima, two extensions and hit intervals. Each success requires agreement of both consumers on all quantities. G only and L only count successes unique to the global or local procedure. Final includes one manually chosen cut. The results are retrospective.}
+\label{tab:bundles}
+\end{table}
+
+\topic{Two ways to check the same equations}
+The global procedure builds the complete diagrams, using up to eight orders or prefix splits in the earlier samples and the successful counting schedules in the confirmation sample. The local procedure attempts modular substitutions and searches for a cut per equation. Both operate on the same typed programs, sample lists and congruences. The search budgets differ and the local rules were developed on these cases. Table~\ref{tab:bundles} measures complementary coverage. It does not isolate the effect of a single optimization or estimate performance on new data.
+
+The global method succeeded on 233 cases and the local method on 300. They both succeeded on 227. The local procedure added 73 cases and missed six that passed globally, including five confirmation bodies. In each of those six the search budget expired before a plan was complete. The union covers 306 cases.
+
+\topic{The last case}
+For one slice of \texttt{efanoenc64}, we manually retained five instructions around the changed shift. Let $a$ be a 64-bit input and $b$ a comparison bit. The count is the zero extension of the 32-bit word $u$ that is zero when $b=1$ and $64-(a\bmod 2^{32})$ otherwise, subject to the instruction guards. We allowed $b$ and the data word to vary independently. A failure requires a nonzero count. Thus $b=0$ and both $a+u$ and $a+b+u$ are even. These are exactly the two required vanishing equations for the failing class after scaling by $2^{63}$. Specifying the cut changed no point or column. Both consumers checked it.
+
+\topic{Final replay}
+For each case we used a successful local proof when available, the successful global proof otherwise and the above cut for the remaining case. We matched the source and reconstructed target to both sides of the recorded comparison. We then started a new Python process and a new JavaScript process for each certificate. They checked all 307 cases without a solver or proof assistant. The median message size, including the program, was 1,088 bytes and the maximum was 11,286. In the 301 local certificates, arithmetic and range rules discharged 1,611 of 2,393 obligations. Of the remaining obligations, 649 used a strict subset of instructions. Eleven checks in six cases partitioned an intermediate count into all its legal values.
+
+\topic{Testing the checkers}
+An integer reference enumerated 194,960 inputs to 736 small programs at widths one to five. Four programs had no legal input. On the other 732 the two consumers agreed on 126,433 individual checks, including 65,000 false obligations, all rejected. With all instructions retained, the 82,184 diagram checks agreed with the reference in both directions. For proper cuts and direct substitutions we tested the implication from acceptance to truth. These tests exercise the rules on generated inputs and do not verify the checker implementations.

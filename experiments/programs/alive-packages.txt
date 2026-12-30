@@ -1,0 +1,6 @@
+libgcc-13-dev pool/main/g/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb 577669ab6c521d0b874575d0a680b716cbc8bbdcd03840551c61fe249a4b7b4c
+libllvm19 pool/main/l/llvm-toolchain-19/libllvm19_19.1.1-1ubuntu1~24.04.2_amd64.deb a62f1074eb7aecf10e00fed9c7c967dc6c801fae444a40b8007e246320f5ee15
+libstdc++-13-dev pool/main/g/gcc-13/libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb 5e1ad07b7381a525c63f02bf0132ca4d57d496f1500812dbf0ef2d16ba584f59
+libz3-4 pool/universe/z/z3/libz3-4_4.8.12-3.1build1_amd64.deb 67ceb432593fe62afbaf3bd85c73d46c66fa19433a6b58326a3248162f139b19
+libz3-dev pool/universe/z/z3/libz3-dev_4.8.12-3.1build1_amd64.deb 743566bb4a115cd64a1083bdbc6442a64ff9bef59a17ec22cd2506024ce35103
+llvm-19-dev pool/universe/l/llvm-toolchain-19/llvm-19-dev_19.1.1-1ubuntu1~24.04.2_amd64.deb bfb3cf542fbd9f6ad7977956bb6a4ebf409ac65d89df8701fb2dfab2189ffe36

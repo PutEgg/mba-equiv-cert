@@ -1,0 +1,21 @@
+\begin{tabular}{@{}lrrrr@{\hskip 8pt}rrrr@{\hskip 8pt}rrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Value} & \multicolumn{4}{c}{Joint} & \multicolumn{4}{c}{Value with \texttt{lshr}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Method & I & II & III & IV & I & II & III & IV & I & II & III & IV \\
+Pairs & 1056 & 1075 & 1106 & 1057 & 1056 & 1075 & 1106 & 1057 & 265 & 282 & 174 & 262 \\
+\midrule
+Original six rules & 622 & 636 & 580 & 616 & 606 & 624 & 573 & 598 & 0 & 0 & 0 & 0 \\
+Cover only & 923 & 923 & 915 & 912 & 889 & 891 & 857 & 875 & 194 & 180 & 94 & 170 \\
+Decision table only & 716 & 753 & 776 & 762 & 716 & 753 & 776 & 762 & 161 & 214 & 136 & 189 \\
+\midrule
+Shift (I) & \textbf{1010} & 1037 & 1047 & 1018 & \textbf{1008} & 1037 & 1042 & 1016 & \textbf{234} & 252 & 155 & 232 \\
+Window (II) & 1056$^{*}$ & \textbf{1056} & 1068 & 1052 & 1056$^{*}$ & \textbf{1056} & 1068 & 1051 & 265$^{*}$ & \textbf{266} & 161 & 259 \\
+Projection (III) & 1056$^{*}$ & 1075$^{*}$ & \textbf{1106} & \textbf{1053} & 1056$^{*}$ & 1075$^{*}$ & \textbf{1106} & \textbf{1052} & 265$^{*}$ & 282$^{*}$ & \textbf{174} & \textbf{260} \\
+\midrule
+Bitwright & 998 & 987 & 1017 & 982 & 966 & 939 & 952 & 934 & 226 & 212 & 130 & 206 \\
+Bitwuzla & 1043 & 1064 & 1090 & 1048 & 1043 & 1064 & 1090 & 1048 & 264 & 272 & 169 & 259 \\
+Z3 & 1027 & 1059 & 1091 & 1028 & 1025 & 1059 & 1073 & 1028 & 257 & 274 & 173 & 258 \\
+cvc5 & 991 & 1026 & 1069 & 1017 & 990 & 1025 & 1051 & 1017 & 250 & 267 & 167 & 253 \\
+\bottomrule
+\end{tabular}

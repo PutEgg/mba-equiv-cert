@@ -2,24 +2,31 @@
 
 The commands below use Linux from the root of this checkout. The measured host is documented in [ENVIRONMENT.txt](ENVIRONMENT.txt). CPython 3.11.18 and Node.js 22.22.2 were used. See the [previous guide](https://github.com/PutEgg/mba-equiv-cert/blob/7755260336ca51e5dbfed5c8b573271545dd1090/docs/REPRODUCIBILITY.md) for the earlier four-type release. Historical scripts and results keep their old run names. They do not set the counting policy for this paper.
 
+For the 0.3.0 extensions see [the real-program reproduction guide](../experiments/programs/README.md), [fixed counts](SHIFT_FORMAT.md), [variable counts](RUNTIME.md) and [kernel replay](../formal/README.md). These experiments use the full checkout, including the numerical ledgers.
+
 ## 1. Check the export and the tables
 
 ```sh
 sha256sum -c --quiet docs/FROZEN_FILES.sha256
 (cd paper/data && sha256sum -c --quiet SHA256SUMS)
 python3 -B paper/generate_tables.py --check
+python3 -B paper/programs.py --check
 python3 -B paper/verify_claims.py
 python3 -B formal/export_example.py --check
 ```
 
 This step uses the Python standard library. It checks identities and recomputes the tables from [numerical records](../paper/data/README.md). It does not reconstruct private expression strings or reprove their certificates. The [formalization](../formal/README.md) is separate.
 
+For the complete-function studies, `paper/verify_claims.py` also checks the inputs to the [probability table](../paper/tables/changes.tex), including the 22 differing interventions. `python3 -B -m experiments.programs.audit_law` adds an independent enumeration and decimal integral check. It is slower. See [the program guide](../experiments/programs/README.md) for how to reconstruct the original typed comparisons and weights.
+
 For a fresh PDF, use pdfLaTeX from TeX Live 2025 with the packages listed at the top of [main.tex](../paper/main.tex). Compile in a copy if you want to preserve the committed PDF.
 
 ```sh
 cd paper
+export TZ=UTC SOURCE_DATE_EPOCH=1798588800 FORCE_SOURCE_DATE=1
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 bibtex main
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 cd ..

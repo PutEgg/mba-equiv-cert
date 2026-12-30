@@ -37,6 +37,8 @@
 \newcommand{\bor}{\mathbin{\mathtt{|}}}
 \newcommand{\bxor}{\mathbin{\oplus}}
 \newcommand{\bnot}[1]{\overline{#1}}
+\newcommand{\lsr}{\mathbin{\mathtt{>{}>}}}
+\newcommand{\lsl}{\mathbin{\mathtt{<{}<}}}
 \newcommand{\ok}{\textsc{proved}}
 \newcommand{\unk}{\textsc{unknown}}
 \newcommand{\bad}{\textsc{refuted}}
@@ -74,7 +76,7 @@
 \end{center}
 \vspace{.3em}
 \begin{abstract}
-How many concrete inputs suffice to check a family of fixed-width mixed Boolean-arithmetic rewrites? For a fixed list of $m$ bit-serial transducers, we construct a smallest set of at most $m+1$ actual inputs that decides every affine relation among their outputs modulo $2^w$. For a single relation, one residue per reachable state and layer characterizes equality. To handle all coefficient choices, we either select representative prefixes in the product graph or propagate suffix evaluations over individual states. The latter construction and its checker avoid the product. A matrix of separating coefficients certifies the lower bound. On 2,770 held-out 64-bit pairs screened for likely equality, our system produces independently checked proofs for every pair. Bitwright with an enlarged step budget proves 2,717. The union of Bitwuzla and Z3 proves 1,370 with ten seconds per solver. Among 1,863 nonempty atom lists the median minimum set has four inputs and the largest has seventeen. No list has more than three distinct coefficient columns in these data, which limits opportunities for reuse. As a separate application we search for smaller rewrites of 330 recursive expressions without using reference answers. We certify replacements with at most two terms from a fixed source dictionary for 211 sources and rule out such a representation for the remaining 119.
+How many inputs suffice to decide every affine identity among $m$ fixed word functions modulo $2^w$? We construct a smallest set of at most $m+1$ actual inputs and certify coverage and optimality. For bit-serial outputs, a carry potential checks one identity. For all identities we propagate prefixes or work backwards without a product automaton. We handle logical right shifts with digit windows for constant counts and guarded word traces for runtime counts. On a family of partial rotations, raw equality requires a superpolynomial ordered decision diagram in every variable order. Restricting the outputs first gives a quadratic representation. Adding one observed word preserves the selected tests and costs at most one more. We derive the exact range and distribution of error counts over minimum sets. In one four-block function, changing shift signedness is detected with probability $6.9290\cdot10^{-7}$ by 12 uniform distinct legal inputs, 93.973 percent by a uniform minimum of size 12, and 88.917 percent by random tests matching the branch counts of the minimum. The original system certifies all 2,770 screened 64-bit pairs in a held-out mixed Boolean-arithmetic corpus. Bitwright proves 2,717 with an enlarged step budget. A prospective study of complete functions with runtime shifts in 27 further application repositories yields four distinct optimization pairs, all from local passes. Two standalone consumers jointly verify one of those four pairs and all 14 pairs in a separate GCC test sample. Alive2 verifies all 18. The consumers certify minimum sets, extensions and hit intervals for 4 of 9 application and 24 of 26 compiler-test interventions. Subsequent analysis resolves the remaining cases. For all 22 substitutions changing a return we compare equal test budgets. Uniform minima improve detection on 14 and reduce it on eight.
 \end{abstract}
 
 \section{Introduction}
@@ -92,16 +94,28 @@ The two masks partition the bits of the sum. An input slice with both addends eq
 Suppose the four coefficients are now independent unknowns. Which choices, together with an arbitrary constant, make an identity? A few random tests can rule out many choices. They cannot certify the rest without a completeness argument. We give such an argument for a fixed list of bit-serial functions, including functions whose bits depend on earlier columns. For~\eqref{eq:split}, four input triples suffice for \emph{all} five coefficients at every positive width. No three can suffice.
 
 \topic{Contributions}
-We first derive a local and complete condition for a fixed weighted expression. The checker visits the reachable product of the component machines, keeping the outer coefficients in the transition weights (Section~\ref{sec:potential}). We use that graph to construct a minimum set of actual assignments for every affine relation among its outputs (Section~\ref{sec:sets}). We also give an alternative construction whose dimension depends on the sum of the local state counts. A finite-ring argument matters here because even coefficients can carry information invisible over the binary field.
+We derive a local criterion for a fixed weighted expression (Section~\ref{sec:potential}) and two algorithms for choosing actual assignments that decide \emph{every} affine relation on its outputs (Section~\ref{sec:sets}). One uses reachable tuples. The other works with the sum of the individual state counts. An explicit matrix separates the selected points and certifies optimality. The finite ring matters because reduction to binary rank can lose information.
 
-We then describe how the scalar test fits into a system of proof certificates for expression pairs (Section~\ref{sec:system}). Polynomial identities, invariant submodules and equational composition cover cases in which direct weighted compilation fails. Two standalone checkers bind the proof to caller-supplied expressions. Lean proofs cover the scalar criterion, signed carry arithmetic, the representative-prefix reduction, a lower bound from separating columns, an executable table checker and an abstract invariant rule. The parser, compiler, matrix reduction and full software implementations remain outside that formalization.
+The scalar criterion is one of six certificate types for expression pairs (Section~\ref{sec:system}). Logical right shift presents a difficulty for these methods. The low bit of a sum shifted right by one depends both on bits we have yet to read and on a carry from bits we are about to discard. Section~\ref{sec:shift} handles these dependencies by lookahead. Section~\ref{sec:barrel} treats runtime counts and explicit domains. For a family of rotations, comparing raw returns requires superpolynomially many diagram nodes in every bit order. Restricting each output bit to the domain first gives a quadratic upper bound in a suitable order.
 
-Finally, we separate a held-out evaluation from a retrospective comparison and a development regression (Sections~\ref{sec:eval}--\ref{sec:regression}). The nearest specialized comparator closes most of the apparent gap to general-purpose solvers. We also use the test sets to search for small rewrites from the source alone. The same evaluations support a checked obstruction for each unsuccessful choice of terms (Section~\ref{sec:small}).
+\topic{What the tests cover}
+A set that decides all affine identities on a source trace can still miss a change of signedness. For the test designer there are two questions. How many of the selected inputs can expose a particular error? How much can that number depend on the selection procedure? We give the exact range over all minima (Theorem~\ref{thm:hits}) and count the minima at each value (Lemma~\ref{lem:spectrum}). The counting procedure can also draw a uniform minimum using the source alone. Alternatively, adding the modified word or the failure bit to the dictionary costs at most one additional test while retaining the original points (Theorem~\ref{thm:observation}). On 288 earlier word extensions this leaves 288 new equations in place of 1,864 on rebuilding the triangular constraints. Section~\ref{sec:tracecheck} gives a joint certificate for the two extensions and the range.
+
+\topic{Reading the evidence}
+Section~\ref{sec:evidence} distinguishes screened MBA expressions, compiler optimizations and deliberate interventions. In one early sample the method certifies 260 of 262 value equalities involving a logical right shift. Most are slices. We therefore turn to complete returns and their defined domains. In a four-block function, a changed return occurs on fewer than one in 17 million legal inputs. Section~\ref{sec:frequency} explains why most minimum sets nevertheless expose it and compares with random tests at fixed branch counts.
+
+Section~\ref{sec:locked} reports a prospective test on new applications and compiler tests. We keep ordinary optimization, local passes and subsequent repairs separate throughout. The proof software and the mapping from LLVM to words remain outside the Lean results. Appendices~\ref{sec:eval}--\ref{sec:traceexp} document earlier experiments, including failed proofs, grammar exclusions and the information available before this test.
 
 \input{potential}
 \input{systems}
-\input{evaluation}
-\input{regression}
+\input{windows}
+\input{barrel}
+\input{observation}
+\input{spectrum}
+\input{tracecheck}
+\input{evidence}
+\input{casestudy}
+\input{locked}
 \input{discussion}
 
 \begingroup
@@ -111,4 +125,16 @@ Finally, we separate a held-out evaluation from a retrospective comparison and a
 \bibliographystyle{abbrv}
 \bibliography{references}
 \endgroup
+
+\clearpage
+\appendix
+\input{evaluation}
+\input{regression}
+\input{programs}
+\input{whole}
+\input{field}
+\input{paths}
+\input{confirmation}
+\input{traceexp}
+\input{highlaw}
 \end{document}

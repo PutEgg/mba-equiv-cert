@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Cite this software with the exact Git revision used. The accompanying manuscript is in paper/main.pdf."
 title: "mba-equiv-cert"
-version: "0.2.0"
+version: "0.3.0"
 type: software
 license: "MIT"
 repository-code: "https://github.com/PutEgg/mba-equiv-cert"

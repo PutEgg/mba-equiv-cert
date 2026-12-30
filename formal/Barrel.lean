@@ -71,4 +71,40 @@ theorem selected {α : Type} (P : Prop) [Decidable P] (a b c d : α)
   · exact positive ‹P›
   · exact negative ‹¬P›
 
+/-- Equality on a guard is equality after giving both returns the same
+    default off that guard. Source liveness and all safety checks are kept. -/
+theorem masked {α β : Type} (D Q : α → Prop) [DecidablePred D] (f g : α → β) (z : β) :
+    ((∃ x, D x) ∧ ∀ x, D x → Q x ∧ f x = g x) ↔
+    ((∃ x, D x) ∧ (∀ x, D x → Q x) ∧
+      ∀ x, (if D x then f x else z) = (if D x then g x else z)) := by
+  constructor
+  · rintro ⟨live, h⟩
+    refine ⟨live, fun x hx => (h x hx).1, ?_⟩
+    intro x
+    by_cases hx : D x
+    · simpa only [if_pos hx] using (h x hx).2
+    · simp [hx]
+  · rintro ⟨live, safe, eq⟩
+    refine ⟨live, fun x hx => ⟨safe x hx, ?_⟩⟩
+    simpa only [if_pos hx] using eq x
+
+/-- At the invalid count 3n/2, comparing the totalized shift and the
+    rotation on halves (a,b) has residual equality of the halves. -/
+def halfTest {w : Nat} (a b : BitVec w) : Prop :=
+  (a ||| b, b) = (b, a)
+
+theorem halfEq {w : Nat} (a b : BitVec w) : halfTest a b ↔ a = b := by
+  constructor
+  · intro h
+    exact (congrArg Prod.snd h).symm
+  · rintro rfl
+    simp [halfTest]
+
+/-- Distinct first halves force distinct residual functions. -/
+theorem residuals {w : Nat} (a b : BitVec w) (same : halfTest a = halfTest b) :
+    a = b := by
+  have h := (halfEq a a).mpr rfl
+  rw [same] at h
+  exact ((halfEq b a).mp h).symm
+
 end MBA.Barrel

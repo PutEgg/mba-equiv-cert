@@ -49,3 +49,18 @@
 - The optional comparison uses Bitwright 0.64.0 and hashbrown 0.17.1
   through Cargo. Their sources and compiled binaries are not included.
   The Lean proofs use the standard library distributed with Lean 4.29.0.
+
+## 5. Public compiler experiments
+
+The [experiment manifests](experiments/programs/) identify a pilot, 207 other public
+repositories and two compiler test suites (LLVM and GCC). Each manifest pins the
+upstream revision and paths used for the study. The project license applies to our
+code. Each input project retains its own terms. Check those terms when downloading
+or redistributing material from a local reproduction.
+
+The release contains our scripts, proofs of mathematical statements, numeric
+measurements and identifiers such as hashes. It omits the fetched archives,
+third-party C files, compiler IR, per-instance proof objects and compiler logs.
+Some discussions and proof scripts use public function names. Experiments that
+rebuild the queries need Clang and LLVM 18.1.3, with a separate Alive2 install
+for translation validation. These tools and their dependencies are external.

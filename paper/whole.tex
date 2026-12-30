@@ -1,0 +1,54 @@
+\section{Complete functions under the Clang driver}\label{sec:whole}
+
+The fourth holdout had no complete runtime-count pair. It also used address retention before a module optimization pipeline. A fifth protocol (\texttt{e3c59f6}, hereafter V) targeted these limitations with 36 further public repositories and two Clang driver invocations. We fixed this protocol after inspecting earlier cases and before downloading the new archives. The same operator selected the projects and ran the experiment.
+
+\subsection{How complete bodies survived optimization}
+
+Both compilations used the same \texttt{-O2} front end and \texttt{-fwrapv}. For the early body we disabled LLVM passes, then ran scalar replacement of aggregates, register promotion and control-flow simplification. The target used the ordinary \texttt{-O2} driver pipeline. We first made an inventory with otherwise unused declarations emitted. We required a project-relative origin, the previous eligibility checks and agreement of the early instruction sequence with the inventory. A second reader using LLVM's C API checked the types, operands, flags and return. No isolated slice was eligible.
+
+The manifest specified 1,425 source units. The inventory compiled for 1,028 units from 32 repositories. There were 74,032 project definition instances, including repetitions across headers. The filter admitted 37,963 with only literal counts and 51 with a dynamic logical right shift. Just 17 admitted instances were still present in the ordinary optimized modules. For absent functions only, we recompiled \emph{both} sides using a wrapper taking their addresses. Recompilation changes visibility and can change optimization decisions. We distinguish these \emph{retained} cases from direct compilations.
+
+There were 33,225 changed literal candidates. We removed 318 prior matches and 32,350 duplicates, giving preference to direct compilations. The remaining 557 came from 20 projects. Only nine were direct. The 548 retained cases include 452 from mGBA. Erasing literal values while keeping widths, operand references and flags leaves 123 distinct pairs of typed graph shapes. The largest shape occurs 86 times. Outside mGBA there are 93 shapes among 105 pairs. This diagnostic measures one kind of repetition. Distinct shapes can still be related.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/complete}
+\caption{Complete functions in V with no variable shift. A pair in the \texttt{lshr} columns has a native logical right shift on at least one side. Flags count individual conditions, including repeated obligations in different functions.}
+\label{tab:complete}
+\end{table}
+
+\topic{Prospective results}
+Projection certifies 555 of 557 values and 553 jointly with all flags (Table~\ref{tab:complete}). Both consumers accept all nine direct cases. Among the 74 pairs with a logical shift, 20 have one in the source and 19 of these are proved. Only 37 pairs meet the mixed-operator criterion. Sorting commutative operands removes 49 changes. Outside mGBA the joint count is 101 of 105. A stricter summary gives one vote per shape, credited only if every instance is jointly proved. Projection earns 119 of 123. Bitwuzla proves all 557 values. The advantage of our approach here is replayable evidence. There is no coverage advantage over that solver. Of the 74 count-increment controls, 73 have checked witnesses against equality. In \texttt{fz\_irect\_width} the changed shift leaves the result equal.
+
+\topic{What failed}
+For \texttt{fz\_clamp64} and \texttt{kbi\_DNAcount64} the scalar portfolio did not prove return equality. Subsequent typed diagrams closed both. In \texttt{fixIndex} and \texttt{fz\_tolower\_ascii} we found counterexamples to the unconditional signed-addition and disjoint-OR guards respectively. Each flagged value has exactly one use, on the true arm of a select. The counterexamples select the other arm. A poison value in the unselected arm does not by itself poison the result~\cite{llvm18}. We proved the guards conditional on the selected arm and kept both cases out of the strict joint score.
+
+\topic{A translation defect}
+The independent two-pass Lean audit closed 539 literal goals on its first pass and six on retry. Of the 545 successes, 339 used native evaluation. Review uncovered a bug in the statement generator. Both maximum operations selected the minimum. Regenerating all statements changed nine, all among the twelve failures. The corrected nine passed. A separate rounding argument handled \texttt{GSM\_MULT\_R}, and the two conditional proofs above handled the remainder with weaker guard requirements. The original audit score stands. Rechecking I--IV found no changed goal among their 115 complete functions. Regression tests now cover both signednesses and both operand orders. A proof of an incorrect translation would give no protection against this failure mode.
+
+\subsection{Runtime counts and signedness}
+
+Eight distinct changed runtime functions survived. All used retention. Seven were rotations, and the remaining case was a rounding operation. The frozen diagram procedure proved~\eqref{eq:runtime} in seven cases. It used 10.15\,s of search, 4\,GiB and at most 220,000 Python nodes per partition, with separate external replay. On \texttt{shr\_rndn} the search timed out. Z3 closed all eight with separate 10\,s queries for nonemptiness, safety and inequality. Lean checked the universal implication in all eight using native evaluation. The domain witnesses were checked separately.
+
+A bounded comparison specialized a single parameter below the first dynamic logical-shift width. It proved 349 specialized values, 221 flag obligations and refutations of all eight count-increment controls. For derived counts the bounded range need not exhaust the input domain. In particular a rotation masking a 64-bit count still accepts high count bits. We therefore do not convert the bounded successes into a full-domain score.
+
+\topic{Can an arithmetic shift replace a logical shift?}
+Independently of any optimization, we changed the first dynamic \texttt{lshr} in an inventory function, or the first literal one if there was no dynamic site, to \texttt{ashr}. Deduplication and prior exclusions reduced 1,502 candidates to 80 controls. Among 67 literal controls, 60 were equivalent and seven had checked counterexamples. Among 13 dynamic controls, twelve had counterexamples and the \texttt{shr\_rndn} case timed out. Z3 reported 61 equivalent and 19 unequal overall. These controls have a different denominator from the changed compiler pairs.
+
+\topic{Follow-ups}
+The fixed-point reduction in Section~\ref{sec:barrel} closed both timeouts, in 3.59\,s for the optimization and 1.40\,s for the signedness comparison before replay. Both languages independently validated both results. An exhaustive small-width audit checked 87,540 input and operation combinations. Each diagram consumer accepted 84,546 valid submissions and rejected 90,534 invalid ones.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/dynamic}
+\caption{Post-hoc minimum sets for complete runtime traces in V. $d$ includes the intercept. Parts count nonempty prefix regions, not distinct shift counts. Nodes is the maximum reachable nonterminal count in a region. Rank is the rank after reduction modulo two. Min.\ is the global optimum. Sum adds optima computed separately within the regions.}
+\label{tab:dynamic}
+\end{table}
+
+The complete source traces in V need between five and eight assignments apiece (Table~\ref{tab:dynamic}). Their separate regional minima sum to 1,553, compared with 54 across the eight global sets. These totals measure the cost of testing each function separately. They do not count executions required to \emph{construct} a set. Binary rank is strictly smaller in all eight. The standalone diagram proof works on nine of the 14 runtime slices in IV. A complementary low-bit bound works on six, including the other five. The independent triangular route also checks all 22 optima. A finite audit enumerated 195,328 coefficient columns over 141 small dictionaries with 2,742 legal traces. Each standalone implementation accepted 270 valid submissions and rejected 963 corrupted variants.
+
+\subsection{Checking the surrounding LLVM modules}\label{sec:alive}
+
+For a separate check we recompiled 109 pairs of modules for all 565 selected functions and matched the eligible instruction graphs again. We gave Alive2~\cite{lopes2021alive2} the two complete modules and selected the named function, preserving the original attributes. Alive2 checks directional LLVM refinement, a different property from total equality with unconditional guards. Using version 19.0 at revision \texttt{8404196} with \texttt{--fail-src-ub}, a 10\,s SMT budget yielded 561 proofs. Retrying the four unresolved cases at 180\,s yielded one more. With a final 480\,s budget and a 4,096\,MiB SMT memory limit, two cases exhausted memory and one timed out. All eight runtime pairs and both select examples passed.
+
+We also supplied the Clang source modules before the three cleanup passes. There were 157 multi-block source functions, with up to ten blocks. All 565 initial attempts stopped at unsupported type-based alias metadata. We repeated the check after stripping only the \texttt{tbaa} attachments on source loads and stores, preserving the instructions, stack operations, branches and target module hashes. This variant yielded 560 proofs in the initial budget and 561 after retries, including 156 of the 157 multi-block functions. Four timed out. Only one function remained unresolved in both comparisons. The metadata change and the different starting points preclude treating the union as a score for the original modules. Neither experiment validates the C front end, application behavior or object code.

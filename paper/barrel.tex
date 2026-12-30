@@ -1,0 +1,114 @@
+\section{Runtime shifts and guarded word traces}\label{sec:barrel}
+
+A count supplied by the program can depend on the data, on another count, or on results at a different width. Enumerating a small range of one parameter can miss most of the domain. For example, a 32-bit rotation can use $k\band 31$ and $(-k)\band 31$. Every 32-bit value of $k$ is legal. Even if both shifts see only five bits, a different instruction may read the full word.
+
+\subsection{Checking one pair}
+
+We compare acyclic straight-line computations with explicit operand widths. Ordinary shifts by the word size or more are invalid. The two funnel shifts operate on a concatenation and reduce their count modulo the element width. Let $D_s$ and $D_t$ mean that all ordinary shifts on the source and target respectively have valid counts. Let $G_s,G_t$ be the conjunctions of their instruction flag conditions. Given the returned wrapped words $s,t$, the strict goal is
+\begin{equation}
+  (\exists x\ D_s(x)) \quad\land\quad
+  \forall x\ \bigl[D_s(x)\Rightarrow
+    D_t(x)\land G_s(x)\land G_t(x)\land s(x)=t(x)\bigr].
+  \label{eq:runtime}
+\end{equation}
+The universal clause deliberately requires every modeled flag even on an unselected arm. A checked return counterexample must satisfy all four predicates and distinguish the returns. A guard failure alone can therefore leave both answers unavailable.
+
+The diagram procedure implements $x\lsr c$ by successive conditional shifts by $2^j$ controlled by bit $j$ of $c$. The accumulated displacement after $j$ stages is $c\bmod 2^j$. This follows by induction because logical shifts with zero fill compose by addition of displacements. A separate unsigned comparison checks the \emph{entire} count. Each consumer reconstructs all input bits, the operand graph, validity conditions and outputs. A certificate specifies a permutation of input bits and a prefix length. Both consumers visit every assignment to that prefix and reduce the remaining Boolean functions in the specified order. Within each part they check unsatisfiability of the negated implication, and across parts they require a live source assignment. The consumers use different word orders and diagram operations. The Python implementation uses least significant bits first and if-then-else. The JavaScript implementation uses most significant bits first and binary Boolean apply.
+
+\topic{Removing redundant count bits}
+Suppose a source shift of width $n$ uses input $k$ directly or through a chain of zero extensions. Set $b=\lceil\log_2 n\rceil$. Zeroing bits of $k$ at positions $b$ and higher in \emph{every} occurrence on both sides defines a map $f$ that fixes each point of $D_s$. For any predicate $Q$,
+\[
+ (\exists x\ D_s(f(x)))\land\forall x\,(D_s(f(x))\Rightarrow Q(f(x)))
+ \quad\Longleftrightarrow\quad
+ (\exists x\ D_s(x))\land\forall x\,(D_s(x)\Rightarrow Q(x)).
+\]
+For the forward direction substitute the fixed point for each legal input. For the reverse direction take the original witness and apply the original implication at $f(x)$. For non-power-of-two widths the range test remains necessary. A consumer checks the source use and zero extensions before it applies the map. A masked count, narrowing cast or target-only use supplies no such justification. Lean proves the logical-shift staging identity, trimming bound and fixed-point equivalence.
+
+\subsection{When to impose the guard}\label{sec:mask}
+
+The Boolean function for equality of the two raw outputs can distinguish many inputs that will later be discarded. Let $Q=D_t\land G_s\land G_t$ and write $[D]y$ for $y$ on $D$ and the zero word elsewhere. Keeping the source witness, the universal clause of~\eqref{eq:runtime} is equivalent to the two checks
+\[
+       \forall x\ (D_s\Rightarrow Q),\qquad
+       \forall x\ [D_s]s=[D_s]t .
+\]
+This follows by cases on $D_s$. We can compare the restricted bits by their canonical diagram roots~\cite{bryant1986}. Using unspecified inputs to simplify a diagram has a long history~\cite{shiple1994}. Here the choice of when to impose the guard can change the asymptotic size even if the order for the unrestricted comparison can be chosen freely.
+
+\begin{theorem}[Comparing a partial rotation]\label{thm:rotation}
+Let $x$ have $n\ge4$ bits and $c$ have $\lceil\log_2(2n)\rceil$ bits. Put $r=c\bmod n$, $\ell=(n-r)\bmod n$ and $k=c$ if $c<n$, zero otherwise. Consider the raw outputs
+\[
+   a=(x\lsr k)\bor(x\lsl\ell),\qquad b=\operatorname{ror}_n(x,r),
+               \qquad D_s=[c<n].
+\]
+The restricted outputs agree, and all their bit roots together have an ordered binary decision diagram with $O(n^2)$ nodes. For even $n$, with count bits first and the upper half of $x$ before the lower half, the predicate $[a=b]$ requires at least $2^{n/2}$ nodes. For $n=t(t+1)$ with $t\ge2$ it requires at least $2^{\lceil t/2\rceil}$ nodes in \emph{every} order.
+\end{theorem}
+\begin{proof}
+On the legal domain the two shifts supply complementary parts of the rotation. At count zero both equal $x$. With the count bits first, each restricted output bit is a decision tree on fewer than $4n$ count settings followed by a constant or one data bit. Reduction cannot increase the size.
+
+At an invalid count the raw source is $x\bor(x\lsl\ell)$. It contains every set bit of $x$. A rotation preserves the number of set bits. Thus equality forces $x=b$, and this suffices since the shifted term contributes only bits already in $b$. If $r>0$ divides $n$, equality requires exactly that the bits of $x$ be constant in each residue class modulo $r$.
+
+After fixing any prefix of data bits, call a class split if some of its bits have been read and others remain. If $d$ classes are split, assign one arbitrary common value to the read bits in each, and zero to fully read classes. These choices give $2^d$ distinct nonconstant residual functions for $d>0$. A completion satisfying one cannot satisfy any of the others. They require distinct nodes in the residual diagram. The first lower bound follows by fixing $c=3n/2$, so the prefix consisting of the upper half splits all $n/2$ classes.
+
+For an arbitrary order, fix all count bits. This cannot increase the number of nodes and preserves the data order. Arrange data positions in a $t$ by $t+1$ array by residues modulo $t$ and $t+1$. Coprimality places exactly one position per cell. Cut the data order in half. At least $\lceil t/2\rceil$ rows are split, or there must be a fully read row and a wholly unread row, since each half contains $t(t+1)/2$ cells. In the latter case every column is split. Fix $c=n+t$ for rows or $c=n+t+1$ for columns. The residual argument gives the second bound.
+\end{proof}
+
+We count ordinary diagrams without complemented edges. The lower bounds concern materializing the \emph{raw} equality, even though the guarded implication is true. They do not bound all evaluation schedules or total intermediate allocations. The upper bound counts roots with their reachable nodes. A checker may still spend more on intermediate operations. Lean proves the guard equivalence, the two-shift and funnel identities, and the characterization by residue classes. The diagram size argument is on paper.
+
+\subsection{A minimum set across all counts}\label{sec:trace}
+
+We now ask a different question. Given one typed source, which inputs suffice to test every affine relation on its execution trace? Include every parameter and every instruction result, zero-extended to the maximum width $w$ in the program. Retain repeated values. Prepend $1$ for the intercept. For this question a legal trace requires $D_s\land G_s$. Multiply each bit root, including the intercept, by this predicate. Every invalid input now contributes the zero row. Reassembling words by powers of two is a linear projection over $\R$. We require a nonempty legal domain.
+
+Retain only nodes reachable from these masked roots in a shared ordered binary decision diagram. To generate assignments from the bottom up, keep an intercept and one coordinate for the Boolean output of \emph{every} later node. For level $i$, write $L_i v$ and $U_i v$ for the lists of low and high child values of its $a_i$ nodes on a later vector $v$. Constants use the intercept or zero. Edges that skip levels still point to available coordinates. Put $\Delta_i=U_i-L_i$.
+
+\begin{theorem}[Adding a decision level]\label{thm:level}
+Let $E$ be a smallest set of actual suffixes generating the later rows $v$, with module $M$. Choose a smallest generating sublist of $\{\Delta_i v(e):e\in E\}$, indexed by $F\subseteq E$. Then
+\[
+             \{0e:e\in E\}\ \cup\ \{1e:e\in F\}
+\]
+is a smallest generating set of actual suffixes for the augmented rows at level $i$. Its size increases by at most $a_i$.
+\end{theorem}
+\begin{proof}
+The invertible change $(v,y)\mapsto(v,y-L_i v)$ sends the low and high rows to $(v,0)$ and $(v,\Delta_i v)$. Subtracting the corresponding low row gives $(0,\Delta_i v)$. Hence the span is exactly $M\oplus\Delta_i M$, and the displayed assignments generate it. For any finite $\R$-module $N$ the minimum number of generators is $\dim_{\mathbb F_2}N/2N$. Indeed any generators must span that quotient. Lifting a basis generates a submodule $P$ with $N=P+2N$, so iteration gives $N=P+2^wN=P$. This dimension adds on direct sums. The image in $\R^{a_i}$ needs at most $a_i$ generators by the same pivot reduction as in Theorem~\ref{thm:min}. This proves minimality, including for nonunit pivots.
+\end{proof}
+
+With $B$ reachable nonterminal nodes and $p$ input bits, the construction holds at most $1+B$ assignments at any level. It submits at most $p(1+B)$ rows to the level reductions, each of width $a_i$. This bound excludes constructing the diagram, which can itself be exponential. It also excludes the final linear readout. After that projection we discard invalid inputs, reduce the actual word rows in each prefix part and reduce their union. Each step preserves the projected span. The sum of the separate minima can greatly exceed the global minimum.
+
+\topic{Independent upper and lower checks}
+Let $B_0$ be the proposed matrix of legal word rows. Each consumer evaluates its inputs and checks the separators in~\eqref{eq:sep}. To check completeness it suffices to compare the size of its span with the size obtained above. Containment holds because each proposed row is genuine. A pivot with valuation $e$ contributes $w-e$ to the base-two logarithm of the size by diagonal reduction.
+
+There is also a useful upper bound without diagrams. If $b_j$ low bits of coordinate $j$ are determined by an affine function of earlier coordinates modulo $2^{b_j}$, the log size increases by at most $w-b_j$. In fact the congruence holds for every linear combination of rows, and each fixed prefix has at most that many free bits in the next word. The intercept and unconstrained coordinates contribute at most $w$ each. Full-width sums and differences contribute zero. A mask ending in $b$ ones preserves the bottom $b$ bits under AND. Zero extension preserves the entire embedded value. Equaling the resulting bound with legal samples proves coverage even if the diagram is infeasible. Both routes use the same lower-bound witness. Lean proves the local span implication of Theorem~\ref{thm:level} and the masked readout step. The diagram construction, size computation and correspondence with the typed instructions are checked by software.
+
+\subsection{Checking the trace by triangular congruences}\label{sec:triangular}
+
+A small set of inputs may exist even when neither a diagram nor the elementary low-bit bound is useful. We can ask a bitvector solver to find missing points and then give a different verifier just the points. The following form of the membership test keeps the original trace order. It uses the familiar triangular structure of modular linear algebra~\cite{howell,elder}.
+
+\begin{lemma}[Prefix indices]\label{lem:prefixindex}
+Let $M\subseteq\R^d$ be generated by the proposed rows. Let $M_j$ project $M$ onto its first $j$ coordinates, with $|M_0|=1$, and write
+\[
+       h_j=\log_2|M_j|-\log_2|M_{j-1}|.
+\]
+For each $j$ with $h_j<w$ there exist coefficients $b_{ji}$ such that membership of $r$ in $M$ is equivalent to the conjunction of
+\begin{equation}
+       2^{h_j} r_j + \sum_{i<j} b_{ji}r_i=0 \pmod{2^w}.
+       \label{eq:tri}
+\end{equation}
+Every such triangular list holding on the generators suffices.
+\end{lemma}
+\begin{proof}
+The kernel of the last-coordinate deletion $M_j\to M_{j-1}$ is an ideal in its last coordinate, of size $2^{h_j}$. Thus $2^{h_j}r_j$ is a well-defined linear functional of the preceding coordinates in $M_{j-1}$. This functional extends to the ambient free module. Indeed, in diagonal coordinates a generator $2^e e_i$ must map to an element annihilated by $2^{w-e}$, hence to a multiple of $2^e$. Choose the value on $e_i$ to be any corresponding quotient. Negating the resulting functional gives~\eqref{eq:tri}. When $h_j=w$ the condition is vacuous.
+
+Conversely each equation leaves at most $2^{h_j}$ choices for the next word at a fixed prefix. Thus their joint solution set contains $M$ by linearity and has at most $\prod_j 2^{h_j}=|M|$ elements. This proves equality.
+\end{proof}
+
+\topic{Why the coefficient on the last word matters}
+For even two-bit $x$ and $y=x\lsr1$, the possible pairs are $(0,0)$ and $(2,1)$. They satisfy $2y=x$ modulo four. The low bit of $y$ is determined by the full $x$, but the low bit of $x$ alone is constant. Replacing the equation by a prediction of $y$ from the low bit of $x$ loses exactly the bit needed. The implementation divides out a power of two only if it divides \emph{every} coefficient, reducing the modulus by that same factor.
+
+\topic{Replay from inputs}
+The search enlarges the sample whenever it finds a legal trace violating a current equation. Each successful enlargement raises the log size by at least one. To make the equations easier to prove we first try the operation itself as an affine prediction, such as a sum or a product by a constant, and solve for corrections in earlier coordinates. No prediction is assumed true. The consumer checks each point and separator, checks the size against an invertible diagonalization and regenerates the constraints. Lean checks that the source count and flag conditions imply all the congruences on the typed program. The search uses Z3, but a solver answer or a timeout cannot certify completeness. The proof still depends on the translation to Lean and the arithmetic checks outside Lean.
+
+\begin{corollary}[Detecting constant counts]\label{cor:counts}
+If a count word is a parameter or intermediate value, it has the same value throughout the legal domain if and only if it is constant on a complete set for this trace.
+\end{corollary}
+\begin{proof}
+Equality to the observed constant is an affine relation using the intercept. Zero extension into the common width is injective.
+\end{proof}
+In particular, a certified zero count justifies exchanging logical and arithmetic right shift at that site. Both operations then return the unshifted input with the same exactness condition. All later instructions have the same operands by induction. Nonconstant counts alone give no such guarantee.

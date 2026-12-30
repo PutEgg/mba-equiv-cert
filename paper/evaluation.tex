@@ -20,13 +20,6 @@ The original comparison used default Bitwuzla~0.11.0 and Z3~5.4.1~\cite{bitwuzla
 
 After examining the original results we added cvc5~1.4.2~\cite{cvc} through the same harness, and Bitwright~0.64.0~\cite{bitwright}, a specialized comparator. The Rust adapter calls \texttt{NativeProver::prove\_equal} directly on the supplied pair. It checks the translation on sixteen assignments per pair against a separate evaluator. These checks catch translation mistakes but are not proofs. We use both the default $2^{20}$ steps and an enlarged $2^{30}$ steps, with a ten-second call cutoff and a 10.15-second process limit. We count only \texttt{Proved}. The comparison is with the complete native procedure, which includes several proof techniques. The adapter does not invoke its simplifier or an external solver. Resource accounting and implementation languages differ, so we compare coverage and do not infer a speed ratio.
 
-\begin{table}[htbp]
-\centering\settable
-\input{tables/coverage}
-\caption{Accepted proofs or positive solver verdicts on held-out pairs. Targets count distinct right sides after stripping whitespace. Either is the union of Bitwuzla and Z3. The last two columns are retrospective. Native uses the enlarged Bitwright budget.}
-\label{tab:coverage}
-\end{table}
-
 \subsection{What changes with the comparator?}
 
 Table~\ref{tab:coverage} gives the central comparison. The original two solvers both succeeded on 1,040 pairs. Of the 1,400 pairs neither proved, 758 come from the generator and 637 from NeuReduce. Only five are from LOKI. Repeated targets and the uneven distribution of misses make the aggregate fraction a poor predictor for a new source.

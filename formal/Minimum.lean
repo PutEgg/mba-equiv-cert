@@ -145,5 +145,57 @@ theorem minimum (pos : H > 0) (t : Fin k → X) (cols : Fin k → C)
   rw [E.additive] at h
   exact binary (E.bounded _ _) h
 
+/-- A lower bound on the number of tests carrying a given label. The
+    certificate consists of evaluations on one already complete list, a
+    separating minor, and universal zero off the requested label. -/
+structure Forces (old : List X) (label : X → Bool)
+    (p : Fin k → X) (cols : Fin k → C) : Prop where
+  binaryOn : ∀ i x, x ∈ old → E.value (cols i) x = 0 ∨ E.value (cols i) x = H
+  separated : E.Separates p cols
+  outside : ∀ i x, label x = false → E.value (cols i) x = 0
+
+theorem forced (pos : H > 0) {old : List X} (basis : E.Complete old)
+    {label : X → Bool} {p : Fin k → X} {cols : Fin k → C}
+    (bound : E.Forces old label p cols) (s : List X) (complete : E.Complete s) :
+    k ≤ (s.filter label).length := by
+  let P := fun c => ∀ x, label x = false → E.value c x = 0
+  refine E.count pos (s.filter label) P ?_ ?_ p cols bound.outside bound.separated ?_
+  · intro a b ha hb x off
+    rw [E.additive, ha x off, hb x off, Nat.zero_add, Nat.zero_mod]
+  · intro c hc pass
+    apply complete c
+    intro x member
+    cases hx : label x with
+    | false => exact hc x hx
+    | true => exact pass x (List.mem_filter.mpr ⟨member, hx⟩)
+  · intro i x
+    have hz := basis (E.plus (cols i) (cols i)) (by
+      intro y member
+      rw [E.additive]
+      rcases bound.binaryOn i y member with eq | eq <;> simp [eq]) x
+    rw [E.additive] at hz
+    exact binary (E.bounded _ _) hz
+
+private theorem partitionLength (label : X → Bool) (s : List X) :
+    (s.filter label).length + (s.filter (fun x => !label x)).length = s.length := by
+  induction s with
+  | nil => rfl
+  | cons x xs ih =>
+    cases hx : label x <;> simp [List.filter, hx] <;> omega
+
+/-- Apply both certificates to any complete list. The upper bound uses
+    the length of this list. Two concrete complete sets attaining equality
+    suffice to certify the exact extrema for their common length. -/
+theorem hitBounds {m n : Nat} (pos : H > 0) {old : List X} (basis : E.Complete old)
+    {label : X → Bool} {p : Fin m → X} {q : Fin n → X}
+    {hit : Fin m → C} {miss : Fin n → C}
+    (lo : E.Forces old label p hit) (hi : E.Forces old (fun x => !label x) q miss)
+    (s : List X) (complete : E.Complete s) :
+    m ≤ (s.filter label).length ∧ (s.filter label).length ≤ s.length - n := by
+  have left := E.forced pos basis lo s complete
+  have right := E.forced pos basis hi s complete
+  have eq := partitionLength label s
+  omega
+
 end Evaluation
 end MBA

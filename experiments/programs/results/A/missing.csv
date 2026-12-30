@@ -1,0 +1,2 @@
+project,pattern
+lvgl,src/font/lv_font_fmt_txt.c

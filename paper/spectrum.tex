@@ -1,0 +1,75 @@
+\subsection{How likely is a minimum set to expose a change?}\label{sec:spectrum}
+
+An interval of zero to seven hits is consistent with almost any chance of detecting a change. We therefore ask a distributional question. Give each \emph{unordered set of distinct legal assignments} of minimum size and full coverage equal weight. Which fraction hits a specified failure? This law is different from sampling coefficient vectors, from sampling uniformly among distinct trace values, and from running a deterministic basis finder on a random seed.
+
+Fix any certified $k$-row minimum $B$ and separating columns $C$ as in Section~\ref{sec:hits}. Compute $\lambda(x)=r(x)C/H$ in $\mathbb F_2^k$, taking residues before division by $H=2^{w-1}$. For a binary vector $v$ let $a_v,b_v$ count the passing and failing assignments with label $v$. Both counts can be positive. Write $\mathcal L$ for the labels of positive total weight.
+
+\begin{lemma}[Counting minimum sets]\label{lem:spectrum}
+The number of minimum sets with $j$ hits is the coefficient of $z^j$ in
+\begin{equation}
+ F(z)=\sum_{\substack{S\subseteq\mathcal L,\ |S|=k\\
+                       \dim\spn S=k}}\ \prod_{v\in S}(a_v+b_vz).
+ \label{eq:polynomial}
+\end{equation}
+In particular the chance of at least one hit is $1-F(0)/F(1)$. It is independent of the reference minimum and of the separators.
+\end{lemma}
+\begin{proof}
+The labels give coordinates in $M/2M$. A minimum set uses independent labels and hence at most one assignment of each label. Conversely every choice of one actual assignment for each label of a binary basis is a minimum set. Expanding each product counts these choices exactly once. A different coordinate system preserves independence.
+\end{proof}
+
+This is a specialization of the matroid basis generating polynomial~\cite{choe2004}. The computational task here is to supply its weights and to recover actual word assignments in a domain that may be too large to enumerate. A source-only sampler needs just $a_v+b_v$. One can sample before deciding which rewrite to test.
+
+\topic{Obtaining the weights}
+Use the guarded word diagrams of Section~\ref{sec:barrel}. For each separator column take cofactors of the weighted sum for $r(x)C$ jointly with the source guard. Return false off the domain. At a constant sum on a nonempty guard the only possible residues are $0$ and $H$, which give the corresponding label bit. For counting, descend through the tuple of live, label and optional failure roots. A jump over $t$ untested variables contributes a factor $2^t$, including gaps before the first and after the last node. Sum multiplicities at each joint terminal. This preserves assignments that differ only in unused arguments.
+
+\topic{Counting and recovering a basis}
+Start with weight one at the zero subspace. Process each label $v$ once, retaining the skip term at every $U$. If $v\notin U$, also add the weight at $U$ times $a_v+b_vz$ to $U+\langle v\rangle$. Use a canonical binary echelon form as key. After each step the entry at $U$ counts the independent choices spanning exactly $U$, by induction on the last label. One may partition the assignments into two blocks, run the recurrence on each, and multiply entries only for complementary subspaces. The same label may occur in both blocks. Complementarity prevents selecting two copies. For $s$ labels this needs at most $s$ rounds over the subspaces reached, followed by the cost of the optional join. That cost, the number of subspaces and the size of the diagrams can all be large. In particular this is no polynomial bound in $k$.
+
+At $z=1$, record predecessor totals for every addition. Index the $F(1)$ outcomes from zero. An addition splits an interval into consecutive intervals of the recorded lengths. A product splits an index by quotient and remainder into indices for its factors. At an included label the second factor indexes its legal assignments. Descend its diagram, using the counts below the two edges to select each bit, including skipped variables. Induction through the sums and products gives a bijection. A uniformly drawn index therefore returns a uniform minimum with no rejection of incomplete samples. The implementation rechecks the initial minimum and the log cardinality of the returned rows. For the two-argument shift in Example~\ref{ex:signedness}, we checked every index against exhaustive subset enumeration at widths two and three.
+
+\topic{Why a rare change can remain visible}
+Partition the assignments into a passing block $A$ and its complement $T$. Suppose $A$ spans $d$ dimensions of the quotient. Consider a family of input populations in which each assignment in $A$ has $q$ distinguishable copies with the same label. Leave $T$ fixed. This models irrelevant inputs on a return path whenever the copies preserve the quotient label.
+
+\begin{corollary}[Increasing the weight of a passing path]\label{cor:dilute}
+As $q$ grows, a uniform minimum takes exactly $k-d$ assignments from $T$ with probability tending to one. Its limiting detection probability is positive exactly when some failing label lies outside $\spn\lambda(A)$. A uniform $k$-subset of the enlarged population has detection probability tending to zero for nonempty $A$.
+\end{corollary}
+\begin{proof}
+If $F_j$ counts bases with exactly $j$ choices from $T$, the enlarged polynomial is $\sum_j q^{k-j}F_j(z)$. A basis of $A$ extends to a basis, so $F_{k-d}(1)>0$ and all smaller indices vanish. The leading term gives limiting detection probability $1-F_{k-d}(0)/F_{k-d}(1)$. A failing point extends a full basis of $A$ precisely when its label is outside that span. For ordinary sampling the chance of any point of $T$ is at most $k|T|/(q|A|+|T|)$.
+\end{proof}
+
+\topic{A finite bound when one part dominates}
+We can also bound a finite population without enumerating the full quotient. This time $A$ may contain either outcome. Let $V=\spn\lambda(A)$ have dimension $d$ with $0<d<k$. Write $T=D\setminus A$ and let $\beta$ be the smallest number of assignments of $A$ outside a hyperplane of $V$. All counts include multiplicities of the labels.
+
+\begin{theorem}[Conditioning on a full basis of one part]\label{thm:dom}
+Let $B$ be a uniform minimum. Then
+\[
+              \Pr(|B\cap A|<d)\ \le\ \epsilon=
+                     \min(1,d|T|/\beta).
+\]
+Conditional on $|B\cap A|=d$, its two parts are independent uniform bases from $A$ in $V$ and from $T$ in the quotient by $V$, respectively. If an event has probability $p$ under that condition, its unconditional probability lies in
+$[(1-\epsilon)p,\ p+\epsilon(1-p)]$.
+\end{theorem}
+\begin{proof}
+From each basis with fewer than $d$ points of $A$, choose a point in $A$ outside the span of the selected $A$ points. There are at least $\beta$ choices since this span lies in a hyperplane of $V$. The expansion of the new point uses at least one point from $T$. Exchange it for any such point. Each destination basis has at most $d|T|$ incoming exchanges, since specifying the inserted and removed points recovers the original basis. Counting exchanges gives the bound. When $d$ points come from $A$, they form a basis of $V$ and every choice of a basis in the contracted problem completes them. The choices form a Cartesian product. The interval follows by conditioning.
+\end{proof}
+
+Computing $\beta$ takes $2^d-1$ nonzero linear forms on $V$. The two smaller basis polynomials multiply to give the conditional hit counts. No estimate of the relative numbers of the other bases is required.
+
+\topic{Unused parameters}
+An unused word argument can change the size and law of the optimum because we observe the inputs too. Suppose $h$ independent unused arguments with $b$ bits in total extend a trace of quotient dimension $r$. Each contributes a free coordinate to the row module by varying it from zero to one, with everything else fixed. Its quotient coordinate is its low bit. Let $k=r+h$. Project an ordered minimum onto the old inputs. The projected $k$-tuple must span, but may have repetitions.
+
+Conversely every spanning $k$-tuple has exactly
+\[
+             2^{(b-h)k+rh}\prod_{i=0}^{h-1}(2^h-2^i)
+\]
+lifts to ordered minima. The $r$ old columns are independent in $\mathbb F_2^k$. The new columns may have arbitrary components in their span and must give an ordered basis of the quotient. The remaining bits are unconstrained. This proves the count. Dividing by $k!$ yields the number of unordered sets after summing over the spanning tuples.
+
+To count such tuples, use M\"obius inversion on the subspaces of the old label space~\cite{stanley2012}. For $m_U(z)=\sum_{v\in U}(a_v+b_vz)$ the polynomial is
+\begin{equation}
+        \sum_{U\le\mathbb F_2^r}(-1)^s2^{\binom s2}m_U(z)^k,
+        \qquad s=r-\dim U .
+        \label{eq:mobius}
+\end{equation}
+Indeed the power counts all tuples in $U$ and the subspace M\"obius function keeps just those spanning the whole space. For $h=0$ this is $k!F(z)$. The artifact enumerates reduced binary bases in pivot order and accumulates the masses of their cosets. This route is useful for a dense label set in small dimension.
+
+Section~\ref{sec:spectrumdata} counts the minimum sets on an actual function. Section~\ref{sec:allchanges} uses both reductions on the subsequent sample.

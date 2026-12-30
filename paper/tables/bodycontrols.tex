@@ -1,0 +1,27 @@
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Function & IR & Blk & Ops & Rank & $k$ & $k'$ & Lo & Hit & Hi & $p$ \\
+\midrule
+\texttt{rotr32} & E & 1 & 18 & 5 & 8 & 9 & 0 & 1 & 6 & 0.4688 \\
+\texttt{sp88\_size} & O & 4 & 21 & 9 & 11 & 12 & 0 & 0 & 0 & 0 \\
+\texttt{bit\_check64} & E & 1 & 9 & 4 & 6 & 7 & 0 & 0 & 0 & 0 \\
+\texttt{bit\_ext\_u32} & E & 1 & 11 & 6 & 6 & 7 & 0 & 1 & 6 & 0.4844 \\
+\texttt{bit\_ext\_u64} & E & 1 & 13 & 6 & 7 & 8 & 0 & 3 & 7 & 0.4922 \\
+\texttt{bit\_rotl32} & E & 1 & 13 & 5 & 8 & 9 & 0 & 2 & 6 & 0.4688 \\
+\texttt{bit\_rotl64} & E & 1 & 15 & 5 & 9 & 10 & 0 & 3 & 7 & 0.4844 \\
+\texttt{bit\_rotr32} & E & 1 & 13 & 5 & 8 & 9 & 0 & 2 & 6 & 0.4688 \\
+\texttt{bit\_rotr64} & E & 1 & 15 & 5 & 9 & 10 & 0 & 3 & 7 & 0.4844 \\
+\texttt{g727\_get\_ic} & O & 1 & 10 & 4 & 4 & 4 & 0 & 0 & 0 & 0 \\
+\texttt{round32} & O & 3 & 43 & 9 & 12 & 12 & 2 & 5 & 10 & 0.5000 \\
+\texttt{ma\_rotl32} & E & 1 & 17 & 4 & 6 & 7 & 0 & 2 & 6 & 0.4839 \\
+\texttt{akiko\_get\_long} & E & 1 & 19 & 4 & 5 & 6 & 0 & 0 & 0 & 0 \\
+\texttt{doMask256} & E & 4 & 22 & 9 & 12 & 13 & 0 & 1 & 7 & 5.77$\cdot10^{-8}$ \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Larger bodies, after scoring}}\\
+\texttt{g727\_floata} & O & 14 & 125 & 18 & 20 & 20 & 0 & 0 & 0 & 0 \\
+\texttt{g727\_floatb} & O & 15 & 134 & 20 & 23 & 23 & 0 & 0 & 0 & 0 \\
+\texttt{round16} & O & 3 & 60 & 10 & 15 & 15 & 0 & 0 & 0 & 0 \\
+\texttt{round64} & O & 3 & 53 & 9 & 12 & 13 & 0 & 4 & 12 & 0.5000 \\
+\texttt{round8} & O & 3 & 60 & 10 & 15 & 15 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,87 @@
+\section{A deterministic interval for the high product}\label{sec:highlaw}
+
+This appendix establishes the probability interval in Table~\ref{tab:changes} for \texttt{MUL32HR}. One could estimate this probability by repeated sampling. We instead bound it using the small dimension of the quotient. The argument uses ordinary Fourier series and convolution~\cite{stein2003}. It is specific to these integer widths. The proof is on paper and the endpoint arithmetic is rational.
+
+\subsection{Reduction to 32 possible labels}
+
+Put $N=2^{32}$ and $M=N/2$. Let $x,y$ range independently over $0,\ldots,N-1$ and $c$ over $0,\ldots,31$. Put $H=\lfloor xy/N\rfloor$ and $z=[xy\ge N^2/2]$. The error indicator is $z[c>0]$. The seven coordinates
+\[
+                  (1,x,y,c,xy,H,H\lsr c)\pmod 2
+\]
+are readings of the actual source row. Reduction on the certified minimum gives rank seven. Hence these parities give coordinates on the entire seven-dimensional quotient. With the parities $e,f$ of $x,y$ fixed, the fifth bit is $ef$. Only 32 labels are possible.
+
+For a nonnegative mass vector $p$ on these labels write $G(p)$ for the sum, over ordered independent seven-tuples, of the products of their masses. If $a$ is the full probability vector and $b$ its \emph{unnormalized} passing part, the required detection probability is $1-G(b)/G(a)$. Indeed, conditioning independent uniform inputs on independence of their labels gives the uniform minimum law. A repeated input would make the labels dependent. The total mass of $b$ is known from the integer count in Section~\ref{sec:repairs}.
+
+\subsection{Approximation of the label masses}
+
+Fix $e,f,c$ and one sign half $z$. Throughout this calculation each of the $M^2$ pairs of the two prescribed parities has weight $1/M^2$, even when the sum is restricted to one half. Put $t=xy/N$, $B=2^c$, and let
+\[
+               U=(-1)^{\lfloor t\rfloor},\qquad V=(-1)^{\lfloor t/B\rfloor}.
+\]
+The last two label bits are represented by $U,V$. The four cell weights are the inverse sign transform of the four moments of $1,U,V,UV$ on this half. In particular the $\ell_1$ error in the cells is at most the sum of absolute errors in the moments. At $c=0$, use just $1,U$ and set $V=U$.
+
+\topic{Continuous terms}
+Approximate the mass of the half by its area under the product of two independent continuous uniform variables in $[0,1]$. The cumulative function is $F(u)=u(1-\log u)$ for $0<u\le1$, with $F(0)=0$, by integrating $\min(1,u/x)$ over $x$. The discrepancy at a threshold is at most $2/M$. Indeed each parity grid has one point per square of side $1/M$. The two corner sums of a coordinatewise monotone indicator bracket both answers and differ by at most $2/M$ by telescoping in the two directions.
+
+Set the proxy moments of $U$ and, for $c>0$, $UV$ to zero. For $0<c<12$ also use zero for $V$. At $c\ge12$ use the continuous signed sum of the intervals $[jB/N,(j+1)B/N)$ in the half, with sign $(-1)^j$. There are $N/(2B)$ intervals, so the error from the grid is at most $4/B$. The implementation allows an additional $2^{-60}$ per evaluation of $F$ and at most $N/B$ evaluations for this sum, counting shared endpoints twice.
+
+\topic{Square waves}
+Define
+\[
+        D_i=(2+0.7(32+i))\frac{1+23\cdot2^i}{M}.
+\]
+The absolute moment of $(-1)^{\lfloor t/2^i\rfloor}$ in either half is at most $D_i$. To see this, use its discrete Fourier expansion in the integer $xy$ with period $Q=2N2^i$. Only odd frequencies occur. For $0<j<Q/2$, a geometric sum bounds the normalized coefficient magnitude by $2/(Q\sin(\pi j/Q))\le1/j$. Including the negative frequencies gives norm at most $2+\log(Q/2)$ by summing odd reciprocals, using natural logarithms.
+
+At an odd frequency $j$, fix $x$ and write the allowed $y$ as a consecutive segment of $f+2b$. With $\|\cdot\|$ the distance to the nearest integer, the geometric sum has magnitude at most
+\[
+             \min\{M,\,1/(2\|jx/(N2^i)\|)\},
+\]
+using $M$ when the distance is zero. As $x$ varies, the phases are distinct points of a shifted grid of spacing $1/(M2^i)$ on the circle, since $j$ is odd. In order of increasing distance the $(s+1)$st point is at least $s/(2M2^i)$ from zero. Thus the average over all pairs is at most $(1+23\cdot2^i)/M$, using $\sum_{s=1}^{M-1}1/s<23$. This proves the bound. For $c>0$ the discrete expansion of $UV$ still has only odd frequencies since those of $U$ are even in the longer period. Convolution gives the bound $(2+0.7\cdot32)D_c$.
+
+\subsection{A sharper bound on the cross moment}
+
+For $c>0$ a second estimate controls the large periods. Regard $UV$ as a real function of $t$ with period $2B$. Smooth it by convolution with two uniform densities on $[-\delta/2,\delta/2]$, where $\delta=1/18000$. The change is at most one and occurs only within $\delta$ of an integer. For fixed $x$, the fractions of $xy/N$ on the $y$ grid are uniform over $M/\gcd(x,M)$ equally spaced points. The average of $\gcd(x,M)$ over the $x$ grid is one for odd $x$ and 32 for even $x$. The latter follows by summing the contributions of the powers of two dividing $x$, including $x=0$. The error is therefore at most $2\delta+32/M$, even when restricted to one half.
+
+For a positive odd frequency $j$ let $\lambda=j/B$. The combined magnitude at $\pm j$ before smoothing is
+\[
+               \frac{4}{\pi j}\left|\tan\left(\frac{\pi j}{2B}\right)\right|.
+\]
+Indeed on the first $B$ unit intervals the signs alternate, and on the second half they are reversed. Integrating on the first unit interval and summing the geometric progression gives the formula. All even coefficients vanish. Smoothing multiplies the coefficients by at most $\min(1,(2/(\pi\delta\lambda))^2)$ and makes the series absolutely convergent.
+
+A frequency $\lambda$ contributes a normalized exponential sum of magnitude at most
+\[
+                  \frac{(\lambda+2)(1+23/\lambda)}{M}.
+\]
+The phase for the inner geometric sum is now $\lambda x/N$. Group the $x$ values by the nearest integer to this phase. There are at most $\lambda+2$ groups. In each, the phases have spacing $\lambda/M$, so the same distance argument as above bounds the sum by $M(1+23/\lambda)$.
+
+For $\lambda\le1/2$, convexity gives $\tan(\pi\lambda/2)\le2\lambda$, so the coefficient sum for a pair of frequencies is at most $8/(3B)$. Summing the last display times this bound over the small positive odd $j$ gives at most
+\[
+            L_c=\frac{20}{3M}\left(\frac12+23(1+0.35c)\right).
+\]
+Here $\sum_{j\le B,\ j\ {\rm odd}} 1/j\le1+\tfrac12\log B$.
+
+Group the remaining $j$ by the closest odd multiple $mB$ of $B$. With $r=|j-mB|$ one has $0<r<B$ and $r$ odd. Since $\cot u\le1/u$ on $(0,\pi/2)$, the coefficient bound is $8/(9\lambda r)$. The sum of $1/r$ in any group is at most $2+0.7c$. After removing $8/(9Mr)$ from the combined bound, the remaining factor before smoothing is
+\[
+                  1+25/\lambda+46/\lambda^2.
+\]
+For $m=1$ this is at most 235. For $m=2u+1$ with $u\ge1$, use $\lambda\ge2u$. The smoothing factor is at most $s_u=\min(1,(6000/u)^2)$. Integral comparison gives $\sum_{u\ge1}s_u\le12000$, $\sum_{u\ge1}s_u/u<11$ and $\sum_{u\ge1}s_u/u^2<2$. The contribution of these groups, including $m=1$, is therefore bounded by
+\[
+    J_c=\frac{8(2+0.7c)}{9M}\left(235+12000+\frac{25}{2}\cdot11+23\right).
+\]
+Use the smaller of the discrete bound and $2\delta+32/M+L_c+J_c$ for the cross moment.
+
+\subsection{Transferring the bounds to complete sets}
+
+We mix the four parity pairs and 32 counts uniformly. For $a$ we add both sign halves. For $b$ we include only the lower half except at $c=0$. Adding the moment bounds gives $\ell_1$ errors below $0.000537$ and $0.000269$, respectively. In the calculation we retain the rational sums before rounding.
+
+Let $p$ denote either proxy, $e$ its error vector (true minus proxy), and $\epsilon$ the corresponding error bound. Let $g$ be the gradient of $G$ at $p$, $m$ the midpoint of the largest and smallest components on the 32 labels and $s$ half their difference. Both proxies have nonnegative weights and mass at most one. Expansion of the ordered seven factors gives
+\[
+ \left|G(p+e)-G(p)-m\sum_v e_v\right|
+       \le s\epsilon+\sum_{j=2}^7\binom7j\epsilon^j .
+\]
+The first-order error follows from $|g_v-m|\le s$. For higher orders, dropping the independence test after taking absolute values gives the corresponding product of $\ell_1$ norms. The signed sum of errors is known from the total masses. We use the lower and upper bounds for the two evaluations separately, with positive denominators. The resulting detection interval is contained in $[0.676132,0.676240]$.
+
+\topic{Arithmetic checks}
+The dyadic grid for $F$ has step $2^{-20}$. To evaluate the logarithm of a positive grid point, normalize its mantissa $r$ to $[1,2]$ and use the same procedure for $\log 2$. With $v=(r-1)/(r+1)$ use the 22 terms $2v^j/j$ for odd $j$ from 1 to 43. The omitted tail is below $3^{-45}$. At fixed scale $2^{88}$, rounding down costs at most one unit per division or multiplication. The error in the squared ratio is at most three units, and in the running odd power at most five by induction using $v^2\le1/9$. Thus the logarithm series error before scaling by the exponent is below $264\cdot2^{-88}+3^{-45}$. Even with 20 copies of $\log2$ and final rounding the stated $2^{-60}$ allowance suffices.
+
+We separately evaluated the signed interval sums with 42-digit decimal logarithms. Direct enumeration of independent seven-subsets, multiplying by $7!$, reproduced both polynomial values and all 64 partial derivatives computed by subspace inversion. These numerical checks are independent of the idealization of uniformly sampled legal inputs.

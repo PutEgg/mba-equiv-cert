@@ -1,0 +1,51 @@
+\section{Confirmation on complete functions}\label{sec:confirmation}
+
+The external suite yielded three new optimization queries, all with previously seen names. Most signedness controls were slices. We therefore fixed a new study restricted to \emph{complete} acyclic functions. The protocol and selection code were public at \texttt{a35f59b} before acquisition. We chose 30 further repositories by project and filename metadata, with an emphasis on numerical and media processing. We kept the suite compiler settings, did not force emission and did not replace failed units. This was an author-operated, targeted sample. We refer to it as the confirmation sample, identified as \texttt{I} in the artifact.
+
+\subsection{What changed under optimization?}
+
+Of 1,632 designated C files, 1,085 compiled and 547 failed. The 1,945 early candidates yielded 22 eligible definitions. Twenty-one had no ordinary optimized match. The remaining match was a changed four-block function. The local passes yielded 19 changed comparisons. Excluding all earlier directed pairs and collapsing repeats left ten distinct comparisons from four projects (Table~\ref{tab:confirmation}). Six are rotations. Only \texttt{doMask256} represents ordinary driver optimization.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/confirmation}
+\caption{Confirmation sample. Multi counts multi-block sources. Alive2 and Lean count conclusive outcomes under the initial rules, including witnessed differences for signedness. Both counts optimization checks accepted by both standalone consumers. The lower panel discards earlier identifier matches. Bad counts changed controls, Sets the controls eligible for trace analysis, and Added the word extensions requiring a new point.}
+\label{tab:confirmation}
+\end{table}
+
+Both standalone consumers verified eight cases on the first attempt and one more, \texttt{bit\_ext\_u64}, after a change of order. The frozen result is nine of ten. Alive2 verified all ten transformations in their modules. Z3 and Lean also verified the ten lowered implications, nine with native evaluation in Lean. After scoring we checked all ten again with ordinary proof terms, retaining the original statements. For four rotation pairs the proof reduces masked counts, including a count of zero, to complementary displacements and invokes the two funnel identities of Section~\ref{sec:mask}.
+
+\topic{Identifier overlap}
+The prescribed screen against 5,854 earlier C files drops only \texttt{rotr32}. A wider follow-up scanned 52,122 source and header files with extensions \texttt{.c}, \texttt{.h}, \texttt{.inc} and \texttt{.inl} in the earlier archives. This additionally drops \texttt{ma\_rotl32}, which was compiled from a header. Both subsets retain the ordinary driver comparison. The screen tests spelling, so it can both overcount and miss shared code.
+
+\subsection{A signedness intervention in the same projects}
+
+We also collected eligible early and optimized bodies without requiring a changed counterpart. In each we changed the first nonliteral logical right shift in printed block order to an arithmetic shift, preserving flags, operands and edges. Of 31 candidates, 11 repeated a pair and one repeated a function name. We retained 11 early and eight optimized functions from seven projects. Eight have multiple blocks. All ten optimization names recur here. The two experiments answer different questions and share code.
+
+\topic{Outcome and recovery}
+Alive2 identified 11 incorrect substitutions and verified eight on isolated bodies with defined inputs and returns. The original Lean comparison driver inherited an 80-operation limit from the trace diagram code, below the 256-operation limit of the extractor. Two bodies of 125 and 134 operations stopped the batch before it wrote its summary. We reconstructed the 17 completed results from the saved statements and logs, checking each statement against its inputs. They give 11 value differences and six equalities, agreeing with Alive2. Timings for this batch are unavailable. Separating the interpreter limit from the diagram limit allowed Lean to verify the two remaining equalities after scoring.
+
+\topic{Translation}
+We separately checked the re-emitted IR for both sides of all ten optimizations and all 19 interventions, following Section~\ref{sec:postchecks}. Counting each occurrence, including shared sources, Alive2 verified 116 directed comparisons. Flipping the result and inverting the guard gave 58 value and 58 domain mismatches, respectively. Removing the guard changed the domain on 31 sides.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/bodycontrols}
+\caption{Complete signedness controls. E and O denote early and optimized IR. Blk counts original blocks and Ops counts lowered operations. Rank is the ordinary binary rank. The optima $k,k'$ use the source alone and then the extra shifted word. Lo and Hi bound all source minima, Hit is the selected count, and $p$ is the fraction of legal inputs exposing a difference, rounded. The four \texttt{round} labels abbreviate \texttt{util\_round\_uint}$n$\texttt{\_to\_number\_of\_bits}. Counts of $p$ are retrospective throughout.}
+\label{tab:bodycontrols}
+\end{table}
+
+\topic{Prespecified trace endpoint}
+We resumed the remaining steps on all 14 cases with at most 48 lowered source operations and a single changed opcode. The trace includes all intermediate words of the totalized lowering, even on inactive paths. Only a change at the return or a loss of definedness counts as failure. All 14 source minima and both extensions passed. The word extension raised the total from 111 to 123 points. The failure bit raised it to 121. The original points exposed all ten failures in this subset. Yet only one was unavoidable, with a range of two to ten hits in 12 points. The ten ranges required 19 scalar equations. Across the 85 points for the failing cases, the chosen sets had 23 hits and the attainable totals ranged from 2 to 68.
+
+The lower panel of Table~\ref{tab:bodycontrols} is a follow-up with the size restriction lifted. All five larger bodies admitted minimum sets and both extensions. They include one further failure. The 15-block example takes 23 points, three more than ordinary binary rank. On an independent rebuild of the original sample, two of the 14 selected input lists differed. All outcomes, optima, hit counts and interval endpoints agreed.
+
+Section~\ref{sec:frequency} gives the subsequent exact counts on these 19 interventions and analyzes the ordinary driver case.
+
+\subsection{Closing the missed rotation}\label{sec:rotcheck}
+
+In \texttt{rotr32} the source has a byte count, a 32-bit logical shift and a complementary left shift. The target uses a funnel shift. Fixing the two high count bits to zero gives the 32-bit instance of Theorem~\ref{thm:rotation}. Materializing equality on the other counts is unnecessary. We implemented the restricted comparison of Section~\ref{sec:mask} after seeing this failure.
+
+For a matched comparison we fixed one order, with count parameters first and descending bits, and used no prefix split. Both consumers passed eight of the ten optimization cases before restricting the returns and nine afterwards. The change recovered \texttt{rotr32} with 2,764 allocated Python nodes. Of the eight that already passed, three cost more and five were unchanged. The other difficult case, \texttt{bit\_ext\_u64}, still needed the earlier change of order. The union covers ten cases after scoring.
+
+For the power-of-two family of Theorem~\ref{thm:rotation}, the restricted comparison allocated 86, 249, 731, 2,216 and 7,028 Python nodes at widths 4, 8, 16, 32 and 64. The original schedule allocated 170, 775 and 8,169 and reached the 220,000-node cap at the last two widths. For $n=t(t+1)$ with $2\le t\le7$, both consumers accepted all six restricted comparisons. The original Python schedule hit its cap at widths 30, 42 and 56. These allocation counts include temporaries and terminals. We also compared the restricted checkers with exhaustive evaluation on 1,600 operator pairs over widths one to four, including instruction flags. Both agreed on all outcomes. The exact counters separately agreed with exhaustive counts for 125 pairs on 936,200 input assignments.

@@ -162,12 +162,53 @@ def live_bits(p):
     return width
 
 
-def terms(p,q,j,c,order,split,fixed,w,trim):
+def grouped(ns,index,count):
+    # Each fixed shift by count or a multiple of it follows one
+    # residue class, apart from replication of the sign bit.
+    pairs = [(i,j) for i,n in enumerate(ns) if i!=index for j in range(n)]
+    first = (0,ns[0]-1)
+    return sorted(pairs,key=lambda ij:(ij!=first,ij[1]%max(count,1),-ij[1],ij[0]))
+
+
+def partition_bound(p,part):
+    if __package__:
+        from .verify_count_cone import cone
+    else:
+        from verify_count_cone import cone
+    ns = p["widths"]
+    require(type(part) is list and len(part)==2)
+    arg,k = part
+    require(type(arg) is int and 0<=arg<len(ns))
+    require(type(k) is int and 0<=k<=min(6,ns[arg]))
+    order = [(i,j) for i,n in enumerate(ns) for j in reversed(range(n))]
+    d = Diagram(order)
+    try:
+        table = {x:d.intern(i,0,1) for i,x in enumerate(order)}
+        xs = [tuple(table[i,j] for j in range(n)) for i,n in enumerate(ns)]
+        _,valid,flags = execute(d,cone(p),xs)
+        low = d.every(d.inv(bit) for bit in xs[arg][k:])
+        require(not d.every([valid,flags,d.inv(low)]))
+    finally:
+        d.ite.cache_clear()
+        del d.ite
+    return arg,k
+
+
+def fixed_inputs(d,ns,order,index,count):
+    table = {v:d.intern(i,0,1) for i,v in enumerate(order)}
+    return [constant(n,count) if i==index else tuple(table[i,j] for j in range(n))
+            for i,n in enumerate(ns)]
+
+
+def terms(p,q,j,c,order,split,fixed,w,trim,parameter=None):
     d = Diagram(order)
     ns = p["widths"]
-    table = {(i,b): ((fixed>>k)&1 if k<split else d.intern(k,0,1)) for k,(i,b) in enumerate(order)}
-    limit = live_bits(p) if trim else ns
-    xs = [tuple(table[i,b] if b<limit[i] else 0 for b in range(n)) for i,n in enumerate(ns)]
+    if parameter is not None:
+        xs = fixed_inputs(d,ns,order,parameter,fixed)
+    else:
+        table = {(i,b): ((fixed>>k)&1 if k<split else d.intern(k,0,1)) for k,(i,b) in enumerate(order)}
+        limit = live_bits(p) if trim else ns
+        xs = [tuple(table[i,b] if b<limit[i] else 0 for b in range(n)) for i,n in enumerate(ns)]
     prove,work,clear = equations(d,w)
     try:
         live,bad,words = evaluate(p,q,j,d,xs)
@@ -185,16 +226,28 @@ def terms(p,q,j,c,order,split,fixed,w,trim):
         del d.ite
 
 
+def flag_parts(q,w):
+    # The two color tests cover all live source inputs. Substitute the
+    # known failure bit directly in the extra congruence on each color.
+    require(q[-1]!=0)
+    return q[:-1],[(q[0]+q[-1])%(1<<w),*q[1:-1]]
+
+
 def audit(program,site,certificate):
     p,j,c = program,site,certificate
     q = substitute(p,j)
     ns = p["widths"]
     require(type(c) is dict)
     fields = {"points","extra","flag","colors","base","extension","order","split"}
+    flagged = "flag_extension" in c
+    if flagged:
+        fields.add("flag_extension")
+        require(c["colors"] is not None)
     trim = set(c)==fields|{"trim"} and c["trim"] is True
     cuts = set(c)==(fields-{"order","split"})|{"cuts"}
-    require(set(c)==fields or trim or cuts)
-    if not cuts:
+    grouped_plan = set(c)==(fields-{"order","split"})|{"partition"}
+    require(set(c)==fields or trim or cuts or grouped_plan)
+    if not cuts and not grouped_plan:
         order,split = c["order"],c["split"]
         require(type(order) is list and len(order)==sum(ns))
         require(all(type(x) is list and len(x)==2 and all(type(i) is int for i in x) for x in order))
@@ -223,11 +276,19 @@ def audit(program,site,certificate):
         lo,hi = 0,0
     else:
         colors = c["colors"]
-        require(type(colors) is list and len(colors)==2 and len(flag)==1)
-        marked = [r[:-1]+[b] for r,b in vals+[sample(flag[0])]]
-        require(volume(marked,w)==size+w)
+        require(type(colors) is list and len(colors)==2 and (flagged or len(flag)==1))
+        marked = [r[:-1]+[b] for r,b in vals+[sample(pt) for pt in flag]]
+        vol = volume(marked,w)
+        if flagged:
+            relation = decode([c["flag_extension"]],w,dim+1)[0]
+            require(vol+generators([r+[0] for r in base]+[relation],w)[1]==w*(dim+1))
+        else:
+            require(vol==size+w)
         cols["pass"],rank = colored(colors[0],old,0,w,sample)
         cols["fail"],hi = colored(colors[1],old,1,w,sample)
+        if flagged:
+            for tag,form in zip(("pass","fail"),flag_parts(relation,w),strict=True):
+                cols[tag].append(form)
         lo = len(old)-rank
     hits = sum(f for _,f in vals)
     require(0<=lo<=hits<=hi<=len(old))
@@ -237,6 +298,9 @@ def audit(program,site,certificate):
         else:
             from trace_cut import local
         stats = local(p,q,j,w,cols,c["cuts"],equations)
+    elif grouped_plan:
+        arg,k = partition_bound(p,c["partition"])
+        stats = [terms(p,q,j,cols,grouped(ns,arg,t),0,t,w,False,arg) for t in range(1<<k)]
     else:
         stats = [terms(p,q,j,cols,order,split,t,w,trim) for t in range(1<<split)]
     return dict(k=len(pts),log_card=size,word=len(actual),flag=len(pts)+len(flag),

@@ -1,0 +1,41 @@
+\section{Testing ordinary compiler output without forced retention}\label{sec:field}
+
+\subsection{Unforced functions in VI}
+
+Would the results of V survive without additional emission or retention? We froze the sixth protocol at \texttt{c0d2ba2}, before fetching the 27 new repositories. Of 449 designated C files, 386 compiled for both the early and optimized readings. We used the flags and cleanup passes of V without adding declarations, taking addresses or cloning expressions. For each admissible function we compared the early module with two targets, the ordinary \texttt{-O2} output and the result of the local pass sequence of I on the early module. We gave the driver priority on a duplicate. We took every novel changed pair, with no per-project cap.
+
+Of 8,627 early definitions, 137 qualified. The ordinary driver left no definition with the same name in 117 cases. For literal counts we obtained 121 changed pairs before 21 exclusions for prior keys and 26 duplicates. The 74 remaining pairs came from 16 repositories and had 69 templates after erasing constants. Twelve were ordinary driver results. All 12 passed Projection. Fifteen pairs contained a logical right shift, nine on the source side. All 15 passed, as did all 33 separate flag checks. Table~\ref{tab:unforced} gives the complete comparison. The one-pair difference in joint coverage over three solvers gives little reason to prefer one procedure on coverage alone.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/unforced}
+\caption{Unforced complete functions with literal counts in VI. Driver and Passes partition the pairs. Joint requires the value and all flag checks. Shift is joint coverage on the logical-shift subset. Mutants counts refutations of the deliberately changed controls.}
+\label{tab:unforced}
+\end{table}
+
+The two Projection misses were \texttt{x264\_median} and \texttt{align\_stride}. Both passed the typed Lean check. That check succeeded initially on 70 bodies and on one more at retry, with 65 of the 71 using native evaluation. Three remaining functions each took one 16-bit parameter. After scoring we checked all 196,608 assignments in kernel proof blocks. We also supplied direct word proofs for both Projection misses. Subsequent standalone checks used word normalization for the median and a different variable order for the alignment computation.
+
+\topic{A runtime shift in Blosc2}
+The function \texttt{blosclz\_hash6\_u64} survived only on the local-pass track. The diagram procedure hit its node bound, and the minimum-set procedures below did not certify a set for this optimization in the original run. Z3 and typed Lean both verified the value and guard implication. Afterward, we replaced the live value at an identical, unflagged straight-line prefix by one shared free word. A common value computed by the prefix is a special case of that word. We required a legal point on the original program and verified the relaxed comparison with both consumers, using 4,904 nodes in the producer. A word proof also resolved the unchanged candidate minimum set. This single case provides little evidence about the frequency of hard runtime shifts.
+
+\topic{Independent refinement checks}
+We repeated the Alive2 experiment of Section~\ref{sec:alive} on 44 module pairs for all 75 functions. On cleaned modules Alive2 proved 71 initially and 73 after retries at 180 and 480\,s. With stack operations and branches left in place and the same alias metadata adjustment as in V, the corresponding counts were 68 and 69. A constant expression elsewhere in one module prevented parsing. We isolated the named function with \texttt{llvm-extract-18} and rechecked its instructions. Two additional stack comparisons required removing \texttt{tbaa.struct} attachments. These compatibility checks raised the counts to 74 and 72, respectively. All 38 functions with multiple pre-cleanup blocks passed in the latter experiment. The median remained open in both. A timeout in this experiment does not contradict a proof in a different semantics.
+
+\subsection{Dynamic counts in ordinary optimized code}\label{sec:fieldcontrols}
+
+To avoid drawing a conclusion about variable counts from the yield of one, we asked a separate question on ordinary optimized code. We selected a complete straight-line body where possible. Otherwise we selected maximal same-block expressions with 2--40 supported instructions, 1--8 free boundary inputs and at least one nonliteral \texttt{lshr}. The C API check retained types, operands and flags. We replaced the first such \texttt{lshr} by \texttt{ashr} and changed nothing else. A slice witness need not be reachable in its enclosing function.
+
+We used a deterministic order favoring whole bodies and then multiple input dependencies across count expressions. We capped the sample at 12 per project and 96 in total. Of 1,140 candidates from 5,197 definitions, 24 had prior keys, 694 were duplicates and 326 fell beyond the caps. One of the 96 selected cases was a complete function. The 96 came from 13 repositories. In 82 the counts depended syntactically on multiple inputs and in 42 there were multiple count operands. This evaluation measures signedness sensitivity. It supplies no further instances of a compiler optimization.
+
+\topic{Two different preconditions}
+For~\eqref{eq:runtime}, the standalone procedure proved 33 equalities and refuted 18. Of the 45 other cases, 23 had a guard obstruction, 16 reached a diagram limit and six timed out. Z3 gave 44 equalities and 27 refutations under that convention. The second prespecified comparison required a nonempty source domain $D_s\land G_s$ and, on it, $D_t\land G_t$ and equal returns. Lean verified 69 equalities and 27 value differences on this domain. Positive answers require a legal point and the universal implication. A refutation uses concrete evaluation in the kernel. The two comparisons should not be scored as if they differed only in the proof engine.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/traces}
+\caption{Certified minimum sets for the full source trace. Affine and BDD are standalone upper bounds with separate lower certificates. Both and Either give their intersection and union. Tri.\ counts verified triangular proofs. Native and binary rank deficit $r<k$ refer to those proofs. Rows IV and V are development runs. The last two rows are the frozen outcomes in VI.}
+\label{tab:traces}
+\end{table}
+
+\topic{Certifying the source trace}
+The triangular method was developed on the runtime cases in IV and V and on a separate 53-control pilot. On VI it verified 95 of 96 control minima (Table~\ref{tab:traces}). Of these, 76 used native evaluation. The sizes ranged from 4 to 19 with median 9. The 95 proofs required 571 scalar congruences. In 45 cases the search added at least one solver-proposed point. The first count varied in 94. One count was provably zero. In 69 cases the binary rank of the observed rows was strictly below the optimum. The two standalone methods together covered 61 cases. All 60 shared successes agreed in minimum size, binary rank and log cardinality. The affine method covered the one missed by the triangular procedure. A later kernel proof verified the same missed sample without changing its inputs. We retain the original 95 in the separate method comparison.

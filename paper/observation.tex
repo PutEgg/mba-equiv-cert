@@ -1,0 +1,90 @@
+\subsection{What changes when we observe the rewrite?}\label{sec:observation}
+
+A minimum set for the source trace can miss a bad replacement. For $0\le c<n$ and an $n$-bit word $x$,
+\begin{equation}
+  x\lsr c = \operatorname{ashr}(x,c)
+     \quad\Longleftrightarrow\quad c=0\quad\text{or}\quad x_{n-1}=0 .
+  \label{eq:sign}
+\end{equation}
+For a positive count the highest output bit distinguishes the two fillings precisely when the sign bit is set. Even then, later operations may erase the difference. Two questions arise. Do the selected points detect the error? Are they still complete if we add another word to the dictionary?
+
+For example, suppose both results are combined by XOR with the same $n$-bit word $y$ and then masked by the same $n$-bit word $a$. The two masked words differ exactly when
+\[
+                x_{n-1}=1 \quad\land\quad
+                \exists i\in[n-c,n)\ \ a_i=1.
+\]
+Indeed XOR by a common bit preserves inequality at each position, and the mask retains just the indicated positions. The mask and $y$ may depend on the input. In particular observing only the low $d$ bits erases the distinction whenever $c+d\le n$. Lean verifies these statements at arbitrary width.
+
+Let $r(x)$ be a row of words over $\R$ on a fixed, nonempty domain $D$. Append one coordinate $e(x)$. For example, on $D_s\land G_s$ we may set $e(x)=1$ if a particular target violates a count or flag condition or returns a different word, and $0$ otherwise. We may instead append the actual word produced by its modified instruction. These are different dictionaries.
+
+\begin{theorem}[One additional observation]\label{thm:observation}
+Let $M$ be the old row module. Fix a minimum set of $k$ points with matrix $B$, and let $u$ be the column of readings of $e$ at those points. Let $L$ be the span of the $k$ lifted rows $[B\mid u]$ and $N$ the span of all enlarged rows. The optimum is $k$ if $L=N$ and $k+1$ otherwise. In the latter case one can keep every selected point and add one actual input.
+\end{theorem}
+\begin{proof}
+Every intermediate module $L\subseteq T\subseteq N$ projects onto $M$. Write
+\[
+ K_T=\{a:(0,a)\in T\}=2^{w-h_T}\R,\qquad
+ h_T=\log_2|T|-\log_2|M|.
+\]
+Two such modules are ordered by inclusion exactly as their ideals are. Indeed a row in one has a lift with the same projection in the other, and their difference lies in the last coordinate. Since these ideals form a chain, the largest module obtained by adjoining a single enlarged row contains every enlarged row.
+
+Projection gives the lower bound $k$. If the new optimum were $k$, then $N/2N\to M/2M$ would be a surjection between binary vector spaces of dimension $k$. The images of the $k$ lifted samples would span $N/2N$. Thus $N=L+2N$. Iterating $w$ times gives $N=L$.
+\end{proof}
+
+\topic{Checking the exact increase}
+For a proposed $T$, compute $h_T$ from its selected rows. Lemma~\ref{lem:prefixindex}, applied to the last column only, supplies a column $q$ such that membership of a row above $r(x)\in M$ is equivalent to
+\begin{equation}
+                 2^{h_T}e(x)=r(x)q\pmod{2^w}.\label{eq:fiber}
+\end{equation}
+The old proof already certifies membership in $M$. Thus one universal scalar check suffices. A violating input strictly raises $h_T$ and may replace the previous extra point by the chain argument. There can be at most $w-h_L$ increases. Each replacement is checked against the original $k$ points. We recompute the size and a separator on the final set. Lean verifies the lift argument given a sound equation and a generator of the last-coordinate ideal, and proves the corresponding power-of-two divisibility step for any $w$.
+
+\topic{A short certificate for full growth}
+For $H=2^{w-1}$ choose $C$ with $BC=H I_k$. If a legal input satisfies
+\begin{equation}
+             r(x) C u \ne H e(x)\pmod{2^w},\label{eq:odd}
+\end{equation}
+write $r(x)=\alpha B$. The residual $e(x)-\alpha u$ is odd. Subtraction and scaling thus give $(0,1)$, so the enlarged rows generate $M\times\R$ and require $k+1$ points. The test needs no choice of $\alpha$. In particular, if $u=0$, \emph{any} previously missed failure gives the sharp increase. When the observation is identically zero, retaining the old points requires a proof that the replacement succeeds throughout $D$.
+
+\topic{Why a one-bit test does not suffice for a word}
+At a changed shift site the unsigned readings of the arithmetic and logical results differ by $2^n-2^{n-c}$ when~\eqref{eq:sign} fails. Their lowest $n-c$ bits agree, as proved in Lean for every width. After zero extension to $w\ge n$, the difference is still even. Since the old trace contains the logical result, every residual for the appended arithmetic result is even. Criterion~\eqref{eq:odd} is therefore silent on this entire class.
+
+\begin{example}[A smallest source set that misses a wrong shift]\label{ex:signedness}
+Set $H=2^{w-1}$. For $w\ge2$ take two $w$-bit inputs $x,c$ with $c<w$. Put $y=x\lsr c$ and $z=\operatorname{ashr}(x,c)$. Consider the trace $(1,x,c,y)$.
+\[
+\begin{array}{cc|cc|c}
+ x&c&y&z&[y\ne z]\\\hline
+ 0&0&0&0&0\\
+ 1&0&1&1&0\\
+ 0&1&0&0&0\\
+ 1&1&0&0&0\\\hline
+ 2^{w-1}&w-1&1&2^w-1&1
+\end{array}
+\]
+The first four source rows have determinant one. They are a minimum complete set, yet $y=z$ at all four points. Appending the failure bit gives the full product by the fifth point. Appending $z$ instead gives only even differences from $y$. The fifth difference $2^w-2$ generates the entire even ideal, so the span has log cardinality $5w-1$ and needs five inputs in this case too. Its binary rank is four. At width 64 the new log cardinality is 319. The same example exhibits the full range of error counts. For $w\ge3$ the points $(H,1),(H+1,1),(H+2,1),(H,2)$ all fail. Their source rows are independent modulo two. Relative to the first row, the next two change just the parity of $x$ and of $y$, respectively. The fourth changes the parity of $c$. They form another minimum, with four hits. At $w=2$ there are only two failing inputs and their images are independent. Two standalone checkers verify the source optimum, the projection bound and the five separators using only the program and the supplied certificate.
+\end{example}
+
+\subsection{Which failures can a minimum set miss?}\label{sec:hits}
+
+A count of missed errors depends on how the minimum set was chosen. We can remove this dependence without enumerating all optimum sets. Fix any failure predicate on $D$. Let $D_0$ contain the passing inputs and $D_1$ the failing ones. For $i=0,1$, let $d_i$ be the dimension of the space generated by the images of the rows from $D_i$ in $M/2M$. Taking the rank of the original rows modulo two can give a different answer.
+
+\begin{theorem}[Range of hits]\label{thm:hits}
+For an optimum of size $k$, the possible numbers of failing inputs in a minimum set are exactly the integers in
+\[
+                          [\,k-d_0,\ d_1\,].
+\]
+If the trace includes the intercept, every individual failing input belongs to some minimum set. It is possible to miss \emph{all} failures precisely when $d_0=k$.
+\end{theorem}
+\begin{proof}
+Minimum sets are precisely bases of the images of the rows in $M/2M$, by the lifting argument of Theorem~\ref{thm:observation}. A basis contains at most $d_i$ points from $D_i$. Start with a basis from one class and complete it from the other to attain each bound. This is the two-weight instance of greedy selection for a linear matroid~\cite{edmonds1971}. To move from one such basis to another, insert a missing element of the destination basis. In its expansion, some element outside the destination basis has a nonzero coefficient, by independence. Remove that element. Every exchange increases the intersection with the destination and changes the count by at most one. Finally, the intercept is one, so no actual row is in $2M$. Each singleton therefore extends to a basis.
+\end{proof}
+
+\topic{Checking the range}
+Let $B$ be a certified source minimum and $BC=H I_k$ as above. A row $r=\alpha B$ has binary coordinates given by $rC/H$, taking each residue as either zero or $H$ before division. For each class we supply inputs with independent coordinates. For the upper bound on its dimension, take a binary basis of the orthogonal complement of these coordinates. For each such column $v$, solve $Bq=Hv$ modulo $2^w$. The column $Cv$ always works, though a sparser solution can be cheaper to check. Certify
+\[
+              x\in D_i\ \Longrightarrow\ r(x)q=0\pmod{2^w}.
+\]
+This proves that the entire class lies in the proposed subspace. The two bounds together use $2k-d_0-d_1$ scalar equations, possibly none. We also reconstruct and check complete sets attaining both endpoints. The Lean theorem \texttt{hitBounds} proves the counting step for any complete list, given separating columns that vanish on the opposite class and take only zero and $H$ on a known complete list. Binary elimination and the construction of these columns are outside the theorem.
+
+\begin{example}[Two unavoidable hits]\label{ex:two}
+One suite slice computes $y=2^{31}\lsr c$ for $c=0,\ldots,31$. The shift is exact since the discarded bits are zero. Its input word is $c+1$, so the affine dictionary reduces to $(1,c,y)$. Changing to an arithmetic shift fails for every positive count. The triples of counts $(0,1,31)$ and $(1,2,31)$ each have odd evaluation determinant, as is seen by reducing modulo two. Each is a minimum. There is only one passing input. Thus the exact range is $[2,3]$. In Example~\ref{ex:signedness} the lower endpoint was zero.
+\end{example}

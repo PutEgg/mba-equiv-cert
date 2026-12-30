@@ -4,7 +4,7 @@
 numpy==2.4.6
 egglog==13.2.0
 pytest==9.2.0
-# Optional baseline / comparison solvers used only in §§2.1, 2.4, and §3 baseline scripts (NEVER invoked by the prover):
+# Comparison solvers. The runtime-count experiments also use Z3 for candidate search.
 bitwuzla==0.11.0
 z3-solver==5.4.1.0
 cvc5==1.4.2

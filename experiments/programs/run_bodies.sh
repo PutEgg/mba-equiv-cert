@@ -31,7 +31,8 @@ if [ -s "$d/inputs.jsonl" ]; then
     step path_bridge "$d" "$d/low" --project
 fi
 if [ -s "$b/inputs.jsonl" ]; then
-    step defined "$b/defined" "control=$b/inputs.jsonl"
+    # Preserve the legacy size gate and keep both oversize rows.
+    step recover_i "$b"
 fi
 if [ -s "$m/sign/inputs.jsonl" ]; then
     step trace_search "$m/refinement" "control=$m/sign/inputs.jsonl"

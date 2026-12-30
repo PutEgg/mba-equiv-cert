@@ -35,7 +35,7 @@ def size(flow):
     return sum(len(b.ops)+len(b.phi) for b in flow.blocks)
 
 
-def run_unit(job):
+def run_unit(job, *, translate=lower):
     wave, job_cfg, folder, name, modules = job
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     project = job_cfg["id"]
@@ -72,7 +72,7 @@ def run_unit(job):
             try:
                 a = cfg.parse(t)
                 need(a.dynamic(), "no_count")
-                left = lower(a)
+                left = translate(a)
             except Skip as e:
                 counts["source_"+str(e)] += 1
                 continue
@@ -98,7 +98,7 @@ def run_unit(job):
                     b = cfg.parse(other[fn])
                     need(a.key()[:2] == b.key()[:2], "signature")
                     need(a.key() != b.key(), "same")
-                    right = lower(b)
+                    right = translate(b)
                     need(left != right, "same_query")
                 except Skip as e:
                     counts[track+"_"+str(e)] += 1

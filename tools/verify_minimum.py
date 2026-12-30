@@ -7,11 +7,11 @@ import sys
 
 if __package__:
     from .verify_bridge import check as bridge
-    from .verify_precision import verify as equality
+    from .verify_residual import verify as equality
     from .verify_shift import require, decimal, prepare
 else:
     from verify_bridge import check as bridge
-    from verify_precision import verify as equality
+    from verify_residual import verify as equality
     from verify_shift import require, decimal, prepare
 
 

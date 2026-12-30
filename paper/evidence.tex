@@ -1,0 +1,50 @@
+\section{Evidence from expressions and complete functions}\label{sec:evidence}
+
+The experiments address three distinct claims. For a \emph{given pair}, can a producer supply replayable evidence? For a \emph{dictionary}, how many points decide every affine relation? For a \emph{new operation outside that dictionary}, how often do those points expose a change? We keep the denominators separate. Appendices~\ref{sec:eval}--\ref{sec:traceexp} give the selection details, solver limits, failures and historical controls.
+
+\subsection{Screened expression pairs}
+
+Table~\ref{tab:coverage} concerns the original six certificate rules. The 2,770 pairs at width 64 passed an independent screen of 4,096 concrete tests and a duplicate filter before proof attempts. This selects likely positives. The LOKI rows share five target strings. Two high-loss generator cells were excluded and the NeuReduce rows come from a training pool with familiar templates. A success required a certificate produced and checked inline within ten seconds, then separately accepted on the original inputs by Python with and without assertions and by JavaScript. Reconstructing inputs from the recorded locations reproduced every acceptance.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/coverage}
+\caption{Accepted proofs or positive solver verdicts on held-out pairs. Targets count distinct right sides after stripping whitespace. Either is the union of Bitwuzla and Z3. The last two columns are retrospective. Native uses the enlarged Bitwright budget.}
+\label{tab:coverage}
+\end{table}
+
+Bitwright~\cite{bitwright} is the closest specialized comparator we could run. It proved 2,527 pairs at its default step budget and 2,717 with $2^{30}$ steps. Its 53 remaining cases all came from LOKI. Of those, 51 were solved by Z3 or Bitwuzla at ten seconds, and the last two under longer limits. The useful result here is uniform coverage by independently replayable certificates on this sample. The solver and producer budgets account for different work.
+
+Of the 2,330 direct carry proofs, 467 have empty support after cancellation. On the remaining 1,863 lists we recomputed and certified all minima. The median list has seven active terms. The median optimum is four and the maximum is 17. In 339 cases at least one even nonunit pivot contributes to the optimum, including 319 of 330 recursive expressions. A reduction to ordinary binary rank would discard those directions. Appendix~\ref{sec:eval} also compares the cost of building and reusing the sets and describes a bounded synthesis experiment.
+
+\subsection{From an expression to a compiled function}
+
+Our early program studies include 4,294 selected directed comparisons, only 115 of complete functions. To study runtime shifts we subsequently required the \emph{return} and its domain to survive extraction. We use three different comparisons.
+
+\begin{itemize}
+\item A driver comparison pairs an early function with its ordinary Clang \texttt{-O2} implementation. A missing optimized body contributes no comparison.
+\item A local comparison applies a prescribed pass sequence to the early module. It measures real compiler transformations on the selected code. It can retain internal functions that disappear under the driver.
+\item A controlled substitution changes one nonliteral \texttt{lshr} to \texttt{ashr}, leaving the count and surroundings fixed. It tests whether a change can be detected. No compiler failure is inferred from a deliberately changed operation.
+\end{itemize}
+
+\subsection{From a branch to a word query}\label{sec:loweringpaths}
+
+Straight-line slices lose constraints established by control flow. In particular, an overshift on a path that was never taken should not invalidate a return. We implemented a second extraction route for acyclic integer functions. Its source is early Clang 18.1.3 output with scalar replacement and promotion, but with \texttt{instnamer} in place of control-flow simplification. Both the ordinary driver and the local passes operate on the complete translation unit. We admit 1--12 integer parameters, widths up to 64, up to 32 blocks, at most 220 lines in the body and at most 256 operations in each lowered query. We reject cycles, memory, unsupported calls and flags, explicit poison or undefined constants and literal overshifts. We check instructions, operand widths, branch targets and $\phi$ inputs against the LLVM C API. We require a nonliteral \texttt{lshr} in the original source. For optimization queries both the normalized graph and the word comparison must change.
+
+\topic{Domain}
+We start with defined integer arguments. Each computed value has a word $v$ and a validity bit $d$. Ordinary strict operations conjoin the operand bits and their local conditions, including the flag tests of Section~\ref{sec:typed}. A dynamic shift has the full unsigned count check $c<n$ in $d$. Its data operation uses $c$ if the check passes and zero otherwise. A select requires a defined condition and only the chosen arm to be defined. An edge out of a reached conditional branch requires a defined condition and the corresponding Boolean value. A $\phi$ chooses the pair on the arriving edge. The return condition $D$ is the disjunction of the reached, defined returns.
+
+\begin{lemma}[Acyclic lowering]\label{lem:paths}
+For this pure, deterministic fragment the resulting $D$ holds precisely on executions reaching a defined return. On these executions the lowered word equals the return value.
+\end{lemma}
+\begin{proof}
+Process blocks in topological order. Only the entry is initially reached. For a reached block other than the entry, exactly one incoming edge is active by the induction hypothesis and deterministic branching. Hence every $\phi$ selects the actual predecessor. The statement for ordinary operations follows by induction over the instructions, since a substitute count is used only when the result is already marked invalid. Select propagates the validity and word of the selected operand whenever its condition is defined. At a branch with an invalid condition neither edge is active. Otherwise the edge predicates select exactly the successor taken by the execution. An unreached block activates no edge or return. At a return these facts give the required disjunction and value.
+\end{proof}
+
+To reuse~\eqref{eq:runtime}, the query adds a final one-bit logical shift of zero by $\neg D$. It leaves the returned word untouched. Its count is legal exactly when $D$ holds. This marker exists only in the checking language, is checked even when unused, and is excluded from source shift counts. All other ordinary counts in that query are totalized and flag conditions have become data. The resulting goal requires a source-defined witness and preservation of defined returns. It abstracts away calling conventions, additional attribute constraints and memory. The lemma concerns this mathematical translation. The parser and lowering implementation remain trusted. Alive2 receives the original named modules without the marker.
+
+\topic{Second pass}
+When a diagram is too large we try affine word arithmetic, atomizing other operations by opcode, types and normalized operands. A syntactically reproduced nonlinear atom has the same value once its arguments agree. The consumers also recognize the sign-mask identity $x\band\operatorname{ashr}(x,n-1)=\min_{\rm signed}(x,0)$. For a pure normalization proof the target count requirements must be included in the source requirements. Alternatively we replace matching equal products by the same fresh word on both sides. A diagram proof with the new input free specializes to the actual product. We retain the count checks, verify a legal original point and permit an order prioritizing high bits of count inputs. Neither implementation accepts a claimed normalization without rebuilding it.
+
+\topic{From development to a prospective test}
+A study on 30 further application repositories yielded ten optimization queries, with one driver comparison. We examine that function in Section~\ref{sec:frequency}. For the earlier signedness studies, 51 of 99 known failures were hit by the chosen source minima, but only four by \emph{every} minimum. Most are slices. Across the earlier 307 interventions, a global trace proof or a local cut succeeded on 306, with one more after a manual cut. We used these outcomes to design the locked experiment in Section~\ref{sec:locked}. They are development data for that experiment.

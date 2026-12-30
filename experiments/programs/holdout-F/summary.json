@@ -1,0 +1,24 @@
+{
+  "literal": {
+    "candidates": 121,
+    "goals": "4130f783f6543a1fa1394b2204afb71380165fea6b48e31773e0e4e42b6a0b59",
+    "inputs": "96605e643422c5f3147faf287970129118bf08a49daa32492f2134511c4bc605",
+    "ledger": "eb7a424b31c939c4707e8cd5f4966390b6af3885dae427108d88634377dcb1f4",
+    "selected": 74,
+    "tasks": 122
+  },
+  "runtime": {
+    "candidates": 1,
+    "goals": "821a2094b9b5e795b2120cd793970c779086edffee48089eda0fd1a525369d34",
+    "inputs": "2438ac1c27b12d5545d07966ca0245fcc735f0de8b45b1e3daf3d5a7857cba12",
+    "ledger": "8312d127d410858d166eaa80dddac5390b045ac70838ff2be46d237d718a59b7",
+    "selected": 1
+  },
+  "sign": {
+    "candidates": 1140,
+    "goals": "",
+    "inputs": "b4cdc9acb2ff3ce2a7342728426f1adeb34df63895b8d8a833a3a1127ba895f5",
+    "ledger": "88db1837636851034bf363ecdcbe3c500ec3986b5d3ef87e3a0efc9cb3cc9c1f",
+    "selected": 96
+  }
+}

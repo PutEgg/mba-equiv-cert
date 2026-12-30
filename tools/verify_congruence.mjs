@@ -9,7 +9,7 @@ function demand(x) {
   if (!x) throw new Error('invalid word proof');
 }
 
-function readProgram(p,point,atoms,project) {
+export function readProgram(p,point,atoms,project) {
   const negatedPower=new Map();
   demand(shape(p,'ops,ret,widths') && Array.isArray(p.widths));
   demand(p.widths.length===point.length && p.widths.every(w=>Number.isInteger(w) && 1<=w && w<=64));

@@ -1,0 +1,77 @@
+\section{A rare change in a four-block function}\label{sec:frequency}
+
+Before the locked experiment below, we collected 19 complete signedness controls from seven projects in the confirmation sample (Appendix~\ref{sec:confirmation}). Eleven substitutions changed a defined return. One stands out both for the rarity of the error and for the availability of an ordinary driver comparison. We chose it for detailed analysis after observing the counts.
+
+We subsequently counted all legal assignments, lost returns, newly defined returns and changes of value on the intersection of the two domains. We used ordered diagrams of the predicates in Section~\ref{sec:loweringpaths}. Python summed suffix counts from the leaves. JavaScript propagated prefix multiplicities from the root. Both multiply by $2^j$ for $j$ skipped variables, including unused input bits. We tried the four count-first orders in the artifact, then split on up to four high bits of the low count fields. Each split partitions the full space. No probability model for actual executions is assumed.
+
+The two exact counters agreed on all 19 pairs. Eighteen needed no partition. For \texttt{bit\_ext\_u64}, with 128 input bits, we used 16 parts. No substitution lost or gained definedness. In ten of the 11 differing cases the fraction of legal assignments with a changed value lies between $15/32$ and $1/2$. The remaining case, the same function that provided the ordinary driver comparison, is quite different.
+
+\begin{lemma}[Sign fill followed by a left shift]\label{lem:signfill}
+For an $n$-bit word $x$ and legal counts $k,s$,
+\[
+ ((x\lsr k)\lsl s)\ne(\operatorname{ashr}(x,k)\lsl s)
+      \quad\Longleftrightarrow\quad \operatorname{msb}(x)=1\ \land\ s<k .
+\]
+\end{lemma}
+\begin{proof}
+The two results differ precisely at bit positions $n-k+s\le i<n$ when the sign bit of $x$ is set. This interval is nonempty if and only if $s<k$. Lean proves the per-bit statement and the displayed criterion.
+\end{proof}
+
+\topic{A four-block field conversion}
+In \texttt{doMask256}, write $p,b,s$ for the three unsigned 32-bit inputs and $z=p\bmod 256$. The defined domain is
+\[
+           b=0\qquad\text{or}\qquad 1\le b\le32\ \land\ 0\le s<32.
+\]
+The first case returns zero regardless of $s$. In the second case the early function applies a logical shift by $32-b$ to $p\lsl24$ and shifts the result left by $s$. Its return is
+\[
+               2^s\left\lfloor z\,2^b/256\right\rfloor\bmod 2^{32}.
+\]
+For the signedness control replace $z$ by $z-256[z\ge128]$. We wrote both references using a 64-bit product and a constant shift by eight, with a separate domain test. Alive2 verified the early, optimized and changed bodies against their respective references in both directions. Removing the domain tests retained all three forward checks and failed all three reverse checks.
+
+By Lemma~\ref{lem:signfill}, the change is visible exactly when bit seven of $p$ is set, $b>0$ and $b+s<32$. Thus the failure fraction among legal inputs is
+\[
+ \frac{2^{31}\sum_{b=1}^{31}(32-b)}{2^{32}(2^{32}+32^2)}
+          = \frac{248}{2^{32}+1024}\simeq 5.77\cdot10^{-8}.
+\]
+Both model counts match the numerator and denominator. The unconstrained $s$ on the early return explains the small fraction. Conditioning on $b>0$ instead gives $248/1024$. One of the 12 selected points detects the change. Among all source minima the exact range is zero to seven hits. A rare difference can occur on a chosen basis without being forced by minimality.
+
+\subsection{Counting all 12-point minima}\label{sec:spectrumdata}
+
+The example lets us distinguish three probabilities. For one uniform legal assignment the failure probability is $M/N$, where $N=2^{32}(2^{32}+1024)$ and $M=248\cdot 2^{32}$. For 12 distinct assignments sampled without replacement, the probability of seeing at least one difference is
+\[
+             1-\binom{N-M}{12}\big/\binom{N}{12}
+                  \simeq 6.9290\cdot10^{-7}.
+\]
+For a uniformly sampled minimum set of the same size, the probability is \textbf{93.973\%} to three decimal places. This calculation uses the complete source trace, including the lowered intermediate and validity words. It does not assume that a solver returns a random minimum.
+
+\begin{figure}[tb]
+\centering
+\input{tables/hitlaw}
+\caption{Exact hit distribution for a uniform source minimum of \texttt{doMask256}. Labels give percentages rounded to three decimals. The left bar counts sets that miss the change. The expected number of hits is 2.204.}
+\label{fig:hitlaw}
+\end{figure}
+
+\topic{Two calculations}
+Applying Lemma~\ref{lem:spectrum} to the guarded diagrams gives 43 distinct quotient labels and 73 nonzero label--color counts. Split the population into the active branch $b>0$ and the early return $b=0$. Their 34 and nine labels span dimensions eight and six. Their spans intersect in dimension two. The subspace calculation reaches 44,602 and 212 distinct subspaces, respectively. Independent enumeration gives the same coefficients, including each coefficient at a fixed number of active points. For this second calculation we evaluate integer formulas for the trace and group $p$ by its low byte. The separator coefficient on $p$ vanishes on increments of 256. For $b=0$ and $s\ge32$, the position column needs only parity. We check both divisibility conditions before grouping. We then enumerate independent label subsets directly, rejecting a join if both spans contain any of the three nonzero vectors of the intersection.
+
+Figure~\ref{fig:hitlaw} gives the full distribution. Only $4.2271\cdot10^{-62}$ of arbitrary 12-subsets are complete, to five significant figures. Drawing uniform subsets until one is complete is impractical here. The source-only index constructed without the changed function has 157,708 counting nodes and 5,808 complementary joins. It gives the same total as $F(1)$. We exercised 21 evenly spaced indices including both ends, verified coverage at each and obtained distinct sets. The probabilities come from integer counts, independently of these 21 checks.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/stratified}
+\caption{Conditioning on the number $j$ of active assignments. Weight is the share of all minima. Random samples uniformly within each branch with those quotas. Minimum conditions the uniform law on bases on the same $j$. The last row mixes both experiments with the displayed weights.}
+\label{tab:stratified}
+\end{table}
+
+\topic{Controlling for the branch}
+A minimum set must take six to eight active assignments, since the early-return span has dimension six and the active span has dimension eight. The active population has size $A=1024\cdot 2^{32}$. A random set with $j$ active positions hits with probability $1-\binom{A-M}{j}/\binom{A}{j}$. Matching the distribution of $j$ accounts for much of the increase, yielding 88.917\% (Table~\ref{tab:stratified}). Putting all 12 points on the active branch gives 96.413\% and cannot yield a complete source set. Coverage and detection are different objectives even for this one operation.
+
+\subsection{Varying the size of the early return}\label{sec:dilution}
+
+Keep the legal inputs with $s<32$. On the early return also allow $32\le s<32+2q$, where $1\le q\le 2^{31}-16$. The upper endpoint gives the original domain. The large positions have four labels, one per parity of $p$ and $s$, each of multiplicity $q\,2^{31}$. They span dimension three. The small positions span dimension ten. These are ranks of the actual trace in the quotient. All labels remain present for $q\ge1$, so the row module is unchanged.
+
+Every minimum therefore contains either two or three large positions. Both possibilities occur by basis extension. In particular, \emph{every} minimum contains nine or ten small positions. For fixed polynomials $P_2$ and $P_3$ with nonnegative integer coefficients,
+\[
+            F_q(z)=q^2P_2(z)+q^3P_3(z).
+\]
+To compute $P_i$ we count at $q=1$, tracking how many large positions are chosen. The independent subspace calculation agrees coefficient by coefficient at $q=1,2$ and at the full width. The conditional detection probabilities $1-P_i(0)/P_i(1)$ are approximately $0.939741941$ and $0.939726473$, respectively. Their mixture stays between $93.9726\%$ and $93.9742\%$ throughout this family. The one-assignment rate $248/(1056+2q)$ varies by orders of magnitude. Thus a large region of legal inputs can dominate the uniform input law while contributing few independent tests. This is a property of this trace and input family.

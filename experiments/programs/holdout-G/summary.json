@@ -1,0 +1,10 @@
+{
+  "paths": "c288cece63c6ac867e7fbfb8b9894129800aa7cccbb7e00c01cce321d26d64a1",
+  "sign": {
+    "candidates": 1691,
+    "goals": "",
+    "inputs": "29b22c81c1f9be65d7609d7bf30fce28f920b329b515f8423b7ee030902292fb",
+    "ledger": "6b5f163677054999f87dbef0e3e7e11e24ac5093a95d8198bd8216f2a850d006",
+    "selected": 96
+  }
+}

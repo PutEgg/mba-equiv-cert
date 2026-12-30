@@ -1,0 +1,104 @@
+\section{Logical right shifts and minimum sets with lookahead}\label{sec:shift}
+
+Write $\lsr$ for logical right shift and $\lsl$ for left shift. The extension accepts widths 1 through 64, zero-filling literal shifts in either direction, and exponents through 16. At counts at least the width our word model returns zero. The program study excludes such literal counts. For $0<h<w$ no machine of Section~\ref{sec:potential} can emit $x\lsr h$ on schedule. The inputs $0$ and $2^h$ agree on the first letter but require different first outputs. Delaying emission could buffer future bits. Here we keep the word width fixed and change how we obtain the evaluation rows.
+
+The proof of Theorem~\ref{thm:min} uses the machines only to obtain an initial spanning set. For \emph{any} fixed list of total functions from a nonempty finite domain to $\R$, using the matrix of all evaluations in that proof gives the same formula for the minimum. The challenge is to avoid writing this matrix. We give one construction for sparse functions of bits and one that uses a scalar equality procedure.
+
+\subsection{Indicator inputs from sparse supports}
+
+Let $z_1,\ldots,z_{tw}$ be the input bits, with any fixed subset complemented. Write the evaluation row as a multilinear polynomial
+\begin{equation}
+ v(z)=\sum_{S\in\mathcal F} C_S z_S,\qquad
+ z_S=\prod_{a\in S} z_a,\qquad C_S\in\R^d .
+ \label{eq:sparse}
+\end{equation}
+Include the empty set and every support with nonzero coefficient. In a circuit of bitwise gates and shifts we can compute these coefficients one bit at a time. For bits $a,b$, the polynomials for AND, OR and XOR are $ab$, $a+b-ab$ and $a+b-2ab$, respectively. Multiplication takes unions of supports since $a^2=a$. Shifts reindex bits and insert zeros. Weight the output bits by powers of two and collect terms.
+
+\begin{theorem}[Support tests]\label{thm:support}
+The assignments $1_T$ for $T\in\mathcal F$, with exactly the bits of $T$ set in the chosen coordinates, contain a minimum complete test set. No downward closure of $\mathcal F$ is required.
+\end{theorem}
+\begin{proof}
+The row at $1_T$ is $\sum_{S\in\mathcal F,\, S\subseteq T} C_S$. Order the sets by increasing size. This is a unit lower triangular transformation on the listed coefficient rows, so its inverse exists over $\R$. Every evaluation is a combination of these rows by~\eqref{eq:sparse}. Undoing the chosen bit complements gives actual assignments. Select pivot rows as in Theorem~\ref{thm:min}.
+\end{proof}
+
+For example, take $w=64$, $u=x\lsr13$ and the four words
+\[
+       u,\qquad u\band y,\qquad u\band\bnot y,\qquad
+       (x\band 2^{29})\lsr13 .
+\]
+The empty support, 51 single bits of $x$ and 51 cross-products give 103 candidates. Four suffice, namely $(0,0),(2^{13},0),(2^{13},1),(2^{29},0)$. The pivot exponents are $0,0,0,16$. The first word is the sum of the next two. The last word takes values $0,2^{16}$ and disappears on binary reduction. Its presence costs a test.
+
+\topic{What survives abstraction}
+For an equality check we can cut an arithmetic subterm and work with free bits for its value. This enlarges the domain. A \emph{cover} certificate collects the coefficient rows of the remaining bitwise words, verifies membership of each nonconstant row in a proposed span, and substitutes the constant row plus a free combination of these generators into the outer arithmetic polynomials. Formal equality then suffices. Inputs selected over free bits might be unrealizable, so we never use them as evidence of minimality for the original functions. Even with real input bits the support family can be exponentially large. Complementing all inputs can make a long disjunction sparse.
+
+\subsection{Finding the rows by refutation}\label{sec:refine}
+
+Start with any nonempty list of actual inputs. Compress their rows to $B$ and compute $PBQ=D$ as in Section~\ref{sec:sets}. For every $e_j>0$, including $e_j=w$ at missing pivots, ask for a universal proof or a concrete counterexample to
+\begin{equation}
+             v(x)c_j=0\quad\text{in }\R,\qquad
+             c_j=2^{w-e_j} Q u_j .
+             \label{eq:ask}
+\end{equation}
+An invertible change of generators among these columns gives an equivalent set of questions and can simplify their expressions. On a counterexample add its row, compress again and restart. If unresolved obligations remain and no counterexample is found, the bounded procedure reports \unk{}.
+
+\begin{theorem}[Refinement]\label{thm:refinement}
+With a complete scalar procedure, the algorithm returns a minimum complete set after at most $w(d-1)$ counterexample additions. With a partial procedure every accepted set is still minimum.
+\end{theorem}
+\begin{proof}
+Each queried column annihilates the current row module $N$. Consequently a counterexample supplies an actual row outside $N$. Compression preserves the enlarged module. The quantity
+\[
+              \log_2 |N|=\sum_{j=1}^{k}(w-e_j)
+\]
+increases by at least one. It starts at least at $w$ because the intercept is one, and cannot exceed $wd$. At termination with all questions proved, invert the change of generators and apply Corollary~\ref{cor:dual}. The bound concerns strict enlargements, regardless of how many points survive compression.
+\end{proof}
+
+The checker reads the dictionary independently, evaluates the proposed inputs and checks $PBQ=D$, the pivot exponents, invertibility modulo two and the separating matrix~\eqref{eq:sep}. It reconstructs every obligation, including the optional change of generators. With a common factor $2^t$ one may divide the coefficients by $2^t$ and check the low $w-t$ bits of the resulting expression. This reduction concerns the \emph{output}. Shrinking all input words to $w-t$ bits before a right shift can invalidate it. Neither the seed selection nor a solver's report of unsatisfiability is trusted.
+
+\topic{Low-digit elimination}
+For arithmetic gates retain Boolean names $b_i$ for the output bits. If the gate computes $P$ on its operands, genuine executions satisfy
+\[
+             b_0=P-\sum_{i=1}^{w-1}2^i b_i\pmod{2^w}.
+\]
+Expand the affine obligation in square-free supports. Working backwards through the gates, replace each occurrence of the low bit by this expression. This substitution uses a unit coefficient, even when the higher digits cannot be solved for individually. Alternatively expand the low bit of a product by parity before elimination. Each step preserves the value on genuine executions. A zero residual proves the obligation. A nonzero residual may reflect an unrealizable combination of high digits. This rule can recover a word-level relation when other uses of the same word expose just a few bits.
+
+\subsection{Which discarded digits matter?}\label{sec:projection}
+
+Suppose we want the low $n$ bits of $P\lsr h$. If $h\ge w$ these are zero. Otherwise retain $n'=\min(n,w-h)$ bits and zero-fill the rest. Only the low $n'+h$ bits of $P$ matter. For clarity put $n=n'$ below. Suppose $P$ has a polynomial expansion in Boolean monomials $z_S$, which may themselves include names for previously computed digits. Reduce each coefficient modulo $2^{n+h}$ and write its unsigned representative as $2^h q_S+r_S$ with $0\le r_S<2^h$.
+
+\begin{lemma}[Quotient with carry]\label{lem:window}
+With these representatives the requested value in $R_n$ is
+\begin{equation}
+       \sum_S q_S z_S+
+       \left\lfloor\frac{\sum_S r_S z_S}{2^h}\right\rfloor
+       \pmod {2^n}.
+       \label{eq:quotient}
+\end{equation}
+The last term before reduction lies between zero and $\lfloor\sum_S r_S/2^h\rfloor$.
+\end{lemma}
+\begin{proof}
+Splitting the integer sum into the multiples of $2^h$ and the remaining residues gives~\eqref{eq:quotient} by Euclidean division. Removing a multiple of $2^{n+h}$ changes the quotient by a multiple of $2^n$. Each monomial has value zero or one. Summing all residues therefore bounds the numerator, even for dependent monomials.
+\end{proof}
+
+\topic{A carry-free window}
+To recover bit $i$ of an arithmetic sum, reduce the coefficients modulo $2^{i+1}$. Take the largest $h\le i$ for which $\sum_S r_S<2^h$. Zero always works. The desired digit is bit $i-h$ of the quotient polynomial. A proof can link two such digits, even at different original indices, by matching the remaining index and the entire normalized coefficient map. At width 32, for example,
+\[
+ \bigl(((xy)\lsl4)+(z\band7)+8\bigr)\lsr8
+           =\bigl((xy)\lsr4\bigr)\band (2^{24}-1).
+\]
+The bottom four digits sum to at most 15. Changing 8 to 9 makes the claim false at $x=15,y=1,z=7$. Bounding each individual residue would miss this carry.
+
+\topic{Shared carries}
+The second term of~\eqref{eq:quotient} can exceed one. We give each of its needed bits a Boolean name determined by the divisor, the complete map $S\mapsto r_S$ and the digit index. Equal keys denote equal bits by induction on the construction. We can drop digits above the bound in Lemma~\ref{lem:window}. For example, at width 32,
+\[
+ ((ab+(t\lsl7))\lsr7)\band255
+             =((ab\lsr7)+t)\band255 .
+\]
+The product contributes the same low-residue carry on each side. The mask matters. Removing it fails at $a=0,b=1,t=2^{25}$. When widening a polynomial, we may keep a choice of integer representatives only if the constant plus every subset of the nonconstant terms stays in the source interval. The sums of all negative and all positive terms give sufficient bounds. Otherwise the checker reconstructs individual digits.
+
+\subsection{Three successive procedures}
+
+\emph{Shift} combines the modular cover with variants that scale left shifts or factor provably equal subterms. It also checks reduced ordered Boolean decision diagrams~\cite{bryant1986} by reconstructing bit operations and comparing all output roots. Shared subterms may be replaced by free words, with proved masks if available. Refutations always require a check on the original expressions.
+
+\emph{Window} adds the carry-free rule and interval proofs for selected overflow conditions. \emph{Projection} adds shared carries and a small-domain rule. The latter propagates demands backwards from the result bits through masks and shifts and includes every lower bit needed by arithmetic. After checking that the proposed input masks cover these demands, each consumer enumerates the entire remaining cube of at most 16 bits. Structural induction justifies setting the other bits to zero. Each procedure runs its predecessor before trying new rules on unresolved cases. A proof may require substantial reconstruction despite a short payload.
+
+The Lean development also covers zero filling, the impossibility of immediate emission, the low-prefix identity, recovery on sparse supports, the quotient and carry bounds, and selected range lemmas. These results assume the indicated representations. Polynomial extraction, link matching, the software checkers and the refinement algorithm itself are outside these mechanized proofs.

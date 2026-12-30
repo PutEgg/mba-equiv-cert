@@ -4,6 +4,7 @@
 import {createInterface} from 'node:readline';
 import {pathToFileURL} from 'node:url';
 import {Binary, compute, parseNumber, shape} from './verify_barrel.mjs';
+import {domain} from './verify_count_cone.mjs';
 import {local} from './trace_cut.mjs';
 import {compress, readWord} from './verify_diagram_set.mjs';
 
@@ -160,17 +161,48 @@ function retained(p) {
   return widths;
 }
 
+function bound(p,plan) {
+  need(array(plan) && plan.length===2);
+  const [a,r]=plan, ns=p.widths;
+  need(idx(a,ns.length) && idx(r,Math.min(ns[a],6)+1));
+  const m=new Binary();
+  let pos=0;
+  const xs=ns.map(n=>Array.from({length:n},()=>m.branch(pos++,0,1)));
+  const [,live,ok]=compute(m,domain(p),xs);
+  const high=m.all(xs[a].slice(0,ns[a]-r).map(x=>m.neg(x)));
+  need(m.all([live,ok,m.neg(high)])===0);
+  return [a,r];
+}
+
+function fixedInputs(m,ns,arg,x) {
+  const xs=ns.map(n=>Array(n));
+  xs[arg]=parseNumber(String(x),ns[arg]);
+  const variables=[];
+  ns.forEach((n,i)=>{
+    if (i===arg) return;
+    for (let k=n-1;k>=0;--k) variables.push([i,k]);
+  });
+  const priority=([i,k])=>Number(!i && k===ns[i]-1);
+  const d=Math.max(1,x);
+  variables.sort((a,b)=>priority(b)-priority(a) || a[1]%d-b[1]%d || b[1]-a[1] || a[0]-b[0]);
+  variables.forEach(([a,k],i)=>{xs[a][ns[a]-1-k]=m.branch(i,0,1);});
+  return xs;
+}
+
 function audit(p,j,c) {
   const q=paired(p,j);
-  const keys='base,colors,extension,extra,flag,order,points,split';
+  const flagged=Object.hasOwn(c,'flag_extension');
+  const prefix='base,colors,extension,extra,flag'+(flagged?',flag_extension':'');
+  const keys=prefix+',order,points,split';
   const trim=shape(c,keys+',trim') && c.trim===true;
-  const cuts=shape(c,'base,colors,cuts,extension,extra,flag,points');
-  need(shape(c,keys) || trim || cuts);
+  const cuts=shape(c,'base,colors,cuts,extension,extra,flag'+(flagged?',flag_extension':'')+',points');
+  const grouped=shape(c,prefix+',partition,points');
+  need(shape(c,keys) || trim || cuts || grouped);
   const dim=p.widths.length+1+p.ops.length;
   const {order,split,points,extra,flag}=c;
   const n=p.widths.reduce((x,y)=>x+y);
   const pos=p.widths.map(w=>Array(w).fill(null));
-  if (!cuts) {
+  if (!cuts && !grouped) {
     need(array(order) && order.length===n && idx(split,Math.min(6,n)+1));
 
     order.forEach((x,i)=>{
@@ -205,12 +237,22 @@ function audit(p,j,c) {
                 hits:known.reduce((s,r)=>s+r.bad,0),high:0,nodes:0,calls:0,terms:0};
   let pass,fail;
   if (c.colors===null) {
-    need(!flag.length);
+    need(!flagged && !flag.length);
   } else {
-    need(array(c.colors) && c.colors.length===2 && flag.length===1);
+    need(array(c.colors) && c.colors.length===2 && (flagged || flag.length===1));
     const f=known.concat(flag.map(evalPoint)).map(t=>t.row.concat(BigInt(t.bad)));
-    need(checkedSpace(f,base.map(r=>r.concat(0n)),w)===log_card+w);
+    const dual=base.map(r=>r.concat(0n));
     [pass,fail]=c.colors.map((x,i)=>color(x,i,raw,w,dim,evalPoint));
+    if (flagged) {
+      const column=columns([c.flag_extension],dim+1,w)[0];
+      need(column.at(-1)!==0n);
+      checkedSpace(f,dual.concat([column]),w);
+      for (const [bit,part] of [[0n,pass],[1n,fail]]) {
+        const eq=column.slice(0,dim);
+        eq[0]=BigInt.asUintN(w,eq[0]+bit*column.at(-1));
+        part.normals.push(eq);
+      }
+    } else need(checkedSpace(f,dual,w)===log_card+w);
     answer.low=k-pass.dim;
     answer.high=fail.dim;
   }
@@ -220,9 +262,10 @@ function audit(p,j,c) {
     return answer;
   }
   const widths=trim ? retained(p) : p.widths;
-  for (let s=0;s<2**split;s++) {
+  const [arg,bits]=grouped?bound(p,c.partition):[null,split];
+  for (let s=0;s<2**bits;s++) {
     const m=new Binary();
-    const inputs=pos.map((bits,a)=>bits.map((i,k)=>{
+    const inputs=grouped ? fixedInputs(m,p.widths,arg,s) : pos.map((bits,a)=>bits.map((i,k)=>{
       if (bits.length-1-k>=widths[a]) return 0;
       return i<split?(s>>i)&1:m.branch(i,0,1);
     }));

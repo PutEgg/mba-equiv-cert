@@ -1,0 +1,123 @@
+\section{Four successive holdouts on public programs}\label{sec:programs}
+
+The earlier program-derived set is small, includes repeated pairs and served in development. We therefore asked three new questions. Can we check optimizations obtained by compiling previously unused projects? How much of the result survives when a logical right shift is present? Can we construct minimum sets for dictionaries obtained from the same functions?
+
+\subsection{Sampling and the claim being tested}
+
+We chose public projects in areas including compression, image and audio processing, arithmetic libraries and emulation. We used repository, revision and file-name metadata. For each wave we published the revisions, file selection, extraction rules, proof procedures, limits and primary outcomes to be measured before fetching the target archives. The four protocol commits in order are \texttt{417878f}, \texttt{8cacf42}, \texttt{187cd12} and \texttt{60ecc58} in the artifact. An acquisition fix (\texttt{c5ba674}) located libpng's prebuilt header before the first target compilation. The project sets are disjoint by repository. This is a prospective, single-operator design. There was no external blinding authority. We used earlier waves to develop later methods and identify those reruns explicitly.
+
+\topic{Complete functions}
+We used Clang and LLVM 18.1.3 on x86-64 Linux. We emitted GNU C11 at \texttt{-O0} with \texttt{-fwrapv}, emission of otherwise unused declarations and the \texttt{optnone} default disabled. We promoted local memory to registers. A complete source body must have project provenance, one block, 1--12 integer parameters, an integer return, widths from 1 to 64 and 1--80 admitted operations. These include casts, comparisons, selects and a small list of intrinsics. We exclude memory effects and branches. We require the same signature and a complete supported optimized body, matching arguments by position.
+
+In I and II the optimizer ran early common subexpression elimination, instruction combining, reassociation, aggressive combining, another combining pass and control-flow simplification in the original module. III used the module pipeline \texttt{default<O2>}. It removed 13 of 36 eligible definitions. IV used that same pipeline with an externally visible array of function addresses added to the module to retain eligible definitions. This changes address exposure. It leaves their source instructions intact.
+
+\topic{Isolated slices}
+In other definitions we traced maximal same-width binary expressions backwards within a block, stopping at unsupported instructions, casts and external operands. We kept 2--40 operations of width 8, 16, 32 or 64 with 1--8 external values. Each distinct external operand becomes an independent input. We erased source flags, cloned the slices into new functions and optimized them in batches with \texttt{default<O2>}. A success here establishes an identity for the isolated computation. It gives no correspondence between intermediate points in two executions of the application.
+
+\topic{Value and joint checks}
+We lower both returns to one word width with explicit masks for narrower values. We distinguish logical and arithmetic right shift. Only an actual IR \texttt{lshr} on either side qualifies for the shift stratum. This excludes shifts introduced by the encoding. We ask first about equality of wrapped values. For a joint result we additionally require all modeled instruction flags on both sides to hold on all inputs. In LLVM such flags can introduce poison~\cite{llvm18}. We translate \texttt{nuw}, \texttt{nsw}, \texttt{disjoint}, \texttt{exact} and \texttt{nneg} to separate zero tests, including on parsed dead instructions. For instance an exact right shift must recover the operand on shifting back. Flagged products wider than 32 bits are excluded. Requiring every condition is conservative. A missing proof or even a violated condition would not by itself imply a compiler error. The scope excludes general LLVM refinement, C undefined behavior, calling conventions, memory and object code.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/census}
+\caption{Literal-count selection. The first six rows count instances before deduplication, including header reuse. Exclusions apply to the combined changed pairs. Last rows describe overlapping subsets or additional queries.}
+\label{tab:census}
+\end{table}
+
+\topic{Selection before proof search}
+Require a parameter in the source return, a change to the reachable return trees after ignoring names and flags, and different lowered strings. On 20 fixed inputs an interpreter checks \emph{each side against its own encoding}, including the flags. Agreement between sides never selects a case. The interpreter shares the IR reader. We hash the width and directed lowered strings, exclude matches to any candidate from the pilot or earlier waves including their recovery batches, prefer complete bodies and break ties by salted digest. We keep at most 128 slices per project per shift stratum. Versions of the same algorithm and semantically identical queries can survive. A separate pilot on \texttt{stb\_image.h} provided 102 development cases.
+
+Of 1,978 translation units, 1,830 compiled. Of 58 selected projects, 50 contributed cases. Table~\ref{tab:census} starts from 35,533 project function instances. The 35,272 changed candidate pairs yield 4,294 retained pairs, of which 115 are complete and 4,179 are isolated. There are 983 pairs with an IR logical right shift, 58 of them complete. Only 747 have that instruction in the source. We call a pair mixed if the bodies together contain arithmetic (add, subtract or multiply) and a bitwise gate or shift. This criterion includes ordinary programming idioms. We separately identify changes that disappear on sorting commutative operands.
+
+\subsection{Prospective results and comparisons}
+
+For each value, guard and mutation we ran the original six rules, the cover family alone, plain decision tables, the applicable successive procedures, Bitwright 0.64.0 NativeProver with $2^{30}$ steps, and the three SMT adapters. New procedures have a 10.15\,s wall limit per query including startup and inline replay. Independent checks with optimized Python and Node.js follow outside the limit on every conclusive output, including refutations. Native has the same wall limit. SMT has 10\,s solver and 12\,s process limits. The original worker retains its own verification allowance. Python search workers have 4\,GiB address-space limits. These are coverage comparisons with different cost boundaries. Unresolved cases retain their place in the denominator.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/arms}
+\caption{Positive outcomes by procedure and wave. Bold entries use the predeclared primary procedure. An asterisk marks a procedure developed after seeing that wave. Other methods are comparison arms. Joint requires the value and all its flag checks. The last block counts values on the shift subset.}
+\label{tab:arms}
+\end{table}
+
+The Shift procedure in I certifies 1,010 of 1,056 values. The gap to Bitwuzla is concentrated among shifts. Of 265 such pairs, Shift proves 234 and Bitwuzla 264. After inspecting I we introduced Window. On fresh II this adds 19 values over Shift, including 14 with logical right shift, but still leaves 19 unresolved. Bitwuzla proves nine values that Window misses, and Window proves one that Bitwuzla misses. On a subsequent rerun of II the projection and finite-domain rules discharge 15 and four more values respectively. We give those results no prospective credit on II.
+
+Projection proves all 1,106 values and all 525 guards in III. Of its 38 additional values over Window, 13 contain a logical right shift. The same procedure on fresh IV adds just one value over Window. It proves 1,053 of 1,057 values including 260 of 262 shift pairs. Its value proofs include seven that Bitwuzla misses and miss two that Bitwuzla proves. Compared to the union of the three SMT solvers, five are unique to Projection, three to the union and one is open for both. The data in Table~\ref{tab:arms} support complementarity. They also show how little the last fallback adds on some projects.
+
+\begin{table}[htbp]
+\centering\settable
+\setlength{\tabcolsep}{2.4pt}\input{tables/strata}
+\caption{Predeclared procedure in each wave. Entries give value successes, joint successes and pairs, in that order. The last row counts individual flag conditions. A pair can generate several conditions.}
+\label{tab:strata}
+\end{table}
+
+\topic{Which programs account for these results?}
+Complete bodies are a small minority (Table~\ref{tab:strata}). In II only ten of sixteen complete bodies with logical shift pass, against 256 of 266 such slices. In IV all 26 complete return values pass. One example is FFmpeg's \texttt{av\_bswap64}, where 35 instructions including nine logical right shifts become a single operation. Twelve of the 26 bodies come from one repository, libretro-common. In IV the proportion of shift values proved varies from 99.1\% to 99.5\% when one contributing project at a time is omitted. In I this range is 86.7\% to 91.7\%. These figures describe sensitivity to this selection. Related expressions remain correlated.
+
+\topic{What the evidence contains}
+Of the 1,053 value proofs in IV, 859 use the base cover, 53 its scaled variant, 78 a decision table, 28 factoring, 34 a window and one the projection rule. Their median size is 180 bytes and the maximum is 723,441 bytes. Removing every bit link invalidates 32 of the 34 window proofs in both consumers. Removing only cross-position links invalidates five. This diagnostic concerns the submitted proofs. Other proofs might exist. Excluding pure reorderings leaves 781 cases in IV, including 395 mixed pairs. We prove 391 of the latter, also jointly with flags.
+
+\topic{Mutations}
+We increment the count of the first IR logical right shift modulo its own width on the source side, choosing the target only when necessary. We compare that side with its own unmutated value. The primary procedures produce checked refutations for 265, 281, 172 and 260 mutations respectively. One mutation each in II and III is genuinely equivalent. For example the FLAC computation discards the changed bits in subsequent shifts. A control that changes syntax need not change semantics. One control in III and two in IV remain unresolved in the primary run. We later verified a cvc5 witness for the former and hand-selected carry cases for the two SoftFloat slices in IV. The three later witnesses establish differences without changing the counts above.
+
+\subsection{An independent reading of complete functions}\label{sec:typed}
+
+For every retained complete body we repeated compilation and read the instructions through the LLVM C API. A second translator generates a Lean statement with the original bit width at every operation and a conjunction of return equality and all flag conditions. It uses neither the common-width return formula nor its generated guard expressions. This checks a different encoding of the same selected optimizations. Both paths still rely on the specified compiler pipeline, provenance, function matching and a correct interpretation of the admitted IR.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/typed}
+\caption{Lean checks of complete bodies. Direct, algebraic and later passes count newly solved goals. Native and Other partition final successes by dependence on native evaluation. Planned counts results covered by the prospective two-pass protocol. We developed that protocol on I.}
+\label{tab:typed}
+\end{table}
+
+The first pass uses Lean 4.29.0's \texttt{bv\_decide} with associative-commutative normalization, a 15\,s solver limit and a 60\,s process limit. A second pass tries algebraic normalization and range lemmas on failures. The predeclared passes solve 27 of 32 in II, twelve of twelve in III and 26 of 26 in IV. On II we subsequently used exhaustive native evaluation on three 16-bit domains and reassociation on two more goals, preserving the statements. Overall the generated proofs cover 115 complete functions with 201 flag conditions. In this run 87 use native evaluation and 28 do not (Table~\ref{tab:typed}). These trust assumptions differ from those of the general Lean lemmas in the artifact.
+
+\topic{Rechecking the same statements in the kernel}
+In a separate follow-up we preserved each theorem header and conclusion byte for byte, and supplied ordinary Lean proof terms. A bitwise proof describes each output column by a Boolean expression, then checks the resulting vectors for equality. Unsigned upper bounds give a second route for flags. In harder finite cases we split the input interval into blocks and use kernel reduction, then combine the proofs at adjacent endpoints. The final breakdown is 35 column proofs, 31 algebraic, 28 by normalization, sixteen by bounds, and five by exhaustion. The last group covers one 8-bit and four 16-bit domains, or 262,400 assignments. Across all 115 the printed dependencies are subsets of propositional extensionality, quotient soundness and classical choice. This removes the native evaluation dependency for these particular statements. The proof choices used case-specific information and the LLVM front end remains trusted.
+
+\topic{Checking a different optimization path}
+We also asked retrospectively how many of the 89 selected bodies from I--III survive direct \texttt{clang -O2} with our other emission options. Only eleven remain as same-name definitions. All eleven pass jointly. A second build taking the addresses in a C wrapper retains all 89. Projection proves every value and 166 of 167 flag conditions, for 88 joint proofs. There are 78 previously checked typed goals and eleven different ones, all eleven subsequently checked in Lean. For the outstanding guard in FreeType's \texttt{cf2\_getWindingMomentum}, each signed 16-bit product lies between $-1{,}073{,}709{,}056$ and $1{,}073{,}741{,}824$. The difference has magnitude at most $2{,}147{,}450{,}880$, within signed 32-bit range. This argument needs the operand bounds lost by a looser interval. Address exposure and reuse of selected complete bodies limit this comparison.
+
+\subsection{Minimum sets on program expressions}\label{sec:programsets}
+
+To isolate the sparse construction, we first took input words and nonconstant Boolean and shift subterms from slices in I--III, excluding source arithmetic right shifts and requiring a logical right shift in the extracted dictionary. Of 532 source-side cases, 312 meet these criteria, with 281 distinct dictionaries. Theorem~\ref{thm:support} gives checked minimum sets for all 312. One disjunction chain in Zstandard exceeded the initial expansion limit. Complementing the inputs gave 162 candidates and a minimum of twelve for its eleven words. This analysis was exploratory.
+
+For the full test we included every retained pair with a source-side logical right shift. A dictionary consists of the free input words and \emph{all} distinct nonleaf subterms of the lowered source return, including arithmetic operations and the return itself. The intercept is extra. We seek an optimal set for all affine relations on these words. This question is independent of proving the specific proposed target.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/programsets}
+\caption{Minimum sets for full dictionaries. I--III are development data for this experiment. Both rows of IV were fixed in advance. Bodies shows the complete-function subset. Among successes, Loss counts lists for which ordinary binary rank underestimates $k$. Goals counts scalar coverage checks.}
+\label{tab:programsets}
+\end{table}
+
+The initial method uses deterministic probes, up to 32 words and the scalar procedure of Section~\ref{sec:projection}. Extra probes and a 64-word cap raise coverage from 495 to 502 of 532 on I--III. The full construction adds structured probes, changes of generators, low-digit elimination, coefficient division and optional Bitwuzla counterexamples. It succeeds on all 532 development dictionaries. The construction gets 10.15\,s per list including inline checking. The second implementation rechecks the complete witness independently. Solver calls for candidate inputs have a 1.5\,s limit within the construction budget.
+
+On IV the initial method hits two size limits and leaves 22 other lists unresolved. The full method proves 213 of 215, including sixteen of seventeen complete functions (Table~\ref{tab:programsets}). Of its 898 scalar obligations, 888 use gate elimination and five use division. Binary rank loses information on 113 of the 213 successes. Only one successful list needs a refinement after seeding. For \texttt{prev\_pow2} the logarithm of the sampled module size increases from 415 to 416, certifying a minimum of thirteen. The practical burden on this sample lies largely in proving coverage of the final rows.
+
+\subsection{A separate test with a runtime count}\label{sec:dynamic}
+
+Here the count is itself data. We require a single common count parameter for a complete body or cut the common SSA operand at all its uses in a slice. Optimize the function once with the count still symbolic. Keep syntactically changed pairs with a dynamic source \texttt{lshr}. We deduplicate directed instruction representations with flags and count position against earlier runtime ledgers, with a cap of 128 slices per project. These denominators are separate from the literal study.
+
+If the count operand has width $b$, assume $0\le k<b$. For every such $k$, replace \emph{all} uses of the parameter on both sides and require the remaining counts to be valid constants. Otherwise the family is unresolved. Check specialization and lowering against the interpreter on eight inputs per count. Prove each resulting value for all remaining data and check the flags. This finite case split exhausts the stated domain. The control increments only the first dynamic source \texttt{lshr} modulo its width. One verified witness refutes the mutation. Each of the three families (value, flags, mutation) gets 10.15\,s across all counts, excluding preprocessing and external replay. Z3 gets 10\,s per family on a typed symbolic formulation with the range assumption.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/runtime}
+\caption{Single runtime count. Only IV is prospective here. Counts and Flags are specialized goals. Joint and Refuted count entire retained pairs and their controls. Z3 value counts proofs using a symbolic count.}
+\label{tab:runtime}
+\end{table}
+
+We developed the method on 60 retained cases, only one a complete body. In IV, seven of 25 changed candidates match earlier candidates and four are duplicates. The remaining 14 are slices from six projects. Eight use 32-bit counts and six use 64-bit counts. The two consumers accept all 640 value branches, all 128 guard checks and refutations of all 14 controls. Z3 also resolves all 14 pairs and controls (Table~\ref{tab:runtime}). This provides evidence for one shared count in selected slices. The next studies ask what survives without the shared-parameter restriction and how many changed complete bodies occur.
+
+\subsection{Follow-ups kept out of the scores}
+
+\topic{Inspecting the remaining IV cases}
+The four value misses are slices. For \texttt{wideMultiply} we checked low-digit elimination on a product assembled from halves. For three other slices we chose subterms by inspection, checked that the chosen occurrences agree or are complements and proved the simplified identity with a fresh common word. Substitution then recovers the original claim. The two missing flags belong to one complete function, \texttt{\_\_popcountdi2}. Tighter unsigned bounds through truncation justify both addition flags. Finally, checked substitutions discharge the two outstanding dictionary cases with minima eleven and ten, against binary ranks eight and six. These are assisted proofs after inspection.
+
+\topic{Acquisition losses}
+Separate configuration repairs addressed the failed compilations and one moved path. They yielded 166, 468 and 227 additional pairs after I, II and IV. In the last recovery 66 of 68 previously failed units compiled. An obsolete Vorbis utility and a RISC-V-specific SpeexDSP unit remained outside the build. Projection proves the additional values and all their flags in these retrospective runs.
+
+\topic{Small finite audits}
+We compared the shift rules to explicit evaluation on 1,600 small pairs over 293,096 assignments. The window rule alone proves 1,178 of the 1,296 true cases. A separate projection audit has 1,526 true and 494 false cases over 460,406 assignments. Projection alone proves 1,379 true cases and enumeration covers all 1,526. For 320 small dictionaries we enumerated 739,840 coefficient columns. Each consumer rejected all 4,567 deliberately corrupted witnesses. These checks exercise parser and proof boundaries on finite examples.

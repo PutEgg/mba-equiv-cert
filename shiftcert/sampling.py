@@ -54,7 +54,7 @@ def obligations(words, w, diag):
         yield "+".join(f"{v}*({s})" for v, s in zip(coeffs, ["1", *words], strict=True) if v)
 
 
-def refine(words, width, *, zero=False, extra=False, eliminate=False, solver=False):
+def refine(words, width, *, zero=False, extra=False, eliminate=False, solver=False, advisor=None):
     """Monotonically grow the sampled submodule by genuine counterexamples.
 
     The default seeds are deterministic. No seed can make acceptance unsound.
@@ -99,6 +99,10 @@ def refine(words, width, *, zero=False, extra=False, eliminate=False, solver=Fal
                 checks, blocked = [], False
                 for column in cols:
                     result = proposal.column(column)
+                    if advisor is not None and result["status"] == "UNKNOWN":
+                        supplied = advisor(words, width, column)
+                        if supplied:
+                            result = dict(status="PROVED", certificate=supplied)
                     if result["status"] == "PROVED":
                         checks.append(result["certificate"])
                     elif result["status"] == "REFUTED":

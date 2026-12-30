@@ -5,7 +5,7 @@ import {createInterface} from "node:readline";
 import {pathToFileURL} from "node:url";
 import {bridge} from "./verify_bridge.mjs";
 import {readPair} from "./verify_shift.mjs";
-import {verify as equal} from "./verify_precision.mjs";
+import {verify as equal} from "./verify_residual.mjs";
 
 function need(b) {
   if (!b) throw Error("bad minimum-set evidence");

@@ -18,7 +18,7 @@ import time
 
 from tools.trace_cut import goals, verify_cut
 from tools.verify_barrel import Limit
-from tools.verify_trace import decode, equations, substitute
+from tools.verify_trace import decode, equations, substitute, flag_parts
 from .paired import table
 from .run import dumps
 from .runtime_check import alarm
@@ -35,6 +35,10 @@ def jobs(msg):
     if c["colors"] is not None:
         for i,kind in enumerate(("pass","fail")):
             info[kind] = decode(c["colors"][i]["normal"],w,n)
+        if "flag_extension" in c:
+            q = decode([c["flag_extension"]],w,n+1)[0]
+            for key,eq in zip(("pass","fail"),flag_parts(q,w),strict=True):
+                info[key].append(eq)
     return (p,substitute(p,j),j,w),list(goals(info))
 
 

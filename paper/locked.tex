@@ -1,0 +1,147 @@
+\section{A prospective test on new complete functions}\label{sec:locked}
+
+\subsection{Design and losses}
+
+We froze the two selections, exclusions, budgets and scoring code in public commit \texttt{4e7365c} before acquiring either source pool. We chose projects and paths from metadata, recorded the translated inputs before invoking any prover and retained every loss. This is a prospective study run by the author. There was no independent blinder. The study stresses one instruction on a targeted sample and makes no estimate of its prevalence.
+
+\topic{Applications (J)}
+We chose 27 further repositories in numerical computing, media, compression, emulation and board games. Of 1,893 designated C files, 1,079 compiled and 814 failed. The 616 early candidates yielded seven eligible definitions. The signature filter alone removed 554. Six of the seven lacked an ordinary optimized match. A flagged wide multiplication excluded the seventh comparison. The local passes yielded four changed pairs in two projects. Three implement variants of one calculation.
+
+\topic{Compiler tests (K)}
+We separately selected 3,634 files from the GCC 14.2.0 C torture tests~\cite{gcctorture}. We used Clang 18.1.3 for both pools and did not execute the programs. Of these files, 3,483 compiled and 151 failed. The 55 early candidates yielded 13 eligible definitions, eight changed driver pairs and 13 changed local pairs. Removing seven duplicates, preferring the driver when the directed queries matched, left 14 pairs at 13 source locations. Seven have multiple source blocks.
+
+\topic{Overlap}
+We excluded exact earlier comparisons before scoring. A subsequent screen against 59,426 earlier C, header and include files found three byte-identical files in J, none contributing a retained case. In K, 663 files match files in the LLVM test suite. These supply four optimization pairs and seven controls. Two sensitivity analyses remove cases with a matching file or with an earlier occurrence of the function identifier as a token. Both leave J unchanged. Generic names such as \texttt{foo} make the latter screen stringent. We also compared each side of each retained query in either role against 904 earlier typed endpoints. No side matched, even after replacing the literals by placeholders while retaining widths, operands and instruction order. The two suites can share C code and still yield different word comparisons. Within J, erasing literals reduces the four pairs to two forms and the nine controls to seven.
+
+\subsection{Compiler transformations}
+
+We ran the previous pipeline and three matched strategies. Each strategy tries up to four orders prioritizing count inputs, then up to four prefix splits. It may launch an attempt before 120 seconds and gives each consumer 25 seconds per attempt in a fresh process. Python caps the diagram at 220,000 nodes, JavaScript at 450,000. A success requires acceptance by both consumers on the same plan. We compare raw returns, returns restricted to the source domain and restricted returns with a shorter barrel computation. Every strategy checks the original full-width count conditions.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/locked}
+\caption{Optimization queries. Driver counts ordinary \texttt{-O2} pairs, Multi counts multi-block sources and Forms collapses pairs after erasing literals. Prior uses the preceding sample's pipeline. First and All are the first-attempt and cumulative joint acceptances for each of the three matched strategies. The lower rows are alternative sensitivity analyses.}
+\label{tab:locked}
+\end{table}
+
+The earlier pipeline proved ten pairs initially and four more by changing the order. Each matched strategy proved 11 on its first attempt and 15 cumulatively (Table~\ref{tab:locked}). The same cases passed at the same attempts under all three strategies. Restriction and shorter barrel counts produced no additional acceptances here. The totalized lowering already supplies a safe count on a failed test. The order and split matter. The only joint success in J, \texttt{get\_some\_moves}, required the eighth attempt. Three Lizard compression functions involving constant products remained unresolved. There was no ordinary application-driver comparison in the frozen set.
+
+Z3 proved the lowered conditions on all 18 pairs. The initial Lean tactic proved the 18 universal implications, 16 using native evaluation. Alive2 independently verified all 18 transformations on the original named functions. These statements concern the selected arithmetic and control flow. They do not prove the correctness of the applications.
+
+\subsection{Interventions on complete returns}
+
+Independently of the presence of a changed counterpart, we took eligible early and optimized bodies. We replaced only the first nonliteral logical right shift in printed block order. A trace was eligible if the changed site survived as a single substitution and the lowered source had at most 48 operations. J supplied ten candidates, one over the limit, leaving six early and three optimized bodies in five projects. K supplied 13 of each kind. Two J and eight K controls have multiple source blocks. Three source locations in J and 13 in K also contribute to Table~\ref{tab:locked}.
+
+On these 35 comparisons the source-defined Lean checks and Alive2 on the isolated functions agree. Six substitutions in J and 16 in K change a defined return. The other 13 preserve it. The two diagram counters also determined exact population sizes for four J and all 26 K controls. They found no loss or gain of definedness. The five unresolved counts involve products.
+
+The two six-block application examples illustrate how an effective shift change can be invisible at return. In the 32-bit \texttt{sameQuantum} computation the count is 21 or 23 and the subsequent XOR is masked to eight low bits. In its 64-bit counterpart the counts are 51 and 53 and the mask retains ten bits. Since $23+8\le32$ and $53+10\le64$, the mask criterion of Section~\ref{sec:observation} explains both equalities regardless of the other operand.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/lockedtrace}
+\caption{Prespecified trace endpoint. Bad counts all changes at the return. G and L count joint acceptance by both consumers for a global or local plan. Both and Either refer to the two plans. Among cases in Either, $+w$ and $+f$ count extra tests required for the changed word and failure bit, Bad$^*$ counts differing functions with a verified interval, and Miss counts those with zero observed hits.}
+\label{tab:lockedtrace}
+\end{table}
+
+\topic{Scoring a trace}
+A success includes the source minimum, both extensions and the hit interval. The source search has 45 seconds and the two extensions and color proposals share a further 90 seconds. The known intervention outcome can inform the latter search. Both global and local procedures receive the same proposal. The global procedure uses the comparison schedule. Local search has a 75-second launch budget, with limits of 1.8 seconds per ordinary proposal or ten seconds for a count partition, then 120 seconds per consumer for the chosen proof. The budgets differ. The comparison concerns coverage.
+
+The global procedure succeeded on 28 controls and the local procedure on 27, all of them also covered globally. The additional coverage from local checks in the development data did not recur (Table~\ref{tab:lockedtrace}). Among the 15 verified differences, three chosen minima miss every failure, while 13 differences can be missed by \emph{some} minimum. The seven missing proofs all concern differing functions. Treating them as passing would bias this comparison.
+
+\topic{Translation and repeatability}
+Including both sides of all 53 comparisons, Alive2 proved 200 of 212 directions of the translation checks of Appendix~\ref{sec:postchecks} at the original ten-second solver limit. All 12 timeouts involve one test function, \texttt{mak}. The same module bytes passed with 180 seconds. Toggling the output and inverting the guard gave 106 value and 106 domain mismatches. Erasing the guard changed 90 domains.
+
+A clean build from the same archives and frozen code reproduced the seven selection, unit and statement-input files byte for byte. Acceptance and classification were unchanged, as were the verified optima and interval endpoints. Four proposed source point lists changed, as did nine complete proposal digests. In one case the chosen number of hits went from six to four within the unchanged interval $[1,6]$. Eight Lean scripts used different concrete witnesses. Only one translation direction timed out on the repeat. The recorded first run supplies the primary scores.
+
+\subsection{What the unresolved cases taught us}\label{sec:repairs}
+
+All results in this subsection are subsequent analyses. We preserve the missing proofs and size exclusions in the preceding tables.
+
+\topic{Separate the count from the shifted value}
+A multiplication may be expensive to represent even when it cannot affect the legality of a shift. First check output equality by modular normalization, ordering the factors of each multiplication and using common names for identically formed nonlinear terms. For this rule instruction flags must already have been lowered to data. Take a backward slice from the \emph{count operand of every shift}, including shifts whose data are unused. Keep all instructions needed by those operands. Replace any other shift by a shift of zero with the original count, and other unused operations by zeros of their output widths. Compare the domains of the resulting programs by diagram, with an additional check of a concrete original source point.
+
+Every retained value has the original operands by backward closure. Every shift therefore checks the original count, and the final marker retains the full validity computation. A common normalization proves equal values wherever both sides are defined. Together these facts imply~\eqref{eq:runtime}. The two consumers recognized and checked nine of the 18 original pairs this way, including the three Lizard misses. This check supplied no proof on the other nine.
+
+\topic{Widening products}
+A product of zero extensions from $a$ and $b$ bits is below $2^{a+b}$. Thus for width $w$, $a+b\le w$ suffices for unsigned safety and $a+b<w$ for signed safety. Applying this rule to the original width exclusion recovers one ordinary driver pair, \texttt{MUL32HR} from JPEG XR. The local pair is identical. Z3, Alive2 and the new count check all succeed. The original diagram procedure and Lean tactic leave this additional pair unresolved. Lean now checks the width lemmas and the same implication by ordinary proof terms.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/lockedpoints}
+\caption{Trace results with verified proofs only. The lower panel includes the repaired proofs. Each row sums the original minima $k$ and the optima after the two separate extensions. Of the Bad functions, Can admits a minimum missing all failures and Did counts such misses on the chosen sets. Lo, Hit and Hi sum the minimum, selected and maximum hit counts.}
+\label{tab:lockedpoints}
+\end{table}
+
+\topic{Five product controls}
+For the missing traces in J, start the cut at the support of each equation and the final marker, stopping at products. We retained all five source point sets. In one case the search had proposed four points even after appending the shifted word. A previously found color witness violates the proposed equation. Adding that input proves the correct optimum of five. The original consumers had rejected the proposal. Table~\ref{tab:lockedpoints} separates all repairs from the locked scores.
+
+We also checked the full operation and guard patterns before counting these cases. For four functions, multiply an $n$-bit argument by an odd constant, shift left by a fixed $d<n$, then shift right by $n-r$ with $1\le r\le n$. The odd factor permutes the words. Half the original products have bit $n-1-d$ set. The exact change fraction is $(n-1)/(2n)$.
+
+For the fifth, take unsigned 32-bit $x,y$ and shift the high half of $xy$ right by $r<32$. The result changes precisely when $xy\ge2^{63}$ and $r>0$. Lean proves this criterion. We counted the ordered pairs above the threshold by summing row lengths using integer division, and separately by a monotone walk along the boundary and symmetry. The counts agree at 2,830,217,712,105,931,948 pairs. Including the count argument, about 14.86\% of legal inputs expose a change. The seven selected inputs all miss it. The interval is $[0,7]$.
+
+\topic{An affine failure bit}
+The two missing K proofs are the early and optimized versions of one GCC test, \texttt{pr70222-2.c}. The search had looked for a witness of full growth in~\eqref{eq:odd}. Here the failure bit already belongs to the affine dictionary. We reran the search, obtaining different source points. The consumers now check a last-column congruence separately on each color, substituting zero and one for the failure bit. The next theorem explains the observed $[2,3]$ range and why two particular counts are indispensable.
+
+\begin{theorem}[A shift with two compulsory counts]\label{thm:step}
+Let $m\ge4$, $w=2m$, $0\le c<w$ and $r=w-c$. Shift the $w$-bit all-ones word logically right by $c$, truncate to $m$ bits and read the top remaining bit. Over $\R$ take the trace
+\[
+ (1,c,L,T,P),\qquad L=2^r-1,\quad T=2^{\min(r,m)}-1,\quad P=[r\ge m].
+\]
+The minimum size is five and every minimum contains $c=m$ and $c=2m-1$. Changing the first shift to arithmetic produces $1-P$ as the failure bit. The numbers of minima with two and three hits, respectively, are
+\[
+ \left\lfloor m^2/4\right\rfloor(m-2),
+ \qquad m\left\lfloor (m-2)^2/4\right\rfloor .
+\]
+There are no other hit counts. Appending the changed word or the failure bit leaves the minimum at five.
+\end{theorem}
+\begin{proof}
+Set $U=L+1$, $V=T+1$ and $F=1-P$. Change coordinates to
+\[
+                 (P,F,r,U-V,V-2^m P).
+\]
+This is invertible. Recover $1=P+F$, then $c$, $V$, $U$, $T$ and $L$ by addition or subtraction. The rows lie in $Q=\R^3\times 2^m\R\times 2\R$. To read $Q/2Q$, divide the last coordinates by $2^m$ and 2 respectively before taking their parities. These parities are well defined on the corresponding ideals. The resulting vectors are
+\[
+ \begin{array}{ll}
+ (1,0,r\bmod2,[r>m],0), & r\ge m,\\
+ (0,1,r\bmod2,0,[r=1]), & r<m .
+ \end{array}
+\]
+In the first group the fourth coordinate differs from the first only at $r=m$. In the second group the fifth is nonzero only at $r=1$. Each exceptional row is therefore necessary. The remaining $m$ passing and $m-2$ failing choices each have two parity types. Their four vectors have rank three, any three being independent. Together the rows span $Q/2Q$ and hence $Q$ by lifting. In particular the log cardinality is $9m-1$.
+
+A basis selects both exceptions and three ordinary types, taking both parities from one group and one point from the other. There are $\lfloor u^2/4\rfloor$ opposite-parity pairs in $u$ consecutive integers. This gives the two counts. Arithmetic shift preserves the all-ones word, so both appended coordinates are affine in the original ones.
+\end{proof}
+
+For both actual bodies a diagram established a domain of 64 inputs. We evaluated all 64 and recovered exactly these columns at $m=32$ after removing duplicate and zero columns. There are 14,880 minimum sets among 7,624,512 five-subsets, with 7,680 two-hit and 7,200 three-hit sets. Independent modular elimination confirmed the formula for $m=4,\ldots,32$ and exhaustive subset enumeration checked $m=4,\ldots,7$.
+
+\topic{A larger board-game function}
+The sole size exclusion in J is the 50-operation early query for \texttt{get\_some\_moves} in Edax. We first verified that every legal count has its high bits zero above bit four, then enumerated all 32 low-bit values. On each part, shifts by $c$ and $2c$ preserve the data-bit index modulo $c$ when $c>0$. We ordered bits by these residue classes after fixing the sign bit first, and used ordinary descending order at zero. Both consumers check the high-bit condition before accepting the partition. They agreed on all 32 counts of differing assignments and on a source optimum of 34, increasing to 35 under either extension. Twelve selected points hit the change, with range $[0,31]$. The largest parts used 7,090 Python and 13,579 JavaScript nodes in trace replay. The extra control is outside Tables~\ref{tab:lockedtrace} and~\ref{tab:lockedpoints}.
+
+\topic{Independent replay}
+All 18 compiler comparisons, the additional product pair, all 35 controls and the extra Edax control were subsequently checked with ordinary Lean terms. The scripts keep the original theorem statements and concrete inputs. Their printed dependencies are subsets of propositional extensionality, quotient soundness and classical choice. These proofs include case-specific guidance. They concern the word semantics and leave extraction, model counting and the basis enumeration outside the kernel.
+
+We also replayed 118 accepted plans in fresh Python and JavaScript processes, counting alternative plans for the same comparison. For comparison plans we toggled the low return bit or appended an invalid unused shift. For trace proofs we removed a required point or invalidated the return marker. Both consumers rejected all 236 altered messages. These checks test the implementations without establishing their formal correctness.
+
+\subsection{How often would a different minimum detect the change?}\label{sec:allchanges}
+
+The example of Section~\ref{sec:frequency} was chosen for its extreme frequency. We repeated the comparison on \emph{all} 22 differing returns in J and K. This analysis follows scoring, including the seven repairs. We kept the original cohorts, so the additional Edax control is excluded. The comparison baseline takes $k$ distinct legal inputs uniformly without replacement. The alternative is uniform over complete sets of that same size. We do not assume the original selected points came from either law.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/changes}
+\caption{Probability of at least one hit. E and O denote early and optimized IR. Range and Hit give the possible and selected numbers of hits, respectively. Edax denotes \texttt{get\_some\_potential\_moves}. The GCC labels use the filename stem and, when necessary, the function name. Single values are rounded from exact counts. Brackets in the probability column round deterministic bounds outwards. The last column compares the uniform minimum with Random before rounding.}
+\label{tab:changes}
+\end{table}
+
+The uniform minimum has a higher detection probability on five of six application cases and nine of 16 compiler tests (Table~\ref{tab:changes}). It has a lower probability on the other eight. For example, on the Edax function the probability falls from $0.981207$ to $0.948874$. On the high product it increases only slightly. The 22 cases share source locations and computational patterns. A count of positive differences says little about the typical size of the effect.
+
+\topic{Four infrequent changes}
+Four cases have fewer than one failure per million legal assignments. All other cases have at least one in 64. For the four, a random set of the given size detects the change with probability below $2.2\cdot10^{-8}$. The uniform minimum has probability above $0.74$ in every case. We matched the number of points on the path using the changed return, as in Table~\ref{tab:stratified}. For \texttt{pr47148} and \texttt{pr42006} this path uses counts below 32, and for \texttt{pr38926} it uses counts below eight. The matched probabilities are $0.862911$, $0.862911$ and $0.739563$. All three are within 0.2 percentage points of the respective uniform minima.
+
+In early \texttt{extu}, one branch uses the changed return precisely when the third argument is zero. On this branch the count must be below 64. On the other branch 63 choices of the third argument admit every 32-bit count. Thus there are $2^{64}(64+63\cdot 2^{32})$ legal assignments. The change affects $63\cdot2^{63}$ of them, about one in 8.59 billion. The selected 15 points miss it entirely. A uniform minimum detects it with probability between $0.742726$ and $0.742736$. Matching just the number of points on that branch gives between $0.747166$ and $0.747175$. In this case the matched baseline has the higher probability.
+
+\topic{How the numbers were obtained}
+For the 17 diagram cases both languages evaluated the separators on the original minimum or on its projection and counted assignments at each joint outcome. One used suffix counts and the other propagated prefix counts. The weights agree and recover the model counts and both endpoints. In the two 320-bit versions of \texttt{pr93333}, dropping six unused arguments reduces the dimensions from 14 and 15 to eight and nine. The lifting factor and~\eqref{eq:mobius} give the full counts without forming the larger label spaces.
+
+For the four Lizard functions let $u$ be the odd multiple of the argument, with the shift notation of Section~\ref{sec:repairs}. The parities of the intercept, argument, count parameter and returned word have rank four on the certified minimum. They therefore give quotient coordinates. At shift count $c=n-r$, the variable label bits use bit zero of $u$ and, when $c\ge d$, bit $c-d$ of $u$. Failure also uses bit $n-1-d$. The word $u$ is uniform. Enumerating just the distinct bit positions, with their exact multiplicities, gives the histogram. For the high product we instead bound the masses and propagate their errors through the basis polynomial in Appendix~\ref{sec:highlaw}.
+
+Finally, four \texttt{bf.c} cases with dimensions 13 to 16 require a larger enumeration. They have a gap in class size. We put labels with at least $2^{80}$ assignments into $A$ in Theorem~\ref{thm:dom}. In early \texttt{extu}, 80 of the 291 labels form an eight-dimensional span. The contraction leaves only 21 labels in dimension seven, counting zero if present. The bound on the unsaturated probability is $5248/603979767<8.69\cdot10^{-6}$. We track the branch count in the contracted polynomial and use the same error bound for the matched baseline, since the entire heavy group lies on the other branch. For all four cases the error bound is below $2\cdot10^{-5}$. These bounds and the separate interval for the high product suffice to determine every direction in the table. The remaining 17 probabilities are exact. We cross-checked subspace counts by the label recurrence or by summing over orthogonal complements using a binary Walsh transform.

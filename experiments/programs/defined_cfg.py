@@ -103,8 +103,8 @@ class Builder:
         return out, self.both(*ok)
 
 
-def lower(flow):
-    x = Builder()
+def lower(flow, *, builder=Builder):
+    x = builder()
     wires = {s: ("%a"+str(j), "1") for j, (s, _) in enumerate(flow.inputs)}
     arrivals, returns = {}, []
 

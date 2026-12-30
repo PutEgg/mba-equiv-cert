@@ -1,0 +1,126 @@
+\section{Acyclic functions and an external replication}\label{sec:paths}
+
+The following studies use the acyclic lowering of Section~\ref{sec:loweringpaths}. Samples I--VII here use the Roman numeral convention of Appendices~\ref{sec:programs}--\ref{sec:field}.
+
+\subsection{Development and prospective results}
+
+We developed this route on the 3,781 prescribed C files in I--VI. Of 1,042 candidate definitions, 859 failed the signature filter. Ninety-five qualified. Seven had changed ordinary targets, four of those with multiple source blocks. There were 86 changed local targets. After deduplication, 34 directed queries from 15 projects remained, with 51 source dynamic logical shifts. They include ten multi-block sources with up to nine blocks. The first diagram pass closed 27 pairs, including eight multi-block ones. Four searches ran out of nodes and three timed out. After inspecting these cases we closed two by ordering, four by product cuts and one by normalization. An explicit distributivity proof closed the sole remaining Lean goal. We do not pool these development results with the prospective test.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/paths}
+\caption{Complete bodies with a source runtime logical shift. The upper panel goes from designated C units to eligible definitions and then to pairs. Multi and Driver are subsets of Unique. The lower panel counts first diagram successes, cumulative two-consumer successes and independent checks. Native is a subset of Lean. All requires every route before later repairs. Later includes those repairs.}
+\label{tab:paths}
+\end{table}
+
+\topic{VII, frozen at \texttt{729032a}}
+We fixed the procedure and the list of 29 new repositories before downloading the sources. We excluded the 34 earlier directed queries. Table~\ref{tab:paths} shows a substantial loss of coverage at extraction. There were 398 candidate definitions in 618 successfully built files. Of these candidates, 372 failed the signature check and another 18 failed other filters. None of the eight eligible names survived the ordinary driver. Seven comparisons changed under local passes and two lowered to the same query. The six distinct pairs came from four projects and contained 15 dynamic logical shifts in their sources. All had a single source block. Thus VII does not provide a prospective test of the multi-block case.
+
+Both consumers accepted five pairs within the frozen rules. The first search used 10.15\,s and 220,000 nodes per diagram. The second allowed 60\,s of search and 180\,s for each consumer. The additional methods found no sixth proof. Z3 and Lean checked all six word implications, and Alive2 verified refinement in all six module comparisons at the initial 10\,s SMT budget. The missed case in \texttt{libsais64\_unbwt\_mark\_row} combined a change in multiplication width with a variable shift mask. After scoring, both consumers verified it using two facts. Truncating a product to $m$ bits commutes with reducing its operands modulo $2^m$. Zero extension of that result is a low mask on the full product. Also, for $c<n$,
+\[
+ \bnot{((-1)\lsl c)}=(1\lsl c)-1,\qquad
+ \operatorname{ashr}((-1)\lsl c,c)=-1 .
+\]
+The implementation reduces coefficients on truncation and uses a common opaque atom for the two embeddings of the low word. It preserves shift checks. This change accounts for the last column in VII.
+
+\subsection{A prospective test of an additional observation}\label{sec:increment}
+
+The second test in VII repeated the signedness protocol of VI on ordinary optimized definitions. The frozen exclusions included all 425 distinct VI control candidates. Of 1,691 candidates in VII, 69 had a prior key, 1,146 repeated a key and 380 exceeded a cap. The remaining 96 comprised four complete functions and 92 slices across 18 repositories. Lean established 48 equalities, 47 value differences and one witness of lost definedness. A value witness does not exclude a separate loss on a different input. We count each pair once.
+
+The triangular procedure verified 95 minima ranging from 4 to 33 points, with median 10. Of these, 67 used native evaluation and 69 had binary rank below the optimum. The first count varied on every verified set. Both VI and VII used a 45\,s discovery limit, a 5\,s limit per proposal query and Lean limits of 20\,s for the tactic and 75\,s for the process. The outlier illustrates the role of replay. For the complete function \texttt{kk\_bits\_xperm64}, proposal search was inconclusive. Lean refuted a proposed relation for the 26-point set. After scoring we added 160 deterministic candidate inputs, reduced again and proved the optimum of 33, with binary rank 18. The log cardinality increased from 1,511 for the rejected span to 1,861. The separate comparison had already proved this replacement correct.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/observed}
+\caption{Adding one coordinate to a certified minimum. Base counts available sets. Seen counts cases exposed by old points. Value and Loss are failure categories. Local counts possible site differences, Hidden those with equal valid returns, and Affine those local differences expressible in the old dictionary. Added counts exact increases by one. The last two columns sum test counts over the indicated base.}
+\label{tab:observed}
+\end{table}
+
+\topic{Observing failure}
+In VI the source-only sets exposed just 15 of the 27 failures. Adding the failure bit by~\eqref{eq:odd} worked for all 27 in a follow-up. We froze this procedure for VII, including one 10\,s proposal query followed by neighboring points if necessary. On VII the source-only sets exposed 24 of 48 failures. Each of the 48 enlarged dictionaries required exactly one extra point, and the procedure certified all 48. In 18 cases the new point was itself a nonfailure. Its role was to separate the added coordinate from the old ones. On 47 equal cases the zero observation reused the old set. The prospective endpoint is thus 95 of 96 (Table~\ref{tab:observed}). This experiment tests a specific candidate replacement. It does not give a universal fault-detection guarantee.
+
+\topic{Observing the shifted word}
+We then tested~\eqref{eq:fiber} on both groups, including the repaired set in VII. At the changed site a difference was possible in 50 cases in VI and 68 in VII. In 23 and 20 of these, respectively, it disappeared before the return with no loss of definedness. Appending the arithmetic result itself required a new point on 48 and 66 cases. On four other locally different cases it was already an affine function of the old trace. For example, shifting $1000\,0000_2$ arithmetically gives the additive inverse of its logical shift for every legal count at width eight. This pattern occurred in \texttt{initframe}.
+
+All 192 final scalar checks passed in Lean with native evaluation. Of the 114 increases in minimum size, three needed two successive proposals. Only the last extra point was retained. No case reached $h_T=w$, as predicted by low-bit agreement. These checks of the word-valued extension were developed after VII.
+
+\topic{Possible shared code}
+The 150 repository names in I--VII are distinct across the designated lists. A repository can embed another project's code. For example, a control in PocketPy contains a Wuffs conversion routine. We conservatively dropped controls whose function identifier appeared anywhere as a token in an earlier designated C file, including comments. This also drops common names such as \texttt{pow} and misses renamings. It leaves 91 controls in VI and 79 in VII. In VII the frozen procedure still certifies 78 enlarged minima, and the old points reveal 19 of 39 failures, all 39 covered after extension. All six VII optimization pairs survive this screen. Only one VII control repeats a constant-erased VI control template. These checks describe potential dependence and do not establish independent sampling.
+
+\subsection{External replication on the LLVM test suite}\label{sec:external}
+
+The absence of an ordinary driver comparison in VII motivated a separate replication. We froze the file selectors, exclusions, proof procedures and endpoints at \texttt{f8b9d6e} before acquiring revision \texttt{3459fcc} of the LLVM test suite~\cite{llvmsuite}. The maintainers assembled this collection. We chose a subset of 40 application or benchmark directories by path metadata. The experiment uses source files from the suite and does not run its performance harness. Clang now used its usual signed overflow convention (\texttt{-fno-wrapv} last). This changes both the available sample and the flag obligations. We excluded all earlier candidate keys in the corresponding group.
+
+\topic{Complete changed bodies}
+Of 1,269 designated C files, 1,074 compiled. The 41 candidate definitions yielded four eligible sources. All four had changed targets on both tracks. Eight comparisons reduced to three distinct directed queries, each represented by its ordinary driver version. Repeating the extraction with inlining disabled produced precisely the same three query keys. Table~\ref{tab:paths} counts each only once. The sources were a rotation, a four-block logical shift and a ten-block signed shift helper from a speech codec. The last two provide prospective examples with control flow. Three observations cannot measure population coverage.
+
+Alive2 verified all three in their containing modules. Z3 and Lean verified all three lowered implications. In the paired standalone check, two passed. For the ten-block function the producer found an order whose proof Python accepted. The independent JavaScript implementation reached its 450,000-node allocation bound. The frozen procedure correctly withheld a joint success. In a follow-up we fixed the highest bit of the 32-bit count argument to each of its two values in turn. Both consumers verified the two exhaustive regions with unchanged node limits, covering the original 64-bit data and 32-bit count inputs.
+
+\topic{Testing the word extension on unseen queries}
+The 423 signedness candidates yielded 96 controls after 104 prior-key exclusions, 174 duplicates and 49 beyond the overall cap. We imposed no per-directory cap on this single archive. Sixteen groups contributed, led by 30 controls from the JM video codec. Two cases were whole bodies. All 96 source minima and all 96 word extensions passed the frozen procedure. The source optima ranged from 3 to 16, with median 6. Of the source proofs, 70 used native evaluation. All 96 extension checks did so. The arithmetic word required an extra point on 35 controls, increasing the total from 643 to 678. Separately, the failure bit needed a new point on 24, of which only 12 had been exposed by the original points. The two totals in Table~\ref{tab:observed} answer different questions. The local-difference and masking analysis for this suite was retrospective.
+
+\topic{Dependence across suites}
+All three complete function identifiers occurred somewhere in the preceding 4,585 C files. Two are generic names, \texttt{rotl} and \texttt{shr}. A related \texttt{gsm\_L\_asr} routine occurs in libsndfile in V. The directed word queries are new, but shared source ancestry is a real concern. Discarding every identifier match removes all three complete examples and leaves 64 controls. All 64 word extensions still pass, with 20 requiring a new point. The original sets expose five of the ten failures in this subset.
+
+\subsection{Checking the translation and the incremental proof}\label{sec:postchecks}
+
+The following checks use the selected inputs again, after scoring. They separate three questions. Does the lowered query preserve the body? Does the replacement preserve the specified output? How much of a minimum-set proof can we reuse?
+
+\topic{Checking both sides of the translation}
+If the same lowering mistake occurs on both sides of a rewrite, agreement between the lowered programs can conceal it. We therefore tested the source and target \emph{separately} on all 43 comparisons in Table~\ref{tab:paths}. The 86 sides have 84 distinct module and symbol combinations. We took the instruction text of each body from its recorded module and checked the normalized graph again. We removed debug attachments, names of the enclosing functions and their original interface attributes. On both sides of this check we imposed \texttt{noundef} on the integer arguments and return~\cite{llvm18}. Thus the interface requires defined inputs and treats a poison return as outside the domain.
+
+A separate printer emitted LLVM from each stored word query. In place of the last one-bit marker it branches to \texttt{unreachable} if the return is invalid. Alive2 verified all 172 directed refinements, including the reverse direction for each body. Flipping the low result bit produced 86 value mismatches. Reversing the validity branch produced 86 domain mismatches. We also removed the final branch and checked whether the original body refines this unconditionally returning computation. On 44 sides this failed because the original was less defined. This comparison tests the implemented lowering on individual bodies. The check in Table~\ref{tab:paths} answers a different question about optimization in the original modules.
+
+\topic{An independent specification for the three suite functions}
+For the two helpers with 32-bit inputs, write $m=s\bmod 64$. Our specification for \texttt{shr} zero-extends the data to 64 bits, shifts by $m$ and takes the low 32 bits. It is total. For \texttt{rotl} we use a single funnel shift and require $1\le m<32$. The source has two shifts, by $m$ and $32-m$. The usual total rotation would change its domain.
+
+For the ten-block \texttt{gsm\_L\_asr}, let $x$ be a signed 64-bit value and $s$ a signed 32-bit count. The result, encoded as a 64-bit word, is
+\begin{equation}
+\label{eq:codec}
+ f(x,s)=
+ \begin{cases}
+  0 & s\le -32,\\
+  2^{-s}x\bmod 2^{64} & -32<s<0,\\
+  \operatorname{trunc}_0(x/2^s) & 0\le s<32,\\
+  -[x<0] & 32\le s .
+ \end{cases}
+\end{equation}
+Here $\operatorname{trunc}_0$ rounds toward zero. The domain excludes exactly $(x,s)=(-2^{63},0)$. At this point the final signed negation of the logical shift of the magnitude overflows. In the third arm our reference adds $2^s-1$ to negative inputs before shifting arithmetically. This computes truncation toward zero by rounding the biased quotient down. The reference states its domain separately.
+
+For each specification Alive2 checked the two isolated bodies in both directions. All 12 checks passed. Removing the exclusions for rotation and for~\eqref{eq:codec} left all four forward checks valid. All four reverse checks failed. For both codec bodies the counterexample was the single excluded input out of $2^{96}$. This illustrates why agreement on every defined source input does not establish equality of domains.
+
+\topic{Ordinary proofs}
+We also replaced the tactic proofs for the six VII and three suite word comparisons, preserving the theorem text byte for byte. Lean's kernel checked all nine with only the standard axioms allowed in the audit. These are case-specific proofs. For the codec the proof identifies the two branch partitions, shows that a zero-extended 32-bit count below 64 is nonnegative before extension, and uses agreement of signed and unsigned right shift on the nonnegative arm. The proof checks the lowered implication. The reference comparison above checks the isolated LLVM semantics.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/replay}
+\caption{Matched replays of the word extension. New counts one new equation per case. Full counts all equations on rebuilding the triangular proof, and Pass counts successful full replays. Rule and Hint divide the ordinary proofs of the new equations into generic and case-specific proofs. Base counts sources with a standalone certificate. Tight counts sharp static bounds on all cases. Both counts final acceptances by both standalone consumers.}
+\label{tab:replay}
+\end{table}
+
+\topic{Holding the points fixed}
+For the 288 controls in Table~\ref{tab:replay} we used exactly the old points and the final extra point, if any. The word observation increased the minimum by one in 149 cases. Regenerating all triangular constraints produced 1,864 equations, with a median of five per case and a range of 1 to 31. The joint Lean replay succeeded on 287 cases. The remaining VI case timed out in the SAT solver, as it had for the source alone. Its source set had a separate standalone proof. Reusing each certified source leaves one scalar equation per case by~\eqref{eq:fiber}. All passed. This comparison counts new obligations given an existing certificate. It does not measure a speedup or include the initial cost of certifying the source.
+
+A second replay checked each of the 288 scalar statements with ordinary Lean proof terms. Generic rules covered 270 and case-specific hints covered 18. These checks leave the original source proofs in place, including their use of native evaluation. The matrix computations and the translation to Lean remain outside the kernel.
+
+\topic{A solver-free special case}
+Suppose static masks bound the legal count by $C<n$. For every input the logical word $y$ in the trace and the added arithmetic word $z$ agree on at least $n-C$ low bits. For a combination with zero projection the sum of the $y$ coordinates is zero. The sum of the $z$ coordinates must therefore be a multiple of $2^{n-C}$, even after zero extension to $w$. This proves $h_N\le w-n+C$. We use the sharper bound zero when the count is zero or the data are nonnegative. For the constants $-1$ and $-2^{n-1}$ the new word is constant or satisfies $z+y=2^n$ in the word ring, also giving zero. If the actual enlarged sample attains the bound, its projection and cardinality certify coverage. The consumers check the source proof, all sample rows and the enlarged separator.
+
+The bound was sharp on 268 cases. On 92 cases we lacked a standalone source proof under the diagram and affine budgets. Of the 196 remaining cases, 16 had a loose bound. Both consumers verified 180 complete minimum-set certificates, including 86 that needed an extra input. Failure of a sufficient bound gives no evidence against a minimum proved by the scalar route.
+
+\subsection{Which failures must a minimum set detect?}\label{sec:bounds}
+
+A minimum source set is chosen to decide affine identities on a trace. Its ability to distinguish a particular change can be incidental. We revisited all 99 verified failures in VI, VII and the suite to check both endpoints of Theorem~\ref{thm:hits}. Only four failures must be detected by every minimum set. For 95 there exists a minimum set that misses the change entirely. In 54 cases both extremes are possible. One optimum can consist entirely of passing inputs and another entirely of failures.
+
+\begin{table}[tb]
+\centering\settable
+\input{tables/bounds}
+\caption{Retrospective ranges for known failures. Seen counts the selected sets with a hit. Must counts cases with a positive lower endpoint. Either counts cases with range $[0,k]$. Points sums the source minima. Low, Hits and High sum the lower endpoints, observed counts and upper endpoints over the same cases.}
+\label{tab:bounds}
+\end{table}
+
+Table~\ref{tab:bounds} separates the number of affected cases from the number of detecting inputs. Of the 916 chosen inputs, 116 exposed a change. The achievable totals range from 8 to 812. The dimension bounds required 112 scalar equations across 45 cases. In the other 54 the independent points in both classes already attained full rank. Lean checked the nontrivial bounds with native evaluation in 44 cases and a separate proof hint in one. We also tested the rank calculation independently modulo four. For all 3,876 multisets of four rows $(1,x,y)$ we enumerated the minimum sublists and compared both endpoints on all 16 colorings. All 62,016 comparisons agreed.
+
+\topic{Reproducibility of the choice}
+On a clean rerun of the suite from the same source files, all six input and candidate lists were byte-identical. All 96 minimum sizes and both extended sizes agreed with the first run. The solver can choose different witnesses. Eleven source sets changed. One changed the number of hits from two to five, raising the total from 31 to 34 without changing the set of detected failures. Replaying the original endpoint witnesses recovered the same intervals for all 24 failures.
