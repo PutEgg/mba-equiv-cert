@@ -21,7 +21,7 @@ const levels = [[], ["|"], ["^"], ["&"], ["<<", ">>"], ["+", "-"], ["*"]];
 const wordOps = new Set(["+", "-", "*", "**", "~", "neg"]);
 
 // Recursive descent. Identical syntax is interned, including repeated subtrees.
-function readPair(left, right, width, cut) {
+export function readPair(left, right, width, cut) {
   insist(small(width, 65) > 0 && typeof cut === "boolean");
   const pool = new Map(), names = new Set(), mask = (1n << BigInt(width))-1n;
   function read(source) {

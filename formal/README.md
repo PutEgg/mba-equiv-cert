@@ -13,6 +13,9 @@ lean -o Minimum.olean Minimum.lean
 lean -o Split.olean Split.lean
 lean -o Suffix.olean Suffix.lean
 lean -o Parity.olean Parity.lean
+lean -o Shift.olean Shift.lean
+lean -o Range.olean Range.lean
+lean -o Window.olean Window.lean
 lean -o Example.olean Example.lean
 lean Audit.lean
 ```
@@ -27,6 +30,9 @@ lean Audit.lean
 | `Minimum.lean` | `MBA.Evaluation.minimum` | At least k points are needed if the proposed k suffice and their separating columns evaluate to the scaled identity. All alternative test lists are quantified over. |
 | `Split.lean` | `MBA.Split.enough`, `separates`, `optimal` | Completeness of four concrete inputs for arbitrary coefficients and optimality of four for every positive word width, using Lean's `BitVec` operations. |
 | `Suffix.lean` | `MBA.LinearSteps.suffixSpan`, `Projection.liftSpan`, `sufficient`, `optimal` | Local coverage checks followed by inclusion of the linear root projection in the chosen span imply sufficiency. The upper and lower bounds combine when given separating columns. |
+| `Window.lean` | `MBA.Window.quotient`, `extract`, `reuse` | Carry-free truncation and reuse of a bit at distinct source positions under explicit residue and modular equality hypotheses. |
+| `Range.lean` | `MBA.Range.product`, `signBytes`, `highHalves` | An absolute bound excludes signed multiplication overflow. Instances cover sign-extended bytes and arithmetic high halves in 32-bit products. |
+| `Shift.lean` | `MBA.Shift.padding`, `noncausal`, `window`, `highPart`, `recover`, `complete` | Bit access and padding, impossibility of first-bit online output for an in-range positive shift, a prefix bound, high-mask subtraction and sparse indicator tests over arbitrary listed monomials. |
 | `Parity.lean` | `MBA.Parity.identity` | Manual proof of the mathematical identity corresponding to the unresolved public polynomial candidate, at every positive width. The automated pipeline still reports unknown. |
 | `Example.lean` | `MBA.Demo.certified` | The explicitly listed four-bit transition table extracted from the example JSON satisfies the scalar zero identity on all streams. |
 
@@ -35,3 +41,5 @@ The natural-number layer index is the number of remaining bits. A run reads that
 The Lean kernel checks the theorem about the emitted table. It does not check `export_example.py`, the parser, derivation of atoms from syntax, the JSON checkers, diagonalization, pivot selection, or the end-to-end CLI. The signed arithmetic result starts with digit streams. Connecting these streams to generated atom derivations and minimizing states are separate obligations. The matrix proof in the paper supplies the premises of the abstract optimality theorem. The formalization of the suffix method assumes linearity and local span containments, and works with the full padded state space. The finite-list construction for the polynomial invariant is proved in the paper. The correspondence between the expression strings and the theorem in `Parity.lean` is manual.
 
 The expected audit uses only the standard axioms `propext`, `Quot.sound` and, for some arithmetic arguments, `Classical.choice`. No proof relies on `sorryAx` or native evaluation.
+
+The separate whole-function audit in `experiments/programs/typed.py` generates concrete bit-vector queries. Lean 4.29.0 can use native evaluation in `bv_decide`. Its per-query axiom reports are distinct from these general theorems. No formal claim here covers program extraction or the new producer and checkers.

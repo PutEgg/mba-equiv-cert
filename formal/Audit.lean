@@ -1,3 +1,6 @@
+import Window
+import Range
+import Shift
 import Example
 import Span
 import Minimum
@@ -23,3 +26,15 @@ import Lowering
 #print axioms MBA.LinearSteps.sufficient
 #print axioms MBA.LinearSteps.optimal
 #print axioms MBA.Parity.identity
+#print axioms MBA.Shift.padding
+#print axioms MBA.Shift.noncausal
+#print axioms MBA.Shift.window
+#print axioms MBA.Shift.highPart
+#print axioms MBA.Shift.recover
+#print axioms MBA.Shift.complete
+#print axioms MBA.Range.product
+#print axioms MBA.Range.signBytes
+#print axioms MBA.Range.highHalves
+#print axioms MBA.Window.quotient
+#print axioms MBA.Window.extract
+#print axioms MBA.Window.reuse

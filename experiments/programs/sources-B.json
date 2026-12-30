@@ -1,0 +1,226 @@
+[
+  {
+    "id": "flac",
+    "repo": "xiph/flac",
+    "rev": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
+    "files": [
+      "src/libFLAC/bitmath.c",
+      "src/libFLAC/bitreader.c",
+      "src/libFLAC/bitwriter.c",
+      "src/libFLAC/fixed.c",
+      "src/libFLAC/float.c",
+      "src/libFLAC/format.c",
+      "src/libFLAC/lpc.c",
+      "src/libFLAC/stream_decoder.c",
+      "src/libFLAC/stream_encoder.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc/libFLAC/include",
+      "-DFLAC__NO_ASM",
+      "-DFLAC__HAS_OGG=0",
+      "-DFLAC__ALIGN_MALLOC_DATA",
+      "-DFLAC__INTEGER_ONLY_LIBRARY"
+    ]
+  },
+  {
+    "id": "opus",
+    "repo": "xiph/opus",
+    "rev": "02ba31e11009478dfde4a0604f2e56a8cefd7548",
+    "files": [
+      "celt/*.c",
+      "silk/*.c",
+      "silk/fixed/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-Icelt",
+      "-Isilk",
+      "-Isilk/fixed",
+      "-I.",
+      "-DOPUS_BUILD",
+      "-DFIXED_POINT",
+      "-DUSE_ALLOCA",
+      "-DDISABLE_FLOAT_API"
+    ]
+  },
+  {
+    "id": "wavpack",
+    "repo": "dbry/WavPack",
+    "rev": "1ee7bb751b5360bc748145b7e015481e2257703d",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-DENABLE_DSD"
+    ]
+  },
+  {
+    "id": "brotli",
+    "repo": "google/brotli",
+    "rev": "eb91887887564007363be8e098a1809bae3967b0",
+    "files": [
+      "c/common/*.c",
+      "c/enc/*.c",
+      "c/dec/*.c"
+    ],
+    "args": [
+      "-Ic/include",
+      "-Ic"
+    ]
+  },
+  {
+    "id": "wuffs",
+    "repo": "google/wuffs",
+    "rev": "1dc7f334b42bf9374489086e90bdd6fa4d018913",
+    "files": [
+      "release/c/wuffs-v0.4.c"
+    ],
+    "args": [
+      "-DWUFFS_IMPLEMENTATION",
+      "-DWUFFS_CONFIG__AVOID_CPU_ARCH"
+    ]
+  },
+  {
+    "id": "sdl",
+    "repo": "libsdl-org/SDL",
+    "rev": "a7d62f06fb3f1266f2ff9d455aff9b7f833c3521",
+    "files": [
+      "src/video/SDL_blit*.c",
+      "src/video/SDL_pixels.c",
+      "src/video/SDL_fillrect.c",
+      "src/video/SDL_stretch.c",
+      "src/video/SDL_rotate.c",
+      "src/video/SDL_rect.c",
+      "src/video/SDL_yuv.c",
+      "src/video/SDL_RLEaccel.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Iinclude/build_config",
+      "-Isrc",
+      "-DSDL_DISABLE_INTRINSICS",
+      "-DSDL_BUILDING_LIBRARY"
+    ]
+  },
+  {
+    "id": "lept",
+    "repo": "DanBloomberg/leptonica",
+    "rev": "659cfcf421572ae6b8c46c88cd71a6f59ebf143e",
+    "files": [
+      "src/arrayaccess.c",
+      "src/bin*.c",
+      "src/pix*.c",
+      "src/rop*.c",
+      "src/scale*.c",
+      "src/color*.c",
+      "src/blend.c",
+      "src/rotate*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc",
+      "-DL_LITTLE_ENDIAN"
+    ]
+  },
+  {
+    "id": "avif",
+    "repo": "AOMediaCodec/libavif",
+    "rev": "5fe987bb5a79625e084b92675b7f4193a3ad815e",
+    "files": [
+      "src/alpha.c",
+      "src/avif.c",
+      "src/colr*.c",
+      "src/reformat.c",
+      "src/read.c",
+      "src/write.c",
+      "src/stream.c",
+      "src/sampletransform.c",
+      "src/scale.c",
+      "src/obu.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-DAVIF_STATIC"
+    ]
+  },
+  {
+    "id": "spng",
+    "repo": "randy408/libspng",
+    "rev": "8dc9b966b52f08236bc678e3f1e8236e53c59240",
+    "files": [
+      "spng/spng.c"
+    ],
+    "args": [
+      "-Ispng",
+      "-I../zlib",
+      "-DSPNG_STATIC",
+      "-DSPNG_DISABLE_OPT"
+    ]
+  },
+  {
+    "id": "openlibm",
+    "repo": "JuliaMath/openlibm",
+    "rev": "3984588f05a9b3e4248872a1850a04617f3caf03",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Iinclude",
+      "-Isrc",
+      "-Iamd64",
+      "-Ild80",
+      "-D__BSD_VISIBLE",
+      "-DOPENLIBM_BUILD"
+    ]
+  },
+  {
+    "id": "fixmath",
+    "repo": "PetteriAimonen/libfixmath",
+    "rev": "27afec42fc5c8e63b0b2102ecce1e6f931f77959",
+    "files": [
+      "libfixmath/*.c"
+    ],
+    "args": [
+      "-Ilibfixmath"
+    ]
+  },
+  {
+    "id": "chipmunk",
+    "repo": "slembcke/Chipmunk2D",
+    "rev": "f2f3d66220b8bb1568b8402c6d194d73d4e477d1",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Iinclude/chipmunk",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "noise",
+    "repo": "Auburn/FastNoiseLite",
+    "rev": "785f37a9ad76e283586a379675085f2063ae03f7",
+    "files": [
+      "C/FastNoiseLite.h"
+    ],
+    "args": [
+      "-DFNL_IMPL"
+    ]
+  },
+  {
+    "id": "utf8",
+    "repo": "sheredom/utf8.h",
+    "rev": "7b5bb1c6da23e990769c81c55d90a7ee6a42cedc",
+    "files": [
+      "utf8.h"
+    ],
+    "args": []
+  }
+]
