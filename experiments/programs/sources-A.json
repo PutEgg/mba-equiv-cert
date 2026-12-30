@@ -1,0 +1,229 @@
+[
+  {
+    "id": "qoi",
+    "repo": "phoboslab/qoi",
+    "rev": "ffb2d2cb74a1de60819b21b939f7209aa53e91c1",
+    "files": [
+      "qoi.h"
+    ],
+    "args": [
+      "-DQOI_IMPLEMENTATION"
+    ]
+  },
+  {
+    "id": "lodepng",
+    "repo": "lvandeve/lodepng",
+    "rev": "0578571cf6c37ac59df9a8a3796d7bdb4eeeaa0e",
+    "files": [
+      "lodepng.cpp"
+    ],
+    "args": []
+  },
+  {
+    "id": "webp",
+    "repo": "webmproject/libwebp",
+    "rev": "0dc5f3db818be0fac7772928aa16eff928b07c8b",
+    "files": [
+      "src/dsp/*.c",
+      "src/dec/*.c",
+      "src/enc/*.c",
+      "src/utils/*.c",
+      "src/mux/*.c",
+      "src/demux/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "dr",
+    "repo": "mackron/dr_libs",
+    "rev": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
+    "files": [
+      "dr_wav.h",
+      "dr_mp3.h",
+      "dr_flac.h"
+    ],
+    "args": [
+      "-DDR_WAV_IMPLEMENTATION",
+      "-DDR_MP3_IMPLEMENTATION",
+      "-DDR_FLAC_IMPLEMENTATION"
+    ]
+  },
+  {
+    "id": "minimp3",
+    "repo": "lieff/minimp3",
+    "rev": "928adbca79502dbeb4cd6dc8194c31c36228e221",
+    "files": [
+      "minimp3.h"
+    ],
+    "args": [
+      "-DMINIMP3_IMPLEMENTATION"
+    ]
+  },
+  {
+    "id": "zlib",
+    "repo": "madler/zlib",
+    "rev": "3a4e51569cbdf19726935cd308e69d395d051935",
+    "files": [
+      "deflate.c",
+      "trees.c",
+      "inffast.c",
+      "inflate.c",
+      "inftrees.c",
+      "infback.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "lz4",
+    "repo": "lz4/lz4",
+    "rev": "9ee3b8ac10430d2899160d578dc5c247abb5e5bd",
+    "files": [
+      "lib/lz4.c",
+      "lib/lz4hc.c"
+    ],
+    "args": [
+      "-Ilib"
+    ]
+  },
+  {
+    "id": "deflate",
+    "repo": "ebiggers/libdeflate",
+    "rev": "01c8a30f8263d01ba628f8a095a4e18b7895d5b9",
+    "files": [
+      "lib/deflate_compress.c",
+      "lib/deflate_decompress.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilib"
+    ]
+  },
+  {
+    "id": "freetype",
+    "repo": "freetype/freetype",
+    "rev": "4f3f5cbab74405377918fc6df3178cb741a9402b",
+    "files": [
+      "src/base/ftbase.c",
+      "src/base/ftglyph.c",
+      "src/base/ftstroke.c",
+      "src/base/ftbitmap.c",
+      "src/raster/raster.c",
+      "src/smooth/smooth.c",
+      "src/truetype/truetype.c",
+      "src/sfnt/sfnt.c",
+      "src/autofit/autofit.c",
+      "src/cff/cff.c",
+      "src/psaux/psaux.c",
+      "src/pshinter/pshinter.c",
+      "src/psnames/psnames.c",
+      "src/type1/type1.c"
+    ],
+    "args": [
+      "-DFT2_BUILD_LIBRARY",
+      "-Iinclude"
+    ]
+  },
+  {
+    "id": "lcms",
+    "repo": "mm2/Little-CMS",
+    "rev": "ca6b3aeeda0830ec9d701e8f121aaa1d031ac7d3",
+    "files": [
+      "src/cmscnvrt.c",
+      "src/cmscgats.c",
+      "src/cmserr.c",
+      "src/cmsgamma.c",
+      "src/cmsgmt.c",
+      "src/cmsintrp.c",
+      "src/cmslut.c",
+      "src/cmspack.c",
+      "src/cmspcs.c",
+      "src/cmsopt.c",
+      "src/cmswtpnt.c",
+      "src/cmsxform.c",
+      "src/cmsmtrx.c",
+      "src/cmsio0.c",
+      "src/cmsio1.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "lvgl",
+    "repo": "lvgl/lvgl",
+    "rev": "2d4f6d437706e2033b07379863cac0b8e07068af",
+    "files": [
+      "src/misc/lv_color.c",
+      "src/misc/lv_math.c",
+      "src/draw/sw/*.c",
+      "src/draw/sw/blend/*.c",
+      "src/font/lv_font.c",
+      "src/font/lv_font_fmt_txt.c"
+    ],
+    "args": [
+      "-DLV_CONF_SKIP",
+      "-I.",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "png",
+    "repo": "pnggroup/libpng",
+    "rev": "cd08bc1a156bbea2a981977936c7405d985a06f6",
+    "files": [
+      "png.c",
+      "pngget.c",
+      "pngmem.c",
+      "pngpread.c",
+      "pngread.c",
+      "pngrio.c",
+      "pngrtran.c",
+      "pngrutil.c",
+      "pngset.c",
+      "pngtrans.c",
+      "pngwio.c",
+      "pngwrite.c",
+      "pngwtran.c",
+      "pngwutil.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "zstd",
+    "repo": "facebook/zstd",
+    "rev": "9943ea1f2693dc150750b9b90ab728544431091d",
+    "files": [
+      "lib/common/entropy_common.c",
+      "lib/common/fse_decompress.c",
+      "lib/compress/fse_compress.c",
+      "lib/compress/huf_compress.c",
+      "lib/decompress/huf_decompress.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilib",
+      "-Ilib/common"
+    ]
+  },
+  {
+    "id": "nuklear",
+    "repo": "Immediate-Mode-UI/Nuklear",
+    "rev": "b61721ef8eb4ea3991100a4b48a5fc1399931eae",
+    "files": [
+      "nuklear.h"
+    ],
+    "args": [
+      "-DNK_IMPLEMENTATION",
+      "-DNK_INCLUDE_FIXED_TYPES",
+      "-DNK_INCLUDE_STANDARD_VARARGS"
+    ]
+  }
+]

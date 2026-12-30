@@ -10,16 +10,16 @@ fn number<T: std::str::FromStr>(it: &mut SplitWhitespace<'_>) -> T {
     it.next().unwrap().parse().ok().expect("number")
 }
 
-fn word(x: u64) -> BitVec {
-    BitVec::wrapping_from_u64(Width::W64, x)
+fn word(width: Width, x: u64) -> BitVec {
+    BitVec::wrapping_from_u64(width, x)
 }
 
-fn decode(it: &mut SplitWhitespace<'_>, vars: usize) -> MbaExpr {
-    let mut e = MbaExpr::new(vec![Width::W64; vars]);
+fn decode(width: Width, it: &mut SplitWhitespace<'_>, vars: usize) -> MbaExpr {
+    let mut e = MbaExpr::new(vec![width; vars]);
     for k in 0..number::<u32>(it) {
         let op = match it.next().unwrap() {
             "VAR" => MOp::Var(number(it)),
-            "CONST" => MOp::Const(word(number(it))),
+            "CONST" => MOp::Const(word(width, number(it))),
             "NEG" => MOp::Neg,
             "NOT" => MOp::Not,
             "ADD" => MOp::Add,
@@ -39,15 +39,21 @@ fn decode(it: &mut SplitWhitespace<'_>, vars: usize) -> MbaExpr {
 }
 
 fn main() {
+    // Optional scalar width for the LLVM study. The historical protocol
+    // passes no arguments and keeps its original 64-bit interpretation.
+    let width = match std::env::args().nth(1) {
+        Some(n) => Width::new(n.parse().expect("integer bit width")).unwrap(),
+        None => Width::W64,
+    };
     let mut line = String::new();
     io::stdin().read_to_string(&mut line).unwrap();
     let mut it = line.split_whitespace();
     let steps: u64 = number(&mut it);
     let n: usize = number(&mut it);
-    let a = decode(&mut it, n);
-    let b = decode(&mut it, n);
+    let a = decode(width, &mut it, n);
+    let b = decode(width, &mut it, n);
     for _ in 0..number::<u32>(&mut it) {
-        let values: Vec<BitVec> = (0..n).map(|_| word(number(&mut it))).collect();
+        let values: Vec<BitVec> = (0..n).map(|_| word(width, number(&mut it))).collect();
         for expr in [&a, &b] {
             let expected: u64 = number(&mut it);
             assert_eq!(expr.eval(&values).unwrap().to_u64(), Some(expected));

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "pilot",
+    "repo": "nothings/stb",
+    "rev": "21866938dc8288aec83f31bb02e655a0d3847cd7",
+    "files": [
+      "stb_image.h"
+    ],
+    "args": [
+      "-DSTB_IMAGE_IMPLEMENTATION"
+    ]
+  }
+]
