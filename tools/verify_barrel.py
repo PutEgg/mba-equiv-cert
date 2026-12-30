@@ -151,6 +151,15 @@ class Diagram:
         return self.shift("lshr", y+x, rem)[:n]
 
 
+class Narrow(Diagram):
+    """execute checks the *full* count independently of the result.
+    Each shift used to check a flag acts on at least the source width.
+    Also safe for funnel remainders, always smaller than the data width.
+    """
+    def shift(self,op,x,count):
+        return super().shift(op,x,count[:(len(x)-1).bit_length()])
+
+
 COMPARE = {"cmp_"+k for k in ("eq", "ne", "ult", "ugt", "ule", "uge", "slt", "sgt", "sle", "sge")}
 ARITH = {"add", "sub", "mul"}
 CAST = {"trunc", "sext", "zext"}
@@ -258,13 +267,13 @@ def check_inputs(left, right):
     return left["widths"]
 
 
-def diagram(left, right, order, point=None, *, fixed=0, split=0):
+def diagram(left, right, order, point=None, *, fixed=0, split=0, guarded=False, short=False):
     ns = check_inputs(left, right)
     if point is None:
         require(type(order) is list and len(order) == sum(ns))
         require(all(type(t) is list and len(t) == 2 and all(type(i) is int for i in t) for t in order))
         require(sorted(order) == [[i, j] for i, n in enumerate(ns) for j in range(n)])
-        d = Diagram(order)
+        d = Narrow(order) if short else Diagram(order)
         require(type(split) is int and 0 <= split <= min(6, len(order)))
         require(0 <= fixed < (1 << split))
         v = {tuple(t): ((fixed >> i) & 1 if i < split else d.intern(i, 0, 1))
@@ -278,6 +287,11 @@ def diagram(left, right, order, point=None, *, fixed=0, split=0):
     v, dst, h = execute(d, right, inputs)
     require(len(u) == len(v))
     ok = d.every([dst, g, h])
+    if guarded:
+        # Force both returns to zero off the source domain before forming
+        # equality. Keep the entire safety obligation on the original domain.
+        u = d.choose(src, u, (0,)*len(u))
+        v = d.choose(src, v, (0,)*len(v))
     difference = d.every([src, ok, d.inv(d.equal(u, v))])
     unsafe = d.both(src, d.inv(ok))
     return d, src, unsafe, difference
@@ -287,12 +301,14 @@ def verify(left, right, proof):
     try:
         if type(proof) is not dict:
             return False
-        if set(proof) == {"order", "split"}:
+        short = set(proof) == {"order", "split", "guarded", "short"} and proof["short"] is True
+        guarded = (short or set(proof) == {"order", "split", "guarded"}) and proof["guarded"] is True
+        if set(proof) == {"order", "split"} or guarded:
             n = proof["split"]
             require(type(n) is int and 0 <= n <= 6)
             live = False
             for fixed in range(1 << n):
-                d, some, fail, unequal = diagram(left, right, proof["order"], fixed=fixed, split=n)
+                d, some, fail, unequal = diagram(left, right, proof["order"], fixed=fixed, split=n, guarded=guarded, short=short)
                 d.ite.cache_clear()
                 del d.ite
                 if fail or unequal:

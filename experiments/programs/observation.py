@@ -15,13 +15,12 @@ import resource
 import z3 as z
 
 from experiments.check_sets import decompose, separators
-from tools.verify_diagram_set import widths
 from .defined import validate_point
 from .post_e import read
 from .run import dumps
 from .runtime import read as body
 from .runtime_z3 import interpret
-from .trace_proof import at
+from .trace_proof import at, widths
 from .trace_search import neighbours
 from .typed import check
 

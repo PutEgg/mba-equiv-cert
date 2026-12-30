@@ -13,13 +13,13 @@ import time
 
 import z3 as z
 
-from tools.verify_diagram_set import at, generators, widths
+from tools.verify_diagram_set import generators
 from .barrel import points
 from .run import dumps
 from .runtime import read
 from .runtime_check import alarm, check
 from .runtime_z3 import interpret
-from .trace_proof import columns, replay
+from .trace_proof import at, columns, replay, widths
 
 
 def neighbours(point, ns):

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "gcctorture",
+    "repo": "gcc-mirror/gcc",
+    "rev": "04696df09633baf97cdbbdd6e9929b9d472161d3",
+    "files": [
+      "gcc/testsuite/gcc.c-torture/compile/*.c",
+      "gcc/testsuite/gcc.c-torture/execute/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  }
+]

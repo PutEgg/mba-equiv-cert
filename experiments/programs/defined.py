@@ -20,11 +20,10 @@ import z3 as z
 from .run import dumps
 from .runtime import read
 from .runtime_z3 import interpret
-from .trace_proof import typed
+from .trace_proof import typed, widths
 from .trace_search import collect
 from .typed import check, lean_body
 from .whole_lean import conjunction
-from tools.verify_diagram_set import widths
 from tools.verify_barrel import constant, execute, Diagram, numeral
 
 

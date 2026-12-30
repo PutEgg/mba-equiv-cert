@@ -133,6 +133,16 @@ class Binary {
   }
 }
 
+// compute tests the complete count before calling shift. For a live
+// execution, the discarded high digits below are necessarily zero.
+class Narrow extends Binary {
+  shift(op,x,count) {
+    let k=count.length;
+    while (k>0 && 2**(k-1)>=x.length) k--;
+    return super.shift(op,x,count.slice(count.length-k));
+  }
+}
+
 const extend = (x,n,s) => n <= x.length ? x.slice(x.length-n) :
   Array(n-x.length).fill(s ? x[0] : 0).concat(x);
 
@@ -221,12 +231,14 @@ export function verify(left,right,proof) {
     }
     const ns=left.widths;
     need(String(ns)===String(right.widths));
-    const universal=shape(proof,'order,split');
+    const short=shape(proof,'guarded,order,short,split') && proof.short===true;
+    const guarded=(short || shape(proof,'guarded,order,split')) && proof.guarded===true;
+    const universal=guarded || shape(proof,'order,split');
     const count=universal ? proof.split : 0;
     need(isInt(count,7) && count<=ns.reduce((a,b) => a+b));
     let live=false;
     for (let fixed=0; fixed<2**count; fixed++) {
-      const m=new Binary();
+      const m=short?new Narrow():new Binary();
       let xs;
       if (universal) {
         const order=proof.order;
@@ -243,7 +255,12 @@ export function verify(left,right,proof) {
         xs=ns.map((n,i)=>parseNumber(proof.point[i],n));
       }
       const [v,d,g]=compute(m,left,xs), [u,e,h]=compute(m,right,xs);
-      const equal=m.eq(v,u);
+      need(v.length === u.length);
+      // On this path compare each restricted bit by its canonical node.
+      // A target domain failure is still rejected by the check below.
+      const equal=guarded
+        ? Number(v.every((bit,i)=>m.and(d,bit) === m.and(d,u[i])))
+        : m.eq(v,u);
       if (!universal) return m.all([d,e,g,h,m.neg(equal)])===1;
       if (m.and(d,m.neg(m.all([e,g,h,equal])))!==0) return false;
       live ||= d!==0;
@@ -266,4 +283,4 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   }
 }
 
-export { Binary, compute, parseNumber, shape };
+export { Binary, Narrow, compute, parseNumber, shape };

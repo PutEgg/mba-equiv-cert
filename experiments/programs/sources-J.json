@@ -1,0 +1,485 @@
+[
+  {
+    "id": "xcore",
+    "repo": "xmos/lib_xcore_math",
+    "rev": "9d9997ef464a9bb9801fa5f527f61b19cf6cfed6",
+    "files": [
+      "lib_xcore_math/src/**/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilib_xcore_math/api",
+      "-Ilib_xcore_math/src",
+      "-Ilib_xcore_math/src/arch/ref",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "xdsp",
+    "repo": "xmos/lib_dsp",
+    "rev": "0efbec7105f6bb3a6e6fbeaf86d5f318a8cc0bc6",
+    "files": [
+      "lib_dsp/src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilib_dsp/api",
+      "-Ilib_dsp/src",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "xadsp",
+    "repo": "xmos/lib_audio_dsp",
+    "rev": "12bc64f732cce61dbcee5e881ae7fe9966ef82cc",
+    "files": [
+      "lib_audio_dsp/src/**/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilib_audio_dsp/api",
+      "-Ilib_audio_dsp/src",
+      "-Ilib_audio_dsp/api/dsp",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "xsrc",
+    "repo": "xmos/lib_src",
+    "rev": "63e774fdc226b6eeca70f17497e2e018a8e4f172",
+    "files": [
+      "lib_src/src/**/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilib_src/api",
+      "-Ilib_src/src",
+      "-Ilib_src/src/multirate_hifi",
+      "-Ilib_src/src/fixed_ratio_voice",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "sleef",
+    "repo": "shibatch/sleef",
+    "rev": "7623d6cfa2712462880fa63a4d0f0b5f775d1a83",
+    "files": [
+      "src/libm/*.c",
+      "src/common/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc/libm",
+      "-Isrc/arch",
+      "-Isrc/common",
+      "-Iinclude",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "coremath",
+    "repo": "lntue/core-math",
+    "rev": "e0a3599597503f2af90311c82e2ca92dc06c789a",
+    "files": [
+      "src/binary*/*/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc/generic",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "rdfp",
+    "repo": "featuremine/IntelRDFPMathLib",
+    "rev": "edda5420528167b14b775cc871e673d561a03da9",
+    "files": [
+      "LIBRARY/src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-ILIBRARY/src",
+      "-ILIBRARY/float128",
+      "-DLINUX",
+      "-Defi2",
+      "-DDECIMAL_CALL_BY_REFERENCE=0",
+      "-DDECIMAL_GLOBAL_ROUNDING=0",
+      "-DDECIMAL_GLOBAL_EXCEPTION_FLAGS=0",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "svthevc",
+    "repo": "OpenVisualCloud/SVT-HEVC",
+    "rev": "4181c9ee0611baefb40b4c0ed10023cfd837d522",
+    "files": [
+      "Source/Lib/Codec/*.c",
+      "Source/Lib/C_DEFAULT/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-ISource/API",
+      "-ISource/Lib/ASM_AVX2",
+      "-ISource/Lib/ASM_SSE2",
+      "-ISource/Lib/ASM_SSE4_1",
+      "-ISource/Lib/ASM_SSSE3",
+      "-ISource/Lib/C_DEFAULT",
+      "-ISource/Lib/Codec",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "svtvp9",
+    "repo": "OpenVisualCloud/SVT-VP9",
+    "rev": "7917f95c3849768ab569ccc4a5adecb8854b65f6",
+    "files": [
+      "Source/Lib/Codec/*.c",
+      "Source/Lib/C_DEFAULT/*.c",
+      "Source/Lib/VPX/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-ISource/API",
+      "-ISource/Lib/ASM_AVX2",
+      "-ISource/Lib/ASM_SSE2",
+      "-ISource/Lib/ASM_SSE4_1",
+      "-ISource/Lib/ASM_SSSE3",
+      "-ISource/Lib/C_DEFAULT",
+      "-ISource/Lib/Codec",
+      "-ISource/Lib/VPX",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "uavsdec",
+    "repo": "uavs3/uavs3d",
+    "rev": "0e20d2c291853f196c68922a264bcd8471d75b68",
+    "files": [
+      "source/decoder/*.c",
+      "source/decore/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isource/decoder",
+      "-Isource/decore",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "uavsenc",
+    "repo": "uavs3/uavs3e",
+    "rev": "e1ff0f37a8d67814e1d650f6b49d495c49dde946",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Iinc",
+      "-Isrc",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "xavs",
+    "repo": "pkuvcl/xavs2",
+    "rev": "eae1e8b9d12468059bdd7dee893508e470fa83d8",
+    "files": [
+      "source/encoder/*.c",
+      "source/common/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isource",
+      "-Isource/common",
+      "-Isource/encoder",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "jxr",
+    "repo": "4creators/jxrlib",
+    "rev": "1ef17dd8b7b6e958241914c8911d942a43837233",
+    "files": [
+      "image/**/*.c",
+      "jxrgluelib/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Icommon/include",
+      "-Iimage/sys",
+      "-Iimage/encode",
+      "-Iimage/decode",
+      "-Ijxrgluelib",
+      "-D__ANSI__",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "lame",
+    "repo": "lameproject/lame",
+    "rev": "1f5cc9487284d5950343aa5d4f70de433468070a",
+    "files": [
+      "libmp3lame/*.c",
+      "mpglib/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Iinclude",
+      "-Ilibmp3lame",
+      "-Impglib",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "ilbc",
+    "repo": "TimothyGu/libilbc",
+    "rev": "6adb26d4a4e159cd66d4b4c5e411cd3de0ab6b5e",
+    "files": [
+      "modules/audio_coding/codecs/ilbc/*.c",
+      "common_audio/signal_processing/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Imodules/audio_coding/codecs/ilbc",
+      "-Icommon_audio/signal_processing/include",
+      "-DWEBRTC_POSIX",
+      "-DWEBRTC_LINUX",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "schism",
+    "repo": "schismtracker/schismtracker",
+    "rev": "bd984f7cbe0aac14076cbecee639f2fbcd398aa7",
+    "files": [
+      "player/*.c",
+      "fmt/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Iinclude",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "vgm",
+    "repo": "vgmrips/vgmplay-legacy",
+    "rev": "8262c68570d65bf2f41aee11b833552c388d149a",
+    "files": [
+      "VGMPlay/chips/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-IVGMPlay",
+      "-IVGMPlay/chips",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "ethereal",
+    "repo": "AndyGrant/Ethereal",
+    "rev": "5ebf56ef43f719fae5f80968f5e8e8a55a656f16",
+    "files": [
+      "src/*.c",
+      "src/nnue/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc",
+      "-Isrc/nnue",
+      "-mavx2",
+      "-mpopcnt",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "bbc",
+    "repo": "maksimKorzh/bbc",
+    "rev": "75544dff0b95390434a5c4d2ebb7ae9fba1707ef",
+    "files": [
+      "src/bbc_nnue/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc/bbc_nnue",
+      "-mavx2",
+      "-mpopcnt",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "edax",
+    "repo": "abulmo/edax-reversi",
+    "rev": "786421f355219ade872ce7285c1cab1eaf67836a",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc",
+      "-mavx2",
+      "-mpopcnt",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "crafty",
+    "repo": "MartinMSPedersen/Crafty-Chess",
+    "rev": "98b5f4a19be517f7f4a5065f4b948bf6c3d5a04f",
+    "files": [
+      "source/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isource",
+      "-DUNIX",
+      "-mpopcnt",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "simh",
+    "repo": "simh/simh",
+    "rev": "990b3881039dde3b47f7c760433976e1930f9457",
+    "files": [
+      "PDP*/*.c",
+      "VAX/*.c",
+      "I7094/*.c",
+      "NOVA/*.c",
+      "AltairZ80/*.c",
+      "B5500/*.c",
+      "HP2100/*.c",
+      "BESM6/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "z80",
+    "repo": "redcode/Z80",
+    "rev": "807a0a812319db2d61f438833f1f002383961dc7",
+    "files": [
+      "sources/Z80.c"
+    ],
+    "args": [
+      "-I.",
+      "-IAPI",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "bitshuffle",
+    "repo": "kiyo-masui/bitshuffle",
+    "rev": "54b949450d3c8fbac57d7968d4a4c35861cc038a",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc",
+      "-Ilz4",
+      "-Ilzf/lzf",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "lizard",
+    "repo": "inikep/lizard",
+    "rev": "87e9a2a7126ce0fd7a77be24276accaa43789dad",
+    "files": [
+      "lib/*.c",
+      "lib/entropy/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilib",
+      "-Ilib/entropy",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "resample",
+    "repo": "minorninth/libresample",
+    "rev": "7cb7f9c3f72d4e6774d964dc324af827192df7c3",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Iinclude",
+      "-Isrc",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  },
+  {
+    "id": "puredata",
+    "repo": "pure-data/pure-data",
+    "rev": "c02c2df96bf701eb4294fc7625ab73c83fbba168",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc",
+      "-DPD",
+      "-DHAVE_UNISTD_H",
+      "-fno-wrapv",
+      "-Wno-implicit-function-declaration",
+      "-Wno-implicit-int"
+    ]
+  }
+]

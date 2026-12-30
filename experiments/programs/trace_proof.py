@@ -12,9 +12,34 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.check_sets import decompose, invertible, separators
-from tools.verify_diagram_set import at, generators, widths
+from tools.verify_diagram_set import generators, trace
+from tools.verify_barrel import bits, constant, Diagram, numeral
 from .run import dumps
 from .typed import check, lean_body
+
+
+def widths(program):
+    # The comparison interpreter accepts 256 operations. Only the separate
+    # minimum-set diagram checker needs the smaller 80-operation bound.
+    ns = program["widths"]
+    check(type(ns) is list and 1 <= len(ns) <= 12 and len(program["ops"]) <= 256, "body dimensions")
+    for n in ns:
+        bits(n)
+    return ns, max([*ns, *(max(t[1], t[4]) for t in program["ops"])])
+
+
+def at(program, point):
+    ns, _ = widths(program)
+    check(type(point) is list and len(point) == len(ns), "input arity")
+    xs = [constant(w, numeral(x, w)) for x, w in zip(point, ns, strict=True)]
+    d = Diagram([])
+    try:
+        valid, words = trace(d, program, xs)
+        check(valid == 1, "illegal input")
+        return [1]+[sum(t << i for i, t in enumerate(col)) for col in words]
+    finally:
+        d.ite.cache_clear()
+        del d.ite
 
 
 def transform(p, w):
