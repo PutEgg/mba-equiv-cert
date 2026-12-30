@@ -13,7 +13,7 @@ from .runtime import read
 from .runtime_check import check
 
 
-def interpret(b, args, mutate=False, *, invalid=None):
+def interpret(b, args, mutate=False, *, invalid=None, history=None):
     env = {s: arg for (s, n), arg in zip(b.params, args, strict=True)}
     violations = []
     changed = False
@@ -82,6 +82,8 @@ def interpret(b, args, mutate=False, *, invalid=None):
                 raise ValueError("flag")
             violations.append(bad)
         env[name] = v
+        if history is not None:
+            history.append(v)
     check(changed == mutate, "no dynamic logical shift")
     return get(b.ret[1], b.ret[0]), violations
 

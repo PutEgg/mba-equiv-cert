@@ -84,7 +84,7 @@ def solve(t):
     start = time.perf_counter_ns()
     try:
         signal.setitimer(signal.ITIMER_REAL, LIMIT)
-        if t["track"] == "inventory":
+        if t["track"] in ("inventory", "optimized"):
             for point in points(a["widths"]):
                 d, _, _, diff = diagram(a, b, [], point)
                 d.ite.cache_clear()

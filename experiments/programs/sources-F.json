@@ -1,0 +1,434 @@
+[
+  {
+    "id": "daala",
+    "repo": "xiph/daala",
+    "rev": "24f889aaabe33bc390b993d737d830b8dd367e61",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-I."
+    ]
+  },
+  {
+    "id": "kiss",
+    "repo": "mborgerding/kissfft",
+    "rev": "de93ec32a1bed6360d6c37a71bea4d984394bb42",
+    "files": [
+      "*.c"
+    ],
+    "args": [
+      "-I.",
+      "-DFIXED_POINT=16"
+    ]
+  },
+  {
+    "id": "xvid",
+    "repo": "arthenica/xvidcore",
+    "rev": "64024ed9552fd40325da6a85156c257dba809cfb",
+    "files": [
+      "xvidcore/src/*.c",
+      "xvidcore/src/bitstream/*.c",
+      "xvidcore/src/quant/*.c",
+      "xvidcore/src/dct/*.c",
+      "xvidcore/src/image/*.c",
+      "xvidcore/src/motion/*.c",
+      "xvidcore/src/utils/*.c"
+    ],
+    "args": [
+      "-Ixvidcore/src",
+      "-DARCH_IS_64BIT",
+      "-DARCH_IS_X86_64",
+      "-DHAVE_PTHREAD"
+    ]
+  },
+  {
+    "id": "x264",
+    "repo": "mirror/x264",
+    "rev": "c24e06c2e184345ceb33eb20a15d1024d9fd3497",
+    "files": [
+      "common/*.c",
+      "encoder/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-DBIT_DEPTH=8",
+      "-DHIGH_BIT_DEPTH=0"
+    ]
+  },
+  {
+    "id": "pluto",
+    "repo": "sammycage/plutovg",
+    "rev": "e37550c3e921957a62b369d9315897c5695ab050",
+    "files": [
+      "source/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isource"
+    ]
+  },
+  {
+    "id": "mruby",
+    "repo": "mruby/mruby",
+    "rev": "ce93a07ca1396ce53226f1c82a1b4bd6f2c10985",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-I."
+    ]
+  },
+  {
+    "id": "gb",
+    "repo": "LIJI32/SameBoy",
+    "rev": "ea667ad79aa28409f034b1fd6da7304e1844750d",
+    "files": [
+      "Core/apu.c",
+      "Core/camera.c",
+      "Core/display.c",
+      "Core/gb.c",
+      "Core/joypad.c",
+      "Core/mbc.c",
+      "Core/memory.c",
+      "Core/printer.c",
+      "Core/sgb.c",
+      "Core/sm83_cpu.c",
+      "Core/timing.c"
+    ],
+    "args": [
+      "-I.",
+      "-ICore",
+      "-DGB_INTERNAL",
+      "-DGB_DISABLE_DEBUGGER",
+      "-DGB_DISABLE_REWIND",
+      "-DGB_DISABLE_CHEATS",
+      "-D_GNU_SOURCE"
+    ]
+  },
+  {
+    "id": "wamr",
+    "repo": "bytecodealliance/wasm-micro-runtime",
+    "rev": "e2666d712d07d3a156f040659eb1751d7f3f0ba6",
+    "files": [
+      "core/iwasm/interpreter/*.c",
+      "core/iwasm/common/*.c",
+      "core/shared/utils/*.c"
+    ],
+    "args": [
+      "-Icore",
+      "-Icore/iwasm/include",
+      "-Icore/iwasm/common",
+      "-Icore/iwasm/interpreter",
+      "-Icore/iwasm/aot",
+      "-Icore/shared/include",
+      "-Icore/shared/utils",
+      "-Icore/shared/platform/include",
+      "-Icore/shared/platform/linux",
+      "-Icore/shared/platform/common/posix",
+      "-Icore/shared/mem-alloc",
+      "-DBUILD_TARGET_X86_64",
+      "-DWASM_ENABLE_INTERP=1",
+      "-DWASM_ENABLE_AOT=0",
+      "-D_GNU_SOURCE"
+    ]
+  },
+  {
+    "id": "lacc",
+    "repo": "larmel/lacc",
+    "rev": "30839843daaff9d87574b5854854c9ee4610cdcd",
+    "files": [
+      "src/*.c",
+      "src/optimizer/*.c",
+      "src/parser/*.c",
+      "src/backend/x86_64/*.c",
+      "src/preprocessor/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-I."
+    ]
+  },
+  {
+    "id": "tcl",
+    "repo": "zserge/partcl",
+    "rev": "1ed1df73907875ee770ac65e6546bd56fbc6f637",
+    "files": [
+      "tcl.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "picohttp",
+    "repo": "h2o/picohttpparser",
+    "rev": "dd573d8fa9264c646a400e96ce9f07dea6f156e4",
+    "files": [
+      "picohttpparser.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "blosc",
+    "repo": "Blosc/c-blosc",
+    "rev": "1381ed04cb8fd1f7ebf45709728853ed1352da31",
+    "files": [
+      "blosc/*-generic.c",
+      "blosc/*-sse2.c",
+      "blosc/blosclz.c",
+      "blosc/fastcopy.c",
+      "blosc/shuffle.c"
+    ],
+    "args": [
+      "-Iblosc",
+      "-I."
+    ]
+  },
+  {
+    "id": "blosc2",
+    "repo": "Blosc/c-blosc2",
+    "rev": "9f8723d180f364b3f81ea9339730bf4f5d51758b",
+    "files": [
+      "blosc/*-generic.c",
+      "blosc/*-sse2.c",
+      "blosc/blosclz.c",
+      "blosc/fastcopy.c",
+      "blosc/delta.c",
+      "blosc/trunc-prec.c",
+      "blosc/bytedelta.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Iblosc",
+      "-I."
+    ]
+  },
+  {
+    "id": "lp",
+    "repo": "antirez/listpack",
+    "rev": "d3023f0a196dbca6a5731b2fc1c244cee2989aeb",
+    "files": [
+      "listpack.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "redis",
+    "repo": "redis/redis",
+    "rev": "2c5cf6da318c4f6ba4d9ad4528ce8f401c336ec0",
+    "files": [
+      "src/bitops.c",
+      "src/bitroar.c",
+      "src/intset.c",
+      "src/geohash.c",
+      "src/listpack.c",
+      "src/sds.c",
+      "src/ziplist.c",
+      "src/zipmap.c"
+    ],
+    "args": [
+      "-Isrc",
+      "-Ideps/hiredis",
+      "-Ideps/lua/src",
+      "-Ideps/hdr_histogram",
+      "-Ideps/fpconv",
+      "-Ideps/xxhash",
+      "-I.",
+      "-D_GNU_SOURCE"
+    ]
+  },
+  {
+    "id": "arm",
+    "repo": "arm-software/optimized-routines",
+    "rev": "6af9c3ffa027a5095cea10cc920a969bffd93ba2",
+    "files": [
+      "math/scalar/*.c",
+      "math/scalar/ha/*.c",
+      "math/scalar/pa/*.c"
+    ],
+    "args": [
+      "-Imath/include",
+      "-Imath",
+      "-Imath/scalar",
+      "-I."
+    ]
+  },
+  {
+    "id": "embench",
+    "repo": "embench/embench-iot",
+    "rev": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70",
+    "files": [
+      "src/crc32/*.c",
+      "src/depthconv/*.c",
+      "src/edn/*.c",
+      "src/huffbench/*.c",
+      "src/matmult-int/*.c",
+      "src/picojpeg/*.c",
+      "src/qrduino/*.c",
+      "src/sglib-combined/*.c",
+      "src/slre/*.c",
+      "src/ud/*.c",
+      "src/wikisort/*.c"
+    ],
+    "args": [
+      "-Isupport",
+      "-Iexamples/native/speed",
+      "-I.",
+      "-DCPU_MHZ=1"
+    ]
+  },
+  {
+    "id": "kcp",
+    "repo": "skywind3000/kcp",
+    "rev": "b1a7a2101dcbb96017681a500d6b82bbe5a88766",
+    "files": [
+      "ikcp.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "expat",
+    "repo": "libexpat/libexpat",
+    "rev": "fcdb953df4be9088f9e07ed513364329639e2a06",
+    "files": [
+      "expat/lib/xmlparse.c",
+      "expat/lib/xmlrole.c",
+      "expat/lib/xmltok.c"
+    ],
+    "args": [
+      "-Iexpat/lib",
+      "-I."
+    ]
+  },
+  {
+    "id": "plist",
+    "repo": "libimobiledevice/libplist",
+    "rev": "a1cf4af4d99784d6c1814e19f02a2da215b98234",
+    "files": [
+      "src/*.c",
+      "libcnary/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Ilibcnary/include",
+      "-Ilibcnary",
+      "-Isrc",
+      "-I."
+    ]
+  },
+  {
+    "id": "tcc",
+    "repo": "TinyCC/tinycc",
+    "rev": "ec246b34fea6d0ff5851f954194a9cfa392067ce",
+    "files": [
+      "tcc.c",
+      "libtcc.c"
+    ],
+    "args": [
+      "-I.",
+      "-DTCC_TARGET_X86_64",
+      "-DONE_SOURCE=1"
+    ]
+  },
+  {
+    "id": "vid",
+    "repo": "georgmartius/vid.stab",
+    "rev": "e2445c4081658318223762a696eb1c645c2d7168",
+    "files": [
+      "src/boxblur.c",
+      "src/frameinfo.c",
+      "src/lensdistortion.c",
+      "src/lensmap.c",
+      "src/localmotion2transform.c",
+      "src/motiondetect.c",
+      "src/transform.c",
+      "src/transformtype.c"
+    ],
+    "args": [
+      "-Isrc",
+      "-I."
+    ]
+  },
+  {
+    "id": "zbar",
+    "repo": "zbar/ZBar",
+    "rev": "854a5d97059e395807091ac4d80c53f7968abb8f",
+    "files": [
+      "zbar/decoder/*.c",
+      "zbar/qrcode/bch15_5.c",
+      "zbar/qrcode/binarize.c",
+      "zbar/qrcode/qrdec.c",
+      "zbar/qrcode/rs.c",
+      "zbar/convert.c",
+      "zbar/decoder.c",
+      "zbar/scanner.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Izbar",
+      "-I."
+    ]
+  },
+  {
+    "id": "zint",
+    "repo": "zint/zint",
+    "rev": "f54fa2c9ff9d45e16ecfbdbeacfb00a551737749",
+    "files": [
+      "backend/*.c"
+    ],
+    "args": [
+      "-Ibackend",
+      "-I.",
+      "-DZINT_NO_PNG"
+    ]
+  },
+  {
+    "id": "quirc",
+    "repo": "dlbeer/quirc",
+    "rev": "92ebeb5430247769c13c7836e6855fd75b75c850",
+    "files": [
+      "lib/*.c"
+    ],
+    "args": [
+      "-Ilib"
+    ]
+  },
+  {
+    "id": "samplerate",
+    "repo": "erikd/libsamplerate",
+    "rev": "0844c208f683527c08ea8a80acc13b398aa9c8bf",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-I."
+    ]
+  },
+  {
+    "id": "mjs",
+    "repo": "cesanta/mjs",
+    "rev": "57bea562f0f4a042fd32827f20b9620abd1f426b",
+    "files": [
+      "mjs.c"
+    ],
+    "args": [
+      "-I.",
+      "-Isrc",
+      "-D_GNU_SOURCE"
+    ]
+  }
+]

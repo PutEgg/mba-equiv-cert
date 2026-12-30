@@ -227,7 +227,7 @@ def lean_body(data, prefix, *, counts=None):
             term = f"BitVec.ofBool (BitVec.{op[0]}l{op[2]} {a} {b})"
         elif op in ("umin", "umax", "smin", "smax"):
             a, b = (x, y) if op[1:] == "min" else (y, x)
-            term = f"if BitVec.{op[0]}lt {a} {b} then {a} else {b}"
+            term = f"if BitVec.{op[0]}lt {x} {y} then {a} else {b}"
         else:
             raise ValueError("unsupported operation")
         bindings.append(f"    let {z} : BitVec {w} := {term}")

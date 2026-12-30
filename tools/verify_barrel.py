@@ -159,7 +159,7 @@ OPTION = {**{k: {"nsw", "nuw"} for k in ARITH | {"shl"}}, "zext": {"nneg"},
           "lshr": {"exact"}, "ashr": {"exact"}, "or": {"disjoint"}}
 
 
-def execute(d, program, inputs):
+def execute(d, program, inputs, history=None):
     """Interpret every instruction and collect unconditional flag checks."""
     require(type(program) is dict and set(program) == {"widths", "ops", "ret"})
     require(type(program["ops"]) is list and len(program["ops"]) <= 80)
@@ -241,6 +241,8 @@ def execute(d, program, inputs):
                 c = d.equal(d.arithmetic(op, a, b), extend(out, 2*n, s))
             flags.append(c)
         env["%t"+str(k)] = out
+        if history is not None:
+            history.append(out)
     require(type(program["ret"]) is list and len(program["ret"]) == 2)
     n, t = program["ret"]
     return get(t, bits(n)), d.every(valid), d.every(flags)

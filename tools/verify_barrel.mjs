@@ -136,7 +136,7 @@ class Binary {
 const extend = (x,n,s) => n <= x.length ? x.slice(x.length-n) :
   Array(n-x.length).fill(s ? x[0] : 0).concat(x);
 
-function compute(m, program, values) {
+function compute(m, program, values, history=null) {
   const {ops,ret} = program;
   need(Array.isArray(ops) && ops.length<=80);
   const vars = new Map(values.map((x,i) => ['%a'+i,x]));
@@ -207,6 +207,7 @@ function compute(m, program, values) {
       guards=m.and(guards,c);
     }
     vars.set('%t'+j,v);
+    if (history!==null) history.push(v);
   });
   need(Array.isArray(ret) && ret.length===2 && isInt(ret[0],65) && ret[0]);
   return [resolve(ret[1],ret[0]),valid,guards];
@@ -264,3 +265,5 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     }
   }
 }
+
+export { Binary, compute, parseNumber, shape };
