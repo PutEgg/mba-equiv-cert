@@ -55,7 +55,10 @@ def materialize(entry, root):
                 shutil.copyfileobj(src, dst)
             count += 1
     if entry["id"] == "png" and not (base/"pnglibconf.h").is_file():
-        shutil.copyfile(base/"scripts/pnglibconf.h.prebuilt", base/"pnglibconf.h")
+        # The pinned libpng revision ships this file at the repository root.
+        choices = [base/"scripts/pnglibconf.h.prebuilt", base/"pnglibconf.h.prebuilt"]
+        (prebuilt,) = [p for p in choices if p.is_file()]
+        shutil.copyfile(prebuilt, base/"pnglibconf.h")
     return dict(project=entry["id"], rev=entry["rev"], sha256=checksum, files=count)
 
 
