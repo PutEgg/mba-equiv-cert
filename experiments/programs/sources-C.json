@@ -1,0 +1,233 @@
+[
+  {
+    "id": "plmpeg",
+    "repo": "phoboslab/pl_mpeg",
+    "rev": "c871f2be022ece7ef4f64230b4fb8e1fb9eb6023",
+    "files": [
+      "pl_mpeg.h"
+    ],
+    "args": [
+      "-include",
+      "stdio.h",
+      "-include",
+      "stdlib.h",
+      "-include",
+      "stdint.h",
+      "-DPL_MPEG_IMPLEMENTATION"
+    ]
+  },
+  {
+    "id": "qoa",
+    "repo": "phoboslab/qoa",
+    "rev": "e01e0657aa2759c920c13515b98aec67c712168a",
+    "files": [
+      "qoa.h"
+    ],
+    "args": [
+      "-include",
+      "stdio.h",
+      "-include",
+      "stdlib.h",
+      "-include",
+      "stdint.h",
+      "-DQOA_IMPLEMENTATION"
+    ]
+  },
+  {
+    "id": "chips",
+    "repo": "floooh/chips",
+    "rev": "7ef8776f637a6424ac615da64de6b968b06de791",
+    "files": [
+      "chips/ay38910.h",
+      "chips/i8255.h",
+      "chips/m6502.h",
+      "chips/m6522.h",
+      "chips/m6526.h",
+      "chips/m6561.h",
+      "chips/m6569.h",
+      "chips/m6581.h",
+      "chips/mc6845.h",
+      "chips/mc6847.h",
+      "chips/w65c02.h",
+      "chips/z80.h",
+      "chips/z80ctc.h",
+      "chips/z80pio.h"
+    ],
+    "args": [
+      "-I.",
+      "-Ichips",
+      "-include",
+      "stdint.h",
+      "-include",
+      "stdbool.h",
+      "-include",
+      "chips/chips_common.h",
+      "-DCHIPS_IMPL"
+    ]
+  },
+  {
+    "id": "divide",
+    "repo": "ridiculousfish/libdivide",
+    "rev": "53b36fcacfd031ec0a0837db759f057eb03bacbe",
+    "files": [
+      "libdivide.h"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "littlefs",
+    "repo": "littlefs-project/littlefs",
+    "rev": "6cb4e86540eca0d9ba62500a298385c9d863c8be",
+    "files": [
+      "lfs.c",
+      "lfs_util.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "lzfse",
+    "repo": "lzfse/lzfse",
+    "rev": "e634ca58b4821d9f3d560cdc6df5dec02ffc93fd",
+    "files": [
+      "src/lzfse*.c",
+      "src/lzvn*.c"
+    ],
+    "args": [
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "lua",
+    "repo": "lua/lua",
+    "rev": "febad3d2559631411aaa9916597617ed5a76a185",
+    "files": [
+      "lapi.c",
+      "lcode.c",
+      "ldump.c",
+      "lfunc.c",
+      "lgc.c",
+      "llex.c",
+      "lmathlib.c",
+      "lobject.c",
+      "lopcodes.c",
+      "lstring.c",
+      "lstrlib.c",
+      "ltable.c",
+      "lundump.c",
+      "lutf8lib.c",
+      "lvm.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "speex",
+    "repo": "xiph/speex",
+    "rev": "09b569d1b437e5edccf3406a38714ad795e46d38",
+    "files": [
+      "libspeex/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Iinclude/speex",
+      "-Ilibspeex",
+      "-I../config/speex",
+      "-DFIXED_POINT",
+      "-DUSE_KISS_FFT",
+      "-DEXPORT="
+    ]
+  },
+  {
+    "id": "minih264",
+    "repo": "lieff/minih264",
+    "rev": "5d2b0058143ae225a7eb9664bba1f7324ab4a098",
+    "files": [
+      "minih264e.h"
+    ],
+    "args": [
+      "-I.",
+      "-DMINIH264_IMPLEMENTATION",
+      "-DH264E_SSE2=0",
+      "-DH264E_NEON=0"
+    ]
+  },
+  {
+    "id": "bzip",
+    "repo": "libarchive/bzip2",
+    "rev": "1ea1ac188ad4b9cb662e3f8314673c63df95a589",
+    "files": [
+      "blocksort.c",
+      "compress.c",
+      "decompress.c",
+      "huffman.c",
+      "bzlib.c"
+    ],
+    "args": [
+      "-I.",
+      "-I../config/bzip"
+    ]
+  },
+  {
+    "id": "miniz",
+    "repo": "richgel999/miniz",
+    "rev": "347653fb1b4dec254f71cebe3b6ca40fdaeab458",
+    "files": [
+      "miniz*.c"
+    ],
+    "args": [
+      "-I.",
+      "-I../config/miniz"
+    ]
+  },
+  {
+    "id": "cmsis",
+    "repo": "ARM-software/CMSIS-DSP",
+    "rev": "6c27d38bd524ad829e20b2f95d6e792bea6b9b52",
+    "files": [
+      "Source/BasicMathFunctions/arm_*_q*.c",
+      "Source/ComplexMathFunctions/arm_*_q*.c",
+      "Source/FastMathFunctions/arm_*_q*.c",
+      "Source/FilteringFunctions/arm_*_q*.c",
+      "Source/InterpolationFunctions/arm_*_q*.c",
+      "Source/StatisticsFunctions/arm_*_q*.c",
+      "Source/SupportFunctions/arm_*_q*.c",
+      "Source/TransformFunctions/arm_*_q*.c"
+    ],
+    "args": [
+      "-IInclude",
+      "-IPrivateInclude",
+      "-D__GNUC_PYTHON__",
+      "-DDISABLEFLOAT16",
+      "-DARM_MATH_AUTOVECTORIZE"
+    ]
+  },
+  {
+    "id": "bcg",
+    "repo": "BelledonneCommunications/bcg729",
+    "rev": "fb195811fe630415c9bf433c0c0bebde14314ff2",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-I."
+    ]
+  },
+  {
+    "id": "yyjson",
+    "repo": "ibireme/yyjson",
+    "rev": "2c91a2b5061a0572d5fe8c36e7072aa401e0c9da",
+    "files": [
+      "src/yyjson.c"
+    ],
+    "args": [
+      "-Isrc"
+    ]
+  }
+]

@@ -59,4 +59,30 @@ theorem reuse (xs ys : Row) (k h j : Nat)
   have hbit := congrArg (fun x : Nat => x.testBit j) same
   simpa [Nat.testBit_mod_two_pow] using hbit
 
+
+/-- The high part may depend on a carry. Only the low residue sum
+    participates in this carry, even when the upper coefficients differ. -/
+theorem withCarry (xs : Row) (d : Nat) (positive : 0 < d) :
+    total id xs / d = total (· / d) xs + total (· % d) xs / d := by
+  rw [split d xs, Nat.add_mul_div_left _ _ positive, Nat.add_comm]
+
+theorem carryBound (xs : Row) (d : Nat) :
+    total (· % d) xs / d ≤ bound d xs / d :=
+  Nat.div_le_div_right (bounded d xs)
+
+/-- A request for n output bits through a shift by k only needs k+n
+    input bits. Separating coefficients commutes with this projection. -/
+theorem projection (xs : Row) (k n : Nat) :
+    total id xs % 2^(k+n) / 2^k =
+      (total (· / 2^k) xs + total (· % 2^k) xs / 2^k) % 2^n := by
+  rw [Nat.pow_add, Nat.mod_mul_right_div_self, withCarry xs _ (Nat.pow_pos (by decide))]
+
+/-- Congruent high polynomials and an identical low sum suffice, with
+    no hypothesis bounding the carry by one. -/
+theorem projectSame (xs ys : Row) (k n : Nat)
+    (hi : total (· / 2^k) xs % 2^n = total (· / 2^k) ys % 2^n)
+    (lo : total (· % 2^k) xs = total (· % 2^k) ys) :
+    total id xs % 2^(k+n) / 2^k = total id ys % 2^(k+n) / 2^k := by
+  rw [projection, projection, lo, Nat.add_mod, hi, ← Nat.add_mod]
+
 end MBA.Window

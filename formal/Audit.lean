@@ -38,3 +38,7 @@ import Lowering
 #print axioms MBA.Window.quotient
 #print axioms MBA.Window.extract
 #print axioms MBA.Window.reuse
+#print axioms MBA.Window.withCarry
+#print axioms MBA.Window.carryBound
+#print axioms MBA.Window.projection
+#print axioms MBA.Window.projectSame
