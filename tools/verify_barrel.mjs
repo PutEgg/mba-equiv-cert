@@ -138,7 +138,7 @@ const extend = (x,n,s) => n <= x.length ? x.slice(x.length-n) :
 
 function compute(m, program, values, history=null) {
   const {ops,ret} = program;
-  need(Array.isArray(ops) && ops.length<=80);
+  need(Array.isArray(ops) && ops.length<=256);
   const vars = new Map(values.map((x,i) => ['%a'+i,x]));
   function resolve(a,n) {
     need(typeof a === 'string');

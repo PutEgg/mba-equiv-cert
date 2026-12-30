@@ -162,7 +162,7 @@ OPTION = {**{k: {"nsw", "nuw"} for k in ARITH | {"shl"}}, "zext": {"nneg"},
 def execute(d, program, inputs, history=None):
     """Interpret every instruction and collect unconditional flag checks."""
     require(type(program) is dict and set(program) == {"widths", "ops", "ret"})
-    require(type(program["ops"]) is list and len(program["ops"]) <= 80)
+    require(type(program["ops"]) is list and len(program["ops"]) <= 256)
     env = {"%a"+str(i): x for i, x in enumerate(inputs)}
     valid, flags = [], []
 

@@ -1,0 +1,518 @@
+[
+  {
+    "id": "ryu",
+    "repo": "ulfjack/ryu",
+    "rev": "4c0618b0e44f7ef027ebae05d2cc7812048f7c8f",
+    "files": [
+      "ryu/*.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "zfp",
+    "repo": "LLNL/zfp",
+    "rev": "e5f787198908bd6850fd2b1f04d0ea5262b4d7f5",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "sz",
+    "repo": "szcompressor/SZ2",
+    "rev": "308bd06f0040ec0d5c22fb3fcb0428c306ba4df1",
+    "files": [
+      "sz/src/*.c"
+    ],
+    "args": [
+      "-Isz/include",
+      "-Izlib",
+      "-Izstd",
+      "-Izstd/common"
+    ]
+  },
+  {
+    "id": "turbo",
+    "repo": "powturbo/TurboPFor-Integer-Compression",
+    "rev": "e6ac09384b3fb513d73f47c9572f6bb3bb4b74b0",
+    "files": [
+      "lib/bitutil.c",
+      "lib/eliasfano.c",
+      "lib/bic.c",
+      "lib/vint.c",
+      "lib/vbit.c",
+      "lib/fp.c",
+      "lib/vsimple.c",
+      "lib/v8.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Ilib/include_",
+      "-Ilib",
+      "-mavx2"
+    ]
+  },
+  {
+    "id": "fse",
+    "repo": "Cyan4973/FiniteStateEntropy",
+    "rev": "9f30e0918f87bd835fa040d922a208d7b219e50b",
+    "files": [
+      "lib/*.c"
+    ],
+    "args": [
+      "-Ilib"
+    ]
+  },
+  {
+    "id": "flzma",
+    "repo": "conor42/fast-lzma2",
+    "rev": "967306d39daacf9a14ad923c86fa7f9c4552b59b",
+    "files": [
+      "dict_buffer.c",
+      "fl2_common.c",
+      "fl2_compress.c",
+      "fl2_decompress.c",
+      "fl2_pool.c",
+      "fl2_threading.c",
+      "lzma2_dec.c",
+      "lzma2_enc.c",
+      "radix_bitpack.c",
+      "radix_mf.c",
+      "radix_struct.c",
+      "range_enc.c",
+      "util.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "jbig",
+    "repo": "ArtifexSoftware/jbig2dec",
+    "rev": "27817ffbb6aa4ba9d3ef4601538c1f83a74de5b9",
+    "files": [
+      "jbig2*.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "lc3",
+    "repo": "google/liblc3",
+    "rev": "f9c127fd35975a0494b9e187589501ee984dc4b6",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "kvz",
+    "repo": "ultravideo/kvazaar",
+    "rev": "e5f407fb94639e54ad9be62013d692dd0445fbbf",
+    "files": [
+      "src/*.c",
+      "src/strategies/*.c",
+      "src/strategies/generic/*.c"
+    ],
+    "args": [
+      "-Isrc",
+      "-Isrc/strategies",
+      "-Isrc/threadwrapper/include",
+      "-DKVZ_DLL_STATIC_LIB"
+    ]
+  },
+  {
+    "id": "ovvc",
+    "repo": "OpenVVC/OpenVVC",
+    "rev": "b3b37447154ddacb8924bb2d37ea05c9011b45dd",
+    "files": [
+      "libovvc/*.c"
+    ],
+    "args": [
+      "-Ilibovvc"
+    ]
+  },
+  {
+    "id": "lpc",
+    "repo": "xiph/LPCNet",
+    "rev": "7dc99429e246cca614708b5aa4990d827bacce2c",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "c2",
+    "repo": "drowe67/codec2",
+    "rev": "e7795cfa61346ef3cd5635d55562f818bb288fc6",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "amr",
+    "repo": "mstorsjo/vo-amrwbenc",
+    "rev": "884dd247dbeb6b2bd2cd3291c4872de95700291f",
+    "files": [
+      "amrwbenc/src/autocorr.c",
+      "amrwbenc/src/az_isp.c",
+      "amrwbenc/src/bits.c",
+      "amrwbenc/src/c2t64fx.c",
+      "amrwbenc/src/c4t64fx.c",
+      "amrwbenc/src/convolve.c",
+      "amrwbenc/src/cor_h_x.c",
+      "amrwbenc/src/decim54.c",
+      "amrwbenc/src/deemph.c",
+      "amrwbenc/src/dtx.c",
+      "amrwbenc/src/g_pitch.c",
+      "amrwbenc/src/gpclip.c",
+      "amrwbenc/src/homing.c",
+      "amrwbenc/src/hp400.c",
+      "amrwbenc/src/hp50.c",
+      "amrwbenc/src/hp6k.c",
+      "amrwbenc/src/hp_wsp.c",
+      "amrwbenc/src/int_lpc.c",
+      "amrwbenc/src/isp_az.c",
+      "amrwbenc/src/isp_isf.c",
+      "amrwbenc/src/lag_wind.c",
+      "amrwbenc/src/levinson.c",
+      "amrwbenc/src/log2.c",
+      "amrwbenc/src/lp_dec2.c",
+      "amrwbenc/src/math_op.c",
+      "amrwbenc/src/mem_align.c",
+      "amrwbenc/src/oper_32b.c",
+      "amrwbenc/src/p_med_ol.c",
+      "amrwbenc/src/pit_shrp.c",
+      "amrwbenc/src/pitch_f4.c",
+      "amrwbenc/src/pred_lt4.c",
+      "amrwbenc/src/preemph.c",
+      "amrwbenc/src/q_gain2.c",
+      "amrwbenc/src/q_pulse.c",
+      "amrwbenc/src/qisf_ns.c",
+      "amrwbenc/src/qpisf_2s.c",
+      "amrwbenc/src/residu.c",
+      "amrwbenc/src/scale.c",
+      "amrwbenc/src/stream.c",
+      "amrwbenc/src/syn_filt.c",
+      "amrwbenc/src/updt_tar.c",
+      "amrwbenc/src/util.c",
+      "amrwbenc/src/voAMRWBEnc.c",
+      "amrwbenc/src/voicefac.c",
+      "amrwbenc/src/wb_vad.c",
+      "amrwbenc/src/weight_a.c"
+    ],
+    "args": [
+      "-Iamrwbenc",
+      "-Iamrwbenc/inc",
+      "-Icommon/include",
+      "-I."
+    ]
+  },
+  {
+    "id": "opl",
+    "repo": "nukeykt/Nuked-OPL3",
+    "rev": "267ec689abd2792469698a85bec1ebb4d57254ce",
+    "files": [
+      "*.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "opn",
+    "repo": "nukeykt/Nuked-OPN2",
+    "rev": "335747d78cb0abbc3b55b004e62dad9763140115",
+    "files": [
+      "*.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "emu",
+    "repo": "digital-sound-antiques/emu2413",
+    "rev": "cfcf0386c8bc1eba283cd032c5e27e75ee10d94d",
+    "files": [
+      "emu2413.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "jerry",
+    "repo": "jerryscript-project/jerryscript",
+    "rev": "b7069350c2e52e7dc721dfb75f067147bd79b39b",
+    "files": [
+      "jerry-core/ecma/base/*.c",
+      "jerry-core/ecma/operations/*.c",
+      "jerry-core/lit/*.c",
+      "jerry-core/vm/*.c",
+      "jerry-math/*.c"
+    ],
+    "args": [
+      "-Ijerry-core",
+      "-Ijerry-core/include",
+      "-Ijerry-core/ecma/base",
+      "-Ijerry-core/ecma/builtin-objects",
+      "-Ijerry-core/ecma/builtin-objects/typedarray",
+      "-Ijerry-core/ecma/operations",
+      "-Ijerry-core/debugger",
+      "-Ijerry-core/jcontext",
+      "-Ijerry-core/jmem",
+      "-Ijerry-core/jrt",
+      "-Ijerry-core/lit",
+      "-Ijerry-core/parser/js",
+      "-Ijerry-core/parser/regexp",
+      "-Ijerry-core/vm",
+      "-Ijerry-math/include",
+      "-Ijerry-math"
+    ]
+  },
+  {
+    "id": "v7",
+    "repo": "cesanta/v7",
+    "rev": "2ca7db690493abe2e92639f3573da0f97ca4be1c",
+    "files": [
+      "v7.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "janet",
+    "repo": "janet-lang/janet",
+    "rev": "9e8c861b4f66cf77282edfee96e7fc3b4d3144ce",
+    "files": [
+      "src/core/*.c"
+    ],
+    "args": [
+      "-Isrc/include",
+      "-Isrc/conf",
+      "-Isrc/core"
+    ]
+  },
+  {
+    "id": "pocket",
+    "repo": "pocketpy/pocketpy",
+    "rev": "78c7ea194d9ddfe5c43949a0aeae33e8fcde50c5",
+    "files": [
+      "src/common/_generated.c",
+      "src/common/algorithm.c",
+      "src/common/chunkedvector.c",
+      "src/common/dmath.c",
+      "src/common/dmath_openlibm.c",
+      "src/common/dmath_zig.c",
+      "src/common/floatconv.c",
+      "src/common/memorypool.c",
+      "src/common/name.c",
+      "src/common/serialize.c",
+      "src/common/smallmap.c",
+      "src/common/socket.c",
+      "src/common/sourcedata.c",
+      "src/common/sstream.c",
+      "src/common/str.c",
+      "src/common/threads.c",
+      "src/common/vector.c",
+      "src/interpreter/ceval.c",
+      "src/interpreter/dll.c",
+      "src/interpreter/frame.c",
+      "src/interpreter/generator.c",
+      "src/interpreter/heap.c",
+      "src/interpreter/line_profiler.c",
+      "src/interpreter/objectpool.c",
+      "src/interpreter/py_compile.c",
+      "src/interpreter/typeinfo.c",
+      "src/interpreter/vm.c",
+      "src/interpreter/vmx.c",
+      "src/modules/array2d.c",
+      "src/modules/base64.c",
+      "src/modules/builtins.c",
+      "src/modules/dis.c",
+      "src/modules/easing.c",
+      "src/modules/enum.c",
+      "src/modules/gc.c",
+      "src/modules/importlib.c",
+      "src/modules/inspect.c",
+      "src/modules/json.c",
+      "src/modules/math.c",
+      "src/modules/os.c",
+      "src/modules/pickle.c",
+      "src/modules/pkpy.c",
+      "src/modules/stdc.c",
+      "src/modules/time.c",
+      "src/modules/traceback.c",
+      "src/modules/unicodedata.c",
+      "src/modules/vmath.c",
+      "src/objects/bintree.c",
+      "src/objects/codeobject.c",
+      "src/objects/codeobject_ser.c",
+      "src/objects/container.c",
+      "src/objects/namedict.c",
+      "src/objects/object.c",
+      "src/public/Bindings.c",
+      "src/public/CodeExecution.c",
+      "src/public/DictSlots.c",
+      "src/public/FrameOps.c",
+      "src/public/GlobalSetup.c",
+      "src/public/Inspection.c",
+      "src/public/ModuleSystem.c",
+      "src/public/PyDict.c",
+      "src/public/PyException.c",
+      "src/public/PyList.c",
+      "src/public/PySlice.c",
+      "src/public/PyTuple.c",
+      "src/public/PythonOps.c",
+      "src/public/StackOps.c",
+      "src/public/TypeSystem.c",
+      "src/public/ValueCast.c",
+      "src/public/ValueCreation.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "eight",
+    "repo": "rui314/8cc",
+    "rev": "b480958396f159d3794f0d4883172b21438a8597",
+    "files": [
+      "*.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "lcc",
+    "repo": "drh/lcc",
+    "rev": "2b5cf358d9aa6759923dd7461f2df7f7f2a28471",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "pcsx",
+    "repo": "libretro/pcsx_rearmed",
+    "rev": "e18c57469424764a191275868fa292da5899cb42",
+    "files": [
+      "libpcsxcore/*.c",
+      "plugins/dfsound/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ilibpcsxcore",
+      "-Ideps/libretro-common/include",
+      "-Iplugins/dfsound",
+      "-Iinclude",
+      "-Ifrontend",
+      "-DHAVE_STDINT_H=1"
+    ]
+  },
+  {
+    "id": "pce",
+    "repo": "libretro/beetle-pce-fast-libretro",
+    "rev": "2e08e70fdb558ad865b738d48ffab5b03c4716e7",
+    "files": [
+      "mednafen/*.c",
+      "mednafen/pce_fast/*.c",
+      "mednafen/tremor/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Imednafen",
+      "-Imednafen/pce_fast",
+      "-Imednafen/tremor",
+      "-Ilibretro-common/include"
+    ]
+  },
+  {
+    "id": "mupen",
+    "repo": "mupen64plus/mupen64plus-core",
+    "rev": "eb403312affbf1e17ad3338367e9a998b2dc90a0",
+    "files": [
+      "src/device/r4300/*.c",
+      "src/device/gb/*.c"
+    ],
+    "args": [
+      "-Isrc",
+      "-Isrc/api",
+      "-I."
+    ]
+  },
+  {
+    "id": "sais",
+    "repo": "IlyaGrebnov/libsais",
+    "rev": "9dfb327003f4fd62a649ff31e5538e7f7b734cba",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude"
+    ]
+  },
+  {
+    "id": "phys",
+    "repo": "icculus/physfs",
+    "rev": "3fe80d8762eb8effa1883d487bda109a79dfb081",
+    "files": [
+      "src/physfs.c",
+      "src/physfs_unicode.c",
+      "src/physfs_byteorder.c",
+      "src/physfs_archiver_zip.c"
+    ],
+    "args": [
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "koka",
+    "repo": "koka-lang/koka",
+    "rev": "90d7cf7f34da82ea38839b238e4009830959609c",
+    "files": [
+      "kklib/src/bits.c",
+      "kklib/src/integer.c",
+      "kklib/src/bytes.c",
+      "kklib/src/box.c",
+      "kklib/src/string.c"
+    ],
+    "args": [
+      "-Ikklib/include",
+      "-Ikklib/src"
+    ]
+  },
+  {
+    "id": "box",
+    "repo": "erincatto/box2d",
+    "rev": "3fb7f9d72d4c0ac653cce9f184add2610074ebe3",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  }
+]
