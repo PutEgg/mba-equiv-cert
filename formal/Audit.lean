@@ -1,3 +1,10 @@
+import Observation
+import Word
+import Diagram
+import Barrel
+import Rounding
+import Columns
+import Finite
 import Difference
 import Window
 import Range
@@ -45,3 +52,35 @@ import Lowering
 #print axioms MBA.Window.projectSame
 #print axioms MBA.Range.signedProduct
 #print axioms MBA.Range.productDifference
+#print axioms MBA.Columns.View.equal
+#print axioms MBA.Columns.U.uadd
+#print axioms MBA.Columns.U.sadd
+#print axioms MBA.Columns.U.umul
+#print axioms MBA.Columns.U.smul
+#print axioms MBA.Columns.U.lowAdd
+#print axioms MBA.Columns.highSub
+#print axioms MBA.Columns.lowSub
+#print axioms MBA.Finite.block
+#print axioms MBA.Finite.join
+#print axioms MBA.Barrel.exactStages
+#print axioms MBA.Barrel.runtime
+#print axioms MBA.Barrel.trim
+#print axioms MBA.Barrel.domain
+#print axioms MBA.Barrel.selected
+#print axioms MBA.Range.halfProduct
+#print axioms MBA.Range.roundedHalfProduct
+#print axioms MBA.Diagram.step
+#print axioms MBA.Diagram.guarded
+#print axioms MBA.Word.signMask
+#print axioms MBA.Word.complement
+#print axioms MBA.Word.addChoice
+#print axioms MBA.Word.sameZero
+#print axioms MBA.Word.signedness
+#print axioms MBA.Observation.lift
+#print axioms MBA.Observation.product
+#print axioms MBA.Observation.unitAdjust
+#print axioms MBA.Word.lowAgreement
+#print axioms MBA.Word.negativePower
+#print axioms MBA.Word.lowProduct
+#print axioms MBA.Observation.fiber
+#print axioms MBA.Observation.powerAdjust

@@ -74,3 +74,37 @@ def test_can_neither_hide_a_count_obligation_nor_fake_a_shared_word():
                   dict(proof, point=["0", "4"]), dict(proof, cuts=[]), dict(proof, cuts=[[1, 1]]),
                   dict(proof, cuts=[[0, 0], [0, 0]]), dict(proof, cuts=[[-1, 0]]),
                   dict(proof, cuts=[[False, 0]]), dict(proof, extra=1))]])
+
+
+def test_low_projection_and_runtime_masks():
+    cases = []
+    for w in [2, 3, 5, 8, 16, 32, 64]:
+        mask = str((1 << w)-1)
+        p = dict(point=["0", "0"], projection=True)
+        a = dict(widths=[w,w], ret=[w, "%t1"], ops=[["shl", w, ["1", "%a1"], [], 0],
+                                                     ["sub", w, ["%t0", "1"], [], 0]])
+        b = dict(widths=[w,w], ret=[w, "%t1"], ops=[["shl", w, [mask, "%a1"], [], 0],
+                                                     ["xor", w, ["%t0", mask], [], 0]])
+        cases.extend([(a,b,p,True),(b,a,p,True),(a,b,dict(p, projection=1),False),
+                      (a,b,dict(p,point=["0",str(w)]),False)])
+        check = deepcopy(b)
+        check["ops"][1] = ["ashr", w, ["%t0", "%a1"], [], 0]
+        direct = dict(widths=[w,w], ret=[w, mask], ops=[a["ops"][0]])
+        invalid = deepcopy(check)
+        invalid["ops"][1][2][1] = "%a0"
+        none = dict(direct, ops=[])
+        cases.extend([(direct, check, p, True), (check, direct, p, True),
+                      (direct, invalid, p, False), (none, check, p, False)])
+        for small in {1, w//2, w-1}:
+            for k in [0, 1, 5, 1727]:
+                lhs = dict(widths=[w,w], ret=[w, "%t2"], ops=[
+                    ["trunc", w, ["%a0"], [], small],
+                    ["mul", small, ["%t0", str(k % (1<<small))], [], 0],
+                    ["zext", small, ["%t1"], [], w]])
+                rhs = dict(widths=[w,w], ret=[w, "%t1"], ops=[
+                    ["mul", w, ["%a0", str(k % (1<<w))], [], 0],
+                    ["and", w, ["%t0", str((1<<small)-1)], [], 0]])
+                wrong = deepcopy(rhs)
+                wrong["ops"][0][2][1] = str((k+1) % (1<<w))
+                cases.extend([(lhs,rhs,p,True),(rhs,lhs,p,True),(lhs,wrong,p,False)])
+    exercise(cases)

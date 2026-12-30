@@ -24,12 +24,12 @@ def genuine(p, point):
     require(live == safe == 1 and not any(z[3] for z in p["ops"]))
 
 
-def normalize(p, symbols):
+def normalize(p, symbols, project=False):
     def atom(key):
         return ((symbols.setdefault(key, len(symbols)+1), 1),)
 
     words = {f"%a{i}": atom(("arg", n, i)) for i, n in enumerate(p["widths"])}
-    sign = {}
+    sign, negative = {}, {}
     terms, counts = [], set()
 
     def ref(t):
@@ -46,7 +46,33 @@ def normalize(p, symbols):
         args = tuple(map(ref, ts))
         if op in ("lshr", "ashr", "shl") and ts[1].startswith("%"):
             counts.add((n, args[1]))
-        if op in ("add", "sub"):
+        # Optional post-G rules. Truncation commutes with the modular
+        # arithmetic above it. A zero extension must be a fresh atom.
+        mask = (1 << n)-1
+        literal = next((i for i, t in enumerate(ts) if not t.startswith("%")), None)
+        value = None if literal is None else int(ts[literal])
+        if project and op == "trunc":
+            form = scale(args[0], 1, dest)
+        elif project and op == "zext":
+            form = atom(("lift", n, dest, args[0]))
+        elif project and op == "shl" and literal == 0 and ts[1].startswith("%"):
+            form = scale(atom(("unitPower", n, args[1])), value, n)
+            if value == mask:
+                negative[dst] = (n, args[1])
+        elif project and op == "ashr" and negative.get(ts[0]) == (n, args[1]):
+            form = ((0, mask),)
+        elif project and op == "xor" and value == mask:
+            form = scale(args[1-literal], -1, n, ((0, mask),))
+        elif project and op == "cmp_eq" and args[0] == args[1]:
+            form = ((0, 1),)
+        elif project and op == "and" and args[0] == args[1]:
+            form = args[0]
+        elif project and op == "and" and ((0, mask),) in args:
+            form = args[1-args.index(((0, mask),))]
+        elif project and op == "and" and value and (value & (value+1)) == 0:
+            m = value.bit_length()
+            form = atom(("lift", m, n, scale(args[1-literal], 1, m)))
+        elif op in ("add", "sub"):
             form = scale(args[1], 1 if op == "add" else -1, n, args[0])
         elif op == "mul" and not ts[0].startswith("%"):
             form = scale(args[1], int(ts[0]), n)
@@ -68,13 +94,13 @@ def normalize(p, symbols):
     return terms, counts, ref(p["ret"][1])
 
 
-def inspect(a, b, point):
+def inspect(a, b, point, project=False):
     genuine(a, point)
     genuine(b, point)
     require(a["widths"] == b["widths"] and a["ret"][0] == b["ret"][0])
     symbols = {}
-    l, g, u = normalize(a, symbols)
-    r, h, v = normalize(b, symbols)
+    l, g, u = normalize(a, symbols, project)
+    r, h, v = normalize(b, symbols, project)
     return u == v and h <= g, l, r
 
 
@@ -96,6 +122,9 @@ def relax(a, b, left, right, cuts):
 def verify(left, right, proof):
     try:
         require(type(proof) is dict)
+        if set(proof) == {"point", "projection"}:
+            require(proof["projection"] is True)
+            return inspect(left, right, proof["point"], project=True)[0]
         equal, l, r = inspect(left, right, proof["point"])
         if set(proof) == {"point"}:
             return equal

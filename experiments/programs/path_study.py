@@ -154,6 +154,9 @@ def run(opts):
     for tool in ("clang-18", "opt-18"):
         check("18.1.3" in subprocess.check_output([tool, "--version"], text=True).splitlines()[0], tool)
     inventory = list(jobs(opts.root.resolve(), modules, opts.waves))
+    if opts.no_inline:
+        inventory = [(w, dict(cfg, args=cfg["args"]+["-fno-inline"]), base, name, mods)
+                     for w, cfg, base, name, mods in inventory]
     check(inventory, "no C translation units")
     totals, items, units = Counter(), [], []
     print("C units", len(inventory), flush=True)
@@ -205,6 +208,7 @@ if __name__ == "__main__":
     ap.add_argument("--waves", default="ABCDEF")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--exclude", type=Path, nargs="*", default=[])
+    ap.add_argument("--no-inline", action="store_true", help="separate inlining sensitivity check")
     ap.add_argument("--alive", type=Path, help="Only check an existing selection with alive-tv.")
     ap.add_argument("--library", type=Path)
     args = ap.parse_args()

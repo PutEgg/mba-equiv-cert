@@ -9,7 +9,8 @@ function demand(x) {
   if (!x) throw new Error('invalid word proof');
 }
 
-function readProgram(p,point,atoms) {
+function readProgram(p,point,atoms,project) {
+  const negatedPower=new Map();
   demand(shape(p,'ops,ret,widths') && Array.isArray(p.widths));
   demand(p.widths.length===point.length && p.widths.every(w=>Number.isInteger(w) && 1<=w && w<=64));
   const xs=p.widths.map((n,i)=>parseNumber(point[i],n));
@@ -39,7 +40,32 @@ function readProgram(p,point,atoms) {
     const result='%t'+i;
     let vector;
     if (['lshr','ashr','shl'].includes(op) && terms.has(operands[1])) shifts.add(n+'/'+keys[1]);
-    if (op==='add' || op==='sub') {
+    const j=operands.findIndex(t=>!terms.has(t));
+    const lit=j<0?null:BigInt(operands[j]);
+    const all=(1n<<BigInt(n))-1n;
+    const token=()=>n+'/'+keys[1];
+    if (project && op==='trunc') {
+      vector=arg[0].map(x=>BigInt.asUintN(cast,x));
+    } else if (project && op==='zext') {
+      vector=atom('lift/'+n+'/'+cast+'/'+keys[0]);
+    } else if (project && op==='shl' && j===0 && terms.has(operands[1])) {
+      vector=atom('power/'+token()).map(c=>BigInt.asUintN(n,c*lit));
+      if (lit===all) negatedPower.set(result,token());
+    } else if (project && op==='ashr' && negatedPower.get(operands[0])===token()) {
+      vector=[all];
+    } else if (project && op==='xor' && lit===all) {
+      vector=arg[1-j].map(x=>BigInt.asUintN(n,-x));
+      vector[0]=BigInt.asUintN(n,(vector[0]??0n)-1n);
+    } else if (project && op==='cmp_eq' && keys[0]===keys[1]) {
+      vector=[1n];
+    } else if (project && op==='and' && keys[0]===keys[1]) {
+      vector=arg[0];
+    } else if (project && op==='and' && keys.includes(all.toString())) {
+      vector=arg[1-keys.indexOf(all.toString())];
+    } else if (project && op==='and' && lit && (lit & (lit+1n))===0n) {
+      const small=lit.toString(2).length;
+      vector=atom('lift/'+small+'/'+n+'/'+pack(arg[1-j].map(x=>x&lit)));
+    } else if (op==='add' || op==='sub') {
       const k=op==='sub'?-1n:1n;
       const a=arg[0], b=arg[1];
       vector=Array.from({length:Math.max(a.length,b.length)},(_,j)=>
@@ -71,10 +97,11 @@ export function verify(a,b,c) {
   try {
     demand(c && Array.isArray(c.point) && c.point.length>=1 && c.point.length<=12);
     const universe=new Map();
-    const l=readProgram(a,c.point,universe);
-    const r=readProgram(b,c.point,universe);
+    const project=shape(c,'point,projection') && c.projection===true;
+    const l=readProgram(a,c.point,universe,project);
+    const r=readProgram(b,c.point,universe,project);
     demand(JSON.stringify(a.widths)===JSON.stringify(b.widths) && a.ret[0]===b.ret[0]);
-    if (shape(c,'point')) return l.value===r.value && [...r.shifts].every(k=>l.shifts.has(k));
+    if (shape(c,'point') || project) return l.value===r.value && [...r.shifts].every(k=>l.shifts.has(k));
     demand(shape(c,'cuts,order,point,split') && Array.isArray(c.cuts));
     demand(c.cuts.length && c.cuts.length+a.widths.length<=12);
     const ns=a.widths.slice(), left=a.ops.slice(), right=b.ops.slice();

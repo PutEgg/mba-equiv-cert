@@ -22,14 +22,18 @@ from .runtime_check import alarm
 from .typed import check
 
 
-def solve(a, b):
+def solve(a, b, project=False):
     for point in points(a["widths"]):
         try:
-            same, la, lb = inspect(a, b, point)
+            same, la, lb = inspect(a, b, point, project)
         except ValueError:
             continue
         break
     else:
+        return "unknown", None, 0
+    if project:
+        if same:
+            return "low", dict(point=point, projection=True), 0
         return "unknown", None, 0
     if same:
         return "normal", dict(point=point), 0
@@ -59,7 +63,7 @@ def solve(a, b):
 
 
 def attempt(job):
-    tag, t, folder = job
+    tag, t, folder, project = job
     signal.signal(signal.SIGALRM, alarm)
     resource.setrlimit(resource.RLIMIT_AS, (4 << 30, 4 << 30))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -71,7 +75,7 @@ def attempt(job):
     start = time.perf_counter_ns()
     try:
         signal.setitimer(signal.ITIMER_REAL, 60)
-        method, proof, nodes = solve(a, b)
+        method, proof, nodes = solve(a, b, project)
     except (TimeoutError, Limit, MemoryError, RecursionError):
         method, proof, nodes = "budget", None, 0
     finally:
@@ -102,7 +106,7 @@ def run(args):
     out.mkdir(parents=True, exist_ok=False)
     path = args.paths
     full = index(path/"full/status.jsonl")
-    jobs = [("paths", r, out) for r in read(path/"inputs.jsonl") if full[r["id"]]["status"] != 1]
+    jobs = [("paths", r, out, args.project) for r in read(path/"inputs.jsonl") if full[r["id"]]["status"] != 1]
     if args.field:
         terms = index(args.field/"literal/terms.jsonl")
         for case in read(args.field/"projection/precision.jsonl"):
@@ -111,7 +115,7 @@ def run(args):
             uid = case["id"]
             q = terms[uid]
             t = dict(id=uid, left=wire(q["lhs"]), right=wire(q["rhs"]))
-            jobs.append(("literal", t, out))
+            jobs.append(("literal", t, out, args.project))
     with ProcessPoolExecutor(args.jobs) as pool:
         results = list(pool.map(attempt, jobs))
     fields = "group id method nodes cuts size payload us python_us node_us".split()
@@ -127,5 +131,6 @@ if __name__ == "__main__":
     ap.add_argument("paths", type=Path)
     ap.add_argument("output", type=Path)
     ap.add_argument("--field", type=Path)
+    ap.add_argument("--project", action="store_true", help="post-G low-word normalizer only")
     ap.add_argument("--jobs", type=int, default=4)
     run(ap.parse_args())

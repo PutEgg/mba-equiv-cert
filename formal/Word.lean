@@ -51,4 +51,31 @@ theorem signedness {w : Nat} (x : BitVec w) (k : Nat) (valid : k < w) :
     · exact getLsbD_eq_getElem _
     · rw [getLsbD_of_ge _ _ (by omega), h]
 
+/-- The fill introduced by an arithmetic shift cannot affect the lowest
+    (w-k) result bits. In particular every difference is even for k<w. -/
+theorem lowAgreement {w : Nat} (x : BitVec w) (k : Nat) :
+    (x.sshiftRight k).setWidth (w-k) = (x >>> k).setWidth (w-k) := by
+  ext i hi
+  have h : i < w := by omega
+  rw [getElem_setWidth, getElem_setWidth, getLsbD_eq_getElem h, getLsbD_eq_getElem h,
+    getElem_sshiftRight h, getElem_ushiftRight, dif_pos (by omega)]
+  exact (getLsbD_eq_getElem _).symm
+
+theorem negativePower {w k : Nat} (valid : k < w) :
+    (allOnes w <<< k).sshiftRight k = allOnes w := by
+  have one (i : Nat) (hi : i < w) (ge : k ≤ i) : (allOnes w <<< k)[i] = true := by
+    simp [getElem_shiftLeft hi, Nat.not_lt.mpr ge]
+  have top : (allOnes w <<< k).msb = true := by
+    rw [msb_eq_getLsbD_last, getLsbD_eq_getElem (by omega)]
+    exact one _ _ (by omega)
+  ext i hi
+  rw [getElem_sshiftRight hi, getElem_allOnes]
+  split
+  · exact one _ _ (by omega)
+  · exact top
+
+theorem lowProduct {w n : Nat} (x y : BitVec w) (small : n ≤ w) :
+    ((x.setWidth n) * (y.setWidth n)).setWidth w = ((x*y).setWidth n).setWidth w := by
+  rw [setWidth_mul x y small]
+
 end MBA.Word
