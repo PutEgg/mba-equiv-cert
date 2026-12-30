@@ -1,0 +1,552 @@
+[
+  {
+    "id": "vpx",
+    "repo": "webmproject/libvpx",
+    "rev": "c178e2fa2dce5e72d48414952b0b7595f6f4492e",
+    "files": [
+      "vpx_ports/bitops.h",
+      "vpx_ports/mem_ops.h",
+      "vpx_dsp/*.c",
+      "vpx_dsp/*common.h",
+      "vp8/common/*.c",
+      "vp9/common/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-I../compat/vpx"
+    ]
+  },
+  {
+    "id": "aom",
+    "repo": "mozilla/aom",
+    "rev": "46b7bb243b39929c02d6decc1bdb2e39e11540d6",
+    "files": [
+      "aom_ports/bitops.h",
+      "aom_dsp/*.c",
+      "aom_dsp/*common.h",
+      "av1/common/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-I../compat/aom"
+    ]
+  },
+  {
+    "id": "dav1d",
+    "repo": "videolan/dav1d",
+    "rev": "5d6387559f488f5f5216b8d057a917979c768e2b",
+    "files": [
+      "include/common/intops.h",
+      "src/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Iinclude",
+      "-I../compat/dav1d",
+      "-DBITDEPTH=8"
+    ]
+  },
+  {
+    "id": "rnnoise",
+    "repo": "xiph/rnnoise",
+    "rev": "70f1d256acd4b34a572f999a05c87bf00b67730d",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "mad",
+    "repo": "sezero/libmad",
+    "rev": "486f902c6c686eafced3450851849527e29bc7f6",
+    "files": [
+      "*.c",
+      "fixed.h"
+    ],
+    "args": [
+      "-I.",
+      "-DFPM_64BIT",
+      "-DSIZEOF_INT=4",
+      "-DSIZEOF_LONG=8",
+      "-DSIZEOF_LONG_LONG=8",
+      "-DHAVE_ASSERT_H",
+      "-DHAVE_LIMITS_H",
+      "-DHAVE_STDINT_H"
+    ]
+  },
+  {
+    "id": "jpeg",
+    "repo": "libjpeg-turbo/libjpeg-turbo",
+    "rev": "76e2286e72f6b48598475fe76935c5ceca4fffe3",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Isrc",
+      "-I../compat/jpeg"
+    ]
+  },
+  {
+    "id": "sndfile",
+    "repo": "libsndfile/libsndfile",
+    "rev": "31d95ae2222bef10f5215354060926f8be3e42e3",
+    "files": [
+      "src/ALAC/*.c",
+      "src/GSM610/*.c",
+      "src/ALAC/shift.h",
+      "src/ALAC/EndianPortable.h",
+      "src/sfendian.h"
+    ],
+    "args": [
+      "-Isrc",
+      "-Isrc/ALAC",
+      "-Iinclude",
+      "-I../compat/audio"
+    ]
+  },
+  {
+    "id": "zopfli",
+    "repo": "google/zopfli",
+    "rev": "176f11828f20d4bcf3e002f0f893039b92e3aaaa",
+    "files": [
+      "src/zopfli/*.c"
+    ],
+    "args": [
+      "-Isrc/zopfli"
+    ]
+  },
+  {
+    "id": "xz",
+    "repo": "tukaani-project/xz",
+    "rev": "59fe283691c0d18793e3aad43cdf45ea700a3972",
+    "files": [
+      "src/common/tuklib_integer.h",
+      "src/liblzma/simple/*.c",
+      "src/liblzma/common/*.c",
+      "src/liblzma/lzma/*.c",
+      "src/liblzma/delta/*.c"
+    ],
+    "args": [
+      "-Isrc/common",
+      "-Isrc/liblzma/api",
+      "-Isrc/liblzma/common",
+      "-Isrc/liblzma/lzma",
+      "-Isrc/liblzma/lz",
+      "-Isrc/liblzma/check",
+      "-Isrc/liblzma/rangecoder",
+      "-Isrc/liblzma/simple",
+      "-Isrc/liblzma/delta",
+      "-DHAVE_STDBOOL_H",
+      "-DHAVE_STDINT_H",
+      "-DHAVE_INTTYPES_H",
+      "-DHAVE_LIMITS_H",
+      "-DHAVE_STRING_H",
+      "-DHAVE_STDLIB_H",
+      "-DHAVE_IMMINTRIN_H",
+      "-DTUKLIB_SYMBOL_PREFIX=lzma_"
+    ]
+  },
+  {
+    "id": "stream",
+    "repo": "lemire/streamvbyte",
+    "rev": "6ac9df7ec17d5f9a4ab0ef1c14d7c59d6a118195",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-mssse3"
+    ]
+  },
+  {
+    "id": "wren",
+    "repo": "wren-lang/wren",
+    "rev": "99d2f0b8fc2686134b32b18166e037639f7e9f2c",
+    "files": [
+      "src/vm/*.c",
+      "src/optional/*.c"
+    ],
+    "args": [
+      "-Isrc/vm",
+      "-Isrc/include",
+      "-Isrc/optional"
+    ]
+  },
+  {
+    "id": "wasm",
+    "repo": "wasm3/wasm3",
+    "rev": "28ecb9af6d2040e474a70f7cb7f43666740141fb",
+    "files": [
+      "source/*.c"
+    ],
+    "args": [
+      "-Isource"
+    ]
+  },
+  {
+    "id": "mgba",
+    "repo": "mgba-emu/mgba",
+    "rev": "1bc75c169125bd3114a5487fd93e4fd871282c2b",
+    "files": [
+      "include/mgba-util/math.h",
+      "src/util/*.c",
+      "src/core/*.c",
+      "src/gb/*.c",
+      "src/gba/*.c",
+      "src/arm/*.c",
+      "src/gba/renderers/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-I../compat/mgba",
+      "-DM_CORE_GB",
+      "-DM_CORE_GBA"
+    ]
+  },
+  {
+    "id": "pico",
+    "repo": "notaz/picodrive",
+    "rev": "91a378c503e3ae7fa1966b19b55b18f234b98f60",
+    "files": [
+      "pico/*.c",
+      "pico/sound/*.c"
+    ],
+    "args": [
+      "-I.",
+      "-Ipico",
+      "-Icpu",
+      "-DEMU_F68K",
+      "-D_NO_32X",
+      "-D_NO_CD"
+    ]
+  },
+  {
+    "id": "olive",
+    "repo": "tsoding/olive.c",
+    "rev": "e2a3edb585ea643717f4f0d7f927ee83c9ec472c",
+    "files": [
+      "olive.c"
+    ],
+    "args": [
+      "-DOLIVEC_IMPLEMENTATION"
+    ]
+  },
+  {
+    "id": "doom",
+    "repo": "id-Software/DOOM",
+    "rev": "a77dfb96cb91780ca334d0d4cfd86957558007e0",
+    "files": [
+      "linuxdoom-1.10/*.c"
+    ],
+    "args": [
+      "-Ilinuxdoom-1.10",
+      "-DNORMALUNIX",
+      "-DLINUX"
+    ]
+  },
+  {
+    "id": "gpac",
+    "repo": "gpac/gpac",
+    "rev": "372ac036e368ccea7ec6618f0e56475e40726f6e",
+    "files": [
+      "src/utils/math*.c",
+      "src/utils/bitstream.c",
+      "src/utils/color*.c",
+      "src/evg/*.c",
+      "include/gpac/maths.h"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-DGPAC_HAS_QJS=0"
+    ]
+  },
+  {
+    "id": "qjs",
+    "repo": "bellard/quickjs",
+    "rev": "f0fd61a8dcbd85ab6cacd6fb48bef919c0bb6930",
+    "files": [
+      "*.c",
+      "cutils.h"
+    ],
+    "args": [
+      "-I.",
+      "-D_GNU_SOURCE",
+      "-DCONFIG_VERSION=\"study\""
+    ]
+  },
+  {
+    "id": "om",
+    "repo": "open-meteo/om-file-format",
+    "rev": "04c5e054d8473d9e86cf094f5b35dfbc25b36e31",
+    "files": [
+      "c/src/bitutil.c",
+      "c/src/fp.c",
+      "c/src/delta2d.c",
+      "c/src/om*.c",
+      "c/src/vint.c",
+      "c/include/bitutil.h"
+    ],
+    "args": [
+      "-Ic/include",
+      "-Ic/src",
+      "-mssse3"
+    ]
+  },
+  {
+    "id": "faad",
+    "repo": "knik0/faad2",
+    "rev": "a335040022e14ff9b6c54bbd459590d4c7edffe8",
+    "files": [
+      "libfaad/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Ilibfaad",
+      "-DHAVE_STDINT_H",
+      "-DHAVE_INTTYPES_H",
+      "-DHAVE_MEMCPY",
+      "-DHAVE_STRING_H",
+      "-DFIXED_POINT",
+      "-DFAAD2_VERSION=\"study\""
+    ]
+  },
+  {
+    "id": "xmp",
+    "repo": "libxmp/libxmp",
+    "rev": "5c63c2f7809dc6f17342df738a3dde5ca65221c9",
+    "files": [
+      "src/*.c",
+      "src/depackers/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-DHAVE_STDINT_H",
+      "-DHAVE_UNISTD_H",
+      "-DHAVE_INTTYPES_H"
+    ]
+  },
+  {
+    "id": "rv",
+    "repo": "sysprog21/rv32emu",
+    "rev": "acbccdce87b3a3199f28f280db41119e3ba7b438",
+    "files": [
+      "src/decode.c",
+      "src/emulate.c",
+      "src/riscv.c",
+      "src/rv32_constopt.c",
+      "src/rv32_template.c"
+    ],
+    "args": [
+      "-Isrc",
+      "-Iinclude"
+    ]
+  },
+  {
+    "id": "semu",
+    "repo": "sysprog21/semu",
+    "rev": "a9752fbe30212f8a081ee5e51e46abe85e6563bf",
+    "files": [
+      "riscv.c",
+      "utils.c",
+      "common.h"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "klib",
+    "repo": "attractivechaos/klib",
+    "rev": "97a0fcb790b43b9e5da8994f4671021fec036f19",
+    "files": [
+      "kbit.h",
+      "kmath.h",
+      "kmath.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "musl",
+    "repo": "ifduyue/musl",
+    "rev": "7813e9119eb5fe681b6750b8a033a0490bca0941",
+    "files": [
+      "src/math/*.c",
+      "src/internal/libm.h"
+    ],
+    "args": [
+      "-Isrc/internal",
+      "-Iarch/x86_64",
+      "-Iarch/generic",
+      "-D_GNU_SOURCE"
+    ]
+  },
+  {
+    "id": "fce",
+    "repo": "libretro/libretro-fceumm",
+    "rev": "dac51b8e48afffb0532190972b94e4a5aea7d6f1",
+    "files": [
+      "src/*.c",
+      "src/input/*.c"
+    ],
+    "args": [
+      "-Isrc",
+      "-Isrc/drivers/libretro",
+      "-Isrc/drivers/libretro/libretro-common/include",
+      "-DLSB_FIRST",
+      "-D__LIBRETRO__"
+    ]
+  },
+  {
+    "id": "genesis",
+    "repo": "libretro/Genesis-Plus-GX",
+    "rev": "5d0164bc3f6795c84bc1f0035554743d14604acc",
+    "files": [
+      "core/*.c",
+      "core/sound/*.c"
+    ],
+    "args": [
+      "-Icore",
+      "-Ilibretro",
+      "-Icore/sound",
+      "-Icore/input_hw",
+      "-Icore/cart_hw",
+      "-Icore/m68k",
+      "-Icore/z80",
+      "-Icore/cd_hw",
+      "-Icore/ntsc",
+      "-DLSB_FIRST",
+      "-DUSE_LIBRETRO"
+    ]
+  },
+  {
+    "id": "raylib",
+    "repo": "raysan5/raylib",
+    "rev": "d0405ab3b4c030e75764e81f42e0e40d0bf5ba43",
+    "files": [
+      "src/*.c",
+      "src/raymath.h",
+      "src/rlgl.h"
+    ],
+    "args": [
+      "-Isrc",
+      "-DPLATFORM_DESKTOP",
+      "-DGRAPHICS_API_OPENGL_33"
+    ]
+  },
+  {
+    "id": "aptx",
+    "repo": "Pali/libopenaptx",
+    "rev": "811bc18586d634042618d633727ac0281d4170b8",
+    "files": [
+      "openaptx.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "micro",
+    "repo": "rxi/microui",
+    "rev": "0850aba860959c3e75fb3e97120ca92957f9d057",
+    "files": [
+      "src/microui.c"
+    ],
+    "args": [
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "flecs",
+    "repo": "SanderMertens/flecs",
+    "rev": "4df3a220cadda7a0711b4c731849d2bdddd75fa8",
+    "files": [
+      "src/*.c",
+      "src/datastructures/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc"
+    ]
+  },
+  {
+    "id": "mupdf",
+    "repo": "ArtifexSoftware/mupdf",
+    "rev": "1b9ef91b24967728757241d0b4ff613c13baafc2",
+    "files": [
+      "source/fitz/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isource/fitz",
+      "-DFZ_ENABLE_JS=0",
+      "-DFZ_ENABLE_ICC=0"
+    ]
+  },
+  {
+    "id": "haru",
+    "repo": "libharu/libharu",
+    "rev": "3467749fd1c0ab6ca6ed424d053b1ea53c1bf67c",
+    "files": [
+      "src/*.c"
+    ],
+    "args": [
+      "-Iinclude",
+      "-Isrc",
+      "-I../compat/haru"
+    ]
+  },
+  {
+    "id": "mw",
+    "repo": "ghaerr/microwindows",
+    "rev": "7c7da8f99e99f2ba4badcd4c0b802e026a2d9391",
+    "files": [
+      "src/engine/*.c",
+      "src/drivers/fblin*.c"
+    ],
+    "args": [
+      "-Isrc/include",
+      "-Isrc/drivers",
+      "-Isrc/engine",
+      "-DUNIX",
+      "-DHAVE_FLOAT=1"
+    ]
+  },
+  {
+    "id": "chibi",
+    "repo": "rui314/chibicc",
+    "rev": "90d1f7f199cc55b13c7fdb5839d1409806633fdb",
+    "files": [
+      "*.c"
+    ],
+    "args": [
+      "-I."
+    ]
+  },
+  {
+    "id": "blink",
+    "repo": "jart/blink",
+    "rev": "5d4016be77e8b9284dbf0e73e46b07d3a0484624",
+    "files": [
+      "blink/alu*.c",
+      "blink/bit*.c",
+      "blink/bmi*.c",
+      "blink/divmul.c",
+      "blink/flag*.c",
+      "blink/alu.h",
+      "blink/bitscan.h"
+    ],
+    "args": [
+      "-I.",
+      "-D_GNU_SOURCE"
+    ]
+  }
+]

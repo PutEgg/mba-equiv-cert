@@ -13,7 +13,7 @@ from .runtime import read
 from .runtime_check import check
 
 
-def interpret(b, args, mutate=False):
+def interpret(b, args, mutate=False, *, invalid=None):
     env = {s: arg for (s, n), arg in zip(b.params, args, strict=True)}
     violations = []
     changed = False
@@ -37,6 +37,8 @@ def interpret(b, args, mutate=False):
                 y = z.URem(y+1, n)
                 changed = True
             violations.append(z.UGE(y, n))
+            if invalid is not None:
+                invalid.append(violations[-1])
             v = (z.LShR(x, y) if op == "lshr" else x >> y if op == "ashr" else x << y)
         elif op in ("trunc", "zext"):
             v = resize(x, t.result)

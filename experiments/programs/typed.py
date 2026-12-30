@@ -82,7 +82,7 @@ class LLVM:
         check(1 <= w <= 64, "width out of scope")
         return w
 
-    def function(self, mod, name):
+    def function(self, mod, name, *, runtime=False):
         f = self.GetNamedFunction(mod, name.encode())
         check(f and self.CountBasicBlocks(f) == 1, "missing or non-straight-line definition")
         params = [self.GetParam(f, j) for j in range(self.CountParams(f))]
@@ -117,7 +117,8 @@ class LLVM:
             if op in ("ashr", "lshr") and self.GetExact(inst):
                 flags.append("exact")
             if op in ("shl", "lshr", "ashr"):
-                check(args[1][0] == "k" and args[1][1] < width, "invalid shift")
+                check((args[1][0] == "k" and args[1][1] < width) or
+                      (runtime and args[1][0] in ("v", "x")), "invalid shift")
             if op == "or" and self.GetIsDisjoint(inst):
                 flags.append("disjoint")
             if op == "zext" and self.GetNNeg(inst):
@@ -174,7 +175,7 @@ def compile_selected(args, folder):
     lines(folder/"terms.jsonl", output)
     return output
 
-def lean_body(data, prefix):
+def lean_body(data, prefix, *, counts=None):
     def var(ref):
         tag, idx, width = ref
         if tag == "k":
@@ -192,7 +193,13 @@ def lean_body(data, prefix):
         if op in infix:
             term = f"{x} {infix[op]} {y}"
         elif op in ("lshr", "ashr", "shl"):
-            step = refs[1][1]
+            if refs[1][0] == "k":
+                step = str(refs[1][1])
+                check(int(step) < w, "out-of-range count")
+            else:
+                check(counts is not None, "literal shift expected")
+                step = f"(BitVec.toNat {y})"
+                counts.append(f"BitVec.ult {y} {w}#{w} = true")
             method = {"lshr": "ushiftRight", "ashr": "sshiftRight", "shl": "shiftLeft"}[op]
             term = f"BitVec.{method} {x} {step}"
         elif op in ("trunc", "sext", "zext"):
@@ -205,10 +212,14 @@ def lean_body(data, prefix):
             check(w % chunk == 0, "invalid reversal width")
             term = " ++ ".join(f"(BitVec.extractLsb' {i} {chunk} {x})" for i in range(0, w, chunk))
         elif op in ("fshr", "fshl"):
-            check(refs[2][0] == "k", "variable funnel")
-            k = refs[2][1] % w
-            shift = w-k if op == "fshl" else k
-            term = f"BitVec.extractLsb' {shift} {w} ({x} ++ {y})"
+            if refs[2][0] == "k":
+                k = refs[2][1] % w
+                shift = w-k if op == "fshl" else k
+                term = f"BitVec.extractLsb' {shift} {w} ({x} ++ {y})"
+            else:
+                check(counts is not None, "variable funnel")
+                top, move = (w, "<<<") if op == "fshl" else (0, ">>>")
+                term = f"BitVec.extractLsb' {top} {w} (({x} ++ {y}) {move} ({args[2]} % {w}#{w}))"
         elif op in ("eq", "ne"):
             term = f"BitVec.ofBool ({x} {'==' if op == 'eq' else '!='} {y})"
         elif op in ("slt", "ult", "ule", "sle", "sge", "uge", "sgt", "ugt"):
@@ -226,10 +237,10 @@ def lean_body(data, prefix):
             elif flag == "nneg":
                 goal = f"BitVec.msb {x} = false"
             elif flag == "exact":
-                goal = f"BitVec.shiftLeft {z} {refs[1][1]} = {x}"
+                goal = f"BitVec.shiftLeft {z} {step} = {x}"
             elif flag in ("nsw", "nuw") and op == "shl":
                 method = "sshiftRight" if flag == "nsw" else "ushiftRight"
-                goal = f"BitVec.{method} {z} {refs[1][1]} = {x}"
+                goal = f"BitVec.{method} {z} {step} = {x}"
             elif flag in ("nsw", "nuw") and op in ("add", "sub", "mul"):
                 method = ("s" if flag == "nsw" else "u")+op+"Overflow"
                 goal = f"BitVec.{method} {x} {y} = false"
