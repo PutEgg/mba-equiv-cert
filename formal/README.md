@@ -6,7 +6,7 @@ Lean 4.29.0 with `Std` only. From the repository root, select the compiler speci
 python3 -B formal/export_example.py --check
 cd formal
 export LEAN_PATH="$PWD"
-for unit in Carry Span Lowering Minimum Shared Split Suffix Parity Shift Window Range Difference Columns Finite Barrel Rounding Diagram Word Observation ShiftBounds PathBounds Rotation Signedness Product Local Example; do
+for unit in Carry Span Lowering Minimum Shared Split Suffix Parity Shift Window Range Difference Columns Finite Barrel Rounding Diagram Word Observation ShiftBounds PathBounds Rotation Signedness Exact Residual Product Local Example; do
     lean -o "$unit.olean" "$unit.lean" || exit 1
 done
 lean Audit.lean
@@ -41,6 +41,8 @@ lean Audit.lean
 | `PathBounds.lean` | `rejoin`, `bitTest`, `carryOK` | Rejoining exits, single-bit tests and definedness conditions used by the acyclic proofs. |
 | `Rotation.lean` | `pairRight`, `pairLeft`, `funnelRight`, `funnelLeft`, `orbit`, `classes` | Two shifts implementing a rotation, its bits and periods, and concrete 32- and 64-bit count facts. The diagram lower bound is a paper proof. |
 | `Signedness.lean` | `diffBit`, `afterLeft`, `field`, `masked`, `maskedLow`, `keepLSB`, `zeroPad` | Sign fill under a later left shift, the rare field condition, arbitrary masks after XOR and preservation of low bits. |
+| `Exact.lean` | `recoverMask`, `recoverSigned`, `exactIff`, `combined`, `union` | The discarded-bit test for an exact shift and the effect of combining it with sign fill in a poison-monotone continuation. |
+| `Residual.lean` | `delta`, `cover`, `Guard.maps`, `Guard.fixes`, `Guard.sameRows` | Shared differences on residual subtrees, coverage of the row module and retraction onto a nonempty guard. |
 | `Product.lean` | `bound`, `unsigned`, `signed`, `upperSign`, `upperDifference`, `swapByte`, `funnelByte` | Products of zero extensions, safe operand widths, the upper-half sign test and byte-level examples. |
 | `Local.lean` | `realize`, `transfer`, `shortCount`, `cofactor` | A shared fresh value for each omitted instruction, coverage of both pass and fail classes, shortening the count under a full legality test, and differencing under a common guard. |
 | `Example.lean` | `MBA.Demo.certified` | The explicitly listed four-bit transition table extracted from the example JSON satisfies the scalar zero identity on all streams. |

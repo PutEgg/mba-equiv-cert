@@ -175,3 +175,49 @@ bash "$p/run_milestones.sh" score "$M" "$ALIVE_TV" "$LIBRARY"
 Only coordinates, public hashes, numeric results and reproduction code
 belong in the released data. Keep archives, definitions, lowered terms,
 proof payloads, concrete site inputs and tool logs local.
+
+
+## Results and subsequent experiments
+
+The public protocol commit was `a0ca54703f7c96c5ec91917fd21d6ea4e6cb2631`.
+The [first](holdout-M/first) and [repeat](holdout-M/repeat) directories
+record the two runs. None of the three driver comparisons survived the
+history rule. Keep this zero in the results. The twenty optimization
+pairs all end at an intermediate event before name loss. Thirty separate
+families test a sign change in earlier or final functions. A single
+intermediate attempt label changed between runs. The [other
+analyses](holdout-M/followup) used these results during their design.
+
+* `macro` recovers the four missing coordinates at the macro expansion
+  site. A negative overlap count in the original ledger means unknown.
+* `bridge` asks whether two previously measured names can be followed to
+  a final definition after changing retention. `stack` checks the stack
+  inputs and separate simplified forms. `domain` counts the legal inputs
+  and tests the effect of correcting a contract mismatch. `match`
+  studies the early and late traces on a common domain. `point` and
+  `literal` preserve two additional controls for one timed-out stack
+  comparison, including a remaining timeout.
+* `use` checks internal uses at the interprocedural pass boundary.
+  `rows` and `axes` use diagram cofactors, restrictions and a change of
+  input coordinates for harder cases. The modified caller restriction
+  has its own directed key. It cannot repair a failed original score.
+* `complete` supplies independently checked counts. `vertical` and
+  `addpoints` measure the cost of observing both the target word and
+  the failure bit. Numerical rows are indexed by the original case,
+  view and statement hash.
+
+To reconstruct the whole release, complete both M trials first, including
+the history phase, then create a fresh `OUT`. The pilot reuses L and
+checks the exact 101-row exclusion file. One pilot translation unit was
+sensitive to the compilation clock. The new replay uses the fixed M clock
+and preserves all exclusion keys. Elapsed times, tool limits and raw
+compiler metadata can differ by installation. The exporter checks
+populations, statement identities and digests and fails on unexpected
+drift. The repository provides the published [index](holdout-M/SHA256SUMS).
+
+```bash
+mkdir -p "$OUT"
+bash experiments/programs/run_milestones_followup.sh \
+    "$M" "$REPEAT" "$OUT" "$EARLY" "$JK" "$L" "$ALIVE_TV" "$LIBRARY"
+(cd "$OUT/public" && sha256sum -c SHA256SUMS)
+```

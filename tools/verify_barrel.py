@@ -168,10 +168,10 @@ OPTION = {**{k: {"nsw", "nuw"} for k in ARITH | {"shl"}}, "zext": {"nneg"},
           "lshr": {"exact"}, "ashr": {"exact"}, "or": {"disjoint"}}
 
 
-def execute(d, program, inputs, history=None):
+def execute(d, program, inputs, history=None, *, max_ops=256, fold_back=False):
     """Interpret every instruction and collect unconditional flag checks."""
     require(type(program) is dict and set(program) == {"widths", "ops", "ret"})
-    require(type(program["ops"]) is list and len(program["ops"]) <= 256)
+    require(type(program["ops"]) is list and len(program["ops"]) <= max_ops)
     env = {"%a"+str(i): x for i, x in enumerate(inputs)}
     valid, flags = [], []
 
@@ -219,7 +219,16 @@ def execute(d, program, inputs, history=None):
                 out = tuple(map(f, x, y))
             elif op in SHIFT:
                 valid.append(d.lt(y, constant(n, n)))
-                out = d.shift(op, x, y)
+                prev=program["ops"][k-1] if k and fold_back else None
+                if (prev and op=="shl" and operands[0]=="%t"+str(k-1) and
+                        prev[0] in ("lshr","ashr") and prev[2][1]==operands[1]):
+                    # For a legal shared count, the fill bits all disappear.
+                    # Keep *both* original count and instruction flag checks.
+                    raw=get(prev[2][0],n)
+                    mask=d.shift("shl",(1,)*n,y)
+                    out=tuple(d.both(m,b) for m,b in zip(mask,raw,strict=True))
+                else:
+                    out = d.shift(op, x, y)
             elif op in ("fshl", "fshr"):
                 out = d.funnel(op, x, y, xs[2])
             elif op == "select":

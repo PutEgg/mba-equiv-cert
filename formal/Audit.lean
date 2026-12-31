@@ -2,6 +2,8 @@ import Shared
 import Product
 import Local
 import Signedness
+import Exact
+import Residual
 import Rotation
 import PathBounds
 import ShiftBounds
@@ -200,3 +202,16 @@ import Lowering
 #print axioms MBA.Signedness.maskedLow
 #print axioms MBA.Signedness.keepLSB
 #print axioms MBA.Signedness.zeroPad
+
+#print axioms MBA.Residual.delta
+#print axioms MBA.Residual.cover
+#print axioms MBA.Residual.Guard.admitted
+#print axioms MBA.Residual.Guard.maps
+#print axioms MBA.Residual.Guard.fixes
+#print axioms MBA.Residual.Guard.sameRows
+#print axioms MBA.Exact.recoverBit
+#print axioms MBA.Exact.recoverMask
+#print axioms MBA.Exact.recoverSigned
+#print axioms MBA.Exact.exactIff
+#print axioms MBA.Exact.combined
+#print axioms MBA.Exact.union

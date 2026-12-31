@@ -1,4 +1,4 @@
-"""Source overlap screens for L (post hoc) and M (prespecified).
+"""Source overlap screens for L (post hoc) and M/N (prespecified).
 
 Locate each queried compound statement by Clang AST offsets. Compare these
 token strings with brace-delimited text in all earlier C and header files.
@@ -54,7 +54,7 @@ def signatures(seq):
     return tuple(seq),tuple(names),tuple(simple)
 
 
-def coordinates(rec, root, job):
+def coordinates(rec, root, job, *, include_expansions=False):
     flags = [v for v in FLAGS if v not in ("-S","-emit-llvm")]
     env = ["--sysroot="+os.environ["SYSROOT"]] if os.getenv("SYSROOT") else []
     name = rec["symbol"]
@@ -68,7 +68,13 @@ def coordinates(rec, root, job):
     while text:
         obj,pos = dec.raw_decode(text)
         text = text[pos:].lstrip()
-        if (obj.get("kind"),obj.get("name"),obj.get("loc",{}).get("line")) != (
+        loc=obj.get("loc",{})
+        if include_expansions and "expansionLoc" in loc:
+            loc=loc["expansionLoc"]
+            # The body still has to live entirely at ordinary source offsets.
+            if not loc.get("file") or Path(loc["file"])!=Path(rec["file"]):
+                continue
+        if (obj.get("kind"),obj.get("name"),loc.get("line")) != (
                 "FunctionDecl",name,rec["line"]):
             continue
         for g in obj.get("inner",[]):
@@ -105,9 +111,14 @@ def tag(key):
     return fingerprint([t.hex() if isinstance(t,bytes) else t for t in key])
 
 
-def run(sample,older,jk,out,previous_l=None):
+def run(sample,older,jk,out,previous_l=None,*,include_expansions=False,previous_m=None):
     out.mkdir(parents=True,exist_ok=False)
-    if previous_l is None:
+    if previous_m is not None:
+        from .sample_n import manifest as cohort_n
+        require(previous_l is not None and include_expansions,"N settings")
+        selected,study,location=cohort_n(),"roots","sourcesN"
+        known=table(HERE/"holdout-M/first/files.csv")
+    elif previous_l is None:
         selected,study,location=manifest(),"stages","sourcesL"
         known=table(HERE/"holdout-JK/followup/history/files.csv")
     else:
@@ -124,7 +135,8 @@ def run(sample,older,jk,out,previous_l=None):
     for rec in cases:
         root = sample/location/rec["project"]
         try:
-            origin,seq = coordinates(rec,root,items[rec["project"]])
+            origin,seq = coordinates(rec,root,items[rec["project"]],
+                                     include_expansions=include_expansions)
         except (ValueError,KeyError,subprocess.SubprocessError,OSError,UnicodeError,TypeError):
             if previous_l is None:
                 raise
@@ -142,8 +154,9 @@ def run(sample,older,jk,out,previous_l=None):
         ids[rec["id"]] = (pred[rec["project"],rec["unit"]],origin,rec["symbol"].encode("ascii"),sig)
     write(out,"body",COLUMNS,keys)
     reports,details = [],[]
-    for w in ("ABCDEFGHIJK" if previous_l is None else "ABCDEFGHIJKL"):
-        base = (previous_l if w=="L" else jk if w in "JK" else older)/("sources"+w)
+    waves="ABCDEFGHIJK"+("L" if previous_l is not None else "")+("M" if previous_m is not None else "")
+    for w in waves:
+        base = (previous_m if w=="M" else previous_l if w=="L" else jk if w in "JK" else older)/("sources"+w)
         hashes,symbols = Counter(),Counter()
         hist = [Counter() for _ in LABELS]
         check = sha256()
@@ -168,7 +181,7 @@ def run(sample,older,jk,out,previous_l=None):
                         if k in g:
                             c[k]+=1
         report=dict(wave=w,count=n,bytes=size,index=check.hexdigest())
-        if w in ("ABCDEFGHI" if previous_l is None else "ABCDEFGHIJK"):
+        if len(reports)<len(known):
             require({k:str(v) for k,v in report.items()}==known[len(reports)],"prior files changed")
         reports.append(report)
         print(w,n,[sum(h.values())for h in hist],flush=True)
@@ -180,7 +193,7 @@ def run(sample,older,jk,out,previous_l=None):
     write(out,"files","wave count bytes index".split(),reports)
     write(out,"history",OVERLAP,details)
     print(sum(r["count"]for r in reports),
-          {k:len({r["id"]for r in details if r[k]}) for k in OVERLAP[2:]},flush=True)
+          {k:len({r["id"]for r in details if r[k]>0}) for k in OVERLAP[2:]},flush=True)
 
 
 if __name__=="__main__":
@@ -188,5 +201,9 @@ if __name__=="__main__":
     for f in ("sample","older","jk","out"):
         ap.add_argument(f,type=Path)
     ap.add_argument("--previous-l",type=Path,help="supply cohort L to screen cohort M")
+    ap.add_argument("--previous-m",type=Path,help="supply cohort M to screen cohort N")
+    ap.add_argument("--include-expansions",action="store_true",
+                    help="post hoc for M, frozen for N: match macro-generated names at the expansion site")
     o=ap.parse_args()
-    run(o.sample,o.older,o.jk,o.out,o.previous_l)
+    run(o.sample,o.older,o.jk,o.out,o.previous_l,include_expansions=o.include_expansions,
+        previous_m=o.previous_m)

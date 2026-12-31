@@ -146,9 +146,9 @@ class Narrow extends Binary {
 const extend = (x,n,s) => n <= x.length ? x.slice(x.length-n) :
   Array(n-x.length).fill(s ? x[0] : 0).concat(x);
 
-function compute(m, program, values, history=null) {
+function compute(m, program, values, history=null, maxOps=256, foldBack=false) {
   const {ops,ret} = program;
-  need(Array.isArray(ops) && ops.length<=256);
+  need(Array.isArray(ops) && ops.length<=maxOps);
   const vars = new Map(values.map((x,i) => ['%a'+i,x]));
   function resolve(a,n) {
     need(typeof a === 'string');
@@ -186,7 +186,13 @@ function compute(m, program, values, history=null) {
         case 'xor': case 'or': case 'and': v=m.word({xor:3,or:2,and:1}[op],x,y); break;
         case 'ashr': case 'shl': case 'lshr':
           valid=m.and(valid,m.less(y,number(BigInt(w),w)));
-          v=m.shift(op,x,y); break;
+          if(foldBack && j>0 && op==='shl' && args[0]==='%t'+(j-1)
+             && ['ashr','lshr'].includes(ops[j-1][0]) && ops[j-1][2][1]===args[1]){
+            // Position i survives the two shifts precisely for count <= i.
+            const raw=resolve(ops[j-1][2][0],w);
+            v=raw.map((b,i)=>m.and(b,m.less(y,number(BigInt(w-i),w))));
+          } else v=m.shift(op,x,y);
+          break;
         case 'fshl': case 'fshr': v=m.funnel(op,x,y,z); break;
         case 'select': v=m.select(x[0],y,z); break;
         case 'smin': case 'smax': case 'umin': case 'umax': {

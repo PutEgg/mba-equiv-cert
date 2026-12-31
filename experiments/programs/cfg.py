@@ -65,7 +65,7 @@ class Flow:
         return sum(z.op == "lshr" and z.args[1].startswith("%") for b in self.blocks for _, z in b.ops)
 
 
-def parse(f):
+def parse(f, *, block_limit=32, line_limit=220):
     _, header, lines = f
     sig = re.search(rf" i{BITS} @[-A-Za-z_.$0-9]+\(([^()]*)\)", header)
     need(sig, "signature")
@@ -76,7 +76,7 @@ def parse(f):
         need(arg, "signature")
         params.append((arg[2], width(arg[1])))
     need(1 <= len(params) <= 12, "arity")
-    need(0 < len(lines) <= 220, "size")
+    need(0 < len(lines) <= line_limit, "size")
     blocks = []
     for line in lines:
         if LABEL.fullmatch(line):
@@ -105,7 +105,7 @@ def parse(f):
                 b.phi.append((dst, width(ph[1]), values))
             else:
                 b.ops.append((dst, parse_op(rhs, runtime=True)))
-    need(1 <= len(blocks) <= 32 and blocks[-1].term, "blocks")
+    need(1 <= len(blocks) <= block_limit and blocks[-1].term, "blocks")
     labels = {b.name for b in blocks}
     need(len(labels) == len(blocks), "duplicate_block")
     pred = defaultdict(set)

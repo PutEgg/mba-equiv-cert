@@ -103,7 +103,7 @@ class Builder:
         return out, self.both(*ok)
 
 
-def lower(flow, *, builder=Builder, observe=None):
+def lower(flow, *, builder=Builder, observe=None, op_limit=256):
     x = builder()
     wires = {s: ("%a"+str(j), "1") for j, (s, _) in enumerate(flow.inputs)}
     arrivals, returns = {}, []
@@ -155,5 +155,5 @@ def lower(flow, *, builder=Builder, observe=None):
     if marker in ("0", "1"):
         marker = x.emit("xor", 1, defined, "1")
     x.emit("lshr", 1, "0", marker)
-    need(len(x.ops) <= 256, "query_size")
+    need(len(x.ops) <= op_limit, "query_size")
     return dict(widths=[w for _, w in flow.inputs], ops=x.ops, ret=[flow.width, value])
