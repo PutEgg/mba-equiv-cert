@@ -8,9 +8,11 @@ import json
 import sys
 
 if __package__:
+    from .verify_factor import replace, restore
     from .verify_barrel import check_inputs, require
     from .verify_diagram_set import at, generators, partition, widths
 else:
+    from verify_factor import replace, restore
     from verify_barrel import check_inputs, require
     from verify_diagram_set import at, generators, partition, widths
 
@@ -84,8 +86,13 @@ def transform(a,b,mode):
     return l,r,None
 
 
-def cells(a,b,order,split,mode):
-    left,right,bound=transform(a,b,mode)
+def cells(a,b,order,split,mode,point=None):
+    if type(mode) is list and mode and mode[0]=="factor":
+        require(len(mode)==3 and point is not None)
+        left,right=replace(a,b,mode[1],mode[2],order,point)
+        bound=None
+    else:
+        left,right,bound=transform(a,b,mode)
     program,w=joint(left,right)
     ns=program["widths"]
     require(type(split) is int and 0<=split<=min(6,sum(ns)))
@@ -111,11 +118,14 @@ def cells(a,b,order,split,mode):
             scale=pow(int(mode[2]),-1,1<<w)
             for row in rows:
                 row[1+mode[1]]=row[1+mode[1]]*scale%(1<<w)
-        if mode and mode[0]=="product":
+        if mode and mode[0] in ("product","factor"):
             # Project away only the auxiliary input. Keep its copies in
             # the two operation lists. The actual rows form a submodule.
             for row in rows:
                 row.pop(len(ns))
+                if mode[0]=="factor":
+                    restore(row,a,mode[1],len(ns),w)
+                    restore(row,b,mode[2],len(ns)+len(a["ops"]),w)
         groups.append(rows)
     return w,groups
 
@@ -144,7 +154,29 @@ def pick(data,indices):
     return [data[i] for i in indices]
 
 
-def audit(a,b,c):
+def observed(p,rows,columns):
+    """Keep the intercept, arguments and the named operation results."""
+    if columns is None:
+        return rows
+    d=1+len(p["widths"])
+    require(type(columns) is list and all(type(i) is int and 0<=i<len(p["ops"]) for i in columns))
+    require(columns==sorted(set(columns)))
+    return [r[:d]+[r[d+i] for i in columns] for r in rows]
+
+
+def view_cells(a,b,groups,columns):
+    if columns is None:
+        return groups
+    d=1+len(a["widths"])
+    ans=[]
+    for g in groups:
+        u,v=project(a,g)
+        x,y=observed(a,u,columns[0]),observed(b,v,columns[1])
+        ans.append([p+q[d:] for p,q in zip(x,y,strict=True)])
+    return ans
+
+
+def audit(a,b,c,columns=None):
     require(type(c) is dict and set(c)=={"mode","order","split","points","joint","source","target","shared","cut"})
     pts=c["points"]
     require(type(pts) is list and 1<=len(pts)<=384)
@@ -155,11 +187,15 @@ def audit(a,b,c):
     require(len({tuple(p) for p in pts})==len(pts))
     w=max(widths(a)[1],widths(b)[1])
     d=1+len(a["widths"])
+    if columns is not None:
+        require(type(columns) is list and len(columns)==2)
+        x,y=observed(a,x,columns[0]),observed(b,y,columns[1])
     combined=[u+v[d:] for u,v in zip(x,y,strict=True)]
     total=volume(combined,w)
     k=dimension(combined,w)
     require(len(c["joint"])==k and volume(pick(combined,c["joint"]),w)==total)
-    actual_w,groups=cells(a,b,c["order"],c["split"],c["mode"])
+    actual_w,groups=cells(a,b,c["order"],c["split"],c["mode"],pts[0])
+    groups=view_cells(a,b,groups,columns)
     require(w==actual_w and volume(sum(groups,[]),w)==total)
     # All joint rows are concrete. The caller may include extra rows for
     # the independent projections and the shared suite.
@@ -179,8 +215,9 @@ def audit(a,b,c):
     require(type(cut) is list and len(cut)==len(groups) and
             all(type(v) is int and v in (0,1) for v in cut))
     parts=[[],[]]
+    left=len(x[0])
     for v,g in zip(cut,groups,strict=True):
-        parts[v].extend(project(a,g)[v])
+        parts[v].extend((row[:d]+row[left:] if v else row[:left]) for row in g)
     rho=volume(double(x)+parts[0],w)-volume(double(x),w)
     rho+=volume(double(y)+parts[1],w)-volume(double(y),w)
     lower=max(r,s,r+s-rho)

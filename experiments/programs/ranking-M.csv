@@ -1,0 +1,1026 @@
+stratum,query,rank,repo,stars,kib
+1,fixed point arithmetic,1,SOYJUN/FTP-implement-based-on-UDP,69,160
+1,fixed point arithmetic,2,kokke/tiny-fixedpoint-c,25,13
+1,fixed point arithmetic,3,SpeyTech/fixed-point-fundamentals,21,136
+1,fixed point arithmetic,4,jhamby/vms-laxdriver,4,88
+1,fixed point arithmetic,5,nirvanaos/decNumber,3,755
+1,fixed point arithmetic,6,Aviato-Dynamics/Qnum,3,84
+1,fixed point arithmetic,7,sleepbysleep/fixedpt_c_library,2,32
+1,fixed point arithmetic,8,pcppcp/disciple,2,845
+2,floating point library,1,libdfp/libdfp,112,9204
+2,floating point library,2,libtom/libtomfloat,80,473
+2,floating point library,3,oprecomp/flexfloat,59,85
+2,floating point library,4,dnotq/decNumber,42,735
+2,floating point library,5,status-im/nim-decimal,32,2298
+2,floating point library,6,arpra-project/arpra,26,867
+2,floating point library,7,mmoller2k/Float64,22,86
+2,floating point library,8,rutgers-apl/rlibm-all,19,13456
+2,floating point library,9,rubinsteina13/C_PID_CONTROLLERS_LIB,14,18
+2,floating point library,10,yixin-09/AutoRNP,12,8330
+2,floating point library,11,mmartel66/blaz,11,721
+2,floating point library,12,10110111/gdtoa-desktop,9,175
+2,floating point library,13,ant6n/ieeelib,7,24
+2,floating point library,14,leobago/lz,5,216
+2,floating point library,15,veltzer/c-fcmp,4,282
+2,floating point library,16,goualard-f/fpnglib,4,1346
+2,floating point library,17,magore/picfloat,4,255
+2,floating point library,18,epowers/mpfr,4,11816
+2,floating point library,19,ITurres/C-problem-solving,4,15401
+2,floating point library,20,MaikSteiger/ilerp,3,14
+2,floating point library,21,wshclth/libintarith,3,71
+2,floating point library,22,aponomarenko/unifloat,3,246
+2,floating point library,23,steleman/gnu-mpfr-cgbn,3,3019
+2,floating point library,24,CVasilakis/float8-float32-converter,3,40
+2,floating point library,25,en0/flib,2,160
+2,floating point library,26,forestbelton/fp,2,267
+2,floating point library,27,ice458/Intel_RDFP_Library_Example_for_RPi_Pico2,2,4025
+2,floating point library,28,jgbaldwinbrown/softfloat-cc65,2,65
+2,floating point library,29,old6ix/EVS_codec,2,1801
+2,floating point library,30,YouDevIt/ITL,2,389
+3,softfloat,1,ucb-bar/berkeley-softfloat-3,373,848
+3,softfloat,2,InfiniBrains/softfloat,23,544
+3,softfloat,3,hercules-390/SoftFloat-3a,9,511
+3,softfloat,4,OffchainLabs/SoftFloat,5,762
+3,softfloat,5,omerjerk/SoftFloat_c,5,13
+3,softfloat,6,stffrdhrn/berkeley-softfloat-2,4,90
+3,softfloat,7,urbit/berkeley-softfloat-3,2,744
+3,softfloat,8,jgbaldwinbrown/cc65_softfloat2,2,80
+3,softfloat,9,chikuwait/mruby-softfloat,2,10644
+3,softfloat,10,jgbaldwinbrown/softfloat-cc65,2,65
+3,softfloat,11,vivier/m68k-softfloat,2,168
+4,bitstream,1,aizvorski/h264bitstream,810,596
+4,bitstream,2,picocomputer/rp6502,132,23288
+4,bitstream,3,djn3m0/debit,96,1068
+4,bitstream,4,videolan/bitstream,82,714
+4,bitstream,5,psychogenic/riffpga,78,2601
+4,bitstream,6,brouhaha/xchange,46,28
+4,bitstream,7,lastweek/fpga_decode_bitstream,41,19
+4,bitstream,8,gfto/bitstream,38,708
+4,bitstream,9,Akagi201/h264-parser,32,196
+4,bitstream,10,waveidea/bs3x,29,608
+4,bitstream,11,leslie-wang/hevcbitstream,26,136
+4,bitstream,12,Dillon14281118/h265bitstream,24,783
+4,bitstream,13,Telecommunication-Telemedia-Assessment/bitstream_mode3_videoparser,22,13728
+4,bitstream,14,eerimoq/bitstream,21,91
+4,bitstream,15,pecostm32/Anlogic_AL3-10_Analyzing,19,11835
+4,bitstream,16,pc2/fft3d-fpga,17,442
+4,bitstream,17,willemt/bitstream,14,228
+4,bitstream,18,wkoszek/libxbf,14,22
+4,bitstream,19,libc0607/ch552-ag1k-msd,12,1369
+4,bitstream,20,WillyBilly06/samsung-ssc-encoder,12,5010
+4,bitstream,21,olegv142/pdm_fir,10,29
+4,bitstream,22,Akagi201/ffmpeg-demuxer,10,144
+4,bitstream,23,openfpga/debit,10,1124
+4,bitstream,24,noscene/ice40_esp32_bitstream_upload,10,128
+4,bitstream,25,champyen/bitchain,8,17
+4,bitstream,26,noscene/Doppler_FPGA_Firmware,7,82
+4,bitstream,27,Parrot-Developers/libh264,7,265
+4,bitstream,28,siorpaes/iCE40prog,7,109
+4,bitstream,29,TiNredmc/iCEBlaster,7,729
+4,bitstream,30,xdsopl/dwt,6,575
+4,bitstream,31,MobileLLM/MVTrack,6,7666
+4,bitstream,32,zhanghuicuc/TIandSI,6,13057
+4,bitstream,33,TiNredmc/iCEBlaster_maplemini,6,1242
+4,bitstream,34,astoeckel/libfoxenbitstream,5,29
+4,bitstream,35,IgnacioMonge/BitStream,4,7535
+4,bitstream,36,MaxBareiss/cd-audio-bitstream,4,49
+4,bitstream,37,FPGAOL-CE/ss_blast,4,130
+4,bitstream,38,stg7/hevc_bitstreamparser,3,15759
+4,bitstream,39,Vftdan/bitstreamop,3,53
+4,bitstream,40,Toysoft/vlc-bitstream,3,426
+5,bit array,1,noporpoise/BitArray,217,480
+5,bit array,2,openxc/bitfield-c,101,92
+5,bit array,3,SOYJUN/FTP-implement-based-on-UDP,69,160
+5,bit array,4,jraleman/open-libft,63,2113
+5,bit array,5,cleoold/bitarray,15,71
+5,bit array,6,bcg/bitpack,15,91
+5,bit array,7,bobwenstudy/bit_array_static,15,26
+5,bit array,8,thi-ng/img2array,15,169
+5,bit array,9,psa98/AudioStreams,14,8039
+5,bit array,10,ciubotaru/bitfield,11,742
+5,bit array,11,Weenkus/FM-index,9,1922
+5,bit array,12,MichaelDipperstein/bitarray,8,74
+5,bit array,13,dknight/bmp2bytes,7,20
+5,bit array,14,cckayne/ALEPH,5,1304
+5,bit array,15,ericherman/libeba,4,158
+5,bit array,16,VisualLaser10New/BitArray-C,3,56
+5,bit array,17,honeydatax/MapArray,3,44
+5,bit array,18,matankila/Data-Stractures-implementations,3,2543
+5,bit array,19,GawaliGanesh123/Logic-Building-Assignments,3,1786
+5,bit array,20,EddieRingle/barr,2,148
+5,bit array,21,ocsmit/bitter,2,58
+5,bit array,22,Rhoana/fast64counter,2,15
+5,bit array,23,rparak/Data_Converter,2,149
+5,bit array,24,gerbicz/collision-detection,2,15
+5,bit array,25,erdtman/8bitSHA1andHMAC,2,136
+5,bit array,26,schambig/holbertonschool-low_level_programming,2,284
+6,bitset,1,stclib/STC,2123,11828
+6,bitset,2,lemire/cbitset,145,113
+6,bitset,3,jb55/oot_bitset,65,25
+6,bitset,4,tyler/bitset,52,768
+6,bitset,5,goldsborough/bitset,20,12
+6,bitset,6,chriso/bitset,19,679
+6,bitset,7,piotte13/SwiftRoaring,19,16745
+6,bitset,8,php/pecl-numbers-bitset,18,178
+6,bitset,9,mlafeldt/libbig_int,16,45
+6,bitset,10,bsm/bitmap.lua,15,168
+6,bitset,11,paultan63/php-roaring_bitmap-extension,10,267
+6,bitset,12,x0djers/bitset-lib,5,13
+6,bitset,13,CodeAnge1/bitset-lib-c,5,22
+6,bitset,14,abenhlal/bitset,4,14
+6,bitset,15,ryanstout/BitSet,2,160
+6,bitset,16,CombiningIdeas/bitset_project,2,254
+7,bitboard,1,pioz/chess,66,1674
+7,bitboard,2,abulmo/MPerft,19,369
+7,bitboard,3,niklasf/magics,17,2185
+7,bitboard,4,SMDHuman/bitboard_6502,7,2219
+7,bitboard,5,DipHldr/chess_engine,6,1096
+7,bitboard,6,thgreiner/amy,5,11833
+7,bitboard,7,mmiermans/solver2048,5,1332
+7,bitboard,8,Stochastic-Batman/Zugzwang,5,779
+7,bitboard,9,professor-l/tetris-bitboard,4,14
+7,bitboard,10,BlagojeBlagojevic/chess,2,13691
+7,bitboard,11,frostburn/speedcube,2,155
+8,chess engine,1,AndyGrant/Ethereal,453,4378
+8,chess engine,2,datavorous/sameshi,203,17
+8,chess engine,3,fogleman/MisterQueen,164,186
+8,chess engine,4,bartekspitza/sophia,129,169
+8,chess engine,5,TerjeKir/weiss,123,3731
+8,chess engine,6,bluefeversoft/vice,85,1069
+8,chess engine,7,lucasart/c-chess-cli,82,527
+8,chess engine,8,michiguel/Ordo,80,1749
+8,chess engine,9,milostatarevic/xiphos,79,7480
+8,chess engine,10,mhouppin/stash-bot,70,3124
+8,chess engine,11,lucasart/Demolito,55,1134
+8,chess engine,12,aryan36a/Chess-Engine,51,10576
+8,chess engine,13,namanthanki/chal,47,1148
+8,chess engine,14,michiguel/Gaviota-Tablebases,39,1120
+8,chess engine,15,lostnthought/sarah,34,539
+8,chess engine,16,fredericojordan/fast-chess,30,2098
+8,chess engine,17,kz04px/Baislicka,30,538
+8,chess engine,18,camc/chess,29,17734
+8,chess engine,19,ProgramciDusunur/Potential,25,4274
+8,chess engine,20,Gissio/mcu-max,25,345
+8,chess engine,21,hennimohammed/parallel_chess_engine,23,304
+8,chess engine,22,utk003/Chess-AI,23,7639
+8,chess engine,23,salmiyounes/Sisyphus,23,1471
+8,chess engine,24,Sopel97/FatTitz,21,2405
+8,chess engine,25,pddshk/GTK-Chess,21,228
+8,chess engine,26,antoniogarro/Claudia,19,206
+8,chess engine,27,linrock/minifish,19,189
+8,chess engine,28,lazydroid/crafty-chess,19,3015
+8,chess engine,29,emdio/secondchess,19,591
+8,chess engine,30,sgriffin53/raven,16,1016
+8,chess engine,31,bmdanielsson/marvin-chess,16,4472
+8,chess engine,32,GediminasMasaitis/4k-dot-c,15,2935
+8,chess engine,33,Peregrine-Chess/peregrine-chess,13,355
+8,chess engine,34,maksimKorzh/Chenglite,13,154
+8,chess engine,35,peterwankman/vice,13,1109
+8,chess engine,36,DanielWhite94/iota,13,56
+8,chess engine,37,lukasmonk/irina,12,2420
+8,chess engine,38,BH12963/Glimmer,12,443
+8,chess engine,39,drbeco/xadreco,11,1822
+8,chess engine,40,spacecowbye/rookroll,10,88
+9,othello,1,hoshir/zebra,17,7639
+9,othello,2,g-truc/othello,6,1825
+9,othello,3,Othello42/Othello42-get_next_line-tester,6,47
+9,othello,4,RamiBrahimi-c/othello-game-ai,6,27
+9,othello,5,Othello42/Othello42-libft-tester,5,75
+9,othello,6,vmj/othello,4,127
+9,othello,7,Othello42/Othello42-ft_printf-tester,4,64
+9,othello,8,bricehardy/Roderigo,4,212
+9,othello,9,nehori/c-othello,4,54
+9,othello,10,colinmsnow/othelloAI,3,570
+9,othello,11,MrJPGames/Othello-3DS,3,10846
+9,othello,12,shamohamin/Othello_Game,3,18
+9,othello,13,toorajtaraz/Othello_STM32,3,1009
+9,othello,14,gflengas/AtMega16-Othello-game-implementation,3,3565
+9,othello,15,zhaozg/openscep,2,632
+9,othello,16,Xx-RYO-xX/Othello,2,123
+9,othello,17,saad-koukous/othello,2,30
+9,othello,18,Talrem/Othello,2,2997
+9,othello,19,shaojason999/Othello,2,124
+9,othello,20,mahdimoghassemi/Othello,2,7592
+9,othello,21,TroddenSpade/Othello,2,18
+9,othello,22,PumpedSardines/othello-dtek-project,2,1066
+9,othello,23,GenichiMaruo/OnlineOthello,2,380
+9,othello,24,farbodbj/Othello-game,2,108
+9,othello,25,Chakir-Salah/Othello-Reversi,2,1775
+9,othello,26,MortezaJavadian/Othello-Game,2,164
+9,othello,27,NouhaylaBenhammou555/Projet_C_Othello,2,2803
+9,othello,28,ifilot/cx16-othello,2,3294
+9,othello,29,emanguy/cs483-mcts-othello,2,210
+9,othello,30,iman008/CE-BP-Project-Othello-game,2,29
+9,othello,31,milesgrimshaw/Reversi,2,180
+9,othello,32,DenizBasgoren/brothello,2,443
+9,othello,33,pengshiqi/BlackWhiteChess,2,513
+9,othello,34,kbmclaren/proj3-CMSC421-OS,2,136
+10,integer compression,1,powturbo/TurboPFor-Integer-Compression,854,6365
+10,integer compression,2,fast-pack/streamvbyte,420,370
+10,integer compression,3,cruppstahl/libvbyte,123,573
+10,integer compression,4,cruppstahl/libfor,111,385
+10,integer compression,5,powturbo/Turbo-Transpose,65,294
+10,integer compression,6,libtom/lcrypt,30,200
+10,integer compression,7,deftio/companders,30,327
+10,integer compression,8,maropu/vpacker,14,416
+10,integer compression,9,choobin/simple9,13,124
+10,integer compression,10,mejedi/libordpath,2,132
+11,lossless compression,1,phoboslab/qoi,7595,246
+11,lossless compression,2,quantumaikr/quant.cpp,406,14704
+11,lossless compression,3,catid/Zpng,311,700
+11,lossless compression,4,m-boutaleb/LZS,255,4481
+11,lossless compression,5,OpenGene/repaq,158,191
+11,lossless compression,6,sonos/pyFLAC,146,7316
+11,lossless compression,7,YorVeX/xObsBeam,132,4756
+11,lossless compression,8,BrianPugh/tamp,81,10144
+11,lossless compression,9,amd/aocl-compression,47,12344
+11,lossless compression,10,rokath/tcobs,32,6857
+11,lossless compression,11,Chainfire/qoy,28,23
+11,lossless compression,12,lsleonard/tiny-data-compression,27,1400
+11,lossless compression,13,kidoz/ecm,27,198
+11,lossless compression,14,tanagraspace/ccsds124,26,16108
+11,lossless compression,15,MarcioPais/SQZ,23,95
+11,lossless compression,16,Hakan-Abbas/HALIC-High-Availability-Lossless-Image-Compression,22,51
+11,lossless compression,17,ZZ022/FNLIC,19,610
+11,lossless compression,18,richox/comprox,15,145
+11,lossless compression,19,chaiyujin/ffmpeg-rvl,14,13
+11,lossless compression,20,JoseIgnacioAragon/axz,14,153
+11,lossless compression,21,zhenrong-wang/bcomp,12,57
+11,lossless compression,22,jakubtomsu/odin-lz4,11,4715
+11,lossless compression,23,kgabis/compressor,9,61
+11,lossless compression,24,cobilab/jarvis,8,552
+11,lossless compression,25,lmcilroy/lzm,7,28
+11,lossless compression,26,xdsopl/dwt,6,575
+11,lossless compression,27,gitfoxi/ALDC,5,95
+11,lossless compression,28,janm31415/trico,5,1705
+11,lossless compression,29,ValisSowilo/Gleipnir,5,2130
+11,lossless compression,30,jaredsuttles/python-fastlz,4,12
+11,lossless compression,31,cobilab/ac,4,159
+11,lossless compression,32,mwotton/lz4,4,174
+11,lossless compression,33,devkitPro/bzip2,4,608
+11,lossless compression,34,mdejong/AdaptiveLosslessPrediction,4,554
+11,lossless compression,35,prantlf/v-zstd,4,600
+11,lossless compression,36,SamDreamsMaker/Max-Compression,4,3938
+11,lossless compression,37,CoreLathe/Micro-RLE,4,20
+11,lossless compression,38,BenGrenier8/Blaze,4,38
+11,lossless compression,39,ThisKwasior/wcec,3,957
+11,lossless compression,40,pavanraval05/FILE_COMPRESSION,3,235
+12,image decoder,1,zjupure/GlideWebpDecoder,785,9901
+12,image decoder,2,LMP88959/NTSC-CRT,589,11624
+12,image decoder,3,mattes/epeg,275,318
+12,image decoder,4,jsummers/deark,231,9395
+12,image decoder,5,LMP88959/PAL-CRT,115,2571
+12,image decoder,6,zfedoran/dcraw.js,90,424
+12,image decoder,7,pfusik/qoi-fu,88,293
+12,image decoder,8,ThalesGroup/JP2ForAndroid,78,15709
+12,image decoder,9,awxkee/avif.swift,66,16829
+12,image decoder,10,apritzel/sunxi-fw,51,39
+12,image decoder,11,shraiwi/mini-qoi,48,55
+12,image decoder,12,qsantos/qrcode,46,181
+12,image decoder,13,maoabc/libavif-android,34,8766
+12,image decoder,14,bitbank2/TIFF_G4,29,481
+12,image decoder,15,zhuofengli/AndroidNDKImageProcessing,23,3322
+12,image decoder,16,jacklicn/libwebp,19,4868
+12,image decoder,17,wishstudio/fluid,14,324
+12,image decoder,18,Photosounder/Voyager-Image-Decoder,12,686
+12,image decoder,19,superzazu/SDL_QOI,12,101
+12,image decoder,20,junka/ffpic,10,4284
+12,image decoder,21,koofr/epeg,9,5158
+12,image decoder,22,netsurf-browser/libnsgif,8,839
+12,image decoder,23,bavulapati/FfmpegDirectXApp,8,4347
+12,image decoder,24,graveolensa/sprott-decoder,8,120
+12,image decoder,25,fengbingchun/Liblept_Test,6,14764
+12,image decoder,26,m4coding/TiffImage,6,8209
+12,image decoder,27,DaveShepperd/vmsbackup,6,74
+12,image decoder,28,matja/jpegdecoder,5,128
+12,image decoder,29,SmilyOrg/hxlode,5,399
+12,image decoder,30,melihkarakelle/esp32-s3-sdr,5,1874
+12,image decoder,31,vadrov/stm32f401ccu6-usb-vcp-clone-windows-desktop-to-display,5,2777
+12,image decoder,32,mosterta/libcedarjpeg,4,39
+12,image decoder,33,smiceli/DisplayWebP,4,1041
+12,image decoder,34,keeve101/cat-thermal-printer-esp32cam,4,331
+12,image decoder,35,xbmc/imagedecoder.mpo,3,3431
+12,image decoder,36,xiaoxiaoqingyi/ffmpeg-android-video-decoder,3,5052
+12,image decoder,37,kcm1700/MagicEyeImageDecoder,3,2764
+12,image decoder,38,AliElSaleh/GoldenDecoder,3,9183
+12,image decoder,39,kjk/heicdec,3,2218
+12,image decoder,40,inflation/jpegxl-wasm-example,3,13582
+13,image codec,1,rcanut/nhwcodec,78,630
+13,image codec,2,4creators/jxrlib,56,206
+13,image codec,3,obilaniu/Benzina,36,1066
+13,image codec,4,Hakan-Abbas/HALIC-High-Availability-Lossless-Image-Compression,22,51
+13,image codec,5,jacklicn/libwebp,19,4868
+13,image codec,6,RyandracusCodesGames/AGIDL,15,7031
+13,image codec,7,seanwevans/4splat,13,458
+13,image codec,8,fencl/fox,8,37
+13,image codec,9,aaasen/rcc,8,380
+13,image codec,10,bavulapati/FfmpegDirectXApp,8,4347
+13,image codec,11,Vidvox/hap-image,6,72
+13,image codec,12,a1024/L1codec,5,5820
+13,image codec,13,ColumbusUtrigas/tic,4,15
+13,image codec,14,AXERA-TECH/axcl-pipeline,4,398
+13,image codec,15,OzzyMitchell/lite,3,921
+13,image codec,16,baidut/co-codec,2,4292
+13,image codec,17,SEATURCH/HAAF-Image-Compression,2,440
+13,image codec,18,CavHack/lila,2,26
+13,image codec,19,aaronkchsu/FFMPEG-Bouncing-ball,2,128
+14,audio codec,1,xiph/flac,2516,9985
+14,audio codec,2,louisyonge/opus_android,230,9187
+14,audio codec,3,allwinner-zh/media-codec,190,2164
+14,audio codec,4,leifliddy/macbook12-audio-driver,186,190
+14,audio codec,5,arkq/openaptx,168,502
+14,audio codec,6,Ang-YC/wx-voice,159,646
+14,audio codec,7,pali/libopenaptx,150,58
+14,audio codec,8,martoreto/opuscodec,95,1332
+14,audio codec,9,Aikku93/ulc-codec,91,4608
+14,audio codec,10,whollender/SuperAudioBoard,76,2684
+14,audio codec,11,watterott/WebRadio,74,4270
+14,audio codec,12,opentelecoms-org/ipp_audio_codecs,64,549
+14,audio codec,13,phkehl/esp32-a1s-audio_hal,62,2308
+14,audio codec,14,mzeeshanid/iOS-Speech-To-Text,55,1284
+14,audio codec,15,layeh/gopus,50,1193
+14,audio codec,16,delsauce/ArduinoDueHiFi,43,20
+14,audio codec,17,sh123/esp32_opus_arduino,42,592
+14,audio codec,18,gcp/opus,37,6162
+14,audio codec,19,dantmnf/AudioToolboxWrapper,34,38
+14,audio codec,20,regularhunter/libfreeaptx,34,68
+14,audio codec,21,blanu/codec2-arduino,32,5280
+14,audio codec,22,laysent/silk-sdk,32,646
+14,audio codec,23,sh123/esp32_codec2_arduino,29,1831
+14,audio codec,24,VittGam/mtrx,27,31
+14,audio codec,25,ildus/owly,22,39
+14,audio codec,26,soundspotter/ArduinoUNO_AudioCodecMikroe506,19,496
+14,audio codec,27,mubase/STM32F4-Arduino-core,19,436
+14,audio codec,28,DADDesign-Projects/DaisySeedCubeTemplate,19,9629
+14,audio codec,29,OpenConverterLab/Learn_FFmpeg_the_Hard_Way,18,8106
+14,audio codec,30,kinsleykajiva/jopus,18,14834
+14,audio codec,31,pschatzmann/codec-sbc,15,122
+14,audio codec,32,stseelig/libttaR,15,956
+14,audio codec,33,kfish/libfishsound,14,1025
+14,audio codec,34,ubicore/nrf52_audio_opus_sgtl5000,14,637
+14,audio codec,35,Daparrag/Opus_CotexM4_microcontroller,13,2497
+14,audio codec,36,xavierd/ihy,12,887
+14,audio codec,37,rvp-nl/vs10xx-linux,12,240
+14,audio codec,38,danchouzhou/NuDAC,11,2984
+14,audio codec,39,glencornell/trx,11,53
+14,audio codec,40,elk-audio/rpi-rtdm-audio-driver,10,139
+15,video codec,1,cisco/thor,701,1168
+15,video codec,2,Vidvox/hap,422,149
+15,video codec,3,gopro/cineform-sdk,301,14249
+15,video codec,4,allwinner-zh/media-codec,190,2164
+15,video codec,5,luigifcruz/kimera,159,2090
+15,video codec,6,shenhailuanma/qsv-ffmpeg-codec,41,8804
+15,video codec,7,mojing1999/jmcodec,23,15052
+15,video codec,8,Aazmp/vp8oclenc,22,1163
+15,video codec,9,OpenConverterLab/Learn_FFmpeg_the_Hard_Way,18,8106
+15,video codec,10,Xilinx/vcu-modules,14,286
+15,video codec,11,seanwevans/4splat,13,458
+15,video codec,12,pschatzmann/codec-h264-ESP32S3,11,13201
+15,video codec,13,hevz/gst-amc-sink,10,61
+15,video codec,14,Syed-Shah-Asad/Scalable-Video-Codec-For-Diverse-Networking-Conditions,9,125
+15,video codec,15,ray38080289/meson-sm1-codecs,9,266
+15,video codec,16,LalwaniPalash/GitFlix,9,11026
+15,video codec,17,reillypascal/RSTelecom,9,164
+15,video codec,18,rashchupkinr/H263,8,41
+15,video codec,19,shiaho777/zv-codec,8,216
+15,video codec,20,ardaku/caved,8,748
+15,video codec,21,K2O2/am40-fnos-fixes,7,289
+15,video codec,22,EnflameTechnology/FFmpeg-GCU,7,657
+15,video codec,23,YunyaoYan/codec-video-prep,6,12393
+15,video codec,24,rainerzufalldererste/slapcodec,6,828
+15,video codec,25,dschleef/schroedinger,4,3375
+15,video codec,26,lu-zero/nvidia-video-codec,4,64
+15,video codec,27,MotoLegacy/84VID,4,100
+15,video codec,28,cloudqq/Video_Codec_SDK,3,6044
+15,video codec,29,metajack/daala,3,5703
+15,video codec,30,TSVM-Project/TAV-video-codec,3,1568
+15,video codec,31,nikohpng/codec_example,3,14998
+15,video codec,32,mafiosnik777/nvenc-codecs-node,3,160
+15,video codec,33,Toyoyo/win31-codecs,3,9442
+15,video codec,34,Halhadus/va-v4l2,3,1315
+15,video codec,35,Scottcjn/fdv64,3,1552
+15,video codec,36,WatchDogStudios/zap,3,4116
+15,video codec,37,korzec/Cube,2,324
+15,video codec,38,hasanmehmood/Multiview-Video-CODEC,2,4104
+15,video codec,39,baidut/co-codec,2,4292
+15,video codec,40,codec-world/libschroedinger,2,3656
+16,DSP library,1,espressif/esp-dsp,738,1740
+16,DSP library,2,ha7ilm/csdr,582,625
+16,DSP library,3,qualcomm/fastrpc,138,1613
+16,DSP library,4,ceva-dsp/sh2,76,190
+16,DSP library,5,c4dm/qm-dsp,72,5016
+16,DSP library,6,www1374094/Three_Phase_Inverter_Base_dsp28335,69,5616
+16,DSP library,7,hamiltonkibbe/FxDSP,68,7420
+16,DSP library,8,mozanunal/SimpleDSP,66,43
+16,DSP library,9,analogdevicesinc/sharc-reusable-components,28,16166
+16,DSP library,10,misaleh/CMSIS-DSP-PULPino,24,1565
+16,DSP library,11,Thealexbarney/DspTool,24,17
+16,DSP library,12,xmos/lib_dsp,23,4629
+16,DSP library,13,samcrow/cmsis_dsp.rs,23,17996
+16,DSP library,14,mryndzionek/sdr_rec,18,1050
+16,DSP library,15,shybyte/soundpipe,17,8102
+16,DSP library,16,osmocom/libosmo-dsp,14,91
+16,DSP library,17,myriadrf/libxtrxdsp,14,44
+16,DSP library,18,themattrosen/cute_dsp,14,4383
+16,DSP library,19,alexmarsev/libbs2b,12,680
+16,DSP library,20,MckAudio/freeverb3,12,8825
+16,DSP library,21,temagrin/SigmaStudioFW,11,17
+16,DSP library,22,ok2fug/STM32F4AudioEqualizer,11,6709
+16,DSP library,23,ClecioJung/digital-control,11,40
+16,DSP library,24,wireless-net/dsp,10,124
+16,DSP library,25,Infineon/sensor-dsp,10,219
+16,DSP library,26,nilninull/bs2b-lv2,10,115
+16,DSP library,27,Numerix-DSP/wav_file,8,13
+16,DSP library,28,duff2013/analyze_fft1024_fast,7,444
+16,DSP library,29,gmarescotti/driverlib,7,579
+16,DSP library,30,nxp-mcuxpresso/NatureDSP,6,5231
+16,DSP library,31,dteod/mtdp,5,484
+16,DSP library,32,ncku-formula-racing/ESEKF-GINS-LC-Nav,4,50
+16,DSP library,33,lwx1010/SpeexDsp4Android,4,958
+16,DSP library,34,heyaphra/liquid-wasm,4,1766
+16,DSP library,35,grz0zrg/Soundpipe,3,317
+16,DSP library,36,asiemasz/DSP_own,3,66
+16,DSP library,37,plinnie/CMSIS_DSP_RFFT_F32_FIX,3,16
+16,DSP library,38,mattrw89/dspsys_lib_channel,3,104
+16,DSP library,39,kaktus3000/HighGain,3,497
+16,DSP library,40,microchip-pic-avr-solutions/dspic33-cmsis-dsp,3,1603
+17,decimal arithmetic,1,alkis/decimal,82,7619
+17,decimal arithmetic,2,SOYJUN/FTP-implement-based-on-UDP,69,160
+17,decimal arithmetic,3,status-im/nim-decimal,32,2298
+17,decimal arithmetic,4,pin-toto/zxz-Programming-language,7,18
+17,decimal arithmetic,5,makesnosense/s21_decimal,6,902
+17,decimal arithmetic,6,Yami-Sukehirox/C-calculator,4,966
+17,decimal arithmetic,7,fxprgm/ppl-cg50,2,931
+17,decimal arithmetic,8,Vendrix57/Base-Conversion-Program-C,2,26
+17,decimal arithmetic,9,JoeMark321/big-calc,2,49
+18,half precision,1,mwiebe/numpy_half,13,112
+18,half precision,2,mbitsnbites/SoftFP,3,76
+18,half precision,3,oleks/binary16,2,30
+19,raytracer,1,tcbrindle/raytracer.hpp,723,343
+19,raytracer,2,mratsim/trace-of-radiance,105,4366
+19,raytracer,3,AlphaPixel/Eric-Graham-1987-Juggler-Raytracer-1.0,78,5239
+19,raytracer,4,maxilevi/raytracer,74,6983
+19,raytracer,5,hollasch/ray4,66,14102
+19,raytracer,6,VectorChief/QuadRay-engine,27,13194
+19,raytracer,7,kgabis/raytracer,26,570
+19,raytracer,8,tobozo/ESP32-Raytracer,26,313
+19,raytracer,9,nsauzede/realist,24,3343
+19,raytracer,10,wtkearney/blackHoleRaytracer,24,4044
+19,raytracer,11,jtsiomb/c-ray,22,162
+19,raytracer,12,ozy/silhouette,21,184
+19,raytracer,13,imgeself/raytracer,17,137
+19,raytracer,14,kube/RT,17,184
+19,raytracer,15,Aransentin/RT-Engine,16,1832
+19,raytracer,16,kondrak/dostracer,16,256
+19,raytracer,17,tobozo/M5Stack-Raytracer,12,68
+19,raytracer,18,platonvin/RaVE,11,2047
+19,raytracer,19,PurpleAlien/Raytracer,10,272
+19,raytracer,20,privatosan/RayStorm,10,7300
+19,raytracer,21,Aransentin/galena,10,27
+19,raytracer,22,jmoak3/Tracer,10,3925
+19,raytracer,23,matboivin/raytracer,9,5577
+19,raytracer,24,BenSouchet/raytracer,9,6060
+19,raytracer,25,voxel-tracer/spheres,8,2508
+19,raytracer,26,WyattAutomation/Simple-Raytracer-in-C,8,40
+19,raytracer,27,tatsy/opengl-raytracer,8,344
+19,raytracer,28,sgkhusal/42-miniRT,7,668
+19,raytracer,29,JayWalker512/ascii_raytracer,7,174
+19,raytracer,30,mshoe/GPU_Voxel_Raytracer,7,3332
+19,raytracer,31,lrcouto/MiniRT,7,4856
+19,raytracer,32,ishaanshah/raytracer,6,11113
+19,raytracer,33,lingtorp/RayTracer,6,1090
+19,raytracer,34,tbodt/raytracer,6,1279
+19,raytracer,35,jose-villegas/Simple-Raytracer,6,1584
+19,raytracer,36,mrbid/C-SDL-Raytracer,6,4635
+19,raytracer,37,Tesseract22/zig-ray,6,884
+19,raytracer,38,idcrook/tweeker_raytracer,6,10386
+19,raytracer,39,archer1357/Offline-Raytracer,6,6447
+19,raytracer,40,UI233/RayTracer,5,586
+20,3d rasterizer,1,LingDong-/r1b,102,14377
+20,3d rasterizer,2,viteo/small3dlib,78,13677
+20,3d rasterizer,3,jankfactor/armv2_3D,13,180
+20,3d rasterizer,4,jakubtomsu/ispc-3d-renderer,8,8723
+20,3d rasterizer,5,ESPboy-edu/ESPboy_small3dlib,7,11429
+20,3d rasterizer,6,SMILEY4/SoftwareRenderer,5,1316
+20,3d rasterizer,7,crl-n/FdF,5,143
+20,3d rasterizer,8,deggis/rasterizer,3,108
+20,3d rasterizer,9,demurzasty/PotionMini,3,6186
+20,3d rasterizer,10,SimBoi/Software-Rasterizer,3,7663
+20,3d rasterizer,11,ahmedubaid314/3D-Software-Renderer---C,3,1618
+20,3d rasterizer,12,Aneesh495/cathode,3,3292
+20,3d rasterizer,13,kara-abdelaziz/Micro3D-engine,3,14221
+20,3d rasterizer,14,AngusGMorrison/rasterizer,2,743
+20,3d rasterizer,15,xls/fatmap,2,4703
+20,3d rasterizer,16,fielder/tmap,2,140
+20,3d rasterizer,17,felixghosh/GGE-Ghosh-Game-Engine,2,8032
+20,3d rasterizer,18,jgurakuqi/parallel-rasterizer,2,123
+20,3d rasterizer,19,MatisseRU/SimpleRasterizerEngineC,2,693
+20,3d rasterizer,20,debittccard/low-overhead-ASCII-cube,2,9445
+20,3d rasterizer,21,NoxNode/fractals,2,16825
+20,3d rasterizer,22,0xBB403/Tokyo3D,2,3827
+21,resampler,1,chirlu/soxr,186,312
+21,resampler,2,cpuimage/resampler,157,88
+21,resampler,3,dbry/audio-resampler,72,366
+21,resampler,4,cpuimage/FFTResampler,55,88
+21,resampler,5,Clownacy/clownresampler,39,10093
+21,resampler,6,xrdavies/world4utau,36,4388
+21,resampler,7,LinuxDigger/WebRTC_Resampler,22,59
+21,resampler,8,FreewareAdvancedAudio/faac,16,5472
+21,resampler,9,SmileTheory/resweep,7,16
+21,resampler,10,libaudioverse/speex_resampler_cpp,6,34
+21,resampler,11,nanake/libsoxr,6,276
+21,resampler,12,cxn4689/GPU-real-time-resampler-for-Foobar2000,5,9503
+21,resampler,13,kode54/blargg_resampler,5,15
+21,resampler,14,jukkapoiko/Poikosoft-SoX-Resampler,5,357
+21,resampler,15,Okrio/webrtc-resampler,4,1666
+21,resampler,16,alexmarsev/soxr,4,372
+21,resampler,17,kode54/retroarch_resampler_test,3,4336
+21,resampler,18,smilingthax/resampler,2,43
+21,resampler,19,rust-media/soxr,2,297
+21,resampler,20,intealls/sinc_resampler,2,87
+21,resampler,21,echogarden-project/speex-resampler-wasm,2,97
+21,resampler,22,EmadRangriz/SOXR,2,545
+22,decimal library,1,libdfp/libdfp,112,9204
+22,decimal library,2,dnotq/decNumber,42,735
+22,decimal library,3,SOYJUN/TCP-socket-client-server,41,136
+22,decimal library,4,status-im/nim-decimal,32,2298
+22,decimal library,5,semihc/CppDecimal,15,1436
+22,decimal library,6,10110111/gdtoa-desktop,9,175
+22,decimal library,7,shdown/libdeci,9,111
+22,decimal library,8,makesnosense/s21_decimal,6,902
+22,decimal library,9,92181/base64,3,17
+22,decimal library,10,dirtymaster/decimal.h,2,89
+22,decimal library,11,riazcseiu/Testing-decimal-multiplication-C,2,673
+22,decimal library,12,zubovnkt/S21_Decimal,2,778
+22,decimal library,13,ice458/Intel_RDFP_Library_Example_for_RPi_Pico2,2,4025
+23,riscv emulator,1,franzflasch/riscv_em,152,254
+23,riscv emulator,2,fmash16/riscv_emulator,83,67
+23,riscv emulator,3,solbjorg/oberon-riscv-emu,46,956
+23,riscv emulator,4,mirimmad/riscv,31,47
+23,riscv emulator,5,chillancezen/Zelda.RISCV.Emulator,30,302
+23,riscv emulator,6,RinHizakura/riscv-emulator,26,8990
+23,riscv emulator,7,baochuquan/riscv-for-emulator,10,853
+23,riscv emulator,8,inixyz/tinyriscv,10,111
+23,riscv emulator,9,paladin8/riscv-npu,9,2483
+23,riscv emulator,10,vsczpv/vvm-riscv,4,232
+23,riscv emulator,11,keyboard-slayer/RISCV-Emulator,4,51
+23,riscv emulator,12,moki/cs61c-riscv-is-emu,3,16
+23,riscv emulator,13,noureddine-taleb/riscv-vm,3,14100
+23,riscv emulator,14,jaypiper/nju-pa-riscv64,3,1203
+23,riscv emulator,15,lwagner94/riscv-emulator,3,1163
+23,riscv emulator,16,rft0/riscv-emu,3,4960
+23,riscv emulator,17,Ag-Cu/RISCV-NEMU-EMUlator,3,1486
+23,riscv emulator,18,Biancaa-R/Serial_comm_riscv,3,17
+23,riscv emulator,19,mohammed0x00/RISCV-Emulator,2,1841
+23,riscv emulator,20,virinci/riscvemu,2,15
+23,riscv emulator,21,hcyang1106/simple-riscv-emulator,2,32
+23,riscv emulator,22,kerimertdemir/riscv-5stage-pipeline-emulator,2,25
+24,gameboy emulator,1,binji/binjgb,617,2711
+24,gameboy emulator,2,geo-tp/Cardputer-Game-Station-Emulators,281,4679
+24,gameboy emulator,3,zid/gameboy,111,113
+24,gameboy emulator,4,lambertjamesd/gb64,110,5947
+24,gameboy emulator,5,ardiri/palmos-liberty,77,871
+24,gameboy emulator,6,tidklaas/esp32-gameboy-printer,68,108
+24,gameboy emulator,7,ESPboy-edu/ESPboy_GameBoy,61,13278
+24,gameboy emulator,8,ThomasRinsma/dromaius,61,10891
+24,gameboy emulator,9,joeldipops/TransferBoy,51,9689
+24,gameboy emulator,10,timheigames/Peanut-GB-Playdate,46,64
+24,gameboy emulator,11,Artificial-Age/ESP32Gameboy,44,65
+24,gameboy emulator,12,gregtour/gameboy,40,591
+24,gameboy emulator,13,shamblesides/apu,40,347
+24,gameboy emulator,14,mbarczak/psp_rin,39,1637
+24,gameboy emulator,15,sysprog21/gameboy-emu,37,81
+24,gameboy emulator,16,rpsubc8/esp32gameboy,37,1923
+24,gameboy emulator,17,AlexOberhofer/SDL2-GNUBoy,36,8670
+24,gameboy emulator,18,zodttd/gameboy4iphone,33,573
+24,gameboy emulator,19,koenk/gbc,31,187
+24,gameboy emulator,20,simplyrohan/pdfboy,31,78
+24,gameboy emulator,21,Francesco149/kouta,29,155
+24,gameboy emulator,22,crocidb/mygbemu,29,965
+24,gameboy emulator,23,angeris/CS107E-GB-Emulator,28,7004
+24,gameboy emulator,24,brijohn/gnuboy-ex,27,402
+24,gameboy emulator,25,brNX/gameboy-emu,24,361
+24,gameboy emulator,26,xrip/pico-gameboy,23,1165
+24,gameboy emulator,27,davideberra/emu-pizza,23,3234
+24,gameboy emulator,28,asarandi/gbmu,22,688
+24,gameboy emulator,29,Tavisco/ugb-palm-os,22,166
+24,gameboy emulator,30,NTmatter/LLBoy,21,646
+24,gameboy emulator,31,deltabeard/gameboy-c,19,268
+24,gameboy emulator,32,makapuf/bitboy,18,3553
+24,gameboy emulator,33,Dhole/miniBoy,17,844
+24,gameboy emulator,34,PSP-Archive/unofficial-gpSP-kai,17,17585
+24,gameboy emulator,35,emanuele-f/gbcoid,16,1433
+24,gameboy emulator,36,lennardwalter/calcboy,16,42
+24,gameboy emulator,37,jeffayle/tamaboy,13,62
+24,gameboy emulator,38,Nedemai/PicoGBCart,12,426
+24,gameboy emulator,39,sambattalio/gameboy,11,234
+24,gameboy emulator,40,jamie-mh/jgbc,10,4203
+25,nes emulator,1,binji/smolnes,804,13810
+25,nes emulator,2,espressif/esp32-nesemu,645,381
+25,nes emulator,3,geo-tp/Cardputer-Game-Station-Emulators,281,4679
+25,nes emulator,4,NJU-ProjectN/LiteNES,268,41
+25,nes emulator,5,kamiyaowl/rust-nes-emulator,206,3071
+25,nes emulator,6,shadlyd15/NesUEFI,205,7186
+25,nes emulator,7,zeim839/nes-tools,126,178
+25,nes emulator,8,ObaraEmmanuel/NES,113,6744
+25,nes emulator,9,purpasmart96/nones,87,414
+25,nes emulator,10,derdacavga/Esp32-S3-nes-emulator-by-DSN,84,947
+25,nes emulator,11,PeakRacing/nes,64,6008
+25,nes emulator,12,holodnak/nesemu2,63,1577
+25,nes emulator,13,adafruit/nofrendo_arcada,62,455
+25,nes emulator,14,xrip/pico-nes,59,10805
+25,nes emulator,15,st4rk/3DNES,58,882
+25,nes emulator,16,rockcarry/ffnes,50,9813
+25,nes emulator,17,proninyaroslav/nesoid,46,810
+25,nes emulator,18,zid/znes,42,127
+25,nes emulator,19,FIX94/fixNES,40,618
+25,nes emulator,20,binji/binjnes,40,2666
+25,nes emulator,21,zardam/numworks-nofrendo,38,187
+25,nes emulator,22,redxu/xnes,37,792
+25,nes emulator,23,VahidHeidari/NES_DEV,34,2891
+25,nes emulator,24,lxyMiao/cardputer-nofrendo,34,54
+25,nes emulator,25,nwagyu/nofrendo,33,246
+25,nes emulator,26,ivysnow/virtuanes,33,923
+25,nes emulator,27,derdacavga/DSN-Nes-Emulator-Universal,33,1790
+25,nes emulator,28,CornN64/nesemu,28,2809
+25,nes emulator,29,Twopothead/stm32f103_NES_Mario,27,16297
+25,nes emulator,30,blanboom/bEMU,26,61
+25,nes emulator,31,yimp/simple-nes,25,372
+25,nes emulator,32,Skyluker4/NES84,25,23
+25,nes emulator,33,AndyAiCardputer/nes-tab5-usb-host,25,1524
+25,nes emulator,34,ahefner/tenes,24,1789
+25,nes emulator,35,PocketSprite/8bkc-nofrendo,21,416
+25,nes emulator,36,jefflongo/stm32nes,20,962
+25,nes emulator,37,gzip/eagle-usb-gamepad,19,1097
+25,nes emulator,38,XProger/nes-3do,19,1011
+25,nes emulator,39,blanham/ChickeNES,18,412
+25,nes emulator,40,scemino/madNES,17,88
+27,libm,1,stephane/libmodbus,4324,2006
+27,libm,2,sustrik/libmill,3191,17499
+27,libm,3,Mithril-mine/libmdbx,1494,9406
+27,libm,4,rdbo/libmem,1294,2709
+27,libm,5,maxmind/libmaxminddb,1031,2648
+27,libm,6,shibatch/sleef,873,7135
+27,libm,7,snowcone-ltd/libmatoya,779,4328
+27,libm,8,JuliaMath/openlibm,647,4379
+27,libm,9,rescrv/libmacaroons,520,249
+27,libm,10,mypaint/libmypaint,399,3352
+27,libm,11,buserror/libmui,381,3275
+27,libm,12,OpenAMP/libmetal,365,1096
+27,libm,13,monome/libmonome,322,1490
+27,libm,14,leaflabs/libmaple,306,5907
+27,libm,15,embeddedartistry/libmemory,288,383
+27,libm,16,devttys0/libmpsse,284,607
+27,libm,17,rscada/libmbus,263,1406
+27,libm,18,libmtp/libmtp,228,3749
+27,libm,19,kyz/libmspack,228,1573
+27,libm,20,Karlson2k/libmicrohttpd,165,17587
+27,libm,21,libmpack/libmpack,159,228
+27,libm,22,atheme/libmowgli-2,157,2218
+27,libm,23,buserror/libmish,148,1524
+27,libm,24,koka-lang/libmprompt,145,1820
+27,libm,25,FedeDP/libmodule,135,1206
+27,libm,26,vorot93/libmdbx-rs,103,5090
+27,libm,27,MusicPlayerDaemon/libmpdclient,103,1487
+27,libm,28,ittiam-systems/libmpegh,99,5532
+27,libm,29,libmapper/libmapper,97,17147
+27,libm,30,mcodev31/libmsym,92,445
+27,libm,31,EarthScope/libmseed,91,3574
+27,libm,32,f4exb/libmirisdr-4,88,170
+27,libm,33,Vastlab/libMR,88,212
+27,libm,34,kierank/libmpegts,75,485
+27,libm,35,videolabs/libmicrodns,75,333
+27,libm,36,rboulton/libmicrohttpd,66,2904
+27,libm,37,libmcu/libmcu,66,1386
+27,libm,38,watson/libmodes,65,58
+27,libm,39,gypified/libmp3lame,59,1488
+27,libm,40,kavishka-dot/libminerva,59,64
+28,posit arithmetic,1,dloghin/posar,4,17
+28,posit arithmetic,2,takum-arithmetic/libposit,2,183
+29,bitfield library,1,openxc/bitfield-c,101,92
+29,bitfield library,2,ciubotaru/bitfield,11,742
+29,bitfield library,3,JohnHind/Lua_Bitfield,5,172
+29,bitfield library,4,aajll/bitfield,2,83
+30,fixed point math,1,PetteriAimonen/libfixmath,894,742
+30,fixed point math,2,LMP88959/NTSC-CRT,589,11624
+30,fixed point math,3,LMP88959/PL3D-KC,154,196
+30,fixed point math,4,LMP88959/PAL-CRT,115,2571
+30,fixed point math,5,kmilo17pet/qlibs,104,2686
+30,fixed point math,6,jgaeddert/liquid-fpm,66,709
+30,fixed point math,7,deftio/fr_math,48,1559
+30,fixed point math,8,mas-bandwidth/fixed3d,24,7864
+30,fixed point math,9,Max-Gulda/Cordic-Math,23,1110
+30,fixed point math,10,sunsided/libfixmath,22,514
+30,fixed point math,11,aemileski/math-sll,20,54
+30,fixed point math,12,jussihi/libfixmath64,14,664
+30,fixed point math,13,VictorTagayun/NUCLEO-G474RE_RealTime_FIR_IIR_FMAC,14,4275
+30,fixed point math,14,jcarrano/fixed_point_arith,12,362
+30,fixed point math,15,Jeff-Ciesielski/fixmath,12,321
+30,fixed point math,16,root42/doscube,11,28
+30,fixed point math,17,duckythescientist/avrfix,10,35
+30,fixed point math,18,icylord/libfixmath,8,600
+30,fixed point math,19,ProxyPlayerHD/cc65-FixedMath,8,47
+30,fixed point math,20,VictorTagayun/NUCLEO-G474RE_RC_PWM_FMAC,8,16631
+30,fixed point math,21,deftio/qf_math,7,522
+30,fixed point math,22,lamb2k/SH2ZAM,6,5002
+30,fixed point math,23,ivop/fpm,5,31
+30,fixed point math,24,sysprog21/kcalc-fixed,4,66
+30,fixed point math,25,mas-bandwidth/fixed,4,4237
+30,fixed point math,26,irishpatrick/pico-libfixmath,4,174
+30,fixed point math,27,ClasspadDev/CP-3D-CarGoWroom,4,4922
+30,fixed point math,28,jcmspg/poor-mans-FixedPoint-lib,2,1611
+30,fixed point math,29,deadsy/tse,2,13
+30,fixed point math,30,anzaldoivan/sh2o,2,1243
+30,fixed point math,31,debittccard/low-overhead-ASCII-cube,2,9445
+31,vector graphics,1,autotrace/autotrace,764,10954
+31,vector graphics,2,google/iconvg,697,1188
+31,vector graphics,3,sammycage/plutovg,544,544
+31,vector graphics,4,fabioarnold/nanovg-zig,243,2117
+31,vector graphics,5,styluslabs/nanovgXC,227,1262
+31,vector graphics,6,nyorain/rvg,196,1928
+31,vector graphics,7,cbm80amiga/ST7735_3d_filled_vector,131,56
+31,vector graphics,8,lieff/lvg,128,16591
+31,vector graphics,9,KevinKelley/nanovg-rs,120,4943
+31,vector graphics,10,dagostinelli/hypatia,105,2175
+31,vector graphics,11,atilimcetin/path-rendering,84,180
+31,vector graphics,12,NaitikSanas/MicroCanvas,67,14455
+31,vector graphics,13,mdsteele/azimuth,62,5224
+31,vector graphics,14,cbm80amiga/ST7789_3D_Filled_Vector_Ext,61,32
+31,vector graphics,15,irrwahn/svg2ass,50,86
+31,vector graphics,16,syoyo/nanocanvas,49,3830
+31,vector graphics,17,lanox2d/lanox2d,36,2162
+31,vector graphics,18,erkkah/jaggies,32,530
+31,vector graphics,19,ileben/RAVG,30,764
+31,vector graphics,20,johnnovak/nim-nanovg,29,1099
+31,vector graphics,21,anachrocomputer/vec,27,264
+31,vector graphics,22,MacSlow/cairo-clock,26,461
+31,vector graphics,23,mdk/gliss,21,53
+31,vector graphics,24,dgtlrift/hp2xx,18,1350
+31,vector graphics,25,hansent/lbfont,12,1796
+31,vector graphics,26,malespiaut/libcrtxy,12,1818
+31,vector graphics,27,Rado-1/ZgeNano,10,277
+31,vector graphics,28,JohnnyonFlame/Worship-Vector,8,1240
+31,vector graphics,29,xinoip/c-vector-graphics-lib,8,1231
+31,vector graphics,30,drhelius/vmath,8,602
+31,vector graphics,31,JoesCat/xinvaders3d,8,126
+31,vector graphics,32,facsimiles/ctx,8,13352
+31,vector graphics,33,Foadsf/c99gui,6,1482
+31,vector graphics,34,aozmekik/vector-graphics-library-c,4,683
+31,vector graphics,35,dizuo/xrender,4,12231
+31,vector graphics,36,dcf21/pyxplot9,4,2102
+31,vector graphics,37,beta/nanovgo,4,2019
+31,vector graphics,38,PhilipHazel/aspic,4,3663
+31,vector graphics,39,cpuimage/NanoVG,4,6354
+31,vector graphics,40,gkellum/NanoVGDemo,4,6494
+32,math library,1,HandmadeMath/HandmadeMath,1629,3534
+32,math library,2,datenwolf/linmath.h,1076,75
+32,math library,3,PetteriAimonen/libfixmath,894,742
+32,math library,4,felselva/mathc,768,267
+32,math library,5,Kazade/kazmath,539,3013
+32,math library,6,parallella/pal,318,2933
+32,math library,7,gyrovorbis/sh4zam,287,7628
+32,math library,8,anael-seghezzi/Maratis-Tiny-C-library,219,735
+32,math library,9,LMP88959/PL3D-KC,154,196
+32,math library,10,freemint/fdlibm,107,931
+32,math library,11,dagostinelli/hypatia,105,2175
+32,math library,12,kmilo17pet/qlibs,104,2686
+32,math library,13,mathlibrary/usimd,95,382
+32,math library,14,OpenMathLib/OpenVML,88,204
+32,math library,15,jgaeddert/liquid-fpm,66,709
+32,math library,16,mozanunal/SimpleDSP,66,43
+32,math library,17,jobtalle/ccVector,58,84
+32,math library,18,pbotmeyertron/c_math_library,57,187
+32,math library,19,deftio/fr_math,48,1559
+32,math library,20,alkavan/vecmat,48,1298
+32,math library,21,BareRose/dvector,47,37
+32,math library,22,creaceed/CeedMath,40,52
+32,math library,23,mjansson/vector_lib,39,484
+32,math library,24,Geolm/math_intrinsics,38,231
+32,math library,25,rutgers-apl/rlibm,33,390
+32,math library,26,slightlynybbled/libmathq15,33,11283
+32,math library,27,akohlmey/fastermath,30,316
+32,math library,28,jpreiss/cmath3d,27,145
+32,math library,29,sunsided/libfixmath,22,514
+32,math library,30,aemileski/math-sll,20,54
+32,math library,31,jadeblaquiere/ecclib,19,334
+32,math library,32,chanukyasds/pg_math,19,35
+32,math library,33,jishanshaikh4/lib-math,19,152
+32,math library,34,rutgers-apl/rlibm-all,19,13456
+32,math library,35,renehorstmann/Mathc,18,789
+32,math library,36,Symbitron/FIBONACCI_GMP_OMP_C,18,16
+32,math library,37,heroseh/cgm,17,27
+32,math library,38,stetre/moonglmath,16,322
+32,math library,39,TeomanDeniz/ft_math,15,201
+32,math library,40,yatima1460/CGLMath,15,56
+33,data serialization,1,hit9/bitproto,171,2098
+33,data serialization,2,ludocode/schemaless-benchmarks,59,100
+33,data serialization,3,souzomain/Packer,23,45
+33,data serialization,4,cesbit/libqpack,12,109
+33,data serialization,5,fredrikbk/libpack,12,15720
+33,data serialization,6,SpockBotMC/mcd2c,8,1704
+33,data serialization,7,cesbit/qpack,6,319
+33,data serialization,8,MCMrARM/libxpc,5,27
+33,data serialization,9,Tremus/minimidi,5,41
+33,data serialization,10,eagletrt/gpslib,4,3030
+33,data serialization,11,odus/odus,4,788
+33,data serialization,12,luppichristian/olib,4,347
+33,data serialization,13,ennorehling/storage,3,77
+33,data serialization,14,Lyniat/ossp,3,2884
+33,data serialization,15,felix021/fserial,3,152
+33,data serialization,16,Ali-Mirghasemi/Reflex,3,121
+33,data serialization,17,krisis/protobuf-minirpc,2,144
+33,data serialization,18,awslabs/amazon-kinesis-video-streams-dcep,2,43
+33,data serialization,19,shubhangi47/Data-Serialization,2,38
+33,data serialization,20,Spelis/sol,2,503
+33,data serialization,21,rickystewart/haris,2,600
+33,data serialization,22,jrudolph/java-direct-data-store,2,120
+33,data serialization,23,aabbdev/UniSerializer,2,36
+33,data serialization,24,kunalkandekar/Layer6,2,228
+33,data serialization,25,Clement38420/beta_protoc,2,127
+34,integer library,1,miracl/MIRACL,701,1956
+34,integer library,2,fast-pack/simdcomp,539,664
+34,integer library,3,Ezibenroc/PyRoaringBitMap,240,5014
+34,integer library,4,libtom/tomsfastmath,239,1784
+34,integer library,5,creachadair/imath,161,1574
+34,integer library,6,LMP88959/PL3D-KC,154,196
+34,integer library,7,fast-pack/LittleIntPacker,96,87
+34,integer library,8,fast-pack/FrameOfReference,53,112
+34,integer library,9,piggypiggy/fp256,52,457
+34,integer library,10,deftio/fr_math,48,1559
+34,integer library,11,Clownacy/clownresampler,39,10093
+34,integer library,12,983/bigint,35,56
+34,integer library,13,andrewchambers/janet-big,21,746
+34,integer library,14,openxc/emhashmap,21,23
+34,integer library,15,redpig/safe-iop,18,324
+34,integer library,16,upiter/msieve,18,1971
+34,integer library,17,Symbitron/FIBONACCI_GMP_OMP_C,18,16
+34,integer library,18,periscop/piplib,16,813
+34,integer library,19,mlafeldt/libbig_int,16,45
+34,integer library,20,KaKrzysiek/bigint,15,99
+34,integer library,21,sysprog21/bignum,14,25
+34,integer library,22,maropu/vpacker,14,416
+34,integer library,23,ilia3101/Big-Integer-C,11,49
+34,integer library,24,coshcage/pbint,10,216
+34,integer library,25,adam-mcdaniel/bigint,10,1233
+34,integer library,26,azet/msieve,10,816
+34,integer library,27,dple/ecdsa,9,66
+34,integer library,28,krglaws/KBIL,8,43
+34,integer library,29,masoudir/teensy41_uros_example_publisher_with_static_library,8,4824
+34,integer library,30,manifoldfinance/qBigInt,7,64
+34,integer library,31,fmela/weecrypt,7,684
+34,integer library,32,benpop/lua-int64,6,50
+34,integer library,33,msotoodeh/integer-encoder,6,168
+34,integer library,34,zooxyt/libbigint,6,172
+34,integer library,35,therealarfu/singly-list-int,6,73
+34,integer library,36,nachthammer/c-int128,5,17
+34,integer library,37,dakotale-zz/Text-Chat-Application,5,7448
+34,integer library,38,vlad-olteanu/longer-int,4,20
+34,integer library,39,twiddlingbits/twr-bigint,4,226
+34,integer library,40,jobtalle/intx,4,300
+35,integer sorting,1,Ezibenroc/PyRoaringBitMap,240,5014
+35,integer sorting,2,SOYJUN/FTP-implement-based-on-UDP,69,160
+35,integer sorting,3,AwardOfSky/Fast-Radix-Sort,21,77
+35,integer sorting,4,ParRes/ISx,18,462
+35,integer sorting,5,umbrant/extsort,17,250
+35,integer sorting,6,983/RadixSort,15,50
+35,integer sorting,7,beatrizdile/42sp-push_swap,12,205
+35,integer sorting,8,jdecorte-be/push-swap,12,1614
+35,integer sorting,9,w32zhong/BTreeimplementation,11,136
+35,integer sorting,10,exoks/PushMaster,9,130
+35,integer sorting,11,arommers/push_swap,8,271
+35,integer sorting,12,Belladone-Bzz/Push_Swap,8,675
+35,integer sorting,13,tecnickcom/binsearch,6,676
+35,integer sorting,14,oaizab/push-swap,6,61
+35,integer sorting,15,amaitou/push_swap,5,132
+35,integer sorting,16,Vikingu-del/Push_swap,5,1608
+35,integer sorting,17,julien-ctx/push-swap,5,44
+35,integer sorting,18,dakotale-zz/Text-Chat-Application,5,7448
+35,integer sorting,19,Mattdgn/42_Push_Swap,4,1905
+35,integer sorting,20,yomazini/42cursus-push_swap,4,1718
+35,integer sorting,21,DanielFonsecaa/Push_swap-42,4,74
+35,integer sorting,22,jandrosilva/CPSC-351-Threads,3,19
+35,integer sorting,23,Julsy/push_swap,3,1517
+35,integer sorting,24,nerovanity/push_swap,3,75
+35,integer sorting,25,mrochedy/42-push_swap,3,39
+35,integer sorting,26,herom-s/push_swap,3,61
+35,integer sorting,27,liz753/push_swap,3,32
+35,integer sorting,28,yrigny/42-push_swap,3,1635
+35,integer sorting,29,Fakihi-Yasin/push_swap,3,53
+35,integer sorting,30,lverdoes/push_swap,2,241
+35,integer sorting,31,rarakira/push_swap,2,5171
+35,integer sorting,32,ShodanXII/push_swap,2,1333
+35,integer sorting,33,sdemaude/push_swap,2,46
+35,integer sorting,34,ey-lon/push_swap,2,92
+35,integer sorting,35,iman-iqor/push_swap,2,262
+35,integer sorting,36,Mimenza/push_swap,2,872
+35,integer sorting,37,Rui-Pedro-Pires/Push-Swap,2,185
+35,integer sorting,38,silven-mohan/Ascending_and_Descending_order_Sorter,2,28
+35,integer sorting,39,febachman/Push-Swap,2,88
+35,integer sorting,40,SalvadorChamizo/Push_swap,2,36
+36,numerical library,1,tobegit3hub/miniflow,303,3557
+36,numerical library,2,jnz/KFCore,204,277
+36,numerical library,3,antoinemine/apron,150,10947
+36,numerical library,4,jcchurch/C-Linear-Algebra,109,26
+36,numerical library,5,nomemory/neat-matrix-library,99,2503
+36,numerical library,6,carvalho/numlua,77,346
+36,numerical library,7,juanjosegarciaripoll/tensor,51,4001
+36,numerical library,8,SciRuby/numruby,45,236
+36,numerical library,9,tknopp/numcpp,35,5188
+36,numerical library,10,ADVRHumanoids/MatLogger2,31,10513
+36,numerical library,11,kmowery/libfixedtimefixedpoint,26,380
+36,numerical library,12,arpra-project/arpra,26,867
+36,numerical library,13,NIKX-Tech/numx,26,629
+36,numerical library,14,JohannesBuchner/cuba,24,3035
+36,numerical library,15,raim/SBML_odeSolver,24,12301
+36,numerical library,16,adis300/ccmath,21,409
+36,numerical library,17,jishanshaikh4/lib-math,19,152
+36,numerical library,18,SOYJUN/Implement-ODR-protocol,17,152
+36,numerical library,19,freethenation/node-nlopt,15,2313
+36,numerical library,20,yixin-09/AutoRNP,12,8330
+36,numerical library,21,xiayang558/libnpc,12,12589
+36,numerical library,22,victor-yacovlev/erlynum,11,93
+36,numerical library,23,BrunoLevy/mini-gmp-plus,9,132
+36,numerical library,24,xccels/UCFD_SPARSE,7,3083
+36,numerical library,25,jwerle/libalru,6,25
+36,numerical library,26,fsaporito/numC,5,283
+36,numerical library,27,ziotom78/libpolycomp,4,555
+36,numerical library,28,VatoQ/hoema-prak-clang,3,507
+36,numerical library,29,gentle1999/Tmatrix,3,96
+36,numerical library,30,Infineon/ml-inference,3,2289
+36,numerical library,31,11DE784A/cpl,2,575
+36,numerical library,32,fabiocfabini/numc,2,77
+36,numerical library,33,tjfulle/numa,2,131
+36,numerical library,34,shiaki/orbita,2,31
+36,numerical library,35,antoniofabio/RiDMC,2,5052
+36,numerical library,36,ccsoni/Phantom-GRAPE,2,3807
+36,numerical library,37,3dsonnn/Super-Libft,2,68
+36,numerical library,38,klux21/callback_printf,2,507
+37,software rasterizer,1,viteo/small3dlib,78,13677
+37,software rasterizer,2,AgentD/swrast,74,216
+37,software rasterizer,3,karltechno/SoftRast,71,430
+37,software rasterizer,4,jbikker/softrast,37,2263
+37,software rasterizer,5,sergcpp/SW,34,555
+37,software rasterizer,6,Kristaq77/kross,25,767
+37,software rasterizer,7,TanukiSharp/SoftwareRasterizer,18,8097
+37,software rasterizer,8,BeyondBelief96/BresenhC,11,17750
+37,software rasterizer,9,dot-cross/eduraster,8,16128
+37,software rasterizer,10,rgbguy/software-rasterizer,8,139
+37,software rasterizer,11,jakubtomsu/ispc-3d-renderer,8,8723
+37,software rasterizer,12,6ixGODD/moyu,8,3190
+37,software rasterizer,13,ESPboy-edu/ESPboy_small3dlib,7,11429
+37,software rasterizer,14,mittorn/ref_soft,6,276
+37,software rasterizer,15,bioglaze/rasterizer,6,270
+37,software rasterizer,16,SMILEY4/SoftwareRenderer,5,1316
+37,software rasterizer,17,ozgecanmuyanli/tiny-renderer,5,12660
+37,software rasterizer,18,LogicEu/razor,5,6750
+37,software rasterizer,19,lchdl/sgl,5,10530
+37,software rasterizer,20,halcy/rasterizer,4,119
+37,software rasterizer,21,MaksIMMum/ESR,4,1206
+37,software rasterizer,22,alvinobarboza/c-raster,4,8110
+37,software rasterizer,23,Lander-Godot/rascull,4,78
+37,software rasterizer,24,lunixbochs/libgpu,3,71
+37,software rasterizer,25,SimBoi/Software-Rasterizer,3,7663
+37,software rasterizer,26,demurzasty/PotionMini,3,6186
+37,software rasterizer,27,ahmedubaid314/3D-Software-Renderer---C,3,1618
+37,software rasterizer,28,elementbound/boaster,2,753
+37,software rasterizer,29,dedman24/vfast3d,2,74
+37,software rasterizer,30,nkane/SoftwareRenderer,2,190
+37,software rasterizer,31,DimaSkup/Software_rasterizer_in_C,2,3193
+37,software rasterizer,32,AliShazly/sw-rasterizer,2,201
+37,software rasterizer,33,LuckyLuke00/DualRasterizer,2,9609
+37,software rasterizer,34,xls/fatmap,2,4703
+37,software rasterizer,35,fielder/tmap,2,140
+37,software rasterizer,36,felixghosh/GGE-Ghosh-Game-Engine,2,8032
+37,software rasterizer,37,jgurakuqi/parallel-rasterizer,2,123
+37,software rasterizer,38,0xBB403/Tokyo3D,2,3827
+38,fixed point DSP,1,sumuglitch/playplus-ultra,2,41
+38,fixed point DSP,2,andrealo20/qdsp,2,157
+38,fixed point DSP,3,wgrzegorz/c5xtools,2,3692
+38,fixed point DSP,4,mikewolak/MegaWifiSDR,2,140
+39,pixel format,1,hglm/detex,177,413
+39,pixel format,2,hpjansson/smolscale,39,1412
+39,pixel format,3,cole8888/Nearest-Neighbour-Upscale,10,812
+39,pixel format,4,BaronWilliams/Vertical-Fonts,9,1096
+39,pixel format,5,coolbutuseless/pixelweaver,6,683
+39,pixel format,6,ComputerNerd/png2raw,4,165
+39,pixel format,7,Falconerd/pie,4,1593
+39,pixel format,8,reybits/sprite-extractor,3,550
+39,pixel format,9,BaxterWolf/Kollapse,3,2046
+39,pixel format,10,stalow/Bmp-to-Jpeg,2,14
+40,color conversion,1,cnlohr/colorchord,713,6064
+40,color conversion,2,chinahbcq/ffmpeg_hw_decode,97,7676
+40,color conversion,3,OpenICC/xcalib,80,311
+40,color conversion,4,hughsk/glsl-hsv2rgb,30,108
+40,color conversion,5,scalablecory/colors,11,28
+40,color conversion,6,nanochess/IntyColor,10,703
+40,color conversion,7,dystopiancode/colorspace-conversions,8,156
+40,color conversion,8,dannyzhang86/ImageProcess,8,3646
+40,color conversion,9,gerbenvoshol/Color-Toolkit,7,20
+40,color conversion,10,jafp/imx6_ipu_csc,5,108
+40,color conversion,11,Manderby/CML,5,2090
+40,color conversion,12,hiirotsuki/aseconv,4,26
+40,color conversion,13,jobi/color-convert,3,363
+40,color conversion,14,circuitrewind/color,2,42
+40,color conversion,15,nitehack/Color2Music,2,790
+40,color conversion,16,taylordotfish/rgbto256,2,600
+40,color conversion,17,etordera/iccflow,2,657

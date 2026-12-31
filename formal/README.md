@@ -6,7 +6,7 @@ Lean 4.29.0 with `Std` only. From the repository root, select the compiler speci
 python3 -B formal/export_example.py --check
 cd formal
 export LEAN_PATH="$PWD"
-for unit in Carry Span Lowering Minimum Split Suffix Parity Shift Window Range Difference Columns Finite Barrel Rounding Diagram Word Observation ShiftBounds PathBounds Rotation Signedness Product Local Example; do
+for unit in Carry Span Lowering Minimum Shared Split Suffix Parity Shift Window Range Difference Columns Finite Barrel Rounding Diagram Word Observation ShiftBounds PathBounds Rotation Signedness Product Local Example; do
     lean -o "$unit.olean" "$unit.lean" || exit 1
 done
 lean Audit.lean
@@ -21,6 +21,8 @@ lean Audit.lean
 | `Span.lean` | `MBA.LinearSteps.mapSpan`, `zero_iff` | Propagation through linear substitutions and existence of a vanishing residual invariant. The theorem uses a predicate for generators without claiming they are finite. |
 | `Minimum.lean` | `MBA.Evaluation.minimum` | At least k points are needed if the proposed k suffice and their separating columns evaluate to the scaled identity. All alternative test lists are quantified over. |
 | `Minimum.lean` | `MBA.Evaluation.forced`, `hitBounds` | Separators vanishing outside a label force a minimum number of points with that label in every complete set. Applying this to both labels also gives the upper bound. |
+| `Minimum.lean` | `MBA.Evaluation.sharedLower` | Two evaluations force lower bounds in complementary parts of the test domain. Their sum bounds any suite complete separately for both. |
+| `Shared.lean` | `MBA.Shared.separateLeft`, `separateRight`, `shared`, `joint`, `gaps` | With modulus 2m and m at least four, the two individual minima are m+1. The shared minimum is 2m-2 and the joint minimum is 2m. The example allows independent replacement values at all marked points. |
 | `Split.lean` | `MBA.Split.enough`, `separates`, `optimal` | Completeness of four concrete inputs for arbitrary coefficients and optimality of four for every positive word width, using Lean's `BitVec` operations. |
 | `Suffix.lean` | `MBA.LinearSteps.suffixSpan`, `Projection.liftSpan`, `sufficient`, `optimal` | Local coverage checks followed by inclusion of the linear root projection in the chosen span imply sufficiency. The upper and lower bounds combine when given separating columns. |
 | `Window.lean` | `MBA.Window.quotient`, `extract`, `reuse`, `withCarry`, `carryBound`, `projection`, `projectSame` | Decomposition of an unrestricted quotient into termwise quotients and one bounded carry. Carry-free truncation and reuse of a bit at distinct source positions under explicit residue and modular equality hypotheses. |
@@ -47,7 +49,7 @@ The natural-number layer index is the number of remaining bits. A run reads that
 
 The Lean kernel checks the theorem about the emitted table. It does not check `export_example.py`, the parser, derivation of atoms from syntax, the JSON checkers, diagonalization, pivot selection, or the end-to-end CLI. The signed arithmetic result starts with digit streams. Connecting these streams to generated atom derivations and minimizing states are separate obligations. The matrix proof in the paper supplies the premises of the abstract optimality theorem. The formalization of the suffix method assumes linearity and local span containments, and works with the full padded state space. The finite-list construction for the polynomial invariant is proved in the paper. The correspondence between the expression strings and the theorem in `Parity.lean` is manual.
 
-The 171 dependency queries in `Audit.lean` cover the general library and the example. The expected audit uses only the standard axioms `propext`, `Quot.sound` and, for some arithmetic arguments, `Classical.choice`. No proof in this library relies on `sorryAx` or native evaluation.
+The 177 dependency queries in `Audit.lean` cover the general library and the example. The expected audit uses only the standard axioms `propext`, `Quot.sound` and, for some arithmetic arguments, `Classical.choice`. No proof in this library relies on `sorryAx` or native evaluation.
 
 ## Generated theorems
 

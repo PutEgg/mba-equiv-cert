@@ -1,3 +1,4 @@
+import Shared
 import Product
 import Local
 import Signedness
@@ -34,6 +35,12 @@ import Lowering
 #print axioms MBA.Evaluation.minimum
 #print axioms MBA.Evaluation.forced
 #print axioms MBA.Evaluation.hitBounds
+#print axioms MBA.Evaluation.sharedLower
+#print axioms MBA.Shared.separateLeft
+#print axioms MBA.Shared.separateRight
+#print axioms MBA.Shared.shared
+#print axioms MBA.Shared.joint
+#print axioms MBA.Shared.gaps
 #print axioms MBA.Split.enough
 #print axioms MBA.Split.separates
 #print axioms MBA.Split.optimal

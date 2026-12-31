@@ -197,5 +197,19 @@ theorem hitBounds {m n : Nat} (pos : H > 0) {old : List X} (basis : E.Complete o
   have eq := partitionLength label s
   omega
 
+/-- Two different evaluations can force tests on opposite sides of a
+    single partition. Overlapping test lists are allowed, as are repeats. -/
+theorem sharedLower {D : Type} (F : Evaluation D X H)
+    {m n : Nat} (pos : H > 0) {xs ys : List X} (ex : E.Complete xs) (fy : F.Complete ys)
+    {label : X → Bool} {p : Fin m → X} {q : Fin n → X}
+    {u : Fin m → C} {v : Fin n → D}
+    (left : E.Forces xs label p u) (right : F.Forces ys (fun x => !label x) q v)
+    (s : List X) (asE : E.Complete s) (asF : F.Complete s) :
+    m + n ≤ s.length := by
+  have a := E.forced pos ex left s asE
+  have b := F.forced pos fy right s asF
+  have eq := partitionLength label s
+  omega
+
 end Evaluation
 end MBA

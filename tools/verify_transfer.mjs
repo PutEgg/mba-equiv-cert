@@ -3,6 +3,7 @@
 // Here we append the original computation after the optimized computation.
 import {createInterface} from 'node:readline';
 import {pathToFileURL} from 'node:url';
+import {replace,restore} from './verify_factor.mjs';
 import {bound} from './verify_trace.mjs';
 import {shape} from './verify_barrel.mjs';
 import {partition,sample,compress} from './verify_diagram_set.mjs';
@@ -24,11 +25,15 @@ function concatenate(first,second) {
   return {widths:first.widths,ret:first.ret,ops:[...first.ops,...extra]};
 }
 
-function adapt(a,b,mode,w) {
+function adapt(a,b,mode,w,order,witness) {
   need(Array.isArray(mode));
   if (!mode.length) return [b,a];
   const [style,i,v]=mode;
   need(mode.length===3);
+  if (style==='factor') {
+    const [p,q]=replace(a,b,i,v,order,witness);
+    return [q,p];
+  }
   if(style==='count') {
     bound(a,[i,v]);
     return [b,a];
@@ -91,7 +96,7 @@ function positions(ns,k,x) {
   return Array.from({length:ns[k]},(_,i)=>[k,i]).concat(pairs);
 }
 
-export function audit(a,b,c) {
+export function audit(a,b,c,columns=null) {
   need(shape(c,'cut,joint,mode,order,points,shared,source,split,target'));
   for (const p of [a,b]) {
     need(shape(p,'ops,ret,widths') && Array.isArray(p.widths) && Array.isArray(p.ops));
@@ -104,7 +109,7 @@ export function audit(a,b,c) {
   const points=c.points;
   need(Array.isArray(points) && points.length && points.length<=384);
   const w=Math.max(...a.widths,...a.ops.concat(b.ops).flatMap(z=>[z[1],z[4]]));
-  const [first,second,scale]=adapt(a,b,c.mode,w);
+  const [first,second,scale]=adapt(a,b,c.mode,w,c.order,points[0]);
   const joint=concatenate(first,second);
   const special=c.mode[0]==='count';
   if (special) need(c.split===c.mode[2]);
@@ -112,7 +117,15 @@ export function audit(a,b,c) {
   const bits=joint.widths.reduce((v,x)=>v+x,0);
   need(Array.isArray(c.order)&&c.order.length===(special?0:bits)&&integer(c.split,Math.min(bits,6)+1));
   need(Array.isArray(c.cut)&&c.cut.length===2**c.split&&c.cut.every(x=>x===0||x===1));
-  const x=points.map(p=>sample(a,p)), y=points.map(p=>sample(b,p));
+  if (columns!==null) {
+    need(Array.isArray(columns) && columns.length===2);
+    for(const [j,prog] of [a,b].entries()){
+      const keep=columns[j];
+      need(Array.isArray(keep) && keep.every((i,k)=>integer(i,prog.ops.length) && (!k || i>keep[k-1])));
+    }
+  }
+  const view=(r,j)=>columns===null?r:r.slice(0,t).concat(columns[j].map(i=>r[t+i]));
+  const x=points.map(p=>view(sample(a,p),0)), y=points.map(p=>view(sample(b,p),1));
   need(new Set(points.map(p=>p.join('/'))).size===points.length);
   const all=y.map((row,j)=>row.concat(x[j].slice(t)));
   const select=(key,rows)=>{
@@ -129,16 +142,21 @@ export function audit(a,b,c) {
     const restrict=special?['%a'+c.mode[1],null,(2**c.split)-1]:null;
     const rows=partition(joint,call,w,i,restrict);
     for(const row of rows) {
-      if (c.mode[0]==='product') row.splice(t,1);
+      if (['factor','product'].includes(c.mode[0])) row.splice(t,1);
+      if (c.mode[0]==='factor') {
+        restore(row,b,c.mode[2],t,w);
+        restore(row,a,c.mode[1],t+b.ops.length,w);
+      }
       if (scale!==undefined) {
         const j=1+c.mode[1];
         row[j]=BigInt.asUintN(w,row[j]*scale);
       }
       const pos=t+b.ops.length;
       need(row.length===pos+a.ops.length);
-      basis.push(row);
+      const l=view(row.slice(0,t).concat(row.slice(pos)),0), r=view(row.slice(0,pos),1);
+      basis.push(r.concat(l.slice(t)));
       const k=c.cut[i];
-      restricted[k].push(k?row.slice(0,pos):row.slice(0,t).concat(row.slice(pos)));
+      restricted[k].push(k?r:l);
     }
   }
   // Row reduction over the local ring selects a smallest generating

@@ -217,4 +217,4 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   }
 }
 
-export {compress, sample, readWord, partition};
+export {compress, sample, readWord, partition, local};

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Use a fresh directory with the source archives already materialized.
+# The optional fourth argument supplies J for a separate pilot rerun.
 set -euo pipefail
 root=$(realpath "$1")
 tv=$(realpath "$2")
@@ -14,7 +14,11 @@ step() {
     "$py" -B -O -m "experiments.programs.$1" "${@:2}"
 }
 
-step stages "$root" --jobs 4
+if [[ -n "${4:-}" ]]; then
+    step stage_pilot "$(realpath "$4")" "$root"
+else
+    step stages "$root" --jobs 4
+fi
 if [[ ! -s "$c/inputs.jsonl" ]]; then
     echo "No changed comparisons in the eligible set."
     exit 0

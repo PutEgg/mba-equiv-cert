@@ -130,6 +130,11 @@ def partition(p, order, split, fixed, reduce, w):
         table[v, bit] = x
     xs = [tuple(table[v, j] for j in range(n)) for v, n in enumerate(ns)]
     valid, words = trace(d, p, xs)
+    return represent(d, valid, words, w, len(ns))
+
+
+def represent(d, valid, words, w, arguments):
+    """Extract generators on one cell. The words start with the actual arguments."""
     if not valid:
         d.ite.cache_clear()
         del d.ite
@@ -147,7 +152,7 @@ def partition(p, order, split, fixed, reduce, w):
             row = [1]+list(map(value, masked))
             rows.append(row)
             # The first coordinates of the word list are the actual inputs.
-            points.append(row[1:1+len(ns)])
+            points.append(row[1:1+arguments])
     keep, _ = generators(rows, w)
     return [points[i] for i in keep], [rows[i] for i in keep], (reached, peak, total, len(keep))
 

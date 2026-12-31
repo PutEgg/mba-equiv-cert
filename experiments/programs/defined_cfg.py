@@ -103,7 +103,7 @@ class Builder:
         return out, self.both(*ok)
 
 
-def lower(flow, *, builder=Builder):
+def lower(flow, *, builder=Builder, observe=None):
     x = builder()
     wires = {s: ("%a"+str(j), "1") for j, (s, _) in enumerate(flow.inputs)}
     arrivals, returns = {}, []
@@ -123,10 +123,16 @@ def lower(flow, *, builder=Builder):
     for i, b in enumerate(flow.order):
         edges = arrivals.get(b.name, {})
         here = x.either(*edges.values()) if i else "1"
+        if observe is not None:
+            observe(here, 1, "1", "1")
         for s, n, choices in b.phi:
             wires[s] = join(n, [(edges[p], operand(v, n)) for v, p in choices])
+            if observe is not None:
+                observe(here, n, *wires[s])
         for s, z in b.ops:
             wires[s] = x.op(z, [operand(v, n) for v, n in zip(z.args, z.widths(), strict=True)])
+            if observe is not None:
+                observe(here, z.result, *wires[s])
         k, *args = b.term
         if k == "ret":
             value, valid = operand(args[0], flow.width)
