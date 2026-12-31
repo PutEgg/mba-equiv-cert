@@ -55,8 +55,8 @@ each proved 27 of 35. We keep every occurrence and every status for N.
   through `n286.json` and supply the directory to `sample_n`. No ranking
   or live search is needed for the frozen study.
 * Use the environment of [L](PIPELINE.md), Clang and opt 18.1.3,
-  `-O2 -fwrapv`, GNU C11, retained names, line tables, the recorded
-  include flags, `TZ=UTC` and `SOURCE_DATE_EPOCH=1735689600`. Compile
+  `-O2`, GNU C11, retained names, line tables, the recorded
+  project arguments, `TZ=UTC` and `SOURCE_DATE_EPOCH=1735689600`. Compile
   to IR only. Do not link or run the programs, use their build scripts,
   add dependencies, adjust a failing project or replace a missing file.
 
@@ -188,3 +188,65 @@ Only public source coordinates, hashes, numeric results, categorical
 statuses and reproduction code are released. Keep all input archives,
 LLVM modules, graphs, test points, payloads, logs and generated
 theorem files in private study directories.
+
+## Clarification after the freeze
+
+The abbreviated flag list originally showed `-fwrapv` from the common
+prefix. Every project in L, M and N has a later `-fno-wrapv` in its
+frozen argument list. The latter takes effect. No compilation command
+or score was changed. See `roots.arguments` and `sample_l.entry`.
+
+## Outcome and post-study replay
+
+The prospective version was [af41453](https://github.com/PutEgg/mba-equiv-cert/commit/af41453d28c2a21c1b38e2dfa738323a441ee66d).
+Remote verification preceded the first archive request on 31 December
+2026 (02:38:34 and 02:38:58 UTC respectively). Connection failures
+were retried at the same revisions. The first run completed at 03:00:08
+and the fresh run at 03:14:05 UTC. The [export](holdout-N/) has no
+non-timing field changes across the two studies. The development
+tables cover M only. Details of the runs follow.
+
+* Of 7,090 units, 3,300 produced raw IR. There were 240 names in 115
+  units and 27 supported starts. At the same coordinates the plain
+  optimizer preserved 111 names and formed six comparisons. With
+  `llvm.used` these counts were 238 and 24. The ordinary driver formed
+  six. The distinct selected set comprises two driver and four retained
+  comparisons. Both driver examples have historical body matches.
+* All twelve suite checks on these six pairs passed. There were 15
+  module occurrences including duplicates. The original modules gave
+  15 Alive2 errors. Both alias sensitivities gave 15 proofs. All 15
+  unflagged edit sites passed the independent union checks, with native
+  evaluation in Lean. Profiles were verified for 11/15 guarded and
+  10/15 full cases under the frozen schedules.
+* [Supplementary data](holdout-N/followup/) cover only later analyses.
+  `stack_guard` checks direct private scalar slots against LLVM's C API.
+  It leaves the driver or optimizer output unchanged and strips only
+  the selected definition's source-side TBAA access tags. Alive2
+  proved 15/15 and detected 15/15 inverted returns. This relies on the
+  stack-access filter. It is separate from the unmodified source runs.
+* `profile_extension` revisits the nine unresolved records. One uses
+  a new order, two use source-domain retraction before classification,
+  and six use integer quotient and remainder boxes. Each record passed
+  two consumers and four damaged controls. No score was overwritten.
+* `distances` replays one legal input for each attainable distance and
+  asks Lean to exclude all others. Across 15 source edit sites it
+  witnesses 616 of 704 distance choices. Across both endpoints of six
+  optimizations it witnesses 460 of 576 choices at 11 positions.
+  All 26 upper bounds closed, 16 with native evaluation. Each position
+  has at least eight attainable distances. These groups can overlap.
+
+To reproduce this follow-up, set `POST` and `OUT` to fresh locations.
+Use a full development run in `DEV` and the same variables as above.
+
+```bash
+run() { "${PYTHON:-python3}" -B -O -m "experiments.programs.$1" "${@:2}"; }
+mkdir -p "$POST"
+run stack_guard "$N/roots" "$POST/stack" "$ALIVE_TV" --library "$LIBRARY" --jobs 1
+run profile_extension "$N/roots" "$POST/extra" --jobs 2
+run distances "$N/roots/sites" "$POST/counts/sites" --edits --jobs 2
+run distances "$N/roots/optim" "$POST/counts/optim" --jobs 2
+run root_release "$N" "$REPEAT" "$DEV" "$POST/stack" "$POST/extra" "$OUT" \
+    --distances "$POST/counts"
+```
+
+[Study O](ORDINARY.md) uses additional owners and the ordinary driver only.

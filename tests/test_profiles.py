@@ -268,3 +268,37 @@ def test_transfer_transforms_and_miss_counts():
                     assert res is None,(name,j,res)
                 else:
                     assert res is not None and all(res[k]==v for k,v in expect.items()),(name,j,res,expect)
+
+
+def test_joint_polynomial():
+    from collections import Counter
+    from fractions import Fraction
+    from experiments.programs.dual_counts import census, leading, report, weights
+    for w in range(3,9):
+        counts=[Counter(x%2+2*(c%2)+4*(y%2) for _,x,c,y in g) for g in direct(w)]
+        assert counts==weights(w)
+        by_class=census(counts)
+        assert len(by_class)==34 and (0,4,0,0) not in by_class
+        if w<=4:
+            # Enumerate every concrete four-set. Compute the dimension of
+            # the space of linear relations via 4-bit Gaussian elimination.
+            trials=[(k,1+2*(x%2)+4*(c%2)+8*(y%2))
+                    for k,g in enumerate(direct(w)) for _,x,c,y in g]
+            population=Counter()
+            for case in combinations(trials,4):
+                basis={}
+                sizes=[0]*4
+                for k,t in case:
+                    sizes[k]+=1
+                    while t and t.bit_length() in basis:
+                        t^=basis[t.bit_length()]
+                    if not t:
+                        break
+                    basis[t.bit_length()]=t
+                else:
+                    population[tuple(sizes)]+=1
+            assert population==by_class
+    assert leading()==(Fraction(92,21),Fraction(9,2),Fraction(15,16))
+    raw=report(64)
+    assert 0.93362<float(Fraction(raw["flags"]))<0.93363
+    assert 0.0010126<float(Fraction(raw["classes"]))<0.0010127

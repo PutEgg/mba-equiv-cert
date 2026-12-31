@@ -188,6 +188,27 @@ def signed_results(root,sample,out,cases,wave,dev):
         require(t["pair"]==cases[t["id"]]["pair"],"wrong model count")
 
 
+def projections(src,dest,cases):
+    extra=src/"extra"
+    kinds=("factor","additional","guarded","ungated")
+    data=numeric_table(extra/"views.csv",dest,"views",milestone_views.FIELDS,
+                       hashes="id pair proof augmented columns",names="kind rule status")
+    require(Counter((r["id"],r["kind"]) for r in data)==
+            Counter((k,m)for k in cases for m in kinds),"views")
+    for t in data:
+        require(cases[t["id"]]["pair"]==t["pair"],"comparison")
+        if t["proof"]:
+            file=extra/t["kind"]/(t["id"]+".jsonl")
+            require(digest(file)==t["proof"] and t["status"]=="verified" and
+                    file.stat().st_size==int(t["size"]),"unverified projection")
+            u,=read(file)
+            if t["kind"] in ("guarded","ungated"):
+                require(fingerprint(u["left"],u["right"])==t["augmented"] and
+                        fingerprint(u["columns"])==t["columns"],"statement")
+        else:
+            require(t["status"]!="verified","no proof")
+
+
 def trial(sample,out,dev):
     out.mkdir()
     root=sample/"milestones"
@@ -199,24 +220,7 @@ def trial(sample,out,dev):
         src=root/arm
         if arm=="optim":
             results(dest,src,cases,wave)
-            extra=src/"extra"
-            kinds=("factor","additional","guarded","ungated")
-            data=numeric_table(extra/"views.csv",dest,"views",milestone_views.FIELDS,
-                               hashes="id pair proof augmented columns",names="kind rule status")
-            require(Counter((r["id"],r["kind"]) for r in data)==
-                    Counter((k,m)for k in cases for m in kinds),"views")
-            for t in data:
-                require(cases[t["id"]]["pair"]==t["pair"],"comparison")
-                if t["proof"]:
-                    file=extra/t["kind"]/(t["id"]+".jsonl")
-                    require(digest(file)==t["proof"] and t["status"]=="verified" and
-                            file.stat().st_size==int(t["size"]),"unverified projection")
-                    u,=read(file)
-                    if t["kind"] in ("guarded","ungated"):
-                        require(fingerprint(u["left"],u["right"])==t["augmented"] and
-                                fingerprint(u["columns"])==t["columns"],"statement")
-                else:
-                    require(t["status"]!="verified","no proof")
+            projections(src,dest,cases)
         else:
             signed_results(src,sample,dest,cases,wave,dev)
     print(out.name,{k:len(v)for k,v in folders.items()},flush=True)

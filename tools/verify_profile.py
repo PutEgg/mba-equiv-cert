@@ -144,6 +144,33 @@ def collect(d,g,cols,k,stats,w):
     return rows
 
 
+def domain_slice(p):
+    """Preserve the validity of every shift, including unused shifts.
+
+    This fast path declines instruction flags. The ordinary interpreter
+    still validates the complete input before the slice is used.
+    """
+    d=Diagram([])
+    try:
+        execute(d,p,[constant(n,0) for n in p["widths"]])
+    finally:
+        d.ite.cache_clear()
+        del d.ite
+    ops=p["ops"].copy()
+    want=set()
+    for j in reversed(range(len(ops))):
+        op,n,args,flags,_=ops[j]
+        require(not flags)
+        if "%t"+str(j) in want:
+            want.update(args)
+        elif op in ("ashr","lshr","shl"):
+            want.add(args[1])
+            ops[j]=["lshr",n,["0",args[1]],[],0]
+        else:
+            ops[j]=["xor",1,["0","0"],[],0]
+    return dict(p,ops=ops,ret=[1,"0"])
+
+
 def derive(programs,view,order,split,fiber,change=None):
     a=programs[0]
     ns,w=layout(a,a)
@@ -157,9 +184,17 @@ def derive(programs,view,order,split,fiber,change=None):
         change=[]
     require(type(change) is list)
     require(all(type(p["ops"]) is list and len(p["ops"])<=256 for p in programs))
+    if change and change[0]=="boxes":
+        require(split==0 and type(fiber) is int and fiber==-1)
+        if __package__:
+            from .verify_boxes import summarize
+        else:
+            from verify_boxes import summarize
+        return summarize(programs,view,change,w)
+    guard=domain_slice(a) if change==["guard"] else None
     if change and change[0]=="unit":
         programs,_=normalize(programs,w,change)
-    elif change:
+    elif change and guard is None:
         require(len(change)==4 and change[0]=="axes" and not split)
     bag=[[] for _ in range(4)]
     totals=[0]*5
@@ -173,7 +208,17 @@ def derive(programs,view,order,split,fiber,change=None):
             if change and change[0]=="axes":
                 xs=[z if i in change[1:3] else (0,)*len(z) for i,z in enumerate(xs)]
                 adds=broadcasts(d,programs,view,xs,w,change)
+            live=1
+            if guard is not None:
+                _,live,_=execute(d,guard,xs)
+                stats["nodes"]=max(stats["nodes"],len(d.nodes))
+                if not live:
+                    continue
+                xs=retract(d,live,xs)
             parts,unsafe,data=masks(d,programs,xs,"all")
+            if guard is not None:
+                parts=[d.both(live,x) for x in parts]
+                unsafe=d.both(live,unsafe)
             for k,root in enumerate([*parts,unsafe]):
                 totals[k]+=census(d,root,split)
             if view!="all":

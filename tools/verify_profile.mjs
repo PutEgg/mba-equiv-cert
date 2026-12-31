@@ -5,6 +5,7 @@ import {createInterface} from 'node:readline';
 import {pathToFileURL} from 'node:url';
 import {Binary,compute,parseNumber,shape} from './verify_barrel.mjs';
 import {variations} from './verify_axes.mjs';
+import {boxes} from './verify_boxes.mjs';
 import {charge} from './monitor.mjs';
 import {compress} from './verify_diagram_set.mjs';
 import {partsOf,project,retract,rowsOf} from './verify_cofactors.mjs';
@@ -33,7 +34,7 @@ function classify(m,p,xs,view,fold=false) {
 
 // Send assignment counts down the diagram from large to small node IDs.
 // A child precedes its parent. An omitted variable gives two choices.
-function reach(m,root,n,fixed) {
+export function reach(m,root,n,fixed) {
   if(root<2)return root?1n<<BigInt(n-fixed):0n;
   const mass=new Map([[root,1n<<BigInt(m.vars[root]-fixed)]]);
   for(let i=root;i>1;--i) {
@@ -164,6 +165,29 @@ function pieces(m,root,signals,choose,n,w,stats,bag) {
   stats.nodes=Math.max(stats.nodes,local.vars.length);
 }
 
+// Retain the transitive data dependencies of *all* shift distances.
+// All operations are type checked first, including those later discarded.
+function domainOnly(p) {
+  compute(new Binary(),p,p.widths.map(n=>Array(n).fill(0)));
+  const keep=new Set();
+  function mark(term) {
+    if(!term.startsWith('%t')||keep.has(term))return;
+    keep.add(term);
+    p.ops[Number(term.slice(2))][2].forEach(mark);
+  }
+  const shift=op=>['ashr','lshr','shl'].includes(op);
+  for(const [op,,args,f] of p.ops) {
+    need(f.length===0);
+    if(shift(op))mark(args[1]);
+  }
+  const ops=p.ops.map((item,i)=>{
+    if(keep.has('%t'+i))return item;
+    const [op,n,args]=item;
+    return shift(op)?[op,n,['0',args[1]],[],0]:['or',1,['0','0'],[],0];
+  });
+  return {...p,ops,ret:[1,'0']};
+}
+
 export function audit(msg) {
   need(shape(msg,'programs,proof,view'));
   const {programs:ps,view,proof:c}=msg;
@@ -183,7 +207,9 @@ export function audit(msg) {
   need(Array.isArray(c.transform));
   const change=c.transform,context=change[0]==='axes';
   if(context) need(!c.split);
-  const modified=change.length&&!context?rescale(ps,w,change):ps;
+  const limited=change.length===1&&change[0]==='guard'?domainOnly(ps[0]):null;
+  const partition=change[0]==='boxes';
+  const modified=change.length&&!context&&!limited&&!partition?rescale(ps,w,change):ps;
   let more=[];
   const bag=[[],[],[],[]],counts=Array(5).fill(0n),stats={nodes:0,probes:0,cells:0};
   for(let f=0;f<2**c.split;f++) {
@@ -196,11 +222,27 @@ export function audit(msg) {
       need(xs[i][pos]===null);
       xs[i][pos]=j<c.split?(f>>j)&1:m.branch(j,0,1);
     });
+    if(partition) {
+      need(c.split===0&&c.fiber===-1);
+      boxes(ps,view,change,w,bag,counts,stats);
+      break;
+    }
     if(context){
       xs.forEach((x,i)=>{if(i!==change[1]&&i!==change[2])x.fill(0);});
       more=axes(m,ps,xs,w,view,change);
     }
+    let live=1;
+    if(limited){
+      live=compute(m,limited,xs)[1];
+      stats.nodes=Math.max(stats.nodes,m.vars.length);
+      if(!live)continue;
+      xs=retract(m,live,xs);
+    }
     let {classes,invalid,data}=classify(m,modified,xs,'all',true);
+    if(limited) {
+      classes=classes.map(r=>m.and(r,live));
+      invalid=m.and(invalid,live);
+    }
     counts[4]+=reach(m,invalid,n,c.split);
     if(view!=='all'){
       stats.nodes=Math.max(stats.nodes,m.vars.length);

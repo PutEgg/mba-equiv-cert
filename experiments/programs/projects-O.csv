@@ -1,0 +1,532 @@
+project,stratum,query,rank,repo,revision,stars,kib,units,eligible,selected
+o001,1,bitstream reader,1,Parrot-Developers/libh264,170101cfcc77f99e34391219d211784865cb91bf,7,265,24,13,13
+o002,1,bitstream reader,2,astoeckel/libfoxenbitstream,29bff81cc24291bd5c1939e7191c439f448d5c33,5,29,1,0,0
+o003,3,bit packing,2,wetwaferworks/NanoTensorStreamEngine-o2,0c63bb74ce1216c27d8ff21dc0ff1819c5e8611e,4,8506,258,89,89
+o004,3,bit packing,3,PTMahlangu/Hardware-implementation-of-EFMPlus-modulation-code,4b14b0411a90b4530fa94a9e7143cd01085e2911,2,2129,97,89,89
+o005,3,bit packing,4,hanumantmk/DenseDB,7331c533ca387d02439382a8d3aab3b88fa6f677,1,116,2,1,1
+o006,3,bit packing,5,burrows/bitpack,8aedd7c39f9e1f8ec86117990a74b50e2a7aa7ee,1,16,2,0,0
+o007,3,bit packing,6,nullgemm/bwshrink,82a2115327b73b49ff4a4db8402dd0c04a994f78,1,17,1,1,1
+o008,3,bit packing,7,jacobbierstedt/vpack,809b9d69ab5f88cb53a3ab2ebddcd196b6d84e66,1,25,0,0,0
+o009,3,bit packing,8,waefrebeorn/wubu-register-stacking,51579e43f1e10b5d71234e2d6936532ecdcdd171,1,4526,10,0,0
+o010,3,bit packing,9,DAI-Louis/Communication-Chain-Optimization,7e7fad938163e0fa44ade273e32114fd0d192d8b,1,9464,5,5,5
+o011,5,bit operations library,2,freshcode/MFMathLib,d3ffcd8c783ec43913a78dcb161c0bcd8846a689,7,172,1,1,1
+o012,5,bit operations library,3,fetr0509/Bittle,5e9d5462500a316993276c371f5a9b27133288cc,2,317,2,1,1
+o013,5,bit operations library,6,DanielWhite94/TinyStr,aef176feef91c77376a9c07c161046845f87df0b,1,187,2,1,1
+o014,7,bit vector,1,faragon/libsrt,2520dc115610ee51dd5fe48a1436ea2d61562164,558,1874,25,17,17
+o015,7,bit vector,2,jeuxdemains/vector-os,6c3565f2b454d99ac9633e17432e44044bb361ae,19,32,5,5,5
+o016,7,bit vector,5,detomon/bitmap-outliner,079a27253dd1247fe99b2426b748dc8206429b26,15,75,3,3,3
+o017,7,bit vector,6,gtxaspec/ingenic-mxu,bc364dca0e4d5a6d002e3fd6a1f4dae0ce439c25,11,7795,51,1,1
+o018,7,bit vector,7,bigattichouse/bitvector_research,c6a4f749d8db83a12b382ed7e9dbe52c5f23e1d5,10,32,3,3,3
+o019,7,bit vector,8,Narasimha1997/bit_vector,0b20cc01448125acb26b82fb423a177e4e286738,7,21,1,0,0
+o020,7,bit vector,9,chrisarg/Bit,9866e6733e1f0a8c27e2df2c3a7ba72cad4ef2a7,5,9126,18,8,8
+o021,7,bit vector,10,Swayampadhy/ExceptionBITS,0386734b6d977bb531f470c5a271385a16b9b4df,4,116,3,3,3
+o022,7,bit vector,11,holepunchto/libsimdle,e93c371cf84221d3fd72d1e17d74e3aaa855267a,4,70,39,1,1
+o023,7,bit vector,12,rschlaikjer/erlang-bitvector,59d2364f88829f79f4391f4250c430ae1e911910,3,34,1,1,1
+o024,7,bit vector,13,mlalejandre/visual-soma,99772d652b9958f23c6b116fefe92fb2053219d3,3,961,48,48,48
+o025,7,bit vector,15,ocsmit/bitter,aa9fa768dc099525a6c9677a91ba37acd78fda95,2,58,6,5,5
+o026,7,bit vector,16,navid72m/vectorDatabase,c48986a2300d02cb6577f5da4c15b6914d85babd,2,1033,10,4,4
+o027,7,bit vector,17,AnzhelaSukhanova/QE-expPA,674111a5e286709f9b00c483324c28e3ee8f0a39,2,2008,4,4,4
+o028,7,bit vector,19,awh44/BitVector,a69ba7ee25deac6c2bd2f126d6ad24820b5e8d39,1,248,2,2,2
+o029,7,bit vector,20,mah0x211/bitvec,014bfda133ee5dccbcc99293c44fb864f0b18ad6,1,9,1,1,1
+o030,7,bit vector,21,synnottd/bitslice_vectors,03b2f2ee0ad60a4c314da5467d0bc803c708036b,1,12,7,7,7
+o031,7,bit vector,22,soumamoh/Bitmap-Vectorization,934c23e9af43caa9b4a5a8627459ba25a0161f72,1,1540,9,7,7
+o032,7,bit vector,23,harrisonweinerman/C-Bit-Vector,615d49bcd08a21accdde20193f5ea700a700c015,1,156,1,1,1
+o033,7,bit vector,24,bbuhrow/vector-bitonic-sort,4621832d8d895b679d2f070f9257bf756194a238,1,188,1,1,1
+o034,7,bit vector,25,supurloop/vector-doubles,84c175bb588e286dd4a9439d34a3200cc7ed185d,1,38,1,1,1
+o035,7,bit vector,26,salva/p5-Bit-Util,a6302ca7676432b12064e7bfc35299c3c2f2b0d8,1,144,0,0,0
+o036,7,bit vector,27,krutoi-muzhik/BitSet,a764bbee5468578cd7d11848a35bf3f5a075a64c,1,113,2,2,2
+o037,7,bit vector,28,munnellg/SpellChecker,59c4c07544db24d244c7006b5e41c4c35bf8ce58,1,8,1,1,1
+o038,8,bitmap library,1,marc-q/libbmp,66bec6d7daf254e6dc07d55c9383fd68276a6a39,98,56,3,1,1
+o039,8,bitmap library,2,skeeto/bmp,3e9ccff55561752a884732cdeddd30202ac37466,92,9,1,0,0
+o040,8,bitmap library,3,svanderburg/libilbm,fe719677a8267c5ef7a7ff6175219587923ed82c,36,292,40,24,24
+o041,8,bitmap library,4,dpt/DPTLib,50dedc8b5059fd6ad00803394ea3dfc681781b14,28,7263,332,266,256
+o042,8,bitmap library,5,carbonengine/imageio,091f42888f75deb8a927f964cac44748cdb1f1c4,18,1792,0,0,0
+o043,8,bitmap library,9,karlb/sfont,0db49edf6e7540e2d88936d9f8c67f143ebfe4ca,7,110,5,5,5
+o044,8,bitmap library,10,errorcalc/AnotherGraphicsLibrary,7ce71b744c68a93f6025e1906243e41b4c16ebc9,6,26,5,5,5
+o045,8,bitmap library,11,rc-photo/bitmap-fonts,7d25273869753711290cf76f48ba6d3a34f1d34b,5,3471,32,32,32
+o046,8,bitmap library,12,sikthehedgehog/Picel,9613e056c6b5b83a3c7e67f5789cd1ec33f40004,4,108,7,7,7
+o047,8,bitmap library,13,ramixix/Image_processing,a90deee9e9f2f480e038c0c6abf4db87f8d909f0,4,4092,13,12,12
+o048,8,bitmap library,16,ahmdvnd/BitmapFontHandlerProject,292e106b66873e3c91fef1b387f0dd6ffee5cfc7,3,227,0,0,0
+o049,8,bitmap library,17,project-z/emutton,b28eef209ace41c2e73b67cae9dd459673511527,3,540,1,1,1
+o050,8,bitmap library,18,craftmicro/craftmicro-fonts,c5252aa0fecc1bdffef9ba0c033155e2e286357c,3,1982,0,0,0
+o051,8,bitmap library,20,telmomenezes/artist,a5acf8739bd7f5997d8e40335667c0203ca7e8df,3,1688,24,14,14
+o052,8,bitmap library,21,JayTee42/bitmap,934637b99be18f4c5f7aeaa29849ef6abaf05205,2,641,2,2,2
+o053,8,bitmap library,22,niloedson/Bitmap-C-Library,36b06ee0bdcf436a88b03bef00ee39da9ef804e1,2,8038,2,2,2
+o054,8,bitmap library,23,ColdSauce/BitmapReadWrite,7c07ba9fd0f4272dc8c57f41f1351e4f1c5b8feb,2,372,1,1,1
+o055,8,bitmap library,25,y2kblog/bitmap-rgb565,d73bd765d043587081398a91dab9ed1e0ff7230b,2,190,2,1,1
+o056,8,bitmap library,26,shraman-biswas/bmp,4e148b91405ce9f1aeaea6f0db056f0139de5eac,2,72,4,2,2
+o057,8,bitmap library,27,hugelton/5x8-music-bitmap-font,7f43fbbfc5b3170723388d29671f76ecf51344d6,2,48,1,1,1
+o058,8,bitmap library,28,yyasuda/BMPLoad,f078ad083dc80c2c8ba319f857c32d266e360cbc,2,31,2,2,2
+o059,8,bitmap library,29,yuki-kimoto/Image-PNG-Simple,ab5008b9c95a0c05a1a514956652bc3cc5db7a7d,2,2848,101,40,40
+o060,8,bitmap library,30,cellularmitosis/libint10h_fonts,e3a95b4112deb37fbc979edba91480d74690236d,2,905,282,282,256
+o061,8,bitmap library,31,AlSchlo/ViteMap,94e2e7a1100854bf02678dc7c7ab0051e71596bb,2,10170,4,4,4
+o062,9,bitfields,2,r043v/sega.saturn.memory.map,0290b8a7fc76171ff6aabe91169a00091687b0f7,8,66,2,2,2
+o063,9,bitfields,4,tallisbackatcoding/BSQ,3d311934719cf346376965148da6c06736ae1dfb,2,4867,7,6,6
+o064,9,bitfields,7,tms320c2000/EVM_V2_F28P65x_08_GP_LED16,c99c8495e7527f3c9886651ce835482008c6dddf,1,4563,15,15,15
+o065,11,binary encoding library,1,ybubnov/libhuffman,5b5f1922191657e640f6bc25472b12cc60037b53,22,178,16,10,10
+o066,11,binary encoding library,3,lh3/bre,f3d978432f6c8665fc6f469afb8b6c9f7a191dd6,6,33,5,1,1
+o067,11,binary encoding library,4,misterBADD/libBERT,acf8d2a531d89b936b9bfd70ffbb7ec9c59ceb07,1,531,57,16,16
+o068,11,binary encoding library,5,aeldidi/encoding,fdb109e4a3e50197f52692a6c1e0c388325015bd,1,164,44,5,5
+o069,11,binary encoding library,6,woolstar/encode,89a57570cc6cfb23e92ac1b0e5029851ddde1b58,1,11,4,3,3
+o070,12,variable length integer,2,tidwall/bdvarint,92fa0b253265ba29ff141b86743e8f529004c940,5,139,2,1,1
+o071,12,variable length integer,3,mattsta/varint,751de247a0bb0fc23988e400dd51cf7a6407d790,5,1424,109,57,57
+o072,12,variable length integer,4,PurpleRain-PR/Infinity,9132a0caedf0884a379ab746485504f571a1add0,2,19,1,1,1
+o073,12,variable length integer,5,Ojuba-Archive/univaruints,6be5617e4a699cb06eca75343897ed8c2a9192ec,1,118,2,1,1
+o074,12,variable length integer,6,ReclaimSoftware/RSVarint,4efc1cdf14926a38c73cb3eec24537ef732d8cd7,1,172,13,1,1
+o075,12,variable length integer,7,firelzrd/varint,9c8da03ade9103bc924de3d740783d4d1c633416,1,14,1,0,0
+o076,12,variable length integer,8,eriknyquist/varints,e3c93ff46745d4cce3c1023f8d31ea8fcd94c798,1,113,2,1,1
+o077,12,variable length integer,9,calamity-inc/u64-dyn,af28bc165119ac40a61b0d08b4e041c3d9c3fb29,1,121,2,1,1
+o078,13,varint,1,MaJerle/lwutil,dcd5ee189192ecb7382b46d6e4f43f9e6dc3b3f3,83,284,12,4,4
+o079,13,varint,2,sorribas/varint.c,549e118caba7afc7b39ab8beff5252c57bd575e0,38,168,3,1,1
+o080,13,varint,3,sean-/postgresql-varint,d55341f54be482aedcd19c5c64201e807cf5f39c,15,184,3,2,2
+o081,13,varint,6,liquidm/varint,dc59bed9c4c119e620360e0de76fc7779c3cbd74,2,191,1,0,0
+o082,13,varint,7,RmbRT/varint,dc67b27237405119937287a569f2ba8435069e90,1,20,4,4,4
+o083,13,varint,10,DaniloCB06/UTF8-To-Varint-Varint-To-UTF8,fcf26839f1a53d08c6dc977ed10dcdf4859bc70f,1,10,1,1,1
+o084,13,varint,11,vogma/varint_rvv,30cd2a7a00035757ffae475a1d99d8d5643888a8,1,188,6,5,5
+o085,13,varint,12,wuriyanto48/c-unsigned-varint,7e5f2194fb03895c187a30c1ff998e8ea9d9eca1,1,8,1,1,1
+o086,13,varint,13,gthev/varencode,75a370d66c4256db02f009aacd8006c0fa365e10,1,50,4,2,2
+o087,13,varint,14,Vanderhell/microcodec,3a30b67b9b6e7a486a7f741bcef62c7bb6b5d1c6,1,80,13,6,6
+o088,15,lzw compression,2,jefftime/lzw,6217e0846a4f2b2963405aa7a38d82c85e946b6d,6,27,3,3,3
+o089,15,lzw compression,3,macmade/LZWM,823c612dc830306c8bf85bdcbfcbcdef8cee7e32,6,1294,8,8,8
+o090,15,lzw compression,4,bdresser/LZW,4e8376b5dcfbf31cdf5fa35f4b5fd2ec86bc9e68,4,136,3,3,3
+o091,15,lzw compression,5,intheswim/lzw06,872f3da9ab28d82bd3c5579ae988fe2730fa20a2,4,19,4,4,4
+o092,15,lzw compression,6,pavanraval05/FILE_COMPRESSION,f284bcef3f101c96f04173a1efbead1a015f68df,3,235,13,13,13
+o093,15,lzw compression,7,kushalnl7/File-Compression-Decompression-Huffman-LZW-In-C,572348bec33b82b5356e15c7d69820e0391a8205,2,869,4,4,4
+o094,15,lzw compression,8,geoffmcl/compressW,741d91b67eb3150787c64bdf89c6b664ccf4e3f4,2,192,3,3,3
+o095,15,lzw compression,9,jlafon/mlzw,2840f114d0774ddcc06ca16aa38d931c9bed4d93,2,104,3,2,2
+o096,15,lzw compression,10,efutch/lzw,66a1de02678f8aee91df3d29ef329152da98f6ff,1,104,4,4,4
+o097,15,lzw compression,11,babooppa6/lzw,c018df297366c7a058e7db2ff451d12984b18ba5,1,120,7,7,7
+o098,15,lzw compression,12,Brasilia/LZW,618655dacbd6bf7217da345edc0909e8b49e1019,1,116,4,4,4
+o099,15,lzw compression,13,TGMAPA/LZW,59387a63a95b992d99a5954f7f8786f83ccf3f6f,1,1305,6,6,6
+o100,15,lzw compression,14,dmaida/lzw,9d87c6ce87fa9e646fe59b625259d598507258b5,1,3597,5,5,5
+o101,15,lzw compression,15,budabudimir/lzw-compression,6223d881c5296574fe9134c4ad2c6a192ce6721a,1,152,2,2,2
+o102,15,lzw compression,16,karasjoh000/lzw-compression,12d4da8d5807fa8aa50e54633b25918733a0d732,1,17,6,6,6
+o103,15,lzw compression,17,saeedalsarhi/LZW-Compression,66ffecc25123e2287d49ee2c554838b6b5f17b5f,1,11,6,6,6
+o104,15,lzw compression,18,NR-19/lzwd-compression,9d2d767991abbd8d62519db91be65db58ff07711,1,236,2,2,2
+o105,15,lzw compression,19,AlexanderPolazhinets/lzwarc,12fb3d006505eb3f66a2f3f304d2f4928cb53caa,1,132,7,7,7
+o106,15,lzw compression,20,sourcekris/lzwcom,2c01b1817910de5552e432419dbedcfe60f9386d,1,46,7,7,7
+o107,15,lzw compression,21,dhdylanhuang/LZW_image_compression,d757f7b9d3790e6e783e4d47247893cf888ad5ab,1,6056,3,3,3
+o108,15,lzw compression,22,pkhrissanov/LZW-algo,b6281c231e9c0b642773baafbea22d35a77bdf17,1,6269,23,18,18
+o109,15,lzw compression,23,andreiui/lzw-20,983ddce4ed39c6274f4a933e4b8ac8df9adbbe08,1,43,1,1,1
+o110,15,lzw compression,24,Maelan/GIF,fa90419c9b772f2f546b9596a3add5cc3b71c1ec,1,13,4,4,4
+o111,15,lzw compression,25,fotis91/bachelors-thesis,31b72b16d88cb964bc33dc7c1aa91fc9426ebaa8,1,1290,2,0,0
+o112,18,lossless image compression,8,xdsopl/dwt,cd99a76657b3709062843929b97523ebc9c617d4,6,575,3,3,3
+o113,18,lossless image compression,12,bigfug/fugio-sfalic,c1d694258054cf500af67efee32a115a351b2ff1,2,36,13,13,13
+o114,18,lossless image compression,13,skandau/QOI_sk,dcb4d4d3264c2fe0d873b5947f58b04b87344e92,2,261,1,1,1
+o115,18,lossless image compression,15,smartspinner/image-compression,212c002ae3a0647c5c5c94ba472524d5ca042119,1,42,1,1,1
+o116,18,lossless image compression,16,quintopia/RPK,cdb7f13271eef14207935e2971a3b26c1c38e92d,1,40,1,1,1
+o117,18,lossless image compression,18,xavifeme00/Astronomy-Compressor,294d11798160dc52332d66b5e7d45de750c50057,1,37,7,7,7
+o118,18,lossless image compression,19,victoroliv2/quite-ok-image-format,6bbb074f582fa09bab899da736cf41bb32673c71,1,17,1,1,1
+o119,19,image decoding library,4,mosterta/libcedarjpeg,af214290f8e193e0103906dfdef594a1c38f39d5,4,39,6,6,6
+o120,19,image decoding library,7,InfiniteYuan/libqrencode,6ed8ec8cabd5506b4acd2042c4527f0b25fd3b2e,1,2174,10,10,10
+o121,19,image decoding library,8,kraxel/libpcd,83e2fdfc0f0061b38da2010460c36eb3ec9e58b5,1,14,4,4,4
+o122,19,image decoding library,9,paipeng/bmp,27363c7c68fe738ecff48a1244d265e59588c9bc,1,8,1,1,1
+o123,19,image decoding library,11,vegidio/webp-go,a1efc50b59e1feece5c63cce5331c533a862293e,1,6444,0,0,0
+o124,20,image processing library,1,rmagick-temp/rmagick,79e1708c7f6792a3a90cb8cb3ffaeb74c58e092e,786,10796,12,0,0
+o125,20,image processing library,3,XiuSdk/ZPhotoEngine,f87d6aa02b9b05b2d20a4e5f89eae0fb086a646e,164,5993,0,0,0
+o126,20,image processing library,4,abhijitnathwani/image-processing,82f72f3f611c2210560549940e76043b0089cfac,123,2740,10,10,10
+o127,20,image processing library,5,ender672/ruby-vips,020a38bf92ff18b286fcce0993ec035d25a4610b,43,4779,18,0,0
+o128,20,image processing library,9,minnyres/cximage,68934af24ddd182cfbe05c4327de95f4aa56fde0,23,3669,288,284,256
+o129,20,image processing library,10,connorimes/tasp-vsipl-core-plus,dba552a9b5e145b1289a0d415f37fd91baa1e1ef,17,2270,1953,1935,256
+o130,20,image processing library,11,MalcolmMcLean/binaryimagelibrary,67a70d24806802b3cb1411672aef3d2eb4d8cd2c,14,1889,26,26,26
+o131,20,image processing library,12,ljm941004/HYPERCV_PUBLIC,aef4f392ed0136284409c3e2d750a7812e4a5e35,12,543,31,31,31
+o132,20,image processing library,14,rahulsonone1234/Parallel-Programming,20fb59359425b8ecb1df53052777771e9444c64a,8,663,13,13,13
+o133,20,image processing library,15,altndrr/imagine,6460d07678b8b1b5ee259f901514bac05123e74d,8,669,0,0,0
+o134,20,image processing library,16,uzunenes/piciem,bda240ac08d1b901f401cf3d05f7c2ecbd5ffbbb,8,8938,19,5,5
+o135,20,image processing library,17,greyhill/pypbip,315f3bcccd6398a4e468133abd29ff1b33e43736,7,71,2,2,2
+o136,20,image processing library,18,stdrc/simple-cv,33ec17fa0fc7e5792d0ce191a9e229cf68d959ec,7,7344,4,3,3
+o137,20,image processing library,19,componica/Simpl,43c7450ae58adba7ab015fd269f6e03bf7bd0475,6,1818,87,8,8
+o138,20,image processing library,20,sug0/libgoimg,c469daf4949a4ab5d8ecee8b880da2e610f6ce11,6,117,16,8,8
+o139,20,image processing library,21,Mattscheibe/ws2812b,e21897bbcf6190b8363dad34c34bf3543e5a4f23,5,252,4,1,1
+o140,20,image processing library,23,hawell/fpl,c14ddb33c074f8d7a0efe780b71456b7511b0836,4,160,10,8,8
+o141,20,image processing library,24,bootchk/gimp-plugin-engine-template,16ac28b635308e3f26543a4a402e796f1ac167be,4,64,2,2,2
+o142,20,image processing library,25,jnbraun/bip,819257171f72d2eb4f282f43670c9db690a37b23,4,260,1,1,1
+o143,20,image processing library,26,hamza-el-yousfi/Image-Processing-Library-in-C,64a0c06704671ec207ccb1702920c35ceee0ced7,4,8,8,8,8
+o144,20,image processing library,28,ariaghora/potlot,5d512a196b42729788eac591b6e2b3c1dae3cbbf,4,170,4,0,0
+o145,20,image processing library,29,warrengalyen/ocular,5c9f47107526310a6cc62e40702426a94b6ad574,4,1301,26,23,23
+o146,20,image processing library,30,nishushah93/LicensePlateReaders,fbc6f670213c81cb8842ad43b036244cfa3e53b2,4,994,10,10,10
+o147,20,image processing library,31,jkyou98/Pure-C-Image-Processing-Library,13046e076cee5d004866fea72c0628b9a48b7d02,3,35,19,19,19
+o148,21,image format decoder,6,moretiles/qoifde,120dcd9b1b37e7155f93c34976266301b2a16233,1,63,1,0,0
+o149,21,image format decoder,7,PaddeK/qoi-image,6011baa12f2b8e605e0f7cfe2004b3dd6a4294c3,1,60,2,2,2
+o150,21,image format decoder,8,tario/imageruby-bmp-c,de90263f4d11bde96a91e8c888b5746a8dcd4da6,1,116,1,0,0
+o151,22,color conversion,18,nanotech/libhue,d417e36bb8e2e7bb0236c08f2c436757c14aa8d0,1,10,3,2,2
+o152,22,color conversion,19,v-joe/tiff32k,870c3ed19488f850cfa1e3d4e89a05d94a6d45c4,1,24,2,2,2
+o153,22,color conversion,20,KryonicNapkin/cvrgb,a21513de27f9df948ca43a8b31449eebbfafc65d,1,58,2,2,2
+o154,23,color library,1,olikraus/ucglib,230f15e3bcd3c84977780e84bd855ac89c1959ee,296,11753,81,56,56
+o155,23,color library,2,Jonimoose/libfxcg,daa76d9e37758ab5b9b0f614b7e0aa6acfbe2e18,140,1385,33,22,22
+o156,23,color library,3,robertkist/libdither,7bf49c5324b8b8d5ce321d549f89fb6c75a9d859,139,1961,30,28,28
+o157,23,color library,4,d4l3k/go-sct,9b413d5ba2bd066f960aeac2b01af2c85c8d5ada,130,58,0,0,0
+o158,23,color library,5,meshula/Nanocolor,18eb1b77bc8c2cba6e1f41f132122d1462358f1e,102,3313,4,4,4
+o159,23,color library,7,busel7/DMDESP,f5beb03c5ccc8bae436901150ea22477a61d6f2d,42,1422,0,0,0
+o160,23,color library,9,rebootsramblings/GBitmap-Colour-Palette-Manipulator,e132a0f4e1efcdac9e22063dc7523b26ea380154,31,423,2,2,2
+o161,23,color library,10,0xA1M/clog,3a6ea2b7201cdb809df13da7783afa9ba70e31a4,29,42,13,0,0
+o162,23,color library,11,colorer/Colorer-library,eca715ffc92e6bfbfc6f9258c07ee07d854a8fbf,27,7245,1,0,0
+o163,23,color library,12,juj/ST7735R,f52723968ff20e31cdab788adb9ac2f492a7f063,18,2364,0,0,0
+o164,23,color library,13,rofl0r/concol,e1f77025e0c931f2ea7174723a1d238619b4c4cf,18,151,24,19,19
+o165,23,color library,14,mueschel/lcdlib,d5cc20a5f82298c99eae46d1a2d55bcc8506e031,13,78,12,12,12
+o166,23,color library,15,mdb80/rgb-ledc-controller,55f5b4432a062200c74e3eaa503d4ff19e6c60c6,10,433,1,1,1
+o167,23,color library,16,mdk97/Rainbow,707a041641c020c46513891a306a7e4eb86a9001,10,13,1,1,1
+o168,23,color library,17,jakkarin-promsee/ctplot,02564aedd73490e7e2f071d61a5492be0fbe2d3e,10,497,27,3,3
+o169,23,color library,19,robisodd/dither-library,45f67780c1077e0b0b5d48a3e8c6c2b604f716ef,8,45,2,2,2
+o170,23,color library,20,rafael-santiago/accacia,654b1f32ec00d11ea8623d270bc94b2d891d6d2c,8,27,4,1,1
+o171,23,color library,21,lareii/colorify,7d7b5017f2a91e7ede995ba6a9a8a6d00344b6a6,7,24,0,0,0
+o172,23,color library,22,DayZ-n-Chill/Colorful-HUD,81b22e742b83cdd3cd6490d74e1a18bdd82b96e0,6,111,4,4,4
+o173,23,color library,24,ac000/textus_coloris,16bb6a8f85c824213e972e16a33b755cd0e3561e,5,23,5,1,1
+o174,23,color library,25,n6il/CocoLibDecb,e782a035631113a77ca966daed825d2ac85f001a,5,160,11,4,4
+o175,23,color library,28,glisy/color,0d1f11064b5b6e42aa511bb25d302a703b66c8dc,4,12,1,1,1
+o176,23,color library,29,Gro-Tsen/color-library,83df611bad89176741004124a824707da82fe96f,4,405,21,21,21
+o177,23,color library,34,ImagingDataCommons/libdicomicc,cbc4d9872a2d14f1d56c70405a284f1e38b04302,3,3351,2,1,1
+o178,24,pixel formats,11,ImageMagick/MagickWandForPHP,31d8ff80498a6e4cf981c0cbaa6708ae648f5c40,1,160,1,1,1
+o179,24,pixel formats,12,Lrapava/pixel-art-vectorizer,1bbc6dc94b0cf3eaf08a8f71792b9f65b4ff8791,1,111,0,0,0
+o180,24,pixel formats,14,mb3h/cmdg,8f2a5b9c146f7ed3a62fd2c7e2076e4cec9ad430,1,1819,33,32,32
+o181,24,pixel formats,15,NolanCassidy/rasterization-image-processing,5945be031f787d45dfc7e340e80774de4e3f2c6e,1,2705,16,16,16
+o182,25,texture compression,1,GammaUNC/GST,7e0ed0c1366ed06d1f401c9043c89786b4c32046,134,3674,63,32,32
+o183,25,texture compression,2,mainroach/crabby,fd7858e502228c910e7018051fe5e0e0c74476c5,113,2020,0,0,0
+o184,25,texture compression,3,Cristianohh/ETC2TextureLoader,e9254b3b18ffbb7e91342babf19d4457681ddb70,27,7128,10,10,10
+o185,25,texture compression,4,Triang3l/S3TConv,5cad603638b114ceccd86a4b462c8adec3e9f3fc,20,347,2,2,2
+o186,25,texture compression,5,bazhenovc/libdds,5faee029a18e709aa014e8932a6a7412a02d9776,19,148,3,3,3
+o187,25,texture compression,6,armadillu/ofxDXT,a93f10de0ca3c6561c50ccd407d4ca82abd040e5,9,118,0,0,0
+o188,25,texture compression,7,mitjafelicijan/blpconvert,7201c1c3925134a3f5b9864b21bd3395570694d3,8,119,1,1,1
+o189,25,texture compression,8,KoMaTo3/py.texture.compress,edd0264a5fcc0d563eb6451544a9c987248551b0,5,932,100,98,98
+o190,25,texture compression,9,JeremyAnsel/JeremyAnsel.BcnSharp,4b0f9c72a5c5d30affde6b9e802c60a23e56b308,3,5024,0,0,0
+o191,25,texture compression,10,WatchDogStudios/zap,10d58009d61b6a1dd00c21e7da9b0f1e95b233d5,3,4116,5,1,1
+o192,25,texture compression,11,Cloudef/texhck,f61e0d7e402dcb77487fd5374dc50a569e068ff2,1,124,1,1,1
+o193,26,software rendering,1,silvematt/TomentRaycaster,0abd23ff25a2111a7900fa9c4b4e91545a5b6d7d,68,9002,17,17,17
+o194,26,software rendering,5,zeichensystem/GeBurtstAg,4190e9c82258afc5731ef8167b298ecfa6e10ec1,18,2348,27,25,25
+o195,26,software rendering,6,ands/libr3d,d421d44757e14b8120086a6b1912bc6bea0f6998,17,512,7,3,3
+o196,26,software rendering,9,grimfang4/sprig,094d913d2df0db712974c40656f8aff8421a9bcb,13,280,7,6,6
+o197,26,software rendering,11,LukeSchoen/VoxelSurfing,d3cdc6816273cc918e52f830e7a149286dda4353,11,3688,1,1,1
+o198,26,software rendering,13,SeriousAlexej/SamGLShaders,e23441b6f1800674628466d0a063d5bd727de2d8,9,3584,11,11,11
+o199,26,software rendering,14,ColleagueRiley/Software-Rendering,39facec9e68d8ffc8ca5616a8c0eca9a3921b7fa,8,94,2,2,2
+o200,26,software rendering,17,amengede/graphics-programming-sandbox,4848229ac3cfc1f46476fe6a191dff23fbb1e8c8,6,739,1,1,1
+o201,26,software rendering,18,AkosSeres/SoftwareRenderer,0c067eef853280e1b6a8979628dbe02f19c792c4,6,1384,7,6,6
+o202,26,software rendering,19,justinmeiners/mode-7,1f7cc751496cefe3f2d5bfaa67f232d4a4f8e545,6,5557,4,4,4
+o203,26,software rendering,20,ayuusweetfish/ccleste-raylib,f987bdadb99da0df20c171e1d26d62437361394e,6,34,5,5,5
+o204,26,software rendering,21,BobLChen/Soft3DRenderer,3e551b86061dbdc61e6ad107a8c1dc5094a7d6f9,4,1057,0,0,0
+o205,26,software rendering,23,vongang/SR2,7449afe7d3815a90201dcf918f24d5a2ba35ae11,4,6112,0,0,0
+o206,26,software rendering,24,gxsilva/42SP_FDF,dafeda40c62ec1ea69ee14913db857f7587ce96f,4,756,103,101,101
+o207,26,software rendering,25,Tianji95/software-Rendering,4cf93eeb95a0e6cf4f322de2b910a2cc814e5da6,3,1158,0,0,0
+o208,26,software rendering,27,AndreaLu/SoftRenderer,cde5cd79a852d79e147925342231f2478981379a,3,2108,0,0,0
+o209,26,software rendering,28,JBerben/Rendex,c91d6a0eb2b7a0ba5271b3c1c8ec9aa3438a0ddb,3,4224,4,4,4
+o210,26,software rendering,29,TanmoyGG/Tetris_using_Raylib,be3eed5b8c8146acb5d4bb2eff672ee3b47164bc,3,12,1,1,1
+o211,26,software rendering,30,michal-z/SoftwareRenderingToy,5da13bdab10fc0e210e947da4fb2872eeff4378c,2,1992,4,4,4
+o212,26,software rendering,31,Schtekt/FryEngine,bdeaf3694de973ac4a1a860deeb287ffeeb6db5b,2,264,0,0,0
+o213,26,software rendering,32,johangardhage/retro-quake,32c6b422b6bfc08a17fe77c7877adc5c97c0160b,2,1043,0,0,0
+o214,26,software rendering,33,Istinra/dungeon-crawler,bcf9afb3286d0b42fbad05260378197e999ed934,2,772,1,0,0
+o215,26,software rendering,34,Arav0001/GravSim,b31f5afddfcae8c2d247c8a65133458ffbc3a63d,2,3823,0,0,0
+o216,26,software rendering,35,jgurakuqi/parallel-rasterizer,58dafdf5225623964ffd9822fca8ee49c6aba244,2,123,0,0,0
+o217,27,software rasterizer,18,alvinobarboza/c-raster,1abd250b6b477c6292c39879e380ad3e8d8eee23,4,8110,8,7,7
+o218,27,software rasterizer,19,Lander-Godot/rascull,7a403d3622339c8f2ce131604f94e2e396388336,4,78,8,8,8
+o219,27,software rasterizer,20,lunixbochs/libgpu,df531bf68c0a0d95d335713078807d64c5af38a5,3,71,10,9,9
+o220,27,software rasterizer,24,elementbound/boaster,e70728def59d78c91d2194fb7dfca9ec6f4c64d2,2,753,27,18,18
+o221,27,software rasterizer,25,dedman24/vfast3d,c4e61b1c234f9fb11d7a0dc50b65eb8ec474d968,2,74,1,1,1
+o222,27,software rasterizer,26,nkane/SoftwareRenderer,01fe7d405c5c9a0c29f283d04284ec498955f3f1,2,190,9,8,8
+o223,27,software rasterizer,27,DimaSkup/Software_rasterizer_in_C,efe817e80fbe04718f609ab029e30f4b066d57b1,2,3193,17,17,17
+o224,27,software rasterizer,28,AliShazly/sw-rasterizer,a6253eefcaee39a0b6bf50ee41dc90799cdc9e06,2,201,8,8,8
+o225,27,software rasterizer,29,LuckyLuke00/DualRasterizer,fd1013a4726bd974f84dc219f2bd89796b4530bd,2,9609,0,0,0
+o226,27,software rasterizer,33,Alfred-DMB/CPU_3D_RENDER,552d31d2695887ce6c221437eff7e740e06bcc70,2,11,4,3,3
+o227,27,software rasterizer,35,0xBB403/Tokyo3D,f46d777ec1891d2e3aa83e848763e94d022c0991,2,3827,5,5,5
+o228,27,software rasterizer,36,MichielDewachtere/SoftwareRasterizer,b28973822134cc82a013566dee7321c2436a548b,1,9296,0,0,0
+o229,27,software rasterizer,37,Ihaa21/Kiwi-Software-Rasterizer,e44aa838f227a83ebb3b10142860808bffd8fc90,1,3960,0,0,0
+o230,27,software rasterizer,38,madureira/SoftwareRasterizer,ee9ebd7e9acf9ae4dd1e7a9eb18473f9c2467a9d,1,3415,29,18,18
+o231,27,software rasterizer,39,jamiesyme/Rastafari,584d2bbc4ef2b64e55172cce99cd630eacad37bd,1,124,6,6,6
+o232,27,software rasterizer,40,trevinwong/3DSR,e34ec64eaff6eb3846c32ec10eda8b5c093da894,1,4082,0,0,0
+o233,27,software rasterizer,41,Nvim/3d,6d703eab0457ec44600b0971e2805004bd340d37,1,9212,6,6,6
+o234,27,software rasterizer,42,Alox-23/software-rasterizer,264d9c8384448fd44447ec1f2ccb32ad673661af,1,1620,18,16,16
+o235,27,software rasterizer,43,StassijnsSam/DualRasterizer,b19919d8e3a4af0a06ea36db5fb7c61eb40aa079,1,10458,0,0,0
+o236,27,software rasterizer,44,exoad/software_rasterizer,833c5061a1f758a160b59d05a120799efacc8f09,1,145,10,10,10
+o237,27,software rasterizer,45,Spacejet13/software-rasterizer,13a44cce0595b25247f118bac67ca93b6fa34ddc,1,93,5,5,5
+o238,27,software rasterizer,46,saadnext/Software-rasterizer,cc96cfd655914f8c7923e4df2ddb0838d6bcfc2e,1,109,2,1,1
+o239,27,software rasterizer,47,petermcevoy/softrast,c8b65dbcd0f591c5d93f84d164ab441bfc1886f6,1,2025,4,2,2
+o240,27,software rasterizer,48,snowzurfer/szsoftware_rasterizer,6e7ced987d1c0d35a03b9e48c77ff15d06250f9b,1,35,7,7,7
+o241,28,fixed point math,22,CMUAbstract/libfixed,fc52c9e4f81bff2ec87fc0b4afef8c80a9cb3ef5,5,11,1,1,1
+o242,28,fixed point math,29,michael-platzer/libfix32math,382b728d143caae90fd0fe2ffe91690bf311bd6e,2,11,1,1,1
+o243,28,fixed point math,30,emprespresso/simple3dengine,2dbca92adb5cc902411b716bbdba395375ad51f5,2,11,3,3,3
+o244,28,fixed point math,31,deadsy/tse,a309db2d8cef2690decbaf43e45ecb6d67be44ce,2,13,6,3,3
+o245,28,fixed point math,32,anzaldoivan/sh2o,af86111b0142ad41410785caae1346d6f0161038,2,1243,57,10,10
+o246,28,fixed point math,34,debittccard/low-overhead-ASCII-cube,b073c4d98bed8956724163200a744cac624b43c7,2,9445,1,1,1
+o247,28,fixed point math,36,Aniruddha-Deb/tinymath,ad02e9d895cfdc107583c0696f165c0827c3ac80,1,43,8,3,3
+o248,28,fixed point math,37,sbasu3/fixed-point-math,78a727cd89cac4fde859a8d483634479a38711ac,1,78,12,4,4
+o249,28,fixed point math,38,Schwungus/S_fixed,07af41f51f68da8bd2b60a5dff7544959fdbca91,1,83,1,1,1
+o250,28,fixed point math,39,VanessB/libfxp,370a5871e1c8507e4f6bcc4815f841a90de54a5f,1,27,4,4,4
+o251,28,fixed point math,40,joaniwan/PSES_Mfx,d5b3c39f2f1173e6b49edfbd2742e91e190c5cb5,1,120,2,2,2
+o252,28,fixed point math,41,jeffreyscholz/Concorde-Fixed-Point-Library,d83990bbc8849f5d5e613dc4adfc23f13efa91b8,1,104,2,1,1
+o253,28,fixed point math,42,staticintlucas/libfix64,64db9f8648164682505034767d8b1f45cebb4e79,1,200,20,4,4
+o254,28,fixed point math,44,muditbhargava66/waveform_generator,b019712c5883b4478028ff961c278fde5967e3b1,1,66,3,3,3
+o255,28,fixed point math,45,abbefakih/gd32vf103-fft-spectrum,a9ab479b94b526bb75b4a7fd761b331abb483224,1,31,6,6,6
+o256,29,fixed-point library,11,Raphael2048/LuaFixedPoint64,4538e2300ed062c21c1e367735402667652e8795,23,931,1,1,1
+o257,29,fixed-point library,19,mhfan/fgl,34dfefa41253419749b6f714e61e3c9d6c4e59ad,8,308,16,13,13
+o258,29,fixed-point library,22,jsaka1259/fixed-point,c8dfb1295fafcd4ead73660e1907685015250067,5,33,2,2,2
+o259,29,fixed-point library,30,zouf/dynfixed,cadd6f84bdad272da43539d6f4ad211fe9ad7022,2,152,3,2,2
+o260,29,fixed-point library,35,RichardZandi/godelnumbering,8a189b4a6d033f8a67e781b7f1c95ccb3e875200,2,171,6,0,0
+o261,29,fixed-point library,36,kostyk348/MPTC,10f6aa85d13fc3ead09ba9688564505a50bfea05,2,165,5,3,3
+o262,29,fixed-point library,38,Pongkemon01/fixed-point_c,b7946267970650bdbfe536511eafb68c30fbc4eb,1,62,2,2,2
+o263,29,fixed-point library,41,trg-rgb/fixed-point-riscv,51af0ea26159368fca2654e19374045c4f336430,1,9,2,1,1
+o264,29,fixed-point library,44,github0null/iqmath,e7449be74fcd6b1685c2e1510f088615e6270e89,1,68,18,18,18
+o265,29,fixed-point library,47,tedkotz/fpDSP,8922e182aadd9636413a85fa9b48a1f5528c600a,1,50,0,0,0
+o266,29,fixed-point library,49,KarolKks/RealTime-Audio-DSP,6a37c6d6579f88856a6363c7b06b805a126b30da,1,9554,343,333,256
+o267,30,fixed-point arithmetic,9,egyptianego17/Fixed-Point-Calculator,2394b8fa2ca8b9e5253474d43f0c97fc09246679,1,37,3,3,3
+o268,30,fixed-point arithmetic,11,Gwarek2/decimal,cdd3bfcd47ad1af1777e0c3f4adfc4aed83f51b7,1,365,42,16,16
+o269,30,fixed-point arithmetic,14,hellerve-project-based-learning/silly,3f3a0da4b82528164dc21849642cd5115d0d8fa7,1,17,2,1,1
+o270,30,fixed-point arithmetic,19,awesomelena/nbody-grape,5f1698ff12d55e58fe28bf449d010637541d22eb,1,92,31,18,18
+o271,31,fixed point trigonometry,1,dsnet/tri-approx,2358ba0f97a281fffa6026643993e96a18492511,13,6820,1,1,1
+o272,31,fixed point trigonometry,2,mell-o-tron/CORDIC-FixedPoint,08964ede20b8631e3233c8ab50b2d6d8bd8ee7af,4,1375,4,4,4
+o273,34,audio compression,5,packjpg/packMP3,e61c11941552f4ffe6e219a847f441d9520d2e50,47,134,0,0,0
+o274,34,audio compression,7,JeffAlyanak/pcm2pwm,695c805ed705d157f1faaeb831ac8aed573dffa6,30,425,3,3,3
+o275,34,audio compression,12,benmangold/audio-compressor,873c0cd49ace1a59f22205089d6eba20461ca16f,8,5559,1,0,0
+o276,34,audio compression,13,Kuimuztion/lumigtk,db6bb27694e038636caa329d83148fbc99ed0dfa,8,3225,41,41,41
+o277,34,audio compression,16,little-scale/mp3codec-max-external,e08bc6fa5936f7995277689e2245b1594de622b0,5,304,1,0,0
+o278,34,audio compression,17,nf5054/File-Converter,29153c8952f7d16ef4d3b770fde1dc7c0f8cd490,5,3555,0,0,0
+o279,34,audio compression,18,cp3/AudioCompression,964abef281f7e45f111bf05c9370b6755000f30b,4,849,1,1,1
+o280,34,audio compression,19,nasim-alamdari/RealTime-Audio-DynamicRangeCompression,23e1b2028457ac5247b4ba61112e38dd24bdbc3f,3,9978,81,60,60
+o281,34,audio compression,21,HeliosMD/Remaster-Compressor,89c431bb48a54ab48b27fb71dea2c563cdc30b32,2,93,5,5,5
+o282,34,audio compression,22,giovanniberi93/audio_compression,4123e44bb976725ed29ea7c4521ec071d3ee3d5a,1,3507,33,33,33
+o283,34,audio compression,23,gcc9108/Audio-Compression,ab8958cc24dc8565d493c2753d917225b7703a92,1,26,8,6,6
+o284,34,audio compression,24,macleod-matt/Audio-Compression-Decompression-Embedded,43873d6bdc4d20ca89d1863200e36adad7791753,1,5213,3,3,3
+o285,34,audio compression,25,codename-B/qsa,f521fb299f542843ae184e518922cee4a196ce7b,1,35,3,3,3
+o286,34,audio compression,26,YadeWira/packMP2,b5b66c906ae9bbe368a07d1b0913bf28b28d4272,1,1359,38,12,12
+o287,34,audio compression,27,ObjectInSpace/quarry-essential-audio-enhancements,2d1b3cf9292d315edd1806ab8c2d7142ab9da932,1,234,12,4,4
+o288,34,audio compression,28,kpriyankarao/Intellicomm,2d7227c988c4867f5f797dfa37dacaef85a284c5,1,768,0,0,0
+o289,34,audio compression,29,Tellie/speex-os2,5fb0335971a9a62bf23a18f33843e63e9fdb37e5,1,1450,53,50,50
+o290,34,audio compression,30,zmuhammad07/Walky_Talky,99260f27a09a19774d7eb2dc445dfc0ca80c9fa5,1,2088,62,62,62
+o291,35,audio processing library,3,andrewrk/libgroove,af456a078f1ac230bef493103997781191183cc2,295,9491,19,12,12
+o292,35,audio processing library,4,creytiv/rem,03eed73e4f2db1fd06e05f3641d17377bfef6be1,96,239,22,22,22
+o293,35,audio processing library,5,Sleepwalking/ciglet,895ba9b1c0eabee83d3544208bbc82420efa3206,67,106,6,1,1
+o294,35,audio processing library,6,mulshine/OOPS,46deafd642f5bf4146725f9b73f87e15374340d9,48,2606,9,9,9
+o295,35,audio processing library,8,IPS-LMU/wrassp,aa0e80c1489be46ffded10997418938464a4cfe0,27,3837,42,42,42
+o296,35,audio processing library,9,DerekRowell/AudioSDR,8910742ec53e140663c46b2aa9d835cf2b3bfb05,25,4482,0,0,0
+o297,35,audio processing library,10,lighttransport/nanosnap,e25c5d2a54debc4ed31966acd80c757f231a266c,23,654,1,1,1
+o298,35,audio processing library,11,vine-sdk/audiolib,07ea17f700109885ec27caa89659df029d521143,21,216,3,1,1
+o299,35,audio processing library,14,ircam-ismm/rta-lib,c88344fb097c97f7fee53057872cea095a6d4e7e,12,5979,59,57,57
+o300,35,audio processing library,15,TexZK/TDA8425_emu,d786946ff8c639733c692ace7e3c7d3bae0ff400,11,1579,2,1,1
+o301,35,audio processing library,16,nxp-mcuxpresso/NatureDSP,0262be76f09c73acb9a116159a42031ac388259c,6,5231,0,0,0
+o302,35,audio processing library,19,jagger2048/ASPL,316b3542826e3cb70d416be1c3637c575749cc8c,2,564,3,3,3
+o303,35,audio processing library,20,cyrillsemenov/audio-midi-workbench,7added06355e25f50621e67363f32f3290a96ce3,2,636,6,3,3
+o304,35,audio processing library,21,AbuelKasem/Embedded-system-based-Communication-Aid-device-for-the-visually-impaired,0856669360f7345778d4dbcfbedf95c428d39080,2,902,11,11,11
+o305,35,audio processing library,22,dgazzoni/UDA1380,2ef724f4c51628cfa72dd561e0dc7b3ed91481b1,1,2375,346,342,256
+o306,35,audio processing library,24,FedericoDiMarzo/audio_toolbox_releases,3fb39006709430d0d7b5a476b9c5b8ddc47c0c66,1,1088,7,7,7
+o307,35,audio processing library,25,0x-0de/Crest,30ad134e02234b13ea4f5fba3110bf0b570c63b0,1,3011,1,1,1
+o308,35,audio processing library,26,Amit-Matth/riscv-dsp-lib,0e04ef37f7a7353f8f42b9b0a0b3b4eee18a0c78,1,25,8,2,2
+o309,35,audio processing library,27,uThings/rtalib,09751194602855befaa9d7abdcb4ade095b230e5,1,7209,22,1,1
+o310,36,flac decoder,3,Harinlen/GPUraku,bdc68dc009336762b53818b73526c619cd9d9fd1,11,74,6,5,5
+o311,36,flac decoder,5,hipxel/flac-decoder,583cd286afa70411ef3b918c76f1274b78caffae,4,20,4,4,4
+o312,36,flac decoder,7,Sightless-Soundworks/flapus,7559f3b9cf9754b56fa9e280470cf0e0b099d255,2,7772,15,11,11
+o313,36,flac decoder,8,jfhren/decode_flac,019bd2bb96b354b341c80a7949242b2c196e47ad,1,76,5,5,5
+o314,36,flac decoder,9,tantanGH/libfoxenflac-x68k,a61c4e21b5b014c394ca2a89d3462ca7b57598c1,1,203,5,2,2
+o315,36,flac decoder,11,Lasimeri/FLACscale,384b4c3170819d21f7c2f98d0a3ed7c9c6e3c352,1,108,24,24,24
+o316,36,flac decoder,12,kpfromer/miniflac-sys,10f71c614017753ae6bcf6d02ca4d90bb4a1824a,1,3617,1,1,1
+o317,36,flac decoder,13,Luigi-Pizzolito/MiniOpus,84793d5a113faae325c936bf6a3e34a7a2b9317c,1,83,5,1,1
+o318,36,flac decoder,14,mrcalmtuber/Vextro-9_ARM64,562dafb463b27daa2cf64c02aa8a2adce5be5bfa,1,10993,17,11,11
+o319,37,audio resampler,7,OD-Unravel/Resampler,ebe9a70526f585291465acb1f218f7aed047505c,1,141,1,1,1
+o320,38,adpcm,2,superctr/adpcm,e431c94bd7ee88287b0629cd9f1d0a0d163c3642,103,28,6,6,6
+o321,38,adpcm,3,jackoalan/gc-dspadpcm-encode,039712baa1291fbd77a1390e0496757122efd81b,38,87,2,2,2
+o322,38,adpcm,4,MRWITEK/wwise-adpcm-to-wave-adpcm,0d9cd1516102b7ebbd73b8aec5ce6e0cd259a11b,25,25,2,2,2
+o323,38,adpcm,6,aikiriao/IMA-ADPCM,0e66b54d906e89ca006927041e2ea32d24edabce,19,244,7,3,3
+o324,38,adpcm,7,celeriyacon/scspadpcm,6508b95cf53751f51dc8a94470fe68747e6fa071,17,1262,2,1,1
+o325,38,adpcm,8,jwzhangjie/Adpcm_Pcm,a88c2caf30f0b691f70534435a4cf8f65180c97b,16,104,1,1,1
+o326,38,adpcm,9,wvangansbeke/Speech-Subband-Coding,b140789bb53fe71cd4aa34e64da9e40a1aa34ad7,11,1985,7,7,7
+o327,38,adpcm,13,philpem/oki-adpcm2,c8fcdb5206ef6e6b365042e293f2b6e7a8d84cb4,4,29,2,2,2
+o328,38,adpcm,16,DanielSant0s/ps2-sa-sfx-tool,fd0812ce817aa0c193d193c55d5eb1a97ef16840,3,9,4,4,4
+o329,38,adpcm,17,niratama/koyori-tts-x68k,637d106edcdbefc645c086b9eba745d08f85e0ff,3,2519,1,1,1
+o330,38,adpcm,18,canbus/pcm_adpcm_g726,b8f9e7200120b8d3f1daadcab0673f60e71a80a3,2,313,8,7,7
+o331,38,adpcm,19,alexgirao/adpcm_swf,50b5c9b57a989220b8a2d1729c6ddb9c1d463c79,2,124,5,5,5
+o332,38,adpcm,25,mikeadkinsEvergreenCO/ADPCM,3bbae1c36dffd955490ce41813455236ffe7b392,1,108,2,2,2
+o333,38,adpcm,26,chentyjpm/ADPCM_32BIT,3b9ab8a1634b99ba3c2ff41177599bace98eea4a,1,2785,2,2,2
+o334,38,adpcm,27,lucioseki/simple_ADPCM,ca58b6267e1ebe1be09f641046ec2f2fecfec52d,1,156,2,2,2
+o335,38,adpcm,28,MastaTabs/MT_ADPCM,b324ef479441d94111d6490d7dbaec27aba19edb,1,11,2,2,2
+o336,38,adpcm,29,CruiseTian/IMA-ADPCM,93f4bd6da94ddff54d798fc909fb9e516cf38686,1,19,3,3,3
+o337,38,adpcm,31,spinalcode/Pokitto-IMA-ADPCM,55f471194a61fb467c8024d41d00efe36b95bdee,1,4230,0,0,0
+o338,38,adpcm,32,cursedbits/dspadpcm,65651d05c6c990346cc343bf1a578636d43bdd77,1,31,11,11,11
+o339,38,adpcm,35,phanhoang1366/badapple-32f429idisco,5bab2d3187cebce9dcbfd2c3eac38dcdb4ada4ea,1,3067,49,49,49
+o340,38,adpcm,36,renatus-novus-x/libadpcm,475d2b277c976033aeb48488cc5fa38c80ae7477,1,111,2,2,2
+o341,38,adpcm,37,msaarna/cleanym2bits,1024ce6e33955c6a1303da66c45fe531503033b0,1,23,2,2,2
+o342,38,adpcm,38,ToyDr-W/CH32_MIMICRY_V006F8P6,de97faaf348ec23828e800728ca42b7865aad122,1,3795,2,2,2
+o343,38,adpcm,41,sushiware-online/cpv-tools,a2b187bc4abd7cade24a51b7b8dc3bb6c5e8d5c6,1,282,1,1,1
+o344,41,float conversion,2,ojy0216/floatConversion,310b9f8430cbd2855628bb253b6ac171162708a5,6,18,3,3,3
+o345,41,float conversion,3,klessydra/generic_float_calculator,12a5d1a4328bc52524505e7e84a0fc0507543f57,5,239,307,307,256
+o346,41,float conversion,4,mbchavez27/grayscale-converter-x86-64-c,9c15001bb7490ec76605664cf8f1d31e9966f2c5,2,53,1,1,1
+o347,41,float conversion,5,Incarnation-p-lee/cbfi,b61c630cfff058dd4c7ddcad2728d7a1392e33bf,1,35,6,6,6
+o348,41,float conversion,7,k0nze/float_to_fixed_point,3bcea51facc20df2ab8a3ac70c8e687da8a1f1bc,1,179,8,8,8
+o349,41,float conversion,8,execomrt/virtch,fbf692853479124117aebff20d96fa5538b4f673,1,62,1,1,1
+o350,41,float conversion,9,ravali-555/atoi_and_atof,bfaf1a2e418d57b4a75c3aedf15d5ef948e02d34,1,137,1,1,1
+o351,43,half float,1,artyom-beilis/float16,46c838b2375f25e11c80a4c04885a5e4026b60fc,43,23,5,1,1
+o352,43,half float,5,kikuuuty/half-precision-floating-point,a2f409f578d93b97a79946e11b34e03a68b35cd7,1,171,0,0,0
+o353,43,half float,6,stdlib-js/number-float16-base-to-float32,5d98ec58bdee6404dedc9884b541b37ca11e1a78,1,284,4,2,2
+o354,45,ieee754 library,1,RobTillaart/IEEE754tools,c55f897ee80403e1937741088f0503aa82d807f3,8,30,0,0,0
+o355,46,risc-v simulator,1,mariusmm/RISC-V-TLM,5933f3dfc9a298158362efea0a37d9a91364da52,365,3326,42,4,4
+o356,46,risc-v simulator,2,ldlaur/ares,c95314415084692611e67bb5ca4e0033149d1d9c,46,1208,11,9,9
+o357,46,risc-v simulator,3,robgiorgi/freess,f455370233e031cb891211a506c5bac8f06a0039,38,1149,6,6,6
+o358,46,risc-v simulator,4,d-iii-s/msim,1be495d8161b5622593fd181fcf099d74d7b10e8,19,3769,239,220,220
+o359,46,risc-v simulator,6,ProfessorShaban/risc-v-simulator,17d7fb256ac5b11344f08c0ef217fb6e31aca529,14,617,5,5,5
+o360,46,risc-v simulator,8,Han-0107/ysyx_workbench_hyh,45c835617cfb286ba623ba7a4d4d76869f15554d,7,991,135,107,107
+o361,46,risc-v simulator,9,phaa-eu/cavatools,40237d132eb357314de7ead1f43520b83be0bf94,6,1854,227,227,227
+o362,46,risc-v simulator,10,MilesBreslin/RISC-V-ISA-Simulator,c544be711effc1b7fdca36fd4b66231b110e2733,5,335,69,3,3
+o363,46,risc-v simulator,11,JN513/Risco-5S,053c33cdb6e2dd749f90308e97d79cf185fa73c1,5,672,8,8,8
+o364,46,risc-v simulator,12,adabismail/rv32i-simulator,dd6414382e737f984d2ddf6161a431eb15724bcf,4,176,5,5,5
+o365,46,risc-v simulator,13,cpu-ex/simulator,67a081143fa80b40a1b82bd3704411ab75b19e0d,3,4391,13,13,13
+o366,46,risc-v simulator,15,schaban/rv_minion,fb23da1b579141fd065d69cbfb523f28b988ed6f,2,143,10,8,8
+o367,46,risc-v simulator,16,puranikvinit/r5sim,a7624e39cf6ff75ba594760163656d9f834fc4cf,2,121,13,11,11
+o368,46,risc-v simulator,17,Nutlope/RISC-V-Simulator,df76afbba1de137ce59f7631e68d24d5caf25479,2,167,7,7,7
+o369,46,risc-v simulator,18,badlydrawnrod/arviss,8a378264c9c4dcae495e889a36ebde514dfe63ea,2,272,42,2,2
+o370,46,risc-v simulator,20,marcobenkler/riscv-cpu,f14c74bc8104662e5dfb7688f875ee28e8b9a6da,2,3294,15,15,15
+o371,46,risc-v simulator,21,jeffzjzhang/RISC-V,b83de17365f869092d56ea62f43bd0975c82ab5b,1,25,9,5,5
+o372,46,risc-v simulator,22,pmkenned/rv_sim,fd2e84cb113f7b09567845b77c4ed1017d1ee515,1,17,1,1,1
+o373,46,risc-v simulator,23,imnotlistening/r5sim,f946aed17b85b5760a4c7d837d021236598af72c,1,471,35,28,28
+o374,46,risc-v simulator,24,Baidi96/RISCV_simulator,1e14d0b57165e2689280ca188cc09a1fab18280e,1,3179,1,1,1
+o375,46,risc-v simulator,26,shivrm/riscv-sim,4ae663dac8bd59cb0eb474f61e43eac2b4cbc32b,1,2042,7,7,7
+o376,46,risc-v simulator,27,eminnnnnnn/riscv-spike,d662a06e3e5f2c3206758030f5fc868d91fdf424,1,4460,239,237,237
+o377,46,risc-v simulator,28,pepepper/RISC-VSim,66c16e169fe7d59e2b89239b1ad8f215c876338a,1,16,0,0,0
+o378,46,risc-v simulator,29,gaosa/RISC-V-Simulator,f1df7e53a24dde2645fc9deee927a7facd24b6e9,1,10,1,1,1
+o379,47,riscv emulator,10,alexriegler12/riscv,65e8148b9be816de9410c5fe4d1a0c72b2098939,6,8,0,0,0
+o380,47,riscv emulator,19,mohammed0x00/RISCV-Emulator,ee03990c9260e3a54a4499d7cfa97964b48c4c9c,2,1841,3,3,3
+o381,47,riscv emulator,20,virinci/riscvemu,514782accc5b5704992798dbfd2dcd03627b2c86,2,15,5,5,5
+o382,47,riscv emulator,21,hcyang1106/simple-riscv-emulator,74bb11b6dfe3c62a4774ebd51e5ebb552eceb563,2,32,9,9,9
+o383,47,riscv emulator,22,kerimertdemir/riscv-5stage-pipeline-emulator,9f23b97de6d0e9c49a9d3c4c735032b6cff5e660,2,25,7,7,7
+o384,47,riscv emulator,23,pascalweidner/RiscvEmulator,15929f7d1ada30c5bc5756cb2f8db998b8b78922,1,284,8,8,8
+o385,47,riscv emulator,24,Blameying/space_emu,b06cdabba18cb5f80c892e7edb8bb5e1c2173562,1,185,18,18,18
+o386,47,riscv emulator,25,iamlouk/riscv64-sim,324251a5bef4a805ba88bdd62be6940f42042bdd,1,177,11,6,6
+o387,47,riscv emulator,26,Zazzle516/RISCV-Emulator,f46823bcea7f5e4d4424f9597023490d056c2bd6,1,2507,5,5,5
+o388,47,riscv emulator,28,daviolimen/riscv-emulator,38decc13d306f6d8dd322d76c12b94178714e340,1,66,8,8,8
+o389,47,riscv emulator,31,LiuJiLan/riscv-jit-emulator,33f4297ba5da0ee08d1094ccdd68883dea03b0fc,1,2900,52,27,27
+o390,47,riscv emulator,33,RiKai6821/riscv-rv32-emulator,49e5831e839f20b4bd816267f4d4defdbb67cf52,1,311,25,9,9
+o391,47,riscv emulator,34,imbluedabr/cm2-riscv-emulator,728f72d7ca9c37fdcd348bede1a15149ae115c2e,1,125,25,25,25
+o392,47,riscv emulator,35,confucianzuoyuan/build-riscv-emulator-in-c,b6c8c8777edff16e50f7d2bccdeb9633214fbf3a,1,108,5,5,5
+o393,47,riscv emulator,37,atoomnetmarc/RISC-V-emulator-Native,bc9ed30196084ef2cb17d5145ed3e4dc442dcc4b,1,271,1,1,1
+o394,48,nes emulator,27,CornN64/nesemu,b8267b212471ffabfa643c09dfe9825e845b2e94,28,2809,73,73,73
+o395,48,nes emulator,28,blanboom/bEMU,ea8bc6e414a4c642c68e59b302daf2e4e20b6b51,26,61,8,8,8
+o396,48,nes emulator,29,yimp/simple-nes,f529a654540c44d5ab8afe73bb570dbbf48ca056,25,372,12,12,12
+o397,48,nes emulator,30,Skyluker4/NES84,135abffe5b67ed2ac7db5f4b7164638bdd8b50b6,25,23,6,6,6
+o398,48,nes emulator,32,ahefner/tenes,08f74f218920fbc505bdbdba0ab4cc17b681760a,24,1789,35,35,35
+o399,48,nes emulator,33,PocketSprite/8bkc-nofrendo,23da096e9477130d3df0b10e092bf802e935b62c,21,416,73,73,73
+o400,48,nes emulator,35,gzip/eagle-usb-gamepad,93e1b0becce971516f0e7687b6b732f5c19efaf3,19,1097,25,25,25
+o401,48,nes emulator,36,XProger/nes-3do,92bcdd0c79b11e73b1b22856de4331f631904809,19,1011,2,2,2
+o402,48,nes emulator,37,blanham/ChickeNES,1c0b35726602bf7c0961881cc477d648e1b92c10,18,412,12,12,12
+o403,48,nes emulator,38,scemino/madNES,bdb9225468000816dcb38b6fe4c6d18b1063a043,17,88,8,8,8
+o404,48,nes emulator,40,BrinooTk/SnesC0re,11f3d2aa49acabc0a6d1e2b136c5760147826047,16,137,14,14,14
+o405,48,nes emulator,42,maslevin/FrNES,641380a079ea7ab09d44359c943ca8f9e4990187,15,3974,55,55,55
+o406,48,nes emulator,44,joeyloman/lamenes,2516288d26b942e8fcad1f69bbb2b6ea68022f59,13,204,13,13,13
+o407,48,nes emulator,45,bitwitch/nes-emulator,b82e683e069acd17a4c3e444dfe99d0d984a99a9,13,2544,11,10,10
+o408,48,nes emulator,46,fracton/templenes,9f4fc0f5975aa4fd33b068ae65da2dc4474feb5e,12,130,0,0,0
+o409,48,nes emulator,47,Cam-K/erNES,e01602688282494b3ae06f7261ca13c87f579b3b,12,274,6,6,6
+o410,48,nes emulator,48,idircarlos/NES,edf78b49d8ad8ea1dffa33bab818e8547e75f5d1,11,72,9,8,8
+o411,48,nes emulator,49,dhustkoder/unes,ae8c84afccb540da4985ae730b1054361e376e81,11,560,14,14,14
+o412,48,nes emulator,52,semiversus/jeg,923ac3b76d6dfa8469179fe2d32d5631f0a2fff8,10,1312,10,7,7
+o413,48,nes emulator,53,kobolt/lazyboNES,9fa3a3f2e44654066a6e3afc5035f487f3c80e2c,10,171,11,11,11
+o414,48,nes emulator,54,patelhiren/nescaline,6959d37954c99dea7c545a29b586cf6401afc42d,9,679,142,142,142
+o415,48,nes emulator,55,acoto87/nes,01b01ce9cbefba9829b71a1c5c8f8d6e1cff89c7,9,10896,20,20,20
+o416,48,nes emulator,56,FuyukiYoneyama/Picocalc_NESco,114a5c5f9683355a5a4cc1f6f981bf9ec43f24cc,8,2144,27,26,26
+o417,48,nes emulator,57,drmonkeysee/Aldo,0bfbe26146afd8cc15cf5b8a4c7a94b6975addef,8,3235,52,27,27
+o418,49,game boy emulator,2,CTurt/Cinoop,990e7d92b759892e98a450b4979e887865d6757f,546,719,20,20,20
+o419,49,game boy emulator,5,risolvipro/PlayGB,895adf5f4b1aa12e47a8d65b7fec2116aab82e0d,161,132,10,10,10
+o420,49,game boy emulator,6,crazy-electron/gambatte-k2,fe3df35d1e9b0b47714d536108c52bfc28c73057,106,135,6,6,6
+o421,49,game boy emulator,7,libertyernie/goombasav,83d81fb6ece0f590fb2528a73b3bee22950ac24b,70,668,8,8,8
+o422,49,game boy emulator,8,philj56/gbcc,dd42b9ba4392d9d8fb864afba13f55edca4f1e36,69,3446,44,42,42
+o423,49,game boy emulator,10,Jonazan2/PatBoy,2b411814e2e264ac7a5c999c80f70311e5da438d,67,7197,469,439,256
+o424,49,game boy emulator,11,PicoPlus-devel/pico-peanutGB,449874c854d444d7b74e4c674bc440083e99efdb,52,10898,8,8,8
+o425,49,game boy emulator,13,gtrxAC/peanut.vxp,0e2f8d0a822ac152650cbfaa99fa25f7e91dbe9f,43,2316,12,12,12
+o426,49,game boy emulator,14,jewelcodes/tinygb,57fdaff675a6b5b963b2b6624868d9698eabe375,40,268,15,15,15
+o427,49,game boy emulator,16,DanB91/GBEmu,c9fed0674829a8a727c3c12dd63e2732348c062d,37,7396,1,0,0
+o428,49,game boy emulator,17,mlaux/gray-brick,a958ed26efe0a1841fb4c190a6aca48f2058586d,37,2476,50,42,42
+o429,49,game boy emulator,18,xerpi/realboy-vita,f49dfd492a103ced8d30cebe40a755974a35fee3,33,282,36,36,36
+o430,49,game boy emulator,19,GaelCathelin/Game-Boy-DOS,a165f5e9d33b23f7f9b3457cfa8ff7b26334252d,31,102,6,6,6
+o431,49,game boy emulator,20,simias/gaembuoy,ce2a94f2cfbe0c65125639884f44b764e47b3123,29,318,14,14,14
+o432,49,game boy emulator,21,burhanr13/agbemu,d0802f8ba44214cfd6d6b5cc4a20381c8fa65f1d,27,299,14,14,14
+o433,49,game boy emulator,23,zwenergy/GB-mini,c8171690a9fc9ba76cff8f6100a6a59b91eee0ce,26,67,2,2,2
+o434,49,game boy emulator,24,mpostaire/gbmulator,634e94885d7254d517b15922dcc5a2080f05ef45,26,11564,34,31,31
+o435,49,game boy emulator,25,jkbenaim/cboy,3fa181d0dff1cf04b79bff5d676aa2e4dd0c01a1,23,308,28,27,27
+o436,49,game boy emulator,26,ChillyGB/ChillyGB,2d20e51f6ebe52454ccde257db47876165c512ed,23,1482,18,18,18
+o437,49,game boy emulator,28,kbembedded/flipper-gb-printer,2ed5218f05dc5722b0af32fa0612e5ba81b59a26,21,149,11,11,11
+o438,49,game boy emulator,29,Atem2069/agbe,c0a6af6cb043befaa80e6b5d6e328278e23d6c1e,20,11832,588,437,256
+o439,49,game boy emulator,30,calc84maniac/gbc4nspire,816753836348dc107010629dfb529c41c43afbe4,17,104,1,1,1
+o440,49,game boy emulator,32,aaronmjacobs/DotMatrix,d5c0a84db40a6c164ecbedf6683a6e0c570affbf,13,2062,2,2,2
+o441,49,game boy emulator,33,LilSuperUser/BareDMG,0364c91a228a5f5fd4d2d248b4ea7e395c29c0f3,12,1230,19,16,16
+o442,51,mips emulator,1,lorah2262-ops/ollee-mip,457ac14b956975004800dec6c6efb71453bb8973,213,3529,13,13,13
+o443,51,mips emulator,2,pcercuei/lightrec,6dff9c7d8972e546bb0fed266b2921b56e612cbf,178,1412,12,12,12
+o444,51,mips emulator,3,alexfru/EmuMipsElf,0d2919dea0b58be736345f511e2fdc4da4aafc11,18,329,3,3,3
+o445,51,mips emulator,4,tanisperez/MIPS-Virtual-Machine,709c7668945ee912bd34ffef1f947e994cced454,8,948,13,13,13
+o446,51,mips emulator,5,nju-mips/nemu-mips32,80d32ddb44f728fbe92ee51d362f87b85ec3970f,7,840,69,69,69
+o447,51,mips emulator,6,chenyueqi/Cmm-Compiler,830801f70fe05c3691bbd3d64393746d49d27a43,7,969,14,10,10
+o448,51,mips emulator,7,ElectroBoy404NotFound/pico-uMIPS,7ed16a54251e7619ecb7beafb28b8827e54dabf4,7,3226,51,38,38
+o449,51,mips emulator,8,LemonBoy/greenLeaf,f268c8322b1d64ea777bfb71aa919f8e8ae2fadb,5,2047,15,15,15
+o450,51,mips emulator,9,daniilfigasystems/mips_emu,ca9ac540d8c3343558246a9783594913b3f8ba2b,5,87,1,1,1
+o451,51,mips emulator,10,ReyFxck/MIPSNES2,abbb91a0841474c8dac9f0d605aef8f807f55fdf,4,5507,113,55,55
+o452,51,mips emulator,11,JamisHoo/MIPS32-CPU-Emulator,25ae911d737aee012a8b33db9fb769970a740550,4,1161,72,71,71
+o453,51,mips emulator,12,mpmckinney/MIPS-Emulator,24b34039e19838d3d33f4bdb9a35adbf69428b07,3,288,9,9,9
+o454,51,mips emulator,13,gitpushjoe/scips,3511aff2d32437f418e20e5b727cda347d277fea,3,184,9,8,8
+o455,51,mips emulator,15,GiannisKalopisis/Cache-optimization-for-matrix-multiplication,31e14b220ef81505a3d59be47f8ce0b0fc3f4971,3,3105,13,10,10
+o456,51,mips emulator,16,netfri25/mips-emulator,26d3d047fc7623bcd0e048b064b35e5c0e6d25ac,2,17,4,4,4
+o457,51,mips emulator,17,cirillojon/MIPS-Processor-Emulator,14758594bd52f00978145ed9fa5d912a77898620,2,11,2,2,2
+o458,51,mips emulator,18,raspiduino/uMIPS,fa632d23a6d62618375ea02b7a2ee713962abb85,2,352,25,25,25
+o459,51,mips emulator,19,jiamingsu/MIPS-Emulator-in-C,e3801d994309ceb87c74920121540e516e3315d1,2,6171,5,5,5
+o460,51,mips emulator,22,hulxv/mips,6289727429285742b418643b4532c1a6bbaf59f1,1,28,8,8,8
+o461,51,mips emulator,23,omrifainaro/Omrips,8f4c574b533d25bccf966c4ef1047bd056fc399d,1,4554,8,6,6
+o462,51,mips emulator,24,andrewchambers/met,1d535dbb38e8aa5bb6b711562ddcf33a9c11412a,1,2004,455,0,0
+o463,51,mips emulator,25,sztomi/tememu,cd26cc179529b5e3ca011aea4419e93185d57b77,1,300,0,0,0
+o464,51,mips emulator,26,LukeWalt0n/150Emulator,35fcedc629e9818867ebec55e2c0b094b3c305d8,1,359,3,2,2
+o465,51,mips emulator,27,deca1111/mips-emulator,5f700f669eb9e9ae84079977f145fb39f93a0528,1,65,7,7,7
+o466,53,6502 emulator,1,mist64/perfect6502,09fc542877a84318291aa42dab143a3e2c3db974,331,1063,12,12,12
+o467,53,6502 emulator,2,haldean/x6502,5a3c040056215b18feb94275080ea7cde79c71a6,233,1377,6,6,6
+o468,53,6502 emulator,4,f0lg0/6502,a6308d9950012a1ded0326e2f14b874c1d5f16b8,131,298,6,6,6
+o469,53,6502 emulator,6,visrealm/vrEmu6502,aae98cb14386d832cb7357c99626520b6590bc24,68,463,2,1,1
+o470,53,6502 emulator,7,bext-lang/posix6502,2fe00bca53c131603239716d3e0b0d3ab4cd207a,37,34,3,3,3
+o471,53,6502 emulator,8,nopsteam/6502,cb48714b5d7c9fc054c950942ecf3c521cd38b5d,35,320,69,8,8
+o472,53,6502 emulator,9,jfoucher/pico-6502,173b9bf62c60380dfffa4a835816b12091701636,34,129,2,2,2
+o473,53,6502 emulator,10,DavidBuchanan314/6502-emu,8905c49b988e703b3df58fc7e9c688a969e9e68a,32,73,3,3,3
+o474,53,6502 emulator,12,bzotto/MCS6502,a189879a7a21777213f6e3e22b340d2aac8d2dd6,23,27,1,1,1
+o475,53,6502 emulator,13,dennis-chen/6502-Emu,5571b911c0dc0f64af0dc8f64a0d9c51dab7ba56,23,598,6,5,5
+o476,53,6502 emulator,14,ShonFrazier/lib6502,f8ab5a5bae8a90c1ae527401e8310e0f51a8dc5c,19,45,3,2,2
+o477,53,6502 emulator,15,yasu-q/c-6502emu,86aae4314eb8bc77ebcbbbb7b56a681d0e16f5e8,17,35,5,3,3
+o478,53,6502 emulator,16,obsolescence/kim_uno,ae65acc304e1c2a19048e3804fe2abaa43321151,12,268,6,3,3
+o479,53,6502 emulator,17,jborza/emu6502,d726027da8c77bff49c960619eadd1c1bd376acc,12,559,9,7,7
+o480,53,6502 emulator,19,NSG650/NSG6502,283cd5bfef95233e83b941ac4fcafa036b93576e,9,43,1,1,1
+o481,53,6502 emulator,20,SamBkamp/6502emu,533001f4305e2ecb943715599fe78c224e5f241e,9,168,6,6,6
+o482,53,6502 emulator,21,mjkloeckner/6502,122a51b65051fe6df64614562e80b910198be5bf,8,42,3,3,3
+o483,53,6502 emulator,24,hamsternz/em6502,1e15be2d5c7e63ce508202378af3709a568f7bf6,7,59,1,1,1
+o484,53,6502 emulator,25,Efseykho/6502-emulator,c57afdf4d610d621e1831d668852baef48087448,7,200,3,2,2
+o485,53,6502 emulator,27,ArthurFerreira2/reinette-II-plus,b272efd8e38ba9ff71376d0db3846a417bc304ca,6,3414,2,2,2
+o486,53,6502 emulator,28,FrancisBFTC/6502-emulator,e20712026922629e3ed29b27d670da02af5115c3,6,1792,2,1,1
+o487,53,6502 emulator,29,MercuriusDream/C99-6502,a566b0a57c795f895a061585a465465eb2e3f2a8,6,727,24,15,15
+o488,53,6502 emulator,30,ViudiraTech/Sim6502,81595404554a14a18020405e169c99eaba2a3a36,6,36,3,3,3
+o489,53,6502 emulator,32,pedrofranceschi/6502_emulator,70c198fdd844659a01b18385ab39e44fed3083ee,5,688,2,1,1
+o490,54,chess bitboard,6,zlmonroe/Chess,0bb0f6750227c2b0e48b7e0224a6ca0be27710b4,1,1962,0,0,0
+o491,54,chess bitboard,7,Milswanca/BitboardChess,fe836a23680dffdd817573e60aac1070a63845f3,1,830,7,1,1
+o492,54,chess bitboard,8,fedarrdi/chess_bitboard,842ffe6ba14b3cb459d5947ffccbb89e17eae3b6,1,1402,14,14,14
+o493,54,chess bitboard,9,hardikjain-sys/bitboard-chess-engine,491139eec930b0b8253a1355441b582a8cc53ea6,1,14,11,11,11
+o494,54,chess bitboard,10,bungogood/tidal,137b93e8f2a419ae0391fd91e819a7ad36d16df5,1,26,7,6,6
+o495,54,chess bitboard,11,Lancer081/LCCEngine,80d9d32285189eb2c45461f2b714709edecc2b0b,1,106,1,1,1
+o496,54,chess bitboard,12,starchfyi/chess-engine,af2a8d28575f35c04ebcfff68c36f53fd4c881ee,1,19,4,4,4
+o497,54,chess bitboard,13,arur17/Chess-Engine-in-C-programming-language,83e1d87205d6bd85a227d01e7f94bb80e84440c9,1,31,1,1,1
+o498,54,chess bitboard,14,abhishekrawat04/ghost-chess-engine-,690c412d3801827e4d8c552c1fc69d09eb7e505d,1,24,1,0,0
+o499,54,chess bitboard,15,PhilipB316/Chess-Engine,3cd2007cd25450c2e24fdefaa4e6968e12b8cbfb,1,2930,14,14,14
+o500,54,chess bitboard,16,zwegner/speedy,d79705097d098942fdf81e9c7067b41318409a94,1,120,10,10,10
+o501,54,chess bitboard,17,angelosSfyr/Chess-Move-Generator,b5391cb5991490828be8f405b0035c6f5c491f43,1,33,7,7,7
+o502,54,chess bitboard,18,tedsummers/KnightStalker-2026,347655df156ddd1ce7cb24eec6f5e01717ca3e7b,1,2453,16,14,14
+o503,54,chess bitboard,19,matheolecompagnon/ness-chess-engine,c07ed316afcda2ecab7ca68bb2799559e9f87ca4,1,716,26,18,18
+o504,54,chess bitboard,20,ianyimstudent/emax-chess-zero,b7c4070453193a9f4b0795b59dd6c71dace946e4,1,27,5,4,4
+o505,54,chess bitboard,21,francescobianco/mmap,b244eb1b67598c1cd09c9984f67752b78217160b,1,65,7,6,6
+o506,55,othello engine,1,SohamW101/RL-based-Othello-opponent-in-C,46788f194a8ce6ef45ab07e6d6d55e32f5ec0323,1,866,3,3,3
+o507,55,othello engine,2,DewCondensate/OthelloEngine,4dd71769fec9577fffb594ad9c2928837a5fe451,1,89,3,3,3
+o508,56,connect four engine,2,rchastain/velena,d2a330bf2d40758e20f4e04a6eb01fe3f5113e2e,9,3403,15,15,15
+o509,56,connect four engine,4,ironcoal/Connect-Four,e0e8277346b1540f524a1cec4109372ef23b3001,1,192,6,6,6
+o510,56,connect four engine,5,Ina-06/Connect4KHI,f81103127995b6dae77a2445dcdd4726a80ce976,1,45,4,4,4
+o511,57,integer compression,11,svpv/pfor16,c99c30fc9f6264be9c1cc655510f254391127d5b,1,174,13,10,10
+o512,57,integer compression,12,vasaka/short_int32_t,d35ffc20185b5645ecbcdc3d94b65b81084c98d0,1,132,0,0,0
+o513,57,integer compression,13,soufian78/Stack-Sorting-Algorithm,c458df68727e49037d9d9fb700cd55bb80ca9421,1,30,23,23,23
+o514,59,binary serialization library,1,haipome/packf,f78fe6f6decf6e5f19d52143dde6e3121bb32d57,11,210,3,1,1
+o515,59,binary serialization library,2,luppichristian/olib,d8de3cf199032b01895c5d969125c579ef46e21c,4,347,22,13,13
+o516,59,binary serialization library,3,nwpierce/jsb,0e2278456d0237d997ac570335e829cc11e5cf08,3,161,3,3,3
+o517,59,binary serialization library,4,peete-q/lua-binary,d3312eff3e926c5409f188ae71024d1cf7e0d66c,2,160,2,2,2
+o518,59,binary serialization library,5,yhirokawa-ccs/cbsl,85314486cf2f13ff3ae1a64ef0252ccdaf393502,1,46,20,7,7
+o519,60,wavelet transform,1,rafat/wavelib,3d66137ca9735d4e01c679f66e7fdd23bf24d3b0,449,3567,22,11,11
+o520,60,wavelet transform,3,eXtremeGravityInstitute/WDM_Transform,489bc10aa40967bbcaabbc4945276639b8f9c742,13,33,7,7,7
+o521,60,wavelet transform,5,pkestene/xsmurf,0983f85e9d45ce694080e52858cb7ca1df098f7c,11,2768,121,114,114
+o522,60,wavelet transform,9,ashafq/wavelet-spectrum,080c82050702fb28217a0400ff421d0a8edff643,5,40,3,3,3
+o523,60,wavelet transform,10,astro-informatics/src_flaglet,80eefe8336893f301547bbcdc945ff79b2218bcd,3,855,13,11,11
+o524,60,wavelet transform,11,0rky/CWT,668d33914af3e161629b5bcb5899727bfb058f76,2,1021,6,6,6
+o525,60,wavelet transform,12,fauzanzaid/IUCAA-GRB-detection-Feature-extraction,79ae7563135e102eb5f63d82946eec007d1c48e2,2,83,7,7,7
+o526,60,wavelet transform,13,helloworldpark/wavelet-fft,8ba7073b66f7a69fa5f8441b219fa0dbe69179f5,1,35,5,5,5
+o527,60,wavelet transform,14,bindatype/fwt,52118781fbf8039dfb25a25f3f1e02720d18be01,1,35,14,14,14
+o528,60,wavelet transform,15,druid-3/SWTC,b43207e239d418afd5c0ead500ab2e6a030bd4bf,1,164,14,14,14
+o529,60,wavelet transform,16,nishi-takao/ruby-cwt,da67a8fba7320c5adf5ae4945655b11865291989,1,9,1,1,1
+o530,60,wavelet transform,18,curioustorvald/wema,f8f432a93a0214703dac78857d70570f49c27fa0,1,119,10,10,10
+o531,60,wavelet transform,19,vovach777/dwt53,9f206c419810cacafd2243266b279c09e1107beb,1,435,0,0,0

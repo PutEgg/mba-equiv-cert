@@ -63,12 +63,13 @@ def history(dev):
     return files,words,forms,keys
 
 
-def archive(base):
-    store=base/"sourcesN"
+def archive(base,wave="N",items=None):
+    store=base/("sources"+wave)
     store.mkdir(exist_ok=True,parents=True)
     log=store/"archives.jsonl"
     prior=read(log) if log.exists() else []
-    items=manifest()
+    if items is None:
+        items=manifest()
     for x,r in zip(items[:len(prior)],prior,strict=True):
         check((x["id"],x["rev"])==(r["project"],r["rev"]) and (store/x["id"]).is_dir(),"archive")
     with log.open("a",encoding="ascii") as f:

@@ -111,9 +111,14 @@ def tag(key):
     return fingerprint([t.hex() if isinstance(t,bytes) else t for t in key])
 
 
-def run(sample,older,jk,out,previous_l=None,*,include_expansions=False,previous_m=None):
+def run(sample,older,jk,out,previous_l=None,*,include_expansions=False,previous_m=None,previous_n=None):
     out.mkdir(parents=True,exist_ok=False)
-    if previous_m is not None:
+    if previous_n is not None:
+        from .sample_o import manifest as cohort_o
+        require(previous_l is not None and previous_m is not None and include_expansions,"O settings")
+        selected,study,location=cohort_o(),"driver","sourcesO"
+        known=table(HERE/"holdout-N/first/files.csv")
+    elif previous_m is not None:
         from .sample_n import manifest as cohort_n
         require(previous_l is not None and include_expansions,"N settings")
         selected,study,location=cohort_n(),"roots","sourcesN"
@@ -155,8 +160,10 @@ def run(sample,older,jk,out,previous_l=None,*,include_expansions=False,previous_
     write(out,"body",COLUMNS,keys)
     reports,details = [],[]
     waves="ABCDEFGHIJK"+("L" if previous_l is not None else "")+("M" if previous_m is not None else "")
+    if previous_n is not None:
+        waves+="N"
     for w in waves:
-        base = (previous_m if w=="M" else previous_l if w=="L" else jk if w in "JK" else older)/("sources"+w)
+        base = (previous_n if w=="N" else previous_m if w=="M" else previous_l if w=="L" else jk if w in "JK" else older)/("sources"+w)
         hashes,symbols = Counter(),Counter()
         hist = [Counter() for _ in LABELS]
         check = sha256()
@@ -202,8 +209,9 @@ if __name__=="__main__":
         ap.add_argument(f,type=Path)
     ap.add_argument("--previous-l",type=Path,help="supply cohort L to screen cohort M")
     ap.add_argument("--previous-m",type=Path,help="supply cohort M to screen cohort N")
+    ap.add_argument("--previous-n",type=Path,help="supply cohort N to screen cohort O")
     ap.add_argument("--include-expansions",action="store_true",
                     help="post hoc for M, frozen for N: match macro-generated names at the expansion site")
     o=ap.parse_args()
     run(o.sample,o.older,o.jk,o.out,o.previous_l,include_expansions=o.include_expansions,
-        previous_m=o.previous_m)
+        previous_m=o.previous_m,previous_n=o.previous_n)

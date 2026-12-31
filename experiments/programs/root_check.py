@@ -30,9 +30,9 @@ def metadata(blob):
 
 
 
-def alias_control(project,folder,name):
+def alias_control(project,folder,name,build=assemble):
     try:
-        names,blobs,targets=assemble(project,folder,name,Counter(),{},extra=("-fno-strict-aliasing",))
+        names,blobs,targets=build(project,folder,name,Counter(),{},extra=("-fno-strict-aliasing",))
     except (Skip,subprocess.TimeoutExpired,UnicodeError):
         return None
     return names,blobs,targets,{}
@@ -64,14 +64,19 @@ def variant(extra,folder,t,lib):
         return "unreadable"
 
 
-def whole(root,base,out,tv,lib,dev,n):
+def whole(root,base,out,tv,lib,dev,n,*,ordinary=False):
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
     modules=out/"modules"
     logs=out/"logs"
     modules.mkdir(parents=True,exist_ok=False)
     logs.mkdir()
-    work=root/"roots"
-    items={t["id"]:t for t in (development() if dev else manifest())}
+    if ordinary:
+        from .ordinary import compile_pair as build, manifest as study, pilot
+        work=root/"driver"
+    else:
+        build,study,pilot=assemble,manifest,development
+        work=root/"roots"
+    items={t["id"]:t for t in (pilot() if dev else study())}
     units={(r["project"],r["unit"]):r for r in read(work/"units.jsonl")}
     groups=defaultdict(list)
     for t in read(work/"ledger.jsonl"):
@@ -96,15 +101,30 @@ def whole(root,base,out,tv,lib,dev,n):
         folder=base/("sources"+cfg["wave"])/key
         require(digest(folder/unit)==cfg["sha256"],"source file changed")
         stat={}
-        names,blobs,targets=assemble(project,folder,unit,Counter(),stat)
+        names,blobs,targets=build(project,folder,unit,Counter(),stat)
         require(all(cfg[k]==v for k,v in stat.items()),"module drift")
-        extra=alias_control(project,folder,unit)
+        extra=alias_control(project,folder,unit,build)
+        front={}
         for t in cases:
             arm=t["kind"]
             require(t["symbol"] in names and t["symbol"] in targets[arm],"missing function")
             source=retained(blobs["raw"],names) if arm=="kept" else blobs["raw"]
             target=blobs[arm]
             possible={"original":((source,0),(target,0)),"no_tbaa":(metadata(source),metadata(target))}
+            if ordinary:
+                # Reconstruct the full, unedited module at the admitted
+                # scalar front. The driver output is the actual other end.
+                i=t["front"]
+                if i not in front:
+                    blob=opt(source,folder,EARLY[i])
+                    front[i]=blob,functions(blob.decode())
+                blob,pool=front[i]
+                pair=[checked(pool[t["symbol"]],reader,folder),
+                      checked(targets[arm][t["symbol"]],reader,folder)]
+                require(fingerprint(*(v[1] for v in pair))==t["pair"] and
+                        [digest_bytes(v[2])for v in pair]==[t["src"],t["tgt"]],"actual endpoints")
+                possible["ssa"]=((blob,0),(target,0))
+                possible["reverse"]=((target,0),(blob,0))
             comparison=variant(extra,folder,t,reader)
             if isinstance(comparison,str):
                 rows.append(dict(id=fingerprint("whole",t["id"],"no_strict_alias"),record=t["id"],
@@ -137,8 +157,9 @@ if __name__=="__main__":
     for k in ("root","output","alive"):
         ap.add_argument(k,type=Path)
     ap.add_argument("--development",type=Path)
+    ap.add_argument("--ordinary",action="store_true")
     ap.add_argument("--library",type=Path)
     ap.add_argument("--jobs",type=int,default=3)
     a=ap.parse_args()
     whole(a.root.resolve(),(a.development or a.root).resolve(),a.output.resolve(),
-          a.alive.resolve(),a.library,bool(a.development),a.jobs)
+          a.alive.resolve(),a.library,bool(a.development),a.jobs,ordinary=a.ordinary)

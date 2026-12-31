@@ -128,8 +128,20 @@ def expired(*args):
     raise TimeoutError()
 
 
+def followup(a,view,site):
+    """Fixed schedules carried forward from Study N, in addition to its base search."""
+    from .profile_extension import recipe
+    if len(a["widths"]) in (2,3,4):
+        try:
+            yield recipe(a,site)
+        except (ValueError,IndexError,TypeError):
+            pass
+    for order in orders(a):
+        yield order,0,-1,["guard"]
+
+
 def attempt(task):
-    root,dest,t,mode=task
+    root,dest,t,mode,*post=task
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
     signal.signal(signal.SIGALRM,expired)
     sys.setrecursionlimit(10000)
@@ -145,7 +157,8 @@ def attempt(task):
     result={k:"" for k in FIELDS}
     result.update({k:t[k] for k in ("id","pair","exact","both")})
     result.update(mode=mode,status="unresolved",observed=obs,views=fingerprint(view),size=0,damaged=0)
-    for j,(order,split,fiber,change) in enumerate(plans(a,view,t["site"])):
+    candidates=(followup if post else plans)(a,view,t["site"])
+    for j,(order,split,fiber,change) in enumerate(candidates):
         key=fingerprint(order,split,fiber,change)
         if key in seen:
             continue
@@ -182,10 +195,14 @@ def attempt(task):
     return result
 
 
-def run(root,dest,n):
+def run(root,dest,n,remaining=None):
     dest.mkdir(parents=True,exist_ok=False)
     items=read(root/"inputs.jsonl")
     todo=[(root,dest,t,mode) for t in items for mode in ("guarded","full")]
+    if remaining is not None:
+        from .paired import table
+        left={(t["id"],t["mode"]) for t in table(remaining) if t["status"]=="unresolved"}
+        todo=[(*x,True) for x in todo if (x[2]["id"],x[3]) in left]
     with ProcessPoolExecutor(n) as pool:
         rows=list(pool.map(attempt,todo))
     write(dest,"profile",FIELDS,rows)
@@ -197,5 +214,6 @@ if __name__=="__main__":
     ap.add_argument("root",type=Path)
     ap.add_argument("dest",type=Path)
     ap.add_argument("--jobs",type=int,default=2)
+    ap.add_argument("--remaining",type=Path)
     opt=ap.parse_args()
-    run(opt.root.resolve(),opt.dest.resolve(),opt.jobs)
+    run(opt.root.resolve(),opt.dest.resolve(),opt.jobs,opt.remaining)

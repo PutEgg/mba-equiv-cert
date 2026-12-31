@@ -190,8 +190,9 @@ analyses](holdout-M/followup) used these results during their design.
 
 * `macro` recovers the four missing coordinates at the macro expansion
   site. A negative overlap count in the original ledger means unknown.
-* `bridge` asks whether two previously measured names can be followed to
-  a final definition after changing retention. `stack` checks the stack
+* `bridge` traces back two ordinary final definitions to a supported
+  earlier stage inside the unchanged driver run. One starts after
+  inlining. The other needs a checked membership switch. `stack` checks the stack
   inputs and separate simplified forms. `domain` counts the legal inputs
   and tests the effect of correcting a contract mismatch. `match`
   studies the early and late traces on a common domain. `point` and
