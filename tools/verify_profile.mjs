@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {Binary,compute,parseNumber,shape} from './verify_barrel.mjs';
 import {variations} from './verify_axes.mjs';
 import {boxes} from './verify_boxes.mjs';
+import {simplify,weight,actual} from './product_rows.mjs';
 import {charge} from './monitor.mjs';
 import {compress} from './verify_diagram_set.mjs';
 import {partsOf,project,retract,rowsOf} from './verify_cofactors.mjs';
@@ -15,7 +16,7 @@ const index=(i,n)=>Number.isInteger(i)&&i>=0&&i<n;
 const num=v=>v.reduce((a,b)=>2n*a+BigInt(b),0n);
 const twice=r=>r.map(x=>2n*x);
 
-function classify(m,p,xs,view,fold=false) {
+export function classify(m,p,xs,view,fold=false) {
   const {ret,live,data}=project(m,p[0],xs,view);
   const sol=p.slice(1).map(t=>{
     const [v,h,b]=compute(m,t,xs,null,256,fold);
@@ -188,7 +189,7 @@ function domainOnly(p) {
   return {...p,ops,ret:[1,'0']};
 }
 
-export function audit(msg) {
+export function audit(msg,visit=null) {
   need(shape(msg,'programs,proof,view'));
   const {programs:ps,view,proof:c}=msg;
   need(Array.isArray(ps)&&ps.length===4&&shape(c,'balanced,cover,fiber,order,split,transform'));
@@ -209,7 +210,9 @@ export function audit(msg) {
   if(context) need(!c.split);
   const limited=change.length===1&&change[0]==='guard'?domainOnly(ps[0]):null;
   const partition=change[0]==='boxes';
-  const modified=change.length&&!context&&!limited&&!partition?rescale(ps,w,change):ps;
+  const lift=change.length===1&&change[0]==='product'?simplify(ps,view,w):null;
+  if(lift)need(c.order.slice(0,c.split).every(t=>t[0]===ns.length-1));
+  const modified=lift?lift.out:change.length&&!context&&!limited&&!partition?rescale(ps,w,change):ps;
   let more=[];
   const bag=[[],[],[],[]],counts=Array(5).fill(0n),stats={nodes:0,probes:0,cells:0};
   for(let f=0;f<2**c.split;f++) {
@@ -243,7 +246,7 @@ export function audit(msg) {
       classes=classes.map(r=>m.and(r,live));
       invalid=m.and(invalid,live);
     }
-    counts[4]+=reach(m,invalid,n,c.split);
+    counts[4]+=lift&&!lift.unit?weight(m,invalid,xs,n,c.split,reach):reach(m,invalid,n,c.split);
     if(view!=='all'){
       stats.nodes=Math.max(stats.nodes,m.vars.length);
       [m,[classes,...xs]]=shrink(m,[classes,...xs]);
@@ -253,12 +256,12 @@ export function audit(msg) {
     const choose=c.fiber>=0?data[c.fiber]:[];
     for(const [i,root] of classes.entries()) {
       if(!root) continue;
-      counts[i]+=reach(m,root,n,c.split);
+      counts[i]+=lift&&!lift.unit?weight(m,root,xs,n,c.split,reach):reach(m,root,n,c.split);
       pieces(m,root,[[1],...xs,...data],choose,n,w,stats,bag[i]);
     }
     stats.nodes=Math.max(stats.nodes,m.vars.length);
   }
-  const pool=bag.map(g=>g.length?compress(g,w).chosen.map(i=>g[i]):[]);
+  let pool=bag.map(g=>g.length?compress(g,w).chosen.map(i=>g[i]):[]);
   for(const g of pool) if(g.length) {
     const origin=g[g.length-1];
     for(const d of more){
@@ -266,7 +269,9 @@ export function audit(msg) {
       g.push(origin.map((x,i)=>BigInt.asUintN(w,x+d[i])));
     }
   }
+  if(lift)pool=actual(pool,ps,view,w,lift,classify);
   const result=calculate(pool,w,counts);
+  if(visit)visit(pool,result);
   for(const name of ['balanced','cover']) {
     const points=c[name],hits=Array(4).fill(0);
     need(Array.isArray(points)&&points.length===result.k+(name==='cover'?result.repair:0));

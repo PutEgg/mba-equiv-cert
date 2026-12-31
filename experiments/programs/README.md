@@ -5,6 +5,12 @@ the original expression corpus see the [main guide](../../docs/REPRODUCIBILITY.m
 For the semantics of the runtime check see [RUNTIME.md](../../docs/RUNTIME.md).
 To inspect a small proof first, use the [four-bit example](../../README.md#what-a-minimum-set-can-miss).
 
+The later complete-function studies are [L](PIPELINE.md), [M](MILESTONES.md),
+[N](ROOTS.md) and [O](ORDINARY.md), in acquisition order. Each uses earlier
+cohorts for development and overlap checks. [Additional certificates](SUPPLEMENT.md)
+are separate from those protocols. For the latest paper tables run
+`python3 -B paper/verify_claims.py`.
+
 ## Check numerical claims without fetching source
 
 The following commands use the Python 3.11 standard library and the numerical
@@ -12,7 +18,7 @@ release. The last command checks the large-product interval independently.
 
 ```sh
 p=experiments/programs
-for group in results holdout-{E,F,G,H,I,JK} paths checks bounds history-I after-I traces; do
+for group in results holdout-{E,F,G,H,I,JK,L,M,N,O} paths checks bounds history-I after-I traces; do
   (cd "$p/$group" && sha256sum --quiet -c SHA256SUMS) || exit 1
 done
 python3 -B -m experiments.programs.registry

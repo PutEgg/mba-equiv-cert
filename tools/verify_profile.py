@@ -191,10 +191,19 @@ def derive(programs,view,order,split,fiber,change=None):
         else:
             from verify_boxes import summarize
         return summarize(programs,view,change,w)
+    product=change==["product"]
+    if product:
+        require(all(t[0]==len(ns)-1 for t in order[:split]))
+        if __package__:
+            from .product_rows import prepare,mass,lift
+        else:
+            from product_rows import prepare,mass,lift
+        original=programs
+        programs,factor,delta=prepare(original,view,w,change)
     guard=domain_slice(a) if change==["guard"] else None
     if change and change[0]=="unit":
         programs,_=normalize(programs,w,change)
-    elif change and guard is None:
+    elif change and guard is None and not product:
         require(len(change)==4 and change[0]=="axes" and not split)
     bag=[[] for _ in range(4)]
     totals=[0]*5
@@ -220,7 +229,7 @@ def derive(programs,view,order,split,fiber,change=None):
                 parts=[d.both(live,x) for x in parts]
                 unsafe=d.both(live,unsafe)
             for k,root in enumerate([*parts,unsafe]):
-                totals[k]+=census(d,root,split)
+                totals[k]+=(mass(d,root,xs,split,census) if product and not factor else census(d,root,split))
             if view!="all":
                 # Hold the class roots fixed. Rebuild just the source and
                 # its instrumented trace without the three target DAGs.
@@ -249,6 +258,8 @@ def derive(programs,view,order,split,fiber,change=None):
         if bag[j]:
             for delta in adds:
                 bag[j].append([(x+y)%(1<<w) for x,y in zip(bag[j][0],delta,strict=True)])
+    if product:
+        bag=lift(original,view,bag,w,factor,delta,masks)
     return bag,w,totals,stats
 
 
@@ -320,7 +331,7 @@ def profile(k,ranks):
     return dict(pairs=pairs,patterns=joint,balanced=balance,repair=repair)
 
 
-def audit(msg):
+def audit(msg,visit=None):
     require(type(msg) is dict and set(msg)=={"programs","view","proof"})
     programs,view,p=msg["programs"],msg["view"],msg["proof"]
     require(type(programs) is list and len(programs)==4)
@@ -328,6 +339,8 @@ def audit(msg):
     require(type(p["transform"]) is list)
     groups,w,counts,stats=derive(programs,view,p["order"],p["split"],p["fiber"],p["transform"])
     result=measure(groups,w,counts)
+    if visit is not None:
+        visit(groups,result)
     d=Diagram([])
     try:
         ns=programs[0]["widths"]

@@ -47,9 +47,9 @@ def sources():
     main = (HERE / "main.tex").read_text(encoding="utf8")
     fragments = re.findall(r"\\input\{([^}]+)\}", main)
     require(fragments == ["potential", "systems", "windows", "barrel", "observation", "spectrum",
-                          "tracecheck", "evidence", "casestudy", "locked", "discussion",
+                          "tracecheck", "paired", "joint", "evidence", "real", "discussion",
                           "evaluation", "regression", "programs", "whole", "field",
-                          "paths", "confirmation", "traceexp", "highlaw"],
+                          "paths", "confirmation", "traceexp", "casestudy", "locked", "highlaw", "expansion"],
             "Manuscript structure")
     docs = {s: (HERE / (s+".tex")).read_text(encoding="utf8") for s in fragments}
     docs["main"] = main
@@ -257,6 +257,39 @@ def program_numbers(docs, study):
             require(phrase in docs[section], "Check "+section+" "+phrase)
             n += 1
 
+    last=study["drivers"]["O"]
+    earlier=study["drivers"]["N"]
+    group("main", [(last["sample"]["n"],"# C files in 464 repositories"),
+                   (last["sample"]["active"],"7,713 C files in # repositories"),
+                   (last["n"],"# changed driver comparisons"),
+                   (last["dist"]["sites"],"# shift positions"),
+                   (last["outcomes"]["asymmetry"][0][2],"exactly # inputs changing"),
+                   (sum(last["controls"][m]["primary"] for m in ("guarded","full")),
+                    "cover # of 38 intervention views")])
+    group("real", [(last["sample"]["catalog"],"selected # owners"),
+                   (last["sample"]["raw_compiled"],"compiled # units"),
+                   (last["sample"]["driver_compiler"],"leaving # failures"),
+                   (last["sample"]["candidates"],"Of # candidates"),
+                   (last["sample"]["supported"],"# passed the early checks"),
+                   (last["sample"]["formed"],"Only # pairs"),
+                   (last["history"]["files"],"against # materialized"),
+                   (last["dist"]["attained"],"realize # of 719"),
+                   (sum(last["controls"][m]["done"] for m in ("guarded","full")),"coverage for # of 38 views"),
+                   (sum(last["controls"][m]["force"] for m in ("guarded","full")),"increase is # tests"),
+                   (sum(last["controls"][m]["three"] for m in ("guarded","full")),"compared with # for the three"),
+                   (last["dist"]["choices"],"695 of # position"),
+                   (last["strict"],"gives # forward"),
+                   (last["strict_reverse"],"and # reverse."),
+                   (last["standard"]["accepted"],"giving # of 15 overall"),
+                   (last["outcomes"]["primary"],"on # O cases"),
+                   (earlier["sample"]["n"],"Of # units in 259"),
+                   (earlier["sample"]["raw_compiled"],"# compiled in the initial"),
+                   (earlier["preserved"],"to # of 240"),
+                   (earlier["edist"]["attained"],"witnessed # of 704"),
+                   (earlier["edist"]["choices"],"616 of # choices")])
+    group("expansion", [(study["L"]["census"]["n"],"supplied # selected"),
+                        (study["L"]["census"]["compiled"],"compiled # and instrumented"),
+                        (study["M"]["census"]["n"],"contributed # units")])
     data = [study[k] for k in "ABCD"]
     def total(key):
         return sum(v["subsets"][key]["n"] for v in data)

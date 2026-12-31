@@ -1,0 +1,53 @@
+\section{Inside the compiler pipeline}\label{sec:inside}
+
+This appendix describes the steps between the application sample J and the ordinary-driver study O. The small yield from J led to L, then to M. Development on earlier cohorts preceded each protocol. The public revisions \texttt{258e1981c138} and \texttt{a0ca54703f7c} fix L and M respectively. Both were public before retrieval of the corresponding source archives. The artifact contains the ranking snapshots, project inventories and revision identifiers. These are purposive samples with project, owner and file filters. Instruction counts, names and body hashes measure different forms of overlap.
+
+\subsection{L. Changes within a normal pipeline}
+Of 100 selected owners, 87 supplied 3,391 selected C translation units. We compiled 1,556 and instrumented 135. We collected changes at named passes of the ordinary optimizing pipeline. A local pair uses two states of the function in this run, even if no final definition survives. This captures a different population from running one chosen pass in isolation. We required matching output with and without diagnostic instrumentation. The 37 kept comparisons represent 21 source locations. Only one reaches the ordinary driver endpoint as a driver comparison.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/pipeline}
+\caption{L. Repositories and locations, direct diagram, masked diagram and count-cone successes, union of equality routes including shortened orders, original paired certificates and subsequent coverage. The final three rows are overlapping sensitivity subsets.}\label{tab:pipeline}
+\end{table}
+
+Both consumers accepted 34 equalities under the specified routes. Alive2, Z3 and the Lean checks each succeeded on 37. Of the 29 paired proofs, 26 chosen source bases already spanned the target. Both projected optima and the shared optimum were certified in each such case. A subsequent analysis of the eight misses gave 37 full-trace certificates in total, with sums $333,319,336,337$ for the two projected, shared and joint minima. These are sums of sizes over cases, with no sharing across functions. In the guarded view one shared interval remained open. The strict L filter drops prior file, symbol, normalized body and endpoint matches and requires a recoverable definition. It retains 17 comparisons. The later N and O primary strict filters treat names separately.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/guardcost}
+\caption{L follow-up on two guarded traces. Old and new are projected minimum sizes. The numbered columns are percentages for the number of extra inputs on retaining a uniform old minimum. Dashes indicate zero mass.}\label{tab:retained}
+\end{table}
+
+\topic{How much retention can cost}
+For the two examples in Table~\ref{tab:retained}, form a weighted list of pairs of quotient labels. To count bases giving a specified rank on the second side, maintain the spans on both sides. At a step include a label pair only if its first component increases the first rank, multiplying by the number of its realizing inputs. At full first rank group by the second rank. Equivalently one may use counts on subspaces with inversion to remove smaller spans. This distribution concerns the old minimum, independently of the particular proposal used by the two-trace checker. The emulator example has two minima of size eight in projection. Reusing a uniform basis nevertheless costs one additional point in over 95 percent of the sets in either direction.
+
+\subsection{M. The last supported body before name loss}
+
+Of 169 ranked owners, 141 contributed 4,313 units. We compiled 2,156. For 172 instrumented units we screened names at either end and examined intermediate pass events. The history rule eliminated all three candidate driver comparisons. The twenty kept optimization comparisons end at intermediate states. The thirty signed edits are a separate sample. Their 25 source locations span ten repositories. A location can supply multiple correlated edits.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/milestones}
+\caption{M, first run. The first group gives optimization pairs, direct equality proofs, original and extended paired proofs. The second gives edits, counts, original and extended suite proofs. Extensions here were specified before scoring.}\label{tab:milestones}
+\end{table}
+
+Z3 and Alive2 each established 19 of the twenty isolated comparisons. The remaining pair loses defined inputs in that context. The failure concerns an isolated contract. A caller can restrict the actual argument domain. Neither a restriction inferred later nor a different contract changes the first result. In a follow-up all twenty pairs admitted paired tests on their common domain in each view. The guarded projected, shared and joint sums were $157,159,159,163$. In the lowered view they were $164,171,172,175$. Every shared interval closed. A repeated run changed one intermediate attempt label for the signed analysis. The outcomes were unchanged.
+
+\topic{Observing the word and the hit together}
+Here is a closed form applicable to the M edits. Assume that passing rows span the whole source module and that the source dictionary includes the source return $S$. Write $T$ for the edited return with zero substituted on loss of definedness, $E$ for the hit bit, $\Delta=T-S$, and use valuation $\nu(0)=w$. Assume at least one hit with nonzero $\Delta$. Choose a hit value $d$ of least valuation $h$, and set $t=\min_{E=1}\nu(\Delta-d)$. Then $h\le t\le w$.
+
+\begin{lemma}\label{lem:prices}
+Under these hypotheses the increases in log cardinality on appending $T$, $E$, or both are respectively $w-h,w,2w-t$. Each individual addition costs one extra input. The pair costs $1+[t<w]$.
+\end{lemma}
+\begin{proof}
+Subtract the existing $S$ coordinate from $T$. Passing rows have both new coordinates zero, hence generate a copy of the entire original module. Subtract this copy from all other rows. What remains for the pair is the direct sum of the free cyclic module on $(1,d)$ in $(E,\Delta)$ order and the vertical ideal generated by the differences $\Delta-d$. Its order is $2^{2w-t}$. The two separate projections give the unit ideal and the ideal generated by $2^h$. Count nonzero cyclic summands for the test sizes.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/marginal}
+\caption{M follow-up. Hit counts cases with any error. All counts those admitting a minimum made entirely of hits. Last four columns sum original and augmented minimum sizes.}\label{tab:marginal}
+\end{table}
+
+All thirty edits admit a minimum with no hits. Four never change the result. Of the 26 changes, eleven also admit an all-hit minimum. Error frequencies range from $15/2^{64}$ to $63/128$. In two cases the nonzero difference is constant over hits. In the other 24 the pair of observations costs two tests. The artifact includes independent checks of the valuations and of the augmented bases in both views. Some later count reductions use the Euclidean recurrence for sums of integer floors~\cite{floorSum}. The experiments with retained names in Section~\ref{sec:ordinary} were motivated by the absence of new driver comparisons in M.

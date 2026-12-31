@@ -2,7 +2,7 @@
 
 The commands below use Linux from the root of this checkout. The measured host is documented in [ENVIRONMENT.txt](ENVIRONMENT.txt). CPython 3.11.18 and Node.js 22.22.2 were used. See the [previous guide](https://github.com/PutEgg/mba-equiv-cert/blob/7755260336ca51e5dbfed5c8b573271545dd1090/docs/REPRODUCIBILITY.md) for the earlier four-type release. Historical scripts and results keep their old run names. They do not set the counting policy for this paper.
 
-For the 0.3.0 extensions see [the real-program reproduction guide](../experiments/programs/README.md), [fixed counts](SHIFT_FORMAT.md), [variable counts](RUNTIME.md) and [kernel replay](../formal/README.md). These experiments use the full checkout, including the numerical ledgers.
+For the 0.3.1 extensions see [the real-program reproduction guide](../experiments/programs/README.md), [fixed counts](SHIFT_FORMAT.md), [variable counts](RUNTIME.md) and [kernel replay](../formal/README.md). These experiments use the full checkout, including the numerical ledgers.
 
 ## 1. Check the export and the tables
 

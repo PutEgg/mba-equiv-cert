@@ -8,7 +8,7 @@ He-Yu Zhang · Independent Researcher
 
 This project checks a proposed replacement for a fixed-width mixed Boolean-arithmetic expression. Supply two expressions and a bit width. The default command returns a checked proof, a counterexample, or an unresolved result. It does not have to trust the method that proposed the replacement.
 
-Release `0.3.0` adds separate checks for logical right shifts and for acyclic, fixed-width LLVM computations. A second question runs through the paper. Given a list of word functions, what is the smallest set of inputs that decides every affine identity on the list? See the [worked shift example](#what-a-minimum-set-can-miss), the [runtime format](docs/RUNTIME.md) and the [frozen protocols and data](experiments/programs/README.md).
+Release `0.3.1` adds ordinary Clang driver comparisons, the distinction between poison returns and immediate undefined behavior, and certificates for sharing tests across two traces. A test suite that characterizes every affine identity can still miss a change of shift signedness. We compute exact joint hit profiles for signedness and exactness, and the minimum increase needed to make every future basis cover each occupied class. See the [worked example](#what-a-minimum-set-can-miss), [latest protocol](experiments/programs/ORDINARY.md) and [post-study checks](experiments/programs/SUPPLEMENT.md).
 
 ## Verify an example without installing a prover
 
@@ -131,8 +131,18 @@ Each prospective sample was selected by the author and frozen before acquisition
 | Confirmation (I) | Ten distinct complete comparisons from 30 more repositories | 9/10, including the sole ordinary driver pair |
 | Applications (J) | 27 new projects, 1,079 of 1,893 units compiled, four distinct optimization pairs | 1/4, all four from local passes in two projects |
 | GCC torture tests (K) | Clang compiled 3,483 of 3,634 files, yielding 14 comparisons including eight ordinary driver pairs | 14/14, including all ten remaining after dropping files shared with H |
+| [Clang pipeline L](experiments/programs/PIPELINE.md) | 37 changed pairs in 14 repositories, one ordinary driver comparison | 34/37 forward checks and 29/37 paired suites |
+| [Intermediate states M](experiments/programs/MILESTONES.md) | 20 comparisons before name loss, no eligible new driver pair | 15/20 direct proofs, 19/20 Alive2, 14/20 paired suites after the scheduled extension |
+| [Retention N](experiments/programs/ROOTS.md) | Six optimizations, two ordinary and four with retained names | 6/6 forward checks, 12/12 suite views and 21/30 controlled profiles |
+| [Ordinary driver O](experiments/programs/ORDINARY.md) | 7,713 C units in 464 repositories yield 15 changed pairs in 11 repositories | 14/15 isolated forward checks, 12/12 strict, 22/30 dedicated suite views, 29/38 controlled profiles |
 
 The [J and K protocol](https://github.com/PutEgg/mba-equiv-cert/tree/4e7365cef549df14c4e0e02d1151732061687027/experiments/programs/LOCKED.md) measures verification of complete returns. All three matched strategies accepted the same 15 of 18 transformations. Alive2 verified all 18. A clean repeat reproduced all seven selection and statement files byte for byte. In a **follow-up**, separating count conditions from data normalization recovered the three product cases. A width lemma admitted one additional ordinary driver comparison in JPEG XR. The original misses and exclusions remain in the tables. These checks cover an acyclic integer fragment. They do not cover memory, loops or general source-language semantics.
+
+### Ordinary optimization and refinement
+
+The latest study found ten variable logical shifts only at the optimized endpoint. The 20 positions across both endpoints admit 695 of 719 in-range distance choices with checked witnesses and upper bounds. Alive2 proves 15 forward and 14 reverse comparisons of unmodified modules from the chosen SSA stage to driver output. One byte helper changes from poison to a value on 65,536 inputs. The original raw stack queries all encounter tool errors. The private-slot TBAA control is a separate experiment.
+
+[First results](experiments/programs/holdout-O/first/) and the [repeat](experiments/programs/holdout-O/repeat/) agree on all outcomes and suite sizes. The [ten changed fields](experiments/programs/holdout-O/differences.csv) concern one successful proof schedule and associated sizes and digests. The separate [follow-up](experiments/programs/SUPPLEMENT.md) completes the two missing outcome counts and nine remaining intervention views. Keep the original 29/38 score distinct from the eventual 38/38.
 
 ### Deliberate changes to shifts
 
@@ -154,6 +164,6 @@ python3 -B -m experiments.programs.audit_law
 
 ## Version and provenance
 
-This public software revision is `0.3.0`. The research snapshot identifier is `v2.1-frozen`, internal revision `4c3004ac69f3`. [The file manifest](docs/FROZEN_FILES.sha256) identifies the exported producer, checkers, specification and generator input independently of the public Git commit. The Lean work, minimum-set construction, comparisons and reporting scripts are later additions. The [previous public revision](https://github.com/PutEgg/mba-equiv-cert/tree/d7ba2d24c83ee074c88f3af3fb53a9320f1b7215) remains available for historical comparisons.
+This public software revision is `0.3.1`. The research snapshot identifier is `v2.1-frozen`, internal revision `4c3004ac69f3`. [The file manifest](docs/FROZEN_FILES.sha256) identifies the exported producer, checkers, specification and generator input independently of the public Git commit. The Lean work, minimum-set construction, comparisons and reporting scripts are later additions. The [previous public revision](https://github.com/PutEgg/mba-equiv-cert/tree/d7ba2d24c83ee074c88f3af3fb53a9320f1b7215) remains available for historical comparisons.
 
 See [the spec-level soundness discussion](docs/SOUNDNESS.md), [the theory notes](docs/THEORY.md) and [the glossary](docs/GLOSSARY.md). The author used AI-assisted development and writing as described in the paper. The project code is [MIT licensed](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for data and dependency terms.

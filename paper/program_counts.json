@@ -8601,6 +8601,2343 @@
       "retry": 12
     }
   },
+  "L": {
+    "census": {
+      "active": 87,
+      "candidates": 313,
+      "catalog": 100,
+      "changed_sources": 44,
+      "compiled": 1556,
+      "compiled_repos": 73,
+      "driver_absent": 42,
+      "driver_bad_phi": 1,
+      "driver_changed": 1,
+      "driver_effect_or_metadata": 18,
+      "driver_signature": 151,
+      "driver_size": 68,
+      "driver_unchanged": 1,
+      "driver_unsupported_op": 31,
+      "early": 44,
+      "eligible": 7036,
+      "empty": 6,
+      "events": 6035,
+      "files": 7814,
+      "filtered": 7,
+      "first_sroa": 313,
+      "instrumented": 135,
+      "instrumented_repos": 41,
+      "missing": 18,
+      "n": 3391,
+      "old": 19,
+      "pass_bad_phi": 3,
+      "pass_changed": 73,
+      "pass_effect_or_metadata": 61,
+      "pass_no_shift": 3,
+      "pass_same_query": 15,
+      "pass_signature": 1480,
+      "pass_size": 694,
+      "pass_unchanged_text": 3452,
+      "pass_unsupported_op": 254,
+      "recorded": 313,
+      "unit_compiler": 1817
+    },
+    "change": {
+      "larger": 3,
+      "same": 12,
+      "smaller": 22
+    },
+    "development": {
+      "assist": 24,
+      "direct": 47,
+      "joint": {
+        "above": 5,
+        "back": 5,
+        "excess": 5,
+        "n": 53,
+        "noadd": 40,
+        "reverse": 37,
+        "sums": [
+          456,
+          425,
+          487,
+          474,
+          474,
+          27,
+          60
+        ],
+        "tight": 53
+      },
+      "n": 71,
+      "pilot": {
+        "accepted": 6,
+        "assisted": 6,
+        "cone_gain": 4,
+        "cones": 4,
+        "diagrams": 2,
+        "masked": 2,
+        "n": 6,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 2,
+        "schedules": 16,
+        "short": 2,
+        "tests": 6,
+        "transfer": 0
+      }
+    },
+    "driver": {
+      "full": [
+        15,
+        15,
+        16,
+        15,
+        15,
+        1,
+        1
+      ],
+      "guarded": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        0,
+        0
+      ],
+      "ungated": [
+        9,
+        10,
+        10,
+        10,
+        10,
+        1,
+        0
+      ]
+    },
+    "external": {
+      "alive": {
+        "proved": 37
+      },
+      "full": {
+        "0": 7,
+        "1": 27,
+        "2": 3
+      },
+      "lean": 37,
+      "native": 32,
+      "roundtrip": {
+        "erase": {
+          "different": 60,
+          "proved": 14
+        },
+        "forward": {
+          "proved": 74
+        },
+        "guard": {
+          "different": 74
+        },
+        "output": {
+          "different": 74
+        },
+        "reverse": {
+          "proved": 74
+        }
+      },
+      "solver": {
+        "1": 37
+      }
+    },
+    "extra_factors": 5,
+    "groups": {
+      "InstCombine": {
+        "accepted": 18,
+        "after": 20,
+        "assisted": 10,
+        "cone_gain": 2,
+        "cones": 5,
+        "diagrams": 16,
+        "full": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 20,
+          "noadd": 17,
+          "reverse": 14,
+          "sums": [
+            162,
+            148,
+            165,
+            165,
+            165,
+            3,
+            17
+          ],
+          "tight": 20
+        },
+        "guarded": {
+          "above": 0,
+          "back": 0,
+          "excess": 1,
+          "n": 20,
+          "noadd": 16,
+          "reverse": 16,
+          "sums": [
+            142,
+            138,
+            146,
+            145,
+            146,
+            4,
+            8
+          ],
+          "tight": 19
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 15,
+          "noadd": 12,
+          "reverse": 11,
+          "sums": [
+            116,
+            107,
+            119,
+            119,
+            119,
+            3,
+            12
+          ],
+          "tight": 15
+        },
+        "instances": 20,
+        "masked": 16,
+        "multiple": 8,
+        "n": 20,
+        "new_mask": 2,
+        "new_short": 0,
+        "prior": 2,
+        "prior_form": 3,
+        "raw": 14,
+        "repos": 12,
+        "schedules": 76,
+        "shapes": 20,
+        "short": 16,
+        "sites": 17,
+        "surviving": 1,
+        "tests": 15,
+        "transfer": 15,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 20,
+          "noadd": 18,
+          "reverse": 16,
+          "sums": [
+            142,
+            135,
+            144,
+            144,
+            144,
+            2,
+            9
+          ],
+          "tight": 20
+        }
+      },
+      "Reassociate": {
+        "accepted": 7,
+        "after": 8,
+        "assisted": 5,
+        "cone_gain": 0,
+        "cones": 0,
+        "diagrams": 7,
+        "full": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 8,
+          "noadd": 8,
+          "reverse": 8,
+          "sums": [
+            69,
+            69,
+            69,
+            69,
+            69,
+            0,
+            0
+          ],
+          "tight": 8
+        },
+        "guarded": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 8,
+          "noadd": 8,
+          "reverse": 8,
+          "sums": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            0,
+            0
+          ],
+          "tight": 8
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 7,
+          "noadd": 7,
+          "reverse": 7,
+          "sums": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            0,
+            0
+          ],
+          "tight": 7
+        },
+        "instances": 8,
+        "masked": 7,
+        "multiple": 2,
+        "n": 8,
+        "new_mask": 0,
+        "new_short": 0,
+        "prior": 0,
+        "prior_form": 0,
+        "raw": 7,
+        "repos": 6,
+        "schedules": 33,
+        "shapes": 8,
+        "short": 7,
+        "sites": 7,
+        "surviving": 0,
+        "tests": 7,
+        "transfer": 7,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 8,
+          "noadd": 8,
+          "reverse": 8,
+          "sums": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            0,
+            0
+          ],
+          "tight": 8
+        }
+      },
+      "SimplifyCFG": {
+        "accepted": 8,
+        "after": 8,
+        "assisted": 3,
+        "cone_gain": 0,
+        "cones": 3,
+        "diagrams": 8,
+        "full": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 8,
+          "noadd": 8,
+          "reverse": 8,
+          "sums": [
+            87,
+            87,
+            87,
+            87,
+            87,
+            0,
+            0
+          ],
+          "tight": 8
+        },
+        "guarded": {
+          "above": 0,
+          "back": 1,
+          "excess": 1,
+          "n": 8,
+          "noadd": 6,
+          "reverse": 7,
+          "sums": [
+            73,
+            76,
+            78,
+            76,
+            76,
+            3,
+            1
+          ],
+          "tight": 8
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 7,
+          "noadd": 7,
+          "reverse": 7,
+          "sums": [
+            72,
+            72,
+            72,
+            72,
+            72,
+            0,
+            0
+          ],
+          "tight": 7
+        },
+        "instances": 8,
+        "masked": 8,
+        "multiple": 8,
+        "n": 8,
+        "new_mask": 0,
+        "new_short": 0,
+        "prior": 0,
+        "prior_form": 0,
+        "raw": 8,
+        "repos": 6,
+        "schedules": 37,
+        "shapes": 8,
+        "short": 8,
+        "sites": 7,
+        "surviving": 1,
+        "tests": 7,
+        "transfer": 7,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 8,
+          "noadd": 7,
+          "reverse": 8,
+          "sums": [
+            72,
+            73,
+            73,
+            73,
+            73,
+            1,
+            0
+          ],
+          "tight": 8
+        }
+      },
+      "absent": {
+        "accepted": 31,
+        "after": 34,
+        "assisted": 18,
+        "cone_gain": 2,
+        "cones": 8,
+        "diagrams": 29,
+        "full": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 34,
+          "noadd": 31,
+          "reverse": 28,
+          "sums": [
+            288,
+            274,
+            291,
+            291,
+            291,
+            3,
+            17
+          ],
+          "tight": 34
+        },
+        "guarded": {
+          "above": 0,
+          "back": 1,
+          "excess": 2,
+          "n": 34,
+          "noadd": 28,
+          "reverse": 29,
+          "sums": [
+            257,
+            256,
+            266,
+            263,
+            264,
+            7,
+            9
+          ],
+          "tight": 33
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 29,
+          "noadd": 26,
+          "reverse": 25,
+          "sums": [
+            248,
+            239,
+            251,
+            251,
+            251,
+            3,
+            12
+          ],
+          "tight": 29
+        },
+        "instances": 27,
+        "masked": 29,
+        "multiple": 16,
+        "n": 34,
+        "new_mask": 2,
+        "new_short": 0,
+        "prior": 2,
+        "prior_form": 3,
+        "raw": 27,
+        "repos": 13,
+        "schedules": 140,
+        "shapes": 34,
+        "short": 29,
+        "sites": 20,
+        "surviving": 0,
+        "tests": 29,
+        "transfer": 29,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 34,
+          "noadd": 32,
+          "reverse": 30,
+          "sums": [
+            256,
+            249,
+            258,
+            258,
+            258,
+            2,
+            9
+          ],
+          "tight": 34
+        }
+      },
+      "all": {
+        "accepted": 34,
+        "after": 37,
+        "assisted": 18,
+        "cone_gain": 2,
+        "cones": 8,
+        "diagrams": 32,
+        "full": {
+          "above": 1,
+          "back": 1,
+          "excess": 1,
+          "n": 37,
+          "noadd": 33,
+          "reverse": 30,
+          "sums": [
+            333,
+            319,
+            337,
+            336,
+            336,
+            4,
+            18
+          ],
+          "tight": 37
+        },
+        "guarded": {
+          "above": 0,
+          "back": 1,
+          "excess": 2,
+          "n": 37,
+          "noadd": 31,
+          "reverse": 32,
+          "sums": [
+            284,
+            283,
+            293,
+            290,
+            291,
+            7,
+            9
+          ],
+          "tight": 36
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 29,
+          "noadd": 26,
+          "reverse": 25,
+          "sums": [
+            248,
+            239,
+            251,
+            251,
+            251,
+            3,
+            12
+          ],
+          "tight": 29
+        },
+        "instances": 28,
+        "masked": 32,
+        "multiple": 19,
+        "n": 37,
+        "new_mask": 2,
+        "new_short": 0,
+        "prior": 3,
+        "prior_form": 4,
+        "raw": 30,
+        "repos": 14,
+        "schedules": 149,
+        "shapes": 37,
+        "short": 32,
+        "sites": 21,
+        "surviving": 3,
+        "tests": 29,
+        "transfer": 29,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 37,
+          "noadd": 33,
+          "reverse": 33,
+          "sums": [
+            283,
+            278,
+            287,
+            287,
+            287,
+            4,
+            9
+          ],
+          "tight": 37
+        }
+      },
+      "driver": {
+        "accepted": 1,
+        "after": 1,
+        "assisted": 0,
+        "cone_gain": 0,
+        "cones": 0,
+        "diagrams": 1,
+        "full": {
+          "above": 1,
+          "back": 1,
+          "excess": 1,
+          "n": 1,
+          "noadd": 0,
+          "reverse": 0,
+          "sums": [
+            15,
+            15,
+            16,
+            15,
+            15,
+            1,
+            1
+          ],
+          "tight": 1
+        },
+        "guarded": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 1,
+          "noadd": 1,
+          "reverse": 1,
+          "sums": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            0,
+            0
+          ],
+          "tight": 1
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 0,
+          "noadd": 0,
+          "reverse": 0,
+          "sums": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tight": 0
+        },
+        "instances": 1,
+        "masked": 1,
+        "multiple": 1,
+        "n": 1,
+        "new_mask": 0,
+        "new_short": 0,
+        "prior": 1,
+        "prior_form": 1,
+        "raw": 1,
+        "repos": 1,
+        "schedules": 3,
+        "shapes": 1,
+        "short": 1,
+        "sites": 1,
+        "surviving": 1,
+        "tests": 0,
+        "transfer": 0,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 1,
+          "noadd": 0,
+          "reverse": 1,
+          "sums": [
+            9,
+            10,
+            10,
+            10,
+            10,
+            1,
+            0
+          ],
+          "tight": 1
+        }
+      },
+      "pass": {
+        "accepted": 33,
+        "after": 36,
+        "assisted": 18,
+        "cone_gain": 2,
+        "cones": 8,
+        "diagrams": 31,
+        "full": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 36,
+          "noadd": 33,
+          "reverse": 30,
+          "sums": [
+            318,
+            304,
+            321,
+            321,
+            321,
+            3,
+            17
+          ],
+          "tight": 36
+        },
+        "guarded": {
+          "above": 0,
+          "back": 1,
+          "excess": 2,
+          "n": 36,
+          "noadd": 30,
+          "reverse": 31,
+          "sums": [
+            275,
+            274,
+            284,
+            281,
+            282,
+            7,
+            9
+          ],
+          "tight": 35
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 29,
+          "noadd": 26,
+          "reverse": 25,
+          "sums": [
+            248,
+            239,
+            251,
+            251,
+            251,
+            3,
+            12
+          ],
+          "tight": 29
+        },
+        "instances": 28,
+        "masked": 31,
+        "multiple": 18,
+        "n": 36,
+        "new_mask": 2,
+        "new_short": 0,
+        "prior": 2,
+        "prior_form": 3,
+        "raw": 29,
+        "repos": 14,
+        "schedules": 146,
+        "shapes": 36,
+        "short": 31,
+        "sites": 21,
+        "surviving": 2,
+        "tests": 29,
+        "transfer": 29,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 36,
+          "noadd": 33,
+          "reverse": 32,
+          "sums": [
+            274,
+            268,
+            277,
+            277,
+            277,
+            3,
+            9
+          ],
+          "tight": 36
+        }
+      },
+      "strict": {
+        "accepted": 15,
+        "after": 17,
+        "assisted": 9,
+        "cone_gain": 1,
+        "cones": 4,
+        "diagrams": 14,
+        "full": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 17,
+          "noadd": 16,
+          "reverse": 15,
+          "sums": [
+            135,
+            132,
+            136,
+            136,
+            136,
+            1,
+            4
+          ],
+          "tight": 17
+        },
+        "guarded": {
+          "above": 0,
+          "back": 1,
+          "excess": 2,
+          "n": 17,
+          "noadd": 13,
+          "reverse": 15,
+          "sums": [
+            126,
+            130,
+            133,
+            130,
+            131,
+            5,
+            2
+          ],
+          "tight": 16
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 14,
+          "noadd": 13,
+          "reverse": 12,
+          "sums": [
+            111,
+            108,
+            112,
+            112,
+            112,
+            1,
+            4
+          ],
+          "tight": 14
+        },
+        "instances": 12,
+        "masked": 14,
+        "multiple": 8,
+        "n": 17,
+        "new_mask": 0,
+        "new_short": 0,
+        "prior": 0,
+        "prior_form": 0,
+        "raw": 14,
+        "repos": 8,
+        "schedules": 69,
+        "shapes": 17,
+        "short": 14,
+        "sites": 12,
+        "surviving": 0,
+        "tests": 14,
+        "transfer": 14,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 17,
+          "noadd": 17,
+          "reverse": 16,
+          "sums": [
+            125,
+            123,
+            125,
+            125,
+            125,
+            0,
+            2
+          ],
+          "tight": 17
+        }
+      },
+      "unseen": {
+        "accepted": 30,
+        "after": 33,
+        "assisted": 16,
+        "cone_gain": 1,
+        "cones": 7,
+        "diagrams": 29,
+        "full": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 33,
+          "noadd": 30,
+          "reverse": 30,
+          "sums": [
+            292,
+            290,
+            295,
+            295,
+            295,
+            3,
+            5
+          ],
+          "tight": 33
+        },
+        "guarded": {
+          "above": 0,
+          "back": 1,
+          "excess": 2,
+          "n": 33,
+          "noadd": 27,
+          "reverse": 30,
+          "sums": [
+            255,
+            260,
+            264,
+            261,
+            262,
+            7,
+            3
+          ],
+          "tight": 32
+        },
+        "initial": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 27,
+          "noadd": 24,
+          "reverse": 25,
+          "sums": [
+            232,
+            231,
+            235,
+            235,
+            235,
+            3,
+            4
+          ],
+          "tight": 27
+        },
+        "instances": 25,
+        "masked": 29,
+        "multiple": 18,
+        "n": 33,
+        "new_mask": 0,
+        "new_short": 0,
+        "prior": 0,
+        "prior_form": 0,
+        "raw": 29,
+        "repos": 14,
+        "schedules": 137,
+        "shapes": 33,
+        "short": 29,
+        "sites": 19,
+        "surviving": 2,
+        "tests": 27,
+        "transfer": 27,
+        "ungated": {
+          "above": 0,
+          "back": 0,
+          "excess": 0,
+          "n": 33,
+          "noadd": 30,
+          "reverse": 31,
+          "sums": [
+            254,
+            254,
+            257,
+            257,
+            257,
+            3,
+            3
+          ],
+          "tight": 33
+        }
+      }
+    },
+    "guarded_laws": [
+      {
+        "classes": 188,
+        "inputs": 2342736497361113055232,
+        "law": [
+          {
+            "2": "5705359464555951/7715563347616072",
+            "3": "1993748932619961/7715563347616072",
+            "4": "2056868805020/964445418452009"
+          },
+          {
+            "0": "1195052488192052701/2133334588354361824",
+            "1": "1845879215884902847/4266669176708723648",
+            "2": "30684984439715399/4266669176708723648"
+          }
+        ],
+        "name": "ShiftBB",
+        "project": "p022",
+        "sizes": [
+          14,
+          16,
+          18,
+          16,
+          16,
+          2,
+          1
+        ],
+        "step": 1152921504606846976
+      },
+      {
+        "classes": 24,
+        "inputs": 1099511627776,
+        "law": [
+          {
+            "0": "571/27640",
+            "1": "27069/27640"
+          },
+          {
+            "0": "25695/625828",
+            "1": "600133/625828"
+          }
+        ],
+        "name": "ror_shift_by_reg_no_carry",
+        "project": "p065",
+        "sizes": [
+          8,
+          8,
+          9,
+          8,
+          8,
+          1,
+          1
+        ],
+        "step": 4294967296
+      }
+    ],
+    "law": {
+      "both": 2170985941702741492855491819334743363621054699648762144352953330509425749826969556440958968452383630985643191997164080208593500037935589700674961055350760435224933146715323372988452088861137660418234577527705262228700290056608794470889198902699152702057034477437765486916115649836767157581612739043888509030452965371120635053698568930989312477883091850628892537216602552827576004805503483904,
+      "coeff": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1777664,
+          3611904,
+          113152
+        ],
+        [
+          0,
+          0,
+          0,
+          872704,
+          3082248,
+          93771,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2520,
+          7056,
+          0
+        ]
+      ],
+      "factor": 16251887812608,
+      "forward": "64563604257983430213/4774755751716025390621779034931130798080",
+      "ranks": [
+        [
+          6,
+          5
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "reverse": "83741363734449698837280151617373474707/1112884271363815584613310301308848625572",
+      "source": 160553731954300355186975427732532551609968792273217918301158750480737472612725261080561288655555801929478797742801296399769882967862245427414041405183909651877236323259439160814398093244336412940598821495927784670779289253065672680497274624955385991738392421804268032730469230800082857049634059629341339473473087071409886875448797591526514392803850406117464472748144468477854475828113106095952527089518394736640,
+      "target": 28851406283929673180524134362564847109466148808545848289784966306187060862717563736776071941524794550027015203806795040584260415696900974172549376281774657461145353279918279538773822972908402178571182879057998237839489923747582312913911158138806393411448044773590663598643032054057694166449741291206513954614186426951787164078132285512671756008506837777993853984855935281353413346531353821184
+    },
+    "post": 8,
+    "raw": 74,
+    "repeat": {
+      "activation": {
+        "active": 0,
+        "bits": 128,
+        "changes": 3,
+        "count_a": 170141183460469231731687303715884105728,
+        "count_b": 170141183460469231731687303715884105728,
+        "count_other": 170141183460469231722463931679029329920,
+        "events": 13,
+        "invocations": 104,
+        "live": 340282366920938463463374607431768211456,
+        "modified": 3,
+        "nodes": 63796,
+        "observed": 97,
+        "reached_a": 170141183460469231731687303715884105728,
+        "reached_b": 170141183460469231731687303715884105728,
+        "reached_other": 170141183460469231731687303715884105728,
+        "returned": 0
+      },
+      "clock": "h266_encoder/source/h266_encoder_create.c",
+      "kernel": 37,
+      "passes": [
+        [
+          "InstCombinePass",
+          15
+        ],
+        [
+          "SimplifyCFGPass",
+          16
+        ],
+        [
+          "CorrelatedValuePropagationPass",
+          28
+        ]
+      ],
+      "repeat": {
+        "selection": {
+          "sha256": 1
+        },
+        "units": {
+          "bc": 1
+        }
+      }
+    },
+    "screens": {
+      "body": 0,
+      "bytes": 1233627603,
+      "erased": 14,
+      "exact": 12,
+      "files": 68197,
+      "renamed": 14,
+      "resolved": 37,
+      "strict": 17,
+      "symbol": 18,
+      "unit": 0
+    }
+  },
+  "M": {
+    "after": {
+      "body": 2,
+      "bytes": 1457963739,
+      "erased": 27,
+      "exact": 20,
+      "files": 80919,
+      "renamed": 27,
+      "resolved": 50,
+      "strict": 23,
+      "symbol": 26,
+      "unit": 0
+    },
+    "before": {
+      "body": 2,
+      "bytes": 1457963739,
+      "erased": 27,
+      "exact": 20,
+      "files": 80919,
+      "renamed": 27,
+      "resolved": 46,
+      "strict": 19,
+      "symbol": 26,
+      "unit": 0
+    },
+    "bridge": {
+      "checks": {
+        "domain/proofs": {
+          "proved": 18
+        },
+        "literal/point": {
+          "different": 1,
+          "proved": 2,
+          "timeout": 1
+        },
+        "point/point": {
+          "different": 2,
+          "proved": 2
+        },
+        "stack/checks": {
+          "different": 7,
+          "proved": 16,
+          "timeout": 1
+        }
+      },
+      "matched": [
+        [
+          0,
+          "full",
+          56,
+          58,
+          69,
+          58,
+          58,
+          4,
+          3
+        ],
+        [
+          0,
+          "guarded",
+          50,
+          40,
+          50,
+          50,
+          50,
+          0,
+          10
+        ],
+        [
+          1,
+          "full",
+          56,
+          58,
+          69,
+          58,
+          58,
+          6,
+          5
+        ],
+        [
+          1,
+          "guarded",
+          48,
+          40,
+          48,
+          48,
+          48,
+          0,
+          8
+        ],
+        [
+          2,
+          "full",
+          60,
+          58,
+          64,
+          60,
+          60,
+          2,
+          5
+        ],
+        [
+          2,
+          "guarded",
+          40,
+          40,
+          40,
+          40,
+          40,
+          0,
+          0
+        ]
+      ],
+      "native": {
+        "bridge": 4,
+        "domain": 14,
+        "use": 5
+      },
+      "terminal": [
+        [
+          "m061",
+          "pipeline",
+          "guarded",
+          40,
+          40,
+          40,
+          40,
+          40,
+          0,
+          0
+        ],
+        [
+          "m061",
+          "pipeline",
+          "full",
+          61,
+          58,
+          65,
+          61,
+          61,
+          2,
+          6
+        ],
+        [
+          "m061",
+          "control",
+          "guarded",
+          40,
+          41,
+          41,
+          41,
+          41,
+          1,
+          0
+        ],
+        [
+          "m061",
+          "control",
+          "full",
+          58,
+          59,
+          59,
+          59,
+          59,
+          1,
+          0
+        ],
+        [
+          "m065",
+          "pipeline",
+          "guarded",
+          3,
+          8,
+          8,
+          8,
+          8,
+          5,
+          0
+        ],
+        [
+          "m065",
+          "pipeline",
+          "full",
+          8,
+          9,
+          14,
+          12,
+          12,
+          5,
+          4
+        ],
+        [
+          "m065",
+          "control",
+          "guarded",
+          8,
+          8,
+          9,
+          8,
+          8,
+          0,
+          0
+        ],
+        [
+          "m065",
+          "control",
+          "full",
+          9,
+          9,
+          10,
+          9,
+          9,
+          0,
+          0
+        ]
+      ]
+    },
+    "census": {
+      "active": 141,
+      "catalog": 169,
+      "driver_added": 3,
+      "driver_attempted": 3,
+      "eligible": 7248,
+      "empty": 15,
+      "end_added": 5,
+      "end_arity": 4,
+      "end_dynamic": 5,
+      "end_effect_or_metadata": 5,
+      "end_flag_width": 1,
+      "end_readable": 5,
+      "end_signature": 317,
+      "end_sites": 5,
+      "end_size": 10,
+      "end_unsupported_op": 33,
+      "events": 10535,
+      "files": 8422,
+      "filtered": 13,
+      "instrumented": 172,
+      "instrumented_repos": 49,
+      "last_added": 47,
+      "last_attempted": 52,
+      "last_unchanged": 5,
+      "missing": 0,
+      "n": 4313,
+      "old": 73,
+      "opt_candidates": 367,
+      "opt_compiled": 2156,
+      "opt_compiled_repos": 118,
+      "opt_compiler": 2157,
+      "raw_candidates": 233,
+      "raw_compiled": 2156,
+      "raw_compiled_repos": 118,
+      "raw_compiler": 2157,
+      "screened": 493,
+      "start_added": 69,
+      "start_arity": 4,
+      "start_dynamic": 55,
+      "start_effect_or_metadata": 8,
+      "start_no_shift": 1,
+      "start_signature": 373,
+      "start_sites": 69,
+      "start_size": 5,
+      "start_unsupported_op": 47,
+      "surviving_names": 375
+    },
+    "decisions": {
+      "driver": {
+        "previous": 3
+      },
+      "end": {
+        "keep": 5
+      },
+      "last": {
+        "duplicate": 17,
+        "file": 4,
+        "keep": 20,
+        "previous": 6
+      },
+      "start": {
+        "duplicate": 26,
+        "file": 10,
+        "keep": 25,
+        "previous": 8
+      }
+    },
+    "first": {
+      "charges": {
+        "1,1": 20,
+        "1,64": 2,
+        "2,2": 4,
+        "32,32": 1,
+        "64,64": 3
+      },
+      "complete": {
+        "axes": 4,
+        "diagram": 21,
+        "sign": 5
+      },
+      "context": {
+        "calls": [
+          [
+            16,
+            16,
+            1,
+            0
+          ],
+          [
+            253,
+            70,
+            13,
+            1
+          ]
+        ],
+        "failed": "800a5759e99fc05dd0a646e47d6c956c5b4035e5655e0a9434ce76dbd6b7fa8d",
+        "traces": {
+          "full": {
+            "above": 3,
+            "back": 2,
+            "excess": 3,
+            "n": 20,
+            "noadd": 13,
+            "reverse": 17,
+            "sums": [
+              164,
+              171,
+              175,
+              172,
+              172,
+              11,
+              3
+            ],
+            "tight": 20
+          },
+          "guarded": {
+            "above": 3,
+            "back": 2,
+            "excess": 3,
+            "n": 20,
+            "noadd": 16,
+            "reverse": 18,
+            "sums": [
+              157,
+              159,
+              163,
+              159,
+              159,
+              5,
+              2
+            ],
+            "tight": 20
+          }
+        }
+      },
+      "kinds": {
+        "end": 5,
+        "last": 20,
+        "start": 25
+      },
+      "optim": {
+        "all": {
+          "accepted": 15,
+          "assisted": 4,
+          "cone_gain": 5,
+          "cones": 6,
+          "diagrams": 10,
+          "direct": 15,
+          "extended": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 14,
+            "noadd": 12,
+            "reverse": 12,
+            "sums": [
+              96,
+              97,
+              99,
+              98,
+              98,
+              3,
+              2
+            ],
+            "tight": 14
+          },
+          "factors": 5,
+          "guarded": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 14,
+            "noadd": 12,
+            "reverse": 13,
+            "sums": [
+              89,
+              91,
+              92,
+              91,
+              91,
+              3,
+              1
+            ],
+            "tight": 14
+          },
+          "initial": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 10,
+            "noadd": 8,
+            "reverse": 8,
+            "sums": [
+              80,
+              81,
+              83,
+              82,
+              82,
+              3,
+              2
+            ],
+            "tight": 10
+          },
+          "instances": 20,
+          "masked": 10,
+          "multiple": 4,
+          "n": 20,
+          "new_mask": 0,
+          "new_short": 0,
+          "prior": 3,
+          "prior_form": 5,
+          "raw": 10,
+          "repos": 7,
+          "schedules": 49,
+          "shapes": 18,
+          "short": 10,
+          "sites": 18,
+          "surviving": 0,
+          "tests": 10,
+          "transfer": 9,
+          "ungated": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 14,
+            "noadd": 12,
+            "reverse": 12,
+            "sums": [
+              89,
+              90,
+              92,
+              91,
+              91,
+              3,
+              2
+            ],
+            "tight": 14
+          }
+        },
+        "strict": {
+          "accepted": 4,
+          "assisted": 2,
+          "cone_gain": 0,
+          "cones": 0,
+          "diagrams": 4,
+          "direct": 4,
+          "extended": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 4,
+            "noadd": 2,
+            "reverse": 2,
+            "sums": [
+              31,
+              32,
+              34,
+              33,
+              33,
+              3,
+              2
+            ],
+            "tight": 4
+          },
+          "factors": 0,
+          "guarded": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 4,
+            "noadd": 2,
+            "reverse": 3,
+            "sums": [
+              27,
+              29,
+              30,
+              29,
+              29,
+              3,
+              1
+            ],
+            "tight": 4
+          },
+          "initial": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 4,
+            "noadd": 2,
+            "reverse": 2,
+            "sums": [
+              31,
+              32,
+              34,
+              33,
+              33,
+              3,
+              2
+            ],
+            "tight": 4
+          },
+          "instances": 9,
+          "masked": 4,
+          "multiple": 1,
+          "n": 9,
+          "new_mask": 0,
+          "new_short": 0,
+          "prior": 0,
+          "prior_form": 0,
+          "raw": 4,
+          "repos": 4,
+          "schedules": 18,
+          "shapes": 9,
+          "short": 4,
+          "sites": 8,
+          "surviving": 0,
+          "tests": 4,
+          "transfer": 4,
+          "ungated": {
+            "above": 1,
+            "back": 1,
+            "excess": 1,
+            "n": 4,
+            "noadd": 2,
+            "reverse": 2,
+            "sums": [
+              27,
+              28,
+              30,
+              29,
+              29,
+              3,
+              2
+            ],
+            "tight": 4
+          }
+        }
+      },
+      "overall": {
+        "instances": 33,
+        "multiple": 14,
+        "n": 50,
+        "prior": 10,
+        "prior_form": 12,
+        "repos": 10,
+        "shapes": 46,
+        "sites": 25,
+        "surviving": 8
+      },
+      "references": {
+        "optim": {
+          "alive": {
+            "different": 1,
+            "proved": 19
+          },
+          "full": {
+            "0": 9,
+            "1": 8,
+            "2": 3
+          },
+          "lean": 19,
+          "native": 19,
+          "roundtrip": {
+            "erase": {
+              "different": 40
+            },
+            "forward": {
+              "proved": 40
+            },
+            "guard": {
+              "different": 40
+            },
+            "output": {
+              "different": 40
+            },
+            "reverse": {
+              "proved": 40
+            }
+          },
+          "solver": {
+            "0": 1,
+            "1": 19
+          }
+        },
+        "signed": {
+          "alive": {
+            "different": 26,
+            "proved": 4
+          },
+          "full": {
+            "-1": 17,
+            "0": 9,
+            "1": 3,
+            "2": 1
+          },
+          "roundtrip": {
+            "erase": {
+              "different": 48,
+              "proved": 12
+            },
+            "forward": {
+              "proved": 60
+            },
+            "guard": {
+              "different": 60
+            },
+            "output": {
+              "different": 60
+            },
+            "reverse": {
+              "proved": 60
+            }
+          },
+          "solver": {
+            "-1": 26,
+            "1": 4
+          }
+        }
+      },
+      "signed": {
+        "all": {
+          "counted": 21,
+          "final": {
+            "changed": 26,
+            "full": {
+              "all_hit": 11,
+              "n": 30,
+              "single": {
+                "0": 4,
+                "1": 2,
+                "2": 24
+              },
+              "sums": [
+                316,
+                342,
+                342,
+                366
+              ],
+              "zero": 30
+            },
+            "guarded": {
+              "all_hit": 11,
+              "n": 30,
+              "single": {
+                "0": 4,
+                "1": 2,
+                "2": 24
+              },
+              "sums": [
+                275,
+                301,
+                301,
+                325
+              ],
+              "zero": 30
+            },
+            "max": "63/128",
+            "min": "15/18446744073709551616"
+          },
+          "full": {
+            "all_miss": 24,
+            "core": 19,
+            "extra": {
+              "product": 5
+            },
+            "some_hit": 21,
+            "total": 24
+          },
+          "guarded": {
+            "all_miss": 24,
+            "core": 19,
+            "extra": {
+              "product": 5
+            },
+            "some_hit": 21,
+            "total": 24
+          },
+          "instances": 27,
+          "multiple": 10,
+          "n": 30,
+          "prior": 7,
+          "prior_form": 7,
+          "repos": 10,
+          "shapes": 28,
+          "sites": 25,
+          "surviving": 8
+        },
+        "initial": {
+          "counted": 16,
+          "final": {
+            "changed": 23,
+            "full": {
+              "all_hit": 11,
+              "n": 25,
+              "single": {
+                "0": 2,
+                "1": 2,
+                "2": 21
+              },
+              "sums": [
+                209,
+                232,
+                232,
+                253
+              ],
+              "zero": 25
+            },
+            "guarded": {
+              "all_hit": 11,
+              "n": 25,
+              "single": {
+                "0": 2,
+                "1": 2,
+                "2": 21
+              },
+              "sums": [
+                197,
+                220,
+                220,
+                241
+              ],
+              "zero": 25
+            },
+            "max": "63/128",
+            "min": "15/18446744073709551616"
+          },
+          "full": {
+            "all_miss": 20,
+            "core": 15,
+            "extra": {
+              "product": 5
+            },
+            "some_hit": 18,
+            "total": 20
+          },
+          "guarded": {
+            "all_miss": 20,
+            "core": 15,
+            "extra": {
+              "product": 5
+            },
+            "some_hit": 18,
+            "total": 20
+          },
+          "instances": 25,
+          "multiple": 7,
+          "n": 25,
+          "prior": 4,
+          "prior_form": 4,
+          "repos": 9,
+          "shapes": 23,
+          "sites": 23,
+          "surviving": 3
+        },
+        "late": {
+          "counted": 5,
+          "final": {
+            "changed": 3,
+            "full": {
+              "all_hit": 0,
+              "n": 5,
+              "single": {
+                "0": 2,
+                "2": 3
+              },
+              "sums": [
+                107,
+                110,
+                110,
+                113
+              ],
+              "zero": 5
+            },
+            "guarded": {
+              "all_hit": 0,
+              "n": 5,
+              "single": {
+                "0": 2,
+                "2": 3
+              },
+              "sums": [
+                78,
+                81,
+                81,
+                84
+              ],
+              "zero": 5
+            },
+            "max": "63/128",
+            "min": "15/18446744073709551616"
+          },
+          "full": {
+            "all_miss": 4,
+            "core": 4,
+            "extra": {},
+            "some_hit": 3,
+            "total": 4
+          },
+          "guarded": {
+            "all_miss": 4,
+            "core": 4,
+            "extra": {},
+            "some_hit": 3,
+            "total": 4
+          },
+          "instances": 5,
+          "multiple": 3,
+          "n": 5,
+          "prior": 3,
+          "prior_form": 3,
+          "repos": 3,
+          "shapes": 5,
+          "sites": 5,
+          "surviving": 5
+        },
+        "strict": {
+          "counted": 6,
+          "final": {
+            "changed": 7,
+            "full": {
+              "all_hit": 4,
+              "n": 10,
+              "single": {
+                "0": 3,
+                "1": 1,
+                "2": 6
+              },
+              "sums": [
+                147,
+                154,
+                154,
+                160
+              ],
+              "zero": 10
+            },
+            "guarded": {
+              "all_hit": 4,
+              "n": 10,
+              "single": {
+                "0": 3,
+                "1": 1,
+                "2": 6
+              },
+              "sums": [
+                123,
+                130,
+                130,
+                136
+              ],
+              "zero": 10
+            },
+            "max": "64424509441/133143986176",
+            "min": "1/128"
+          },
+          "full": {
+            "all_miss": 5,
+            "core": 5,
+            "extra": {},
+            "some_hit": 3,
+            "total": 5
+          },
+          "guarded": {
+            "all_miss": 5,
+            "core": 5,
+            "extra": {},
+            "some_hit": 3,
+            "total": 5
+          },
+          "instances": 10,
+          "multiple": 3,
+          "n": 10,
+          "prior": 0,
+          "prior_form": 0,
+          "repos": 4,
+          "shapes": 10,
+          "sites": 9,
+          "surviving": 1
+        }
+      },
+      "strict": {
+        "instances": 12,
+        "multiple": 4,
+        "n": 19,
+        "prior": 0,
+        "prior_form": 0,
+        "repos": 4,
+        "shapes": 19,
+        "sites": 9,
+        "surviving": 1
+      }
+    },
+    "pilot": {
+      "complete": {
+        "clear": 1,
+        "diagram": 22,
+        "sign": 2,
+        "slice": 1
+      },
+      "kinds": {
+        "driver": 1,
+        "end": 2,
+        "last": 23,
+        "start": 24
+      },
+      "optim": {
+        "all": {
+          "accepted": 16,
+          "assisted": 12,
+          "cone_gain": 1,
+          "cones": 1,
+          "diagrams": 15,
+          "direct": 19,
+          "extended": {
+            "above": 4,
+            "back": 4,
+            "excess": 4,
+            "n": 24,
+            "noadd": 17,
+            "reverse": 16,
+            "sums": [
+              190,
+              179,
+              198,
+              193,
+              193,
+              7,
+              18
+            ],
+            "tight": 24
+          },
+          "factors": 4,
+          "guarded": {
+            "above": 3,
+            "back": 4,
+            "excess": 4,
+            "n": 24,
+            "noadd": 18,
+            "reverse": 16,
+            "sums": [
+              171,
+              163,
+              181,
+              175,
+              175,
+              7,
+              16
+            ],
+            "tight": 24
+          },
+          "initial": {
+            "above": 3,
+            "back": 3,
+            "excess": 3,
+            "n": 19,
+            "noadd": 13,
+            "reverse": 13,
+            "sums": [
+              148,
+              138,
+              155,
+              151,
+              151,
+              6,
+              16
+            ],
+            "tight": 19
+          },
+          "instances": 24,
+          "masked": 15,
+          "multiple": 9,
+          "n": 24,
+          "new_mask": 2,
+          "new_short": 0,
+          "prior": 3,
+          "prior_form": 5,
+          "raw": 13,
+          "repos": 13,
+          "schedules": 75,
+          "shapes": 24,
+          "short": 15,
+          "sites": 20,
+          "surviving": 1,
+          "tests": 19,
+          "transfer": 19,
+          "ungated": {
+            "above": 3,
+            "back": 3,
+            "excess": 3,
+            "n": 24,
+            "noadd": 19,
+            "reverse": 17,
+            "sums": [
+              171,
+              161,
+              177,
+              173,
+              173,
+              5,
+              15
+            ],
+            "tight": 24
+          }
+        }
+      },
+      "overall": {
+        "instances": 32,
+        "multiple": 20,
+        "n": 50,
+        "prior": 4,
+        "prior_form": 7,
+        "repos": 13,
+        "shapes": 50,
+        "sites": 22,
+        "surviving": 4
+      },
+      "references": {
+        "optim": {
+          "alive": {
+            "different": 5,
+            "proved": 19
+          },
+          "full": {
+            "-1": 2,
+            "0": 9,
+            "1": 12,
+            "2": 1
+          },
+          "lean": 19,
+          "native": 19,
+          "roundtrip": {
+            "erase": {
+              "different": 38,
+              "proved": 10
+            },
+            "forward": {
+              "proved": 48
+            },
+            "guard": {
+              "different": 48
+            },
+            "output": {
+              "different": 48
+            },
+            "reverse": {
+              "proved": 48
+            }
+          },
+          "solver": {
+            "-1": 3,
+            "0": 2,
+            "1": 19
+          }
+        },
+        "signed": {
+          "alive": {
+            "different": 23,
+            "proved": 3
+          },
+          "full": {
+            "-1": 19,
+            "0": 5,
+            "1": 2
+          },
+          "roundtrip": {
+            "erase": {
+              "different": 44,
+              "proved": 8
+            },
+            "forward": {
+              "proved": 52
+            },
+            "guard": {
+              "different": 52
+            },
+            "output": {
+              "different": 52
+            },
+            "reverse": {
+              "proved": 52
+            }
+          },
+          "solver": {
+            "-1": 23,
+            "1": 3
+          }
+        }
+      },
+      "signed": {
+        "all": {
+          "counted": 22,
+          "full": {
+            "all_miss": 24,
+            "core": 19,
+            "extra": {
+              "coordinate": 2,
+              "product": 4,
+              "split": 1
+            },
+            "some_hit": 23,
+            "total": 26
+          },
+          "guarded": {
+            "all_miss": 24,
+            "core": 19,
+            "extra": {
+              "coordinate": 2,
+              "product": 4,
+              "split": 1
+            },
+            "some_hit": 23,
+            "total": 26
+          },
+          "instances": 24,
+          "multiple": 11,
+          "n": 26,
+          "prior": 1,
+          "prior_form": 2,
+          "repos": 13,
+          "shapes": 26,
+          "sites": 22,
+          "surviving": 3
+        }
+      }
+    },
+    "raw": 124,
+    "repeat": {
+      "": {},
+      "optim": {},
+      "signed": {
+        "exposure": {
+          "trials": 1
+        }
+      }
+    }
+  },
   "after": {
     "additional": {
       "base": 85,
@@ -9099,6 +11436,1116 @@
       "flipped": 0,
       "intermediate": 1,
       "n": 96
+    }
+  },
+  "drivers": {
+    "N": {
+      "changed": 6,
+      "controls": {
+        "combined": {
+          "different": 15
+        },
+        "exact": {
+          "different": 15
+        },
+        "full": {
+          "base": 146,
+          "costs": {
+            "1": 2,
+            "2": 1,
+            "3": 12
+          },
+          "done": 15,
+          "force": 40,
+          "maxpatterns": 363,
+          "primary": 10,
+          "repair": 0,
+          "saved": 1,
+          "three": 41
+        },
+        "guarded": {
+          "base": 125,
+          "costs": {
+            "1": 2,
+            "2": 1,
+            "3": 12
+          },
+          "done": 15,
+          "force": 40,
+          "maxpatterns": 285,
+          "primary": 11,
+          "repair": 0,
+          "saved": 1,
+          "three": 41
+        },
+        "intersection": 15,
+        "lean": 15,
+        "lost": 0,
+        "n": 15,
+        "native": 15,
+        "signed": {
+          "different": 13,
+          "proved": 2
+        }
+      },
+      "dist": {
+        "attained": 460,
+        "bounds": 11,
+        "choices": 576,
+        "native": 6,
+        "sites": 11,
+        "smallest": 8,
+        "unknown": 0,
+        "varying": 11
+      },
+      "driver": 111,
+      "edist": {
+        "attained": 616,
+        "bounds": 15,
+        "choices": 704,
+        "native": 10,
+        "sites": 15,
+        "smallest": 8,
+        "unknown": 0,
+        "varying": 15
+      },
+      "external": {
+        "alive": {
+          "proved": 6
+        },
+        "full": {
+          "0": 1,
+          "1": 5
+        },
+        "lean": 6,
+        "native": 6,
+        "roundtrip": {
+          "erase": {
+            "different": 10,
+            "proved": 2
+          },
+          "forward": {
+            "proved": 12
+          },
+          "guard": {
+            "different": 12
+          },
+          "output": {
+            "different": 12
+          },
+          "reverse": {
+            "proved": 12
+          }
+        },
+        "solver": {
+          "1": 6
+        }
+      },
+      "final": 0,
+      "history": {
+        "body": 0,
+        "bytes": 1839371338,
+        "erased": 7,
+        "exact": 5,
+        "files": 93180,
+        "renamed": 5,
+        "resolved": 21,
+        "strict": 14,
+        "symbol": 9,
+        "unit": 0
+      },
+      "initial": 1,
+      "locations": 6,
+      "module": {
+        "changed": {
+          "different": 15
+        },
+        "final": {
+          "proved": 15
+        },
+        "n": 15,
+        "no_strict_alias": {
+          "proved": 15
+        },
+        "no_tbaa": {
+          "proved": 15
+        },
+        "original": {
+          "error": 15
+        },
+        "private": 15
+      },
+      "n": 6,
+      "names": 240,
+      "noname": 4,
+      "preserved": 238,
+      "repeat": {
+        ".": {},
+        "optim": {},
+        "sites": {}
+      },
+      "repos": 5,
+      "sample": {
+        "active": 259,
+        "candidates": 240,
+        "catalog": 286,
+        "driver_compiled": 115,
+        "driver_formed": 6,
+        "driver_readable": 7,
+        "driver_signature": 91,
+        "driver_survives": 111,
+        "driver_unsupported_op": 13,
+        "eligible": 9130,
+        "empty": 18,
+        "files": 12227,
+        "filtered": 9,
+        "final_formed": 5,
+        "final_sites": 5,
+        "front0": 27,
+        "front0_arity": 13,
+        "front0_effect_or_metadata": 7,
+        "front0_signature": 158,
+        "front0_unsupported_op": 35,
+        "front1_arity": 13,
+        "front1_effect_or_metadata": 7,
+        "front1_signature": 158,
+        "front1_unsupported_op": 35,
+        "front2_arity": 13,
+        "front2_effect_or_metadata": 7,
+        "front2_signature": 158,
+        "front2_unsupported_op": 35,
+        "initial_formed": 39,
+        "initial_sites": 39,
+        "kept_arity": 13,
+        "kept_compiled": 115,
+        "kept_effect_or_metadata": 9,
+        "kept_flag_width": 3,
+        "kept_formed": 24,
+        "kept_readable": 25,
+        "kept_signature": 158,
+        "kept_survives": 238,
+        "kept_unsupported_op": 30,
+        "missing": 0,
+        "n": 7090,
+        "old": 201,
+        "plain_compiled": 115,
+        "plain_formed": 6,
+        "plain_readable": 7,
+        "plain_signature": 91,
+        "plain_survives": 111,
+        "plain_unsupported_op": 13,
+        "raw_compiled": 3300,
+        "raw_compiled_repos": 195,
+        "raw_compiler": 3790,
+        "screened": 115,
+        "supported": 27
+      },
+      "shapes": 6,
+      "standard": {
+        "accepted": 6,
+        "assisted": 3,
+        "cone_gain": 0,
+        "cones": 2,
+        "diagrams": 6,
+        "masked": 6,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 6,
+        "schedules": 28,
+        "short": 6,
+        "tests": 5,
+        "transfer": 5
+      },
+      "strict": 4,
+      "strict_methods": {
+        "accepted": 4,
+        "assisted": 2,
+        "cone_gain": 0,
+        "cones": 2,
+        "diagrams": 4,
+        "masked": 4,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 4,
+        "schedules": 19,
+        "short": 4,
+        "tests": 3,
+        "transfer": 3
+      },
+      "strict_sites": 10,
+      "suites": {
+        "full": {
+          "above": 1,
+          "back": 1,
+          "excess": 2,
+          "n": 6,
+          "noadd": 3,
+          "reverse": 4,
+          "strict": {
+            "above": 0,
+            "back": 0,
+            "excess": 0,
+            "n": 4,
+            "noadd": 3,
+            "reverse": 4,
+            "sums": [
+              37,
+              40,
+              40,
+              40,
+              40,
+              3,
+              0
+            ],
+            "tight": 4
+          },
+          "sums": [
+            57,
+            61,
+            63,
+            61,
+            62,
+            6,
+            2
+          ],
+          "tight": 5
+        },
+        "guarded": {
+          "above": 1,
+          "back": 1,
+          "excess": 1,
+          "n": 6,
+          "noadd": 5,
+          "reverse": 4,
+          "strict": {
+            "above": 0,
+            "back": 0,
+            "excess": 0,
+            "n": 4,
+            "noadd": 4,
+            "reverse": 3,
+            "sums": [
+              33,
+              32,
+              33,
+              33,
+              33,
+              0,
+              1
+            ],
+            "tight": 4
+          },
+          "sums": [
+            47,
+            47,
+            49,
+            48,
+            48,
+            2,
+            2
+          ],
+          "tight": 6
+        },
+        "refinement": {
+          "add_source": 1,
+          "add_target": 1,
+          "joint": 16,
+          "old": 16,
+          "shared": 15
+        }
+      }
+    },
+    "N-dev": {
+      "changed": 17,
+      "controls": {
+        "combined": {
+          "different": 28
+        },
+        "exact": {
+          "different": 28
+        },
+        "full": {
+          "base": 249,
+          "costs": {
+            "1": 2,
+            "2": 6,
+            "3": 20
+          },
+          "done": 28,
+          "force": 74,
+          "maxpatterns": 418,
+          "primary": 28,
+          "repair": 0,
+          "saved": 2,
+          "three": 76
+        },
+        "guarded": {
+          "base": 227,
+          "costs": {
+            "1": 2,
+            "2": 10,
+            "3": 16
+          },
+          "done": 28,
+          "force": 70,
+          "maxpatterns": 418,
+          "primary": 28,
+          "repair": 0,
+          "saved": 6,
+          "three": 76
+        },
+        "intersection": 28,
+        "lean": 28,
+        "lost": 0,
+        "n": 28,
+        "native": 28,
+        "signed": {
+          "different": 26,
+          "proved": 2
+        }
+      },
+      "external": {
+        "alive": {
+          "proved": 17
+        },
+        "full": {
+          "0": 9,
+          "1": 6,
+          "2": 2
+        },
+        "lean": 17,
+        "native": 17,
+        "roundtrip": {
+          "erase": {
+            "different": 34
+          },
+          "forward": {
+            "proved": 34
+          },
+          "guard": {
+            "different": 34
+          },
+          "output": {
+            "different": 34
+          },
+          "reverse": {
+            "proved": 34
+          }
+        },
+        "solver": {
+          "1": 17
+        }
+      },
+      "final": 0,
+      "initial": 0,
+      "locations": 16,
+      "n": 17,
+      "repos": 6,
+      "shapes": 15,
+      "standard": {
+        "accepted": 13,
+        "assisted": 2,
+        "cone_gain": 5,
+        "cones": 6,
+        "diagrams": 8,
+        "masked": 8,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 8,
+        "schedules": 38,
+        "short": 8,
+        "tests": 7,
+        "transfer": 6
+      },
+      "strict_methods": {
+        "accepted": 0,
+        "assisted": 0,
+        "cone_gain": 0,
+        "cones": 0,
+        "diagrams": 0,
+        "masked": 0,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 0,
+        "schedules": 0,
+        "short": 0,
+        "tests": 0,
+        "transfer": 0
+      },
+      "suites": {
+        "full": {
+          "above": 2,
+          "back": 1,
+          "excess": 2,
+          "n": 17,
+          "noadd": 15,
+          "reverse": 15,
+          "strict": {
+            "above": 0,
+            "back": 0,
+            "excess": 0,
+            "n": 0,
+            "noadd": 0,
+            "reverse": 0,
+            "sums": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tight": 0
+          },
+          "sums": [
+            144,
+            145,
+            148,
+            146,
+            146,
+            4,
+            2
+          ],
+          "tight": 17
+        },
+        "guarded": {
+          "above": 2,
+          "back": 1,
+          "excess": 2,
+          "n": 17,
+          "noadd": 15,
+          "reverse": 16,
+          "strict": {
+            "above": 0,
+            "back": 0,
+            "excess": 0,
+            "n": 0,
+            "noadd": 0,
+            "reverse": 0,
+            "sums": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tight": 0
+          },
+          "sums": [
+            139,
+            139,
+            142,
+            139,
+            139,
+            2,
+            1
+          ],
+          "tight": 17
+        }
+      }
+    },
+    "O": {
+      "changed": 15,
+      "changes": 10,
+      "controls": {
+        "combined": {
+          "different": 19
+        },
+        "exact": {
+          "different": 19
+        },
+        "full": {
+          "base": 142,
+          "costs": {
+            "0": 3,
+            "1": 10,
+            "3": 6
+          },
+          "done": 19,
+          "force": 28,
+          "maxpatterns": 154,
+          "primary": 14,
+          "repair": 0,
+          "saved": 3,
+          "three": 31
+        },
+        "guarded": {
+          "base": 126,
+          "costs": {
+            "0": 4,
+            "1": 9,
+            "3": 6
+          },
+          "done": 19,
+          "force": 27,
+          "maxpatterns": 110,
+          "primary": 15,
+          "repair": 0,
+          "saved": 4,
+          "three": 31
+        },
+        "intersection": 19,
+        "lean": 19,
+        "lost": 0,
+        "n": 19,
+        "native": 19,
+        "signed": {
+          "different": 6,
+          "proved": 13
+        }
+      },
+      "dist": {
+        "attained": 695,
+        "bounds": 20,
+        "choices": 719,
+        "native": 2,
+        "sites": 20,
+        "smallest": 6,
+        "unknown": 0,
+        "varying": 20
+      },
+      "distinct": {
+        "erased": 12,
+        "exact": 15,
+        "origin": 11,
+        "renamed": 14
+      },
+      "external": {
+        "alive": {
+          "proved": 15
+        },
+        "full": {
+          "0": 3,
+          "1": 12
+        },
+        "lean": 14,
+        "native": 13,
+        "roundtrip": {
+          "erase": {
+            "different": 24,
+            "proved": 6
+          },
+          "forward": {
+            "proved": 30
+          },
+          "guard": {
+            "different": 30
+          },
+          "output": {
+            "different": 30
+          },
+          "reverse": {
+            "proved": 30
+          }
+        },
+        "solver": {
+          "1": 15
+        }
+      },
+      "final": 10,
+      "history": {
+        "body": 0,
+        "bytes": 2157054568,
+        "erased": 2,
+        "exact": 0,
+        "files": 112117,
+        "renamed": 2,
+        "resolved": 15,
+        "strict": 12,
+        "symbol": 4,
+        "unit": 0
+      },
+      "initial": 0,
+      "locations": 15,
+      "module": {
+        "changed": {
+          "different": 15
+        },
+        "final": {
+          "proved": 15
+        },
+        "n": 15,
+        "no_strict_alias": {
+          "proved": 15
+        },
+        "no_tbaa": {
+          "proved": 15
+        },
+        "original": {
+          "error": 15
+        },
+        "private": 15,
+        "reverse": {
+          "different": 1,
+          "proved": 14
+        },
+        "ssa": {
+          "proved": 15
+        }
+      },
+      "n": 15,
+      "noname": 11,
+      "opportunities": 20,
+      "outcomes": {
+        "after": 2,
+        "agree": {
+          "reverse": 15,
+          "ssa": 15
+        },
+        "asymmetry": [
+          [
+            "mulh_small",
+            "pv",
+            65536
+          ]
+        ],
+        "cells": {
+          "pp": 12,
+          "pv": 1,
+          "same": 15,
+          "uu": 1
+        },
+        "primary": 13,
+        "unknown": 0
+      },
+      "repeat": {
+        ".": {},
+        "optim": {
+          "negative": {
+            "proof": 1
+          },
+          "transfer": {
+            "bytes": 1,
+            "method": 1,
+            "proof": 1,
+            "split": 1,
+            "tries": 1
+          },
+          "views": {
+            "proof": 2,
+            "size": 2
+          }
+        },
+        "sites": {},
+        "sites/secondary": {}
+      },
+      "repos": 11,
+      "sample": {
+        "active": 464,
+        "both_candidates": 359,
+        "candidates": 1980,
+        "catalog": 531,
+        "driver_compiled": 4330,
+        "driver_compiler": 3383,
+        "eligible": 10034,
+        "empty": 45,
+        "files": 12508,
+        "filtered": 22,
+        "final_candidates": 1658,
+        "final_without_input": 0,
+        "formed": 22,
+        "front0": 106,
+        "front0_arity": 8,
+        "front0_effect_or_metadata": 15,
+        "front0_signature": 1642,
+        "front0_size": 19,
+        "front0_unsupported_op": 190,
+        "front1_arity": 8,
+        "front1_effect_or_metadata": 27,
+        "front1_signature": 1642,
+        "front1_size": 16,
+        "front1_unsupported_op": 181,
+        "front2_arity": 8,
+        "front2_effect_or_metadata": 35,
+        "front2_signature": 1642,
+        "front2_size": 13,
+        "front2_unsupported_op": 176,
+        "missing": 0,
+        "n": 7713,
+        "old": 219,
+        "pair_arity": 7,
+        "pair_effect_or_metadata": 27,
+        "pair_flag_width": 3,
+        "pair_signature": 1457,
+        "pair_size": 16,
+        "pair_unsupported_op": 162,
+        "raw_candidates": 681,
+        "raw_compiled": 4330,
+        "raw_compiled_repos": 370,
+        "raw_compiler": 3383,
+        "readable": 35,
+        "screened": 366,
+        "supported": 106,
+        "survives": 1707
+      },
+      "separate": {
+        "full": 12,
+        "guarded": 11
+      },
+      "shapes": 15,
+      "standard": {
+        "accepted": 14,
+        "assisted": 8,
+        "cone_gain": 1,
+        "cones": 1,
+        "diagrams": 13,
+        "masked": 13,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 13,
+        "schedules": 60,
+        "short": 13,
+        "tests": 12,
+        "transfer": 12
+      },
+      "strict": 12,
+      "strict_counts": 11,
+      "strict_methods": {
+        "accepted": 12,
+        "assisted": 6,
+        "cone_gain": 1,
+        "cones": 1,
+        "diagrams": 11,
+        "masked": 11,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 11,
+        "schedules": 50,
+        "short": 11,
+        "tests": 10,
+        "transfer": 10
+      },
+      "strict_reverse": 11,
+      "strict_sites": 15,
+      "suites": {
+        "full": {
+          "above": 0,
+          "back": 2,
+          "excess": 4,
+          "n": 11,
+          "noadd": 7,
+          "reverse": 9,
+          "strict": {
+            "above": 0,
+            "back": 2,
+            "excess": 3,
+            "n": 9,
+            "noadd": 6,
+            "reverse": 7,
+            "sums": [
+              62,
+              70,
+              78,
+              73,
+              73,
+              11,
+              5
+            ],
+            "tight": 9
+          },
+          "sums": [
+            72,
+            81,
+            90,
+            84,
+            84,
+            12,
+            5
+          ],
+          "tight": 11
+        },
+        "guarded": {
+          "above": 2,
+          "back": 2,
+          "excess": 4,
+          "n": 11,
+          "noadd": 7,
+          "reverse": 8,
+          "strict": {
+            "above": 2,
+            "back": 2,
+            "excess": 3,
+            "n": 9,
+            "noadd": 6,
+            "reverse": 6,
+            "sums": [
+              59,
+              63,
+              71,
+              67,
+              67,
+              10,
+              6
+            ],
+            "tight": 9
+          },
+          "sums": [
+            69,
+            74,
+            83,
+            78,
+            78,
+            11,
+            6
+          ],
+          "tight": 11
+        }
+      }
+    },
+    "O-dev": {
+      "changed": 8,
+      "controls": {
+        "combined": {
+          "different": 10
+        },
+        "exact": {
+          "different": 10
+        },
+        "full": {
+          "base": 82,
+          "costs": {
+            "1": 6,
+            "2": 1,
+            "3": 3
+          },
+          "done": 10,
+          "force": 17,
+          "maxpatterns": 55,
+          "primary": 10,
+          "repair": 0,
+          "saved": 1,
+          "three": 18
+        },
+        "guarded": {
+          "base": 67,
+          "costs": {
+            "1": 6,
+            "3": 4
+          },
+          "done": 10,
+          "force": 18,
+          "maxpatterns": 40,
+          "primary": 10,
+          "repair": 0,
+          "saved": 0,
+          "three": 18
+        },
+        "intersection": 10,
+        "lean": 10,
+        "lost": 0,
+        "n": 10,
+        "native": 10,
+        "signed": {
+          "different": 4,
+          "proved": 6
+        }
+      },
+      "dist": {
+        "attained": 492,
+        "bounds": 13,
+        "choices": 514,
+        "native": 7,
+        "sites": 13,
+        "smallest": 11,
+        "unknown": 0,
+        "varying": 13
+      },
+      "external": {
+        "alive": {
+          "proved": 10
+        },
+        "full": {
+          "1": 10
+        },
+        "lean": 10,
+        "native": 8,
+        "roundtrip": {
+          "erase": {
+            "different": 12,
+            "proved": 8
+          },
+          "forward": {
+            "proved": 20
+          },
+          "guard": {
+            "different": 20
+          },
+          "output": {
+            "different": 20
+          },
+          "reverse": {
+            "proved": 20
+          }
+        },
+        "solver": {
+          "1": 10
+        }
+      },
+      "final": 6,
+      "initial": 1,
+      "locations": 10,
+      "module": {
+        "changed": {
+          "different": 10
+        },
+        "final": {
+          "proved": 10
+        },
+        "n": 10,
+        "no_strict_alias": {
+          "proved": 10
+        },
+        "no_tbaa": {
+          "proved": 10
+        },
+        "original": {
+          "error": 10
+        },
+        "private": 10,
+        "reverse": {
+          "different": 2,
+          "proved": 8
+        },
+        "ssa": {
+          "proved": 10
+        }
+      },
+      "n": 10,
+      "outcomes": {
+        "after": 0,
+        "agree": {
+          "reverse": 10,
+          "ssa": 10
+        },
+        "asymmetry": [
+          [
+            "bget",
+            "up",
+            4292870144
+          ],
+          [
+            "lbget",
+            "up",
+            18446743936270598144
+          ]
+        ],
+        "cells": {
+          "pp": 4,
+          "same": 10,
+          "up": 2
+        },
+        "primary": 10,
+        "unknown": 0
+      },
+      "repos": 6,
+      "shapes": 10,
+      "standard": {
+        "accepted": 10,
+        "assisted": 4,
+        "cone_gain": 0,
+        "cones": 2,
+        "diagrams": 10,
+        "masked": 10,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 10,
+        "schedules": 46,
+        "short": 10,
+        "tests": 10,
+        "transfer": 10
+      },
+      "strict_methods": {
+        "accepted": 0,
+        "assisted": 0,
+        "cone_gain": 0,
+        "cones": 0,
+        "diagrams": 0,
+        "masked": 0,
+        "new_mask": 0,
+        "new_short": 0,
+        "raw": 0,
+        "schedules": 0,
+        "short": 0,
+        "tests": 0,
+        "transfer": 0
+      },
+      "suites": {
+        "full": {
+          "above": 5,
+          "back": 5,
+          "excess": 7,
+          "n": 10,
+          "noadd": 3,
+          "reverse": 3,
+          "strict": {
+            "above": 0,
+            "back": 0,
+            "excess": 0,
+            "n": 0,
+            "noadd": 0,
+            "reverse": 0,
+            "sums": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tight": 0
+          },
+          "sums": [
+            71,
+            73,
+            94,
+            85,
+            86,
+            20,
+            18
+          ],
+          "tight": 9
+        },
+        "guarded": {
+          "above": 5,
+          "back": 5,
+          "excess": 6,
+          "n": 10,
+          "noadd": 4,
+          "reverse": 4,
+          "strict": {
+            "above": 0,
+            "back": 0,
+            "excess": 0,
+            "n": 0,
+            "noadd": 0,
+            "reverse": 0,
+            "sums": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tight": 0
+          },
+          "sums": [
+            65,
+            64,
+            84,
+            76,
+            76,
+            16,
+            17
+          ],
+          "tight": 10
+        }
+      }
     }
   },
   "kernel": {
@@ -12992,5 +16439,109 @@
       "split_cases": 6,
       "total_bytes": 439875
     }
-  }
+  },
+  "two_flags": [
+    {
+      "all": 360,
+      "bases": 3456,
+      "classes": "5/48",
+      "counts": [
+        11,
+        3,
+        5,
+        5
+      ],
+      "cover": 2884,
+      "flags": "721/864",
+      "random_classes": "25/322",
+      "random_flags": "8135/10626",
+      "total": 10626,
+      "w": 3
+    },
+    {
+      "all": 18560,
+      "bases": 204800,
+      "classes": "29/320",
+      "counts": [
+        23,
+        7,
+        17,
+        17
+      ],
+      "cover": 178216,
+      "flags": "22277/25600",
+      "random_classes": "6647/90768",
+      "random_flags": "131359/158844",
+      "total": 635376,
+      "w": 4
+    },
+    {
+      "all": 9994674688,
+      "bases": 234075717632,
+      "classes": "19520849/457179136",
+      "counts": [
+        383,
+        127,
+        769,
+        769
+      ],
+      "cover": 212364742272,
+      "flags": "1659099549/1828716544",
+      "random_classes": "28764390401/730862190080",
+      "random_flags": "2981622937/3322100864",
+      "total": 730862190080,
+      "w": 8
+    },
+    {
+      "all": 224651668548050616320,
+      "bases": 16417602225601500938240,
+      "classes": "342791242291337/25051272927248384",
+      "counts": [
+        98303,
+        32767,
+        458753,
+        458753
+      ],
+      "cover": 15141722532104274608128,
+      "flags": "462088700320565021/501025458544967680",
+      "random_classes": "21867523088444521439/1624890997443139993600",
+      "random_flags": "2317552172987841467187/2518581046036866990080",
+      "total": 50371620920737339801600,
+      "w": 16
+    },
+    {
+      "all": 18662951818303007695062001909557800992768,
+      "bases": 4870121235372471289087817381563466642358272,
+      "classes": "2172653542168322915102122573829/566956730952075599819400508604416",
+      "counts": [
+        6442450943,
+        2147483647,
+        64424509441,
+        64424509441
+      ],
+      "cover": 4528219351830693471189191176449052668592128,
+      "flags": "2108616452585297390441033605695261/2267826923808302399277602034417664",
+      "random_classes": "57422649384038326237654008513208464179201/14867163465038044987048949733417822285987840",
+      "random_flags": "3454025531467068822031618961530832994435071/3716790866259511246762237433354455571496960",
+      "total": 14867163465038044987048949733417822285987840,
+      "w": 32
+    },
+    {
+      "all": 26884470580125835751555042237362602503805418967551106899807417628797855166627840,
+      "bases": 26548810220331857286716355442791963512597742084138068522966834861334322363844526080,
+      "classes": "145741007045475304138726196561817263817176112741797621329649/143921388588945816553226979895305375588394805630671383311679488",
+      "counts": [
+        27670116110564327423,
+        9223372036854775807,
+        571849066284996100097,
+        571849066284996100097
+      ],
+      "cover": 24786518674664962500482049456754202710558019207139344779874331948162693222237208576,
+      "flags": "2687359739542427843547956081439345830622546577256761367213491997/2878427771778916331064539597906107511767896112613427666233589760",
+      "random_classes": "93877557162874744476677258875471417112435759209699071277622761439405486896841/91051222920216023195987480290569538357212802574011970754842791210529880365072384",
+      "random_flags": "57417760672045539658741441830081528881922410555403307643308340052430050588835591/61508006972699122052608563813310273251946946419678299392899119594347312799809536",
+      "total": 80944537176072044621232869978316319599562181488296642001055241386161063644549349376,
+      "w": 64
+    }
+  ]
 }

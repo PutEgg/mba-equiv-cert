@@ -1,0 +1,60 @@
+\section{Which shift errors must a suite expose?}\label{sec:joint}
+
+For an unflagged logical right shift in a fixed program, change the sign convention, require exact division, or do both. We count a hit on an originally defined input when the modified program loses the concrete result or returns a different word. A shift on an untaken path need not matter. Even a changed intermediate value may be discarded before return.
+
+Let $s,e$ be the hit bits of the signed and exact edits. On the source domain we check three premises. A defined exact edit agrees with the source. The double edit is defined exactly where both single edits are defined. There it agrees with the signed edit. These imply that its hit bit is $s\lor e$, including when a change of signedness invalidates a later operation. For the four classes $C_{s+2e}$, let $U_i$ be the span of their source labels in $V=M/2M$, where $M$ is the evaluation module of the chosen observations. Write $k=\dim V$, $I=\{i:C_i\ne\varnothing\}$ and $r(A)=\dim\sum_{i\in A} U_i$. The intercept ensures every label is nonzero.
+
+\begin{theorem}[Prescribing simultaneous coverage]\label{thm:quota}
+A histogram $n\in\mathbb{N}^4$ occurs on a minimum complete suite precisely when
+\[
+       \sum_i n_i=k,\qquad \sum_{i\in A}n_i\le r(A)
+                       \quad(A\subseteq\{0,1,2,3\}).
+\]
+The smallest size of a complete suite meeting every occupied class is
+$k+\max_{A\subseteq I}(|A|-r(A))$.
+\end{theorem}
+\begin{proof}
+Use $n_i$ copies of the set of labels in class $i$. Rado's independent transversal theorem~\cite{rado1942} requires the rank of every subfamily to be at least its size. For a fixed support the strongest inequality takes all copies. Independent representatives lift to distinct inputs and form a basis. For the second claim put $h=\max_A(|A|-r(A))$. Any suite meeting the classes contains at least $|A|$ points from $A$ and needs at least $k-r(A)$ outside. Conversely add the same $h$ fresh independent dummy vectors in a direct summand to each occupied class. Rado now applies to one copy of each. Dropping the dummies leaves at least $|I|-h$ independent representatives. Extend to a basis and fill any missing classes.
+\end{proof}
+
+Given desired marginal hits $a,b$, substitute $(k-a-b+z,a-z,b-z,z)$. The sixteen inequalities and nonnegativity give one integer interval for $z$, possibly empty. We can maximize $\min(a,b)$ in quadratic time in $k$ once ranks are known. The two consumers recompute the class spans and check concrete suites for both this optimum and class coverage.
+
+\subsection{Making coverage mandatory}\label{sec:monitor}
+
+Sometimes a future user will minimize a test suite again. How many extra tests are needed to guarantee that \emph{every} new minimum covers all classes? Allow arbitrary additional word observations, holding the domain fixed. Charge the increase in the minimum suite size. This quantity differs from the cost of finding a single good suite.
+
+\begin{theorem}[Minimum cost of mandatory coverage]\label{thm:monitor}
+Let $m=|I|$ and let $d$ be the largest dimension of a binary quotient of $V$ in which each $U_i$ has image of dimension at most one. The least increase is $m-d$. It is attained with $m-d$ additional words, each either zero or $H=2^{w-1}$ on every input.
+\end{theorem}
+\begin{proof}
+Let $W$ be the quotient by doubling of the augmented evaluation module. Projection gives a surjection $W\to V$. If $\dim W=k+u$, the pullback of $V^*$ has codimension $u$ in $W^*$. For each occupied class the labels outside it fail to span $W$, or a minimum could avoid that class. Thus some nonzero linear form vanishes off that class. These $m$ forms are independent by disjoint support. Their span intersects the pulled-back dual in dimension at least $m-u$. A basis of the intersection, viewed as forms on $V$, gives a surjection onto a space of that dimension. On each class all its coordinates are multiples of the same form. Hence $d\ge m-u$.
+
+Conversely choose a realizing quotient $F$ and name $d$ classes whose image lines give a basis. Use these lines as axes. On each remaining class $i$ with nonzero image $F(v)=b_i(v)z_i$, append the word $H b_i(v)$ there and zero elsewhere. Here $z_i$ generates the line. For zero image use $H$ throughout the class and zero elsewhere. Each appended column takes values in $\{0,H\}$, so division by $H$ gives a binary form on $W$. It witnesses the need for its own class. To isolate a named class, take its coordinate of $F$ and cancel its values on the remaining classes using those forms. Thus every spanning set meets every class. The kernel of the module projection lies in $\{0,H\}^{m-d}$, so adjoining its generators to lifts of old generators increases the minimum by at most $m-d$. The lower bound gives equality.
+\end{proof}
+
+\topic{Certificates}
+The separating columns for an old basis realize $H$ times any binary form on its labels. Thus a gate can be specified by a class and word coefficients, including a constant via the intercept. For at most four classes we enumerate candidate image lines, naming $d$ axes. For each choice, containment imposes homogeneous binary equations on $F$. Inclusion--exclusion over named axes that vanish counts maps hitting every named axis. A positive count supplies feasibility. Two implementations also check the constructed gates on class generators, the size of an actual augmented basis and the rank loss on deleting any occupied class. These checks concern new observation columns. Their evaluation may require the edited programs.
+
+\subsection{An exact law for the bare instruction}\label{sec:bare}
+Observe $1,x,c,x\lsr c$ on $w$-bit words with $0\le c<w$, $w\ge3$. All eight labels $(1,p,q,b)$ with $p=x_0,q=c\bmod2,b=x_c$ occur (use counts one and two). Thus an odd minor exists and these parities suffice. Of the $\binom84$ four-subsets, 56 have nonzero XOR of the last three coordinates, exactly the affine frames. For $c=0$ give class zero weight $2^{w-1}$ at each $(p,0,p)$. At positive $c$ add to the weight of $(p,q,b)$ in class $s+2e$ the product
+\[
+ \begin{cases}1-p&e=0,\\2^{c-1}-(1-p)&e=1\end{cases}
+ \quad\cdot\quad
+ \begin{cases}2^{w-c-2}&c<w-1,\\{}[s=b]&c=w-1.\end{cases}
+\]
+The first factor counts the discarded bits. The second fixes the result parity and sign, which coincide at the last count. Multiplying the four linear class polynomials for each frame and summing counts unordered minimum sets without repetition. Table~\ref{tab:bare} compares two equal budgets. At each listed width 34 histograms yield 24 different pairs of marginal counts.
+
+\begin{table}[htbp]
+\centering\settable
+\input{tables/twoflags}
+\caption{Percent of four-input sets hitting both edits (possibly at different inputs) or all four classes. Minima and distinct legal inputs are each sampled uniformly in their own population.}\label{tab:bare}
+\end{table}
+
+\begin{corollary}\label{cor:bare}
+Both sampling rules hit both edits with limiting probability $15/16$. The probability of covering all four classes is asymptotic to $92/(21w^2)$ for minima and $9/(2w^2)$ for uniform four-subsets.
+\end{corollary}
+\begin{proof}
+Divide weights by $2^w$. At each label, classes two and three each contribute $w/16+O(1)$. Class one has limiting weight only at $p=0$, namely $1/6$ for odd and $1/12$ for even counts at each $b$, by summing the geometric series. Class zero has the same limit plus $1/2$ at each $(p,0,p)$. The exact edit therefore hits with probability tending to one, and sign is asymptotically fair independently of the label. Four independent draws condition to a uniform minimum on forming a frame, an event of limiting probability $(7/8)(6/8)(4/8)=21/64$. Conditioning instead on distinct inputs costs exponentially little.
+
+The four class masses are asymptotic to $3/2,1/2,w/2,w/2$. Drawing one of each has leading probability $4!(3/2)(1/2)(w/2)^2/w^4$. Conditional on that event, the labels of classes zero and one coincide with limiting probability $4/27$, by the inner product of their normalized weights. If distinct, the other two labels extend them to a frame with limiting probability $(6/8)(4/8)$. Multiplying $9/2$ by $(1-4/27)(6/8)(4/8)/(21/64)$ gives $92/21$.
+\end{proof}

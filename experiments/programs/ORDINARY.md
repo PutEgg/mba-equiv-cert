@@ -165,3 +165,30 @@ Repeat the full extraction, history comparison and scoring on identical
 archives. Compare every released field except elapsed times. Report any
 differences and keep the first outcomes. Retry only retrieval or execution
 failures on identical inputs. Do not alter limits or select later successes.
+
+## Recorded results and subsequent analyses
+
+The [public freeze](https://github.com/PutEgg/mba-equiv-cert/commit/70cbbae0b660cef2b4daf6f738349cd41d0e63bc)
+was checked at 06:52:17 UTC on 31 December 2026. Archive acquisition
+started at 06:52:33 UTC. Transient transport and redundant download
+attempts used the same revisions and URLs. Both runs used the same 464
+verified archive contents. The first historical comparison was paused
+and resumed before scoring. The first score completed at 07:12:18 UTC.
+A [fresh extraction and score](holdout-O/repeat/) finished at 07:21:10 UTC.
+
+The [first run](holdout-O/first/) has 4,330 compiled units of 7,713 and
+1,980 candidate names. Of 22 formed comparisons one matches an earlier
+translation unit and six match earlier directed keys. All fifteen retained
+comparisons changed, ten with a variable logical shift only at the end.
+Twelve survive the strict file, body and endpoint screen. Eleven also
+avoid earlier names. All twenty positions admit multiple legal distances.
+A prior family removes one of the twenty edit opportunities.
+
+The [ten repeat differences](holdout-O/differences.csv) concern one full
+transfer proof and dependent records for `mulh_small`. The first run
+exhausted four proposal alarms before succeeding with a one-bit split.
+The repeat succeeded immediately. Plans, attempt history, proof sizes
+and digests can differ even with identical numerical conclusions.
+All non-timing fields of the selected populations, outcomes, dedicated
+suite results and controlled profiles agree. See the [follow-up](SUPPLEMENT.md)
+for the different contracts and additional analyses.

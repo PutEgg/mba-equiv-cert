@@ -1,0 +1,71 @@
+\section{Reusing tests across a rewrite}\label{sec:paired}
+
+After a rewrite one may want the same inputs to test two implementations. Coverage of every affine identity within each trace is weaker than coverage of identities that relate their intermediate values. Even for the first goal, keeping an old test suite may cost more than choosing the inputs together.
+
+Let $D$ be the nonempty intersection of the two defined domains. This question does not assume that the two returns agree. Take rows $P(t),Q(t)$ for $t\in D$, including the intercept. Use the same word ring, zero extending narrower observations. Write $X,Y,J$ for the spans of $P,Q,(P,Q)$, respectively. Repeating a shared coordinate in the concatenation does not affect the answer. Denote the dimensions of $X/2X,Y/2Y,J/2J$ by $a,b,k$. As before, use separating columns to give the projected rows binary labels $x(t),y(t)$. Let $r_X(U),r_Y(U)$ be their ranks on $U\subseteq D$.
+
+\subsection{Retaining a basis or choosing both together}
+
+A \emph{shared} suite spans each projection. A \emph{joint} suite spans $J$ and hence also decides every mixed relation. A joint suite has minimum size $k$. The next statement specializes the classical two-matroid common spanning problem~\cite{edmonds1979,goemans2009} to the quotient labels. The useful feature for certification is that a partition of a large domain can be checked without running the optimizer again.
+
+\begin{theorem}[Shared tests]\label{thm:shared}
+If $A$ is a minimum for $P$, the least number of additional inputs for a shared suite containing $A$ is $b-r_Y(A)$. For a joint suite it is $k-a$. Without the retention requirement the shared minimum is
+\begin{equation}
+ \tau=a+b-\rho,\qquad
+ \rho=\min_{U\subseteq D}\bigl(r_X(U)+r_Y(D\setminus U)\bigr).
+ \label{eq:shared}
+\end{equation}
+In particular $\max(a,b)\le\tau\le a+b-r_Y(A)\le k$.
+\end{theorem}
+\begin{proof}
+For the first claim, extend a basis of the target labels already present. For the second, the projection $J/2J\to X/2X$ is surjective. The joint labels of $A$ are independent because their images are. Extend them using actual assignments. Any shared suite contains a basis for each projection. Their intersection is independent on both sides. Conversely, a largest common independent set extends to two bases whose intersection cannot be larger. Edmonds' intersection theorem gives its cardinality $\rho$.
+\end{proof}
+
+\topic{Checking the bounds}
+Put $\ell(L)=\log_2|L|$. For any region $U$, compute
+\[
+ r_X(U)=\ell(2X+\langle P(t):t\in U\rangle)-\ell(2X)
+\]
+and similarly for $Y$. A checker can use generators of entire guarded cells to evaluate this expression. A single cut in~\eqref{eq:shared} gives a lower bound on $\tau$. Actual assignments spanning both projections give an upper bound. If they differ we keep the interval. In particular, failure to find a smaller suite within a pool of proposed inputs is insufficient for optimality.
+
+\begin{lemma}[Reducing the search pool]\label{lem:outer}
+Let $S\subseteq D$ span all the binary matrices $x(t)y(t)^\top$ by its own such matrices. Then the largest common independent set in $S$ has size $\rho$. At most $ab$ assignments suffice for this spanning condition.
+\end{lemma}
+\begin{proof}
+Take an optimal cut of $S$ and let $U,V$ be the spans of the source labels on its first part and the target labels on the second. If $x(t)\notin U$ and $y(t)\notin V$, choose linear functionals $f,g$ annihilating the respective subspaces and equal to one on these two vectors. Then $M\mapsto f M g^\top$ vanishes on all retained matrices and equals one on the missing matrix, a contradiction. The cut thus extends to $D$ at the same cost. Restriction cannot increase the maximum common independent size. Finally the matrices have $ab$ entries.
+\end{proof}
+
+The same argument applies within any finite proposal pool. In our search, thinning extra candidates by this lemma preserves the optimum attainable \emph{in that pool}. We still require the independent domain bound. Finding a spanning family over the entire domain may be expensive. Related representative-family methods for several matroids are studied in~\cite{vanbevern2021}.
+
+\begin{example}[Three different minima]\label{ex:paired}
+Set $2m=2^w$, $w\ge3$. Both traces contain $1,x$ and return $x$. Add the singleton indicators at $0,\ldots,m-2$ to the first and at $m,\ldots,2m-2$ to the second. Each side needs every marked point and two unmarked points. Two consecutive unmarked inputs suffice to determine the affine part. One leaves a nonzero affine function vanishing there, with its marked values canceled independently. Thus $a=b=m+1$. Taking the union of both marked sets gives $\tau=2m-2$, since each set contains consecutive points. For the joint problem the two remaining inputs $m-1,2m-1$ are indispensable as well. The columns $x+1$ and $x+m+1$, canceled at all marked inputs, isolate the two with value $m$. Hence $k=2m$. Lean checks all three claims for every $m\ge4$ using independent replacement values at marked inputs. These are equivalent to singleton corrections by subtracting the affine part there.
+\end{example}
+
+\subsection{How much does the choice of old tests matter?}\label{sec:retention}
+
+Suppose that, in suitable quotient coordinates, $x(t)=(g(t),u(t))$ and $y(t)=(g(t),v(t))$ with block lengths $d,p,q$. The common block has rank $d$. Assume that within each nonempty source-label class the $2^q$ values of $v$ occur equally often. The source labels themselves need not be equally frequent.
+
+\begin{theorem}[Cost of retaining a uniform minimum]\label{thm:retention}
+Under this hypothesis, if $A$ is uniform over the minimum sets for $P$, its additional cost $b-r_Y(A)$ has the law of $q-\operatorname{rank}B$ for a uniform $p\times q$ binary matrix $B$. The shared minimum is $\max(a,b)$ and the largest additional cost is $q$.
+\end{theorem}
+\begin{proof}
+Condition on the source labels in the suite and order them canonically. Each appears once. The realizing assignment for each label is independently uniform within its class, since every tuple gives one distinct set. The common block of the target matrix has $d$ independent columns. By a fixed invertible row operation on these $a=d+p$ rows make those columns an identity followed by zeros. The other $q$ columns remain independent uniform vectors. The target rank is $d$ plus the rank of their bottom $p$ rows. Both zero and full possible rank have positive probability. Use Theorem~\ref{thm:shared} at the two extremes.
+\end{proof}
+
+\topic{An explicit logical-shift family}
+Take $w\ge3$, words $x,y$ and a selector $c\in\{0,1\}$. Observe $1,c,x,y$ on both sides and the words
+\[
+ P_i=x\lsr\sigma_c(i),\qquad Q_i=y\lsr\sigma_c(i)
+                 \qquad (1\le i<w).
+\]
+Here $\sigma_0$ is the identity and $\sigma_1$ exchanges counts $1$ and $w-1$. Both programs may return $x+y$. The two selected counts and the sum are affine in the common observations. Every count is legal.
+
+At $c=0$ take the origin and the powers of two on both axes, then add the origin at $c=1$. These $2w+2$ rows form an invertible minor for the joint dictionary after duplicate and affine columns are removed. Indeed the rows for $2^j$ on one axis, after subtracting the origin, have entries $2^{j-i}$ for $i\le j$ and zero otherwise, counting the word itself as $i=0$. Each block is triangular with unit diagonal. Thus $k=2w+2$ and $a=b=w+3$. A shared minimum takes the two origins, the $w$ diagonal powers at $c=0$ and $(0,1,0)$. Keeping the source basis with just the $x$-axis powers in place of the diagonal ones costs $w-1$ additional points, since its target rank is four.
+
+Here the projected modules are free on the displayed coordinates, so the quotient labels are ordinary parities. The common block consists of $1,c$ and the low bits of $x,y$. Given the source label, the high bits of $y$ are free and occur in the target label in permuted order. Theorem~\ref{thm:retention} applies with $p=q=w-1$. The probability of no additional test is
+\[
+                   \prod_{i=1}^{w-1}(1-2^{-i}).
+\]
+For the other probabilities we use the classical finite-field rank distribution~\cite{fulman2015}. Starting at rank zero, a new row preserves rank $r$ with probability $2^{r-q}$ and otherwise raises it by one. At width 64, reselecting takes 67 tests and retaining the axis basis takes 130. A uniform source minimum needs on average only $0.85018$ extra tests. It needs none with probability $0.28879$ and all 63 with probability $2^{-3969}$. This law concerns the specified family. We make no uniformity assumption about the compiler traces.
+
+Both consumers check the three minima and the fixed-axis costs at widths $3,4,8,16,32,64$. At width three, for each of four fixed source bases of labels, exhaustive lifting gives $1536,2304,256$ of the $4096$ sets with zero, one and two extra tests, respectively. The artifact also checks the recurrence against the product count of rank factorizations.

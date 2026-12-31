@@ -8,7 +8,7 @@ import {reach} from './verify_profile.mjs';
 const check=x=>{if(!x)throw Error("outcome statement");};
 const index=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
 
-function interpret(m,ep,xs) {
+export function interpret(m,ep,xs) {
   check(shape(ep,'noundef,program,returns')&&typeof ep.noundef==='boolean');
   const p=ep.program,tests=ep.returns;
   check(Array.isArray(tests)&&tests.length&&tests.length<=32);

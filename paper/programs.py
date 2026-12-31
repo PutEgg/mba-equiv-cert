@@ -20,6 +20,10 @@ import confirmation
 import after
 import traces
 import locked
+import stage
+import milestone
+import twoflags
+import driver_results
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent/"experiments"/"programs"
@@ -625,6 +629,9 @@ def compute():
     output.update(validation.tables(study["G"], study["F"], study["H"]))
     study["JK"] = locked.compute()
     output.update(locked.tables(study["JK"]))
+    for tag,analysis in (("L",stage),("M",milestone),("two_flags",twoflags),("drivers",driver_results)):
+        study[tag] = analysis.compute()
+        output.update(analysis.tables(study[tag]))
     output["program_counts.json"] = json.dumps(study, sort_keys=True, indent=2)+"\n"
     return output, study
 
